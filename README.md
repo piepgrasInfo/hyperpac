@@ -36,15 +36,32 @@ consortium (SOHO is a project of international cooperation between ESA and NASA)
 *Scene 1 as it starts: a cube turning in each basic plane of its space - the 3 of 3D, the 6 of 4D, the 10 of 5D, the
 higher ones projected into 3D.*
 
-## Building
+## Setup
 
-Linux, GCC with C++20, GNU make. The libraries (Debian/Ubuntu package names; Arch has the same libraries):
+Linux, GCC 13 or newer (C++20), GNU make. From a fresh clone:
+
+```sh
+./setup.sh                          # packages, downloads, build - and the demo's PFSS solution, if you want it now
+cd bin && ./hyperpac
+```
+
+`setup.sh` checks the compiler and the libraries and names what is missing; with apt (Debian, Ubuntu), pacman (Arch)
+or dnf (Fedora) it offers to install it, through `sudo`. It then fetches what the repository does not redistribute -
+NASA NAIF's CSPICE toolkit, the SPICE kernels, the planet textures and SOHO/MDI's magnetogram of Carrington rotation
+2066, about 250 MB -, builds `bin/hyperpac`, and offers to compute the PFSS solution of that magnetogram (15 minutes
+with CUDA; without, it advises against it). Run again, it keeps what is there. `./setup.sh --help` lists its options:
+`--yes` installs without asking, `--no-install` only names the packages, `--compute` / `--no-compute`, `--check` runs
+the tests, `CUDA=0` builds without CUDA.
+
+### By hand
+
+The packages on Debian/Ubuntu (Arch and Fedora have the same libraries; `setup.sh` knows their names):
 
 ```sh
 sudo apt install build-essential libglfw3-dev libglew-dev libglu1-mesa-dev libx11-dev libxrandr-dev libxi-dev \
     libxinerama-dev libxcursor-dev libxxf86vm-dev libfreetype-dev libfreeimage-dev libcfitsio-dev libfftw3-dev \
-    libgsl-dev libbullet-dev libassimp-dev libboost-all-dev libgtest-dev
-tools/fetch_external.sh cspice      # NASA NAIF's CSPICE toolkit -> extern/ (not redistributed here)
+    libgsl-dev libbullet-dev libassimp-dev libboost-dev libgtest-dev
+tools/fetch_external.sh demo        # CSPICE, SPICE kernels, planet textures, SOHO/MDI's map of rotation 2066
 make -j"$(nproc)"                   # bin/hyperpac - with the CUDA solvers if nvcc is found, without them if not
 make CUDA=0 -j"$(nproc)"            # without CUDA in any case; CUDA=1 insists on it (CUDA from /opt/cuda)
 ```
@@ -58,7 +75,6 @@ tests skip. The build is `-O0` with debug information, as the project has always
 ## Running
 
 ```sh
-tools/fetch_external.sh demo        # CSPICE, SPICE kernels, planet textures, SOHO/MDI's map of rotation 2066
 cd bin && ./hyperpac                # runs from bin/: data is ../data, configuration ../config
 ./hyperpac --scene 1                # another scene first: here the turning 3D/4D/5D cubes
 ./hyperpac --compute                # compute the PFSS solution without a window, then end
@@ -74,6 +90,8 @@ stops the computation where it can leave off; what is
 finished is kept, and the next **X** (or `--compute`) goes on from there. When it is done - and at every later
 start - the scene shows the Sun close up with its field lines. Each scene has a start view; **Home** returns to it.
 
+The program opens with a welcome that lists the basic keys: any key or click closes it, **H** shows it again.
+
 | key | does |
 | --- | --- |
 | **F1** | the application menu: pick a scene with its digit, **D** shows or hides it |
@@ -82,12 +100,13 @@ start - the scene shows the Sun close up with its field lines. Each scene has a 
 | **Home** | the scene's start view (scenes 1 and 2) |
 | **W A S D**, **Space**, **Ctrl** | move the camera; **Q** / **E** roll it; the wheel zooms |
 | **F11** / **Shift + F11** | maximize / full screen; the window can be resized by its edges |
+| **H** | the welcome with the basic keys |
 | **Esc** | end |
 | scene 2: **X** | compute the PFSS solutions of the maps in `data/PFSS/input/`, in the background; they are loaded when done |
 | scene 2: **I** | load the solutions computed so far (the start does that too) |
 | scene 2: **F10** / **F11** | the field lines traced from the source surface / from the photosphere |
 | scene 2: **P**, **Insert** / **Delete** | let time run or stop it; faster / slower |
-| scene 2: **F2** | the overlay with the field's maps |
+| **F2** | the 2D overlay: the frame rate in the top right corner, and scene 2's maps |
 | scene 3: **Page Up** | the Delaunay triangulation's next points |
 
 `documentation/data.md` says what the program reads, where to get it, and which magnetograms it understands (WSO,
@@ -96,7 +115,7 @@ GONG, KPVT, SOHO/MDI, SDO/HMI).
 ## Tests
 
 ```sh
-make check            # 94 GoogleTest binaries, about 1760 tests; GL tests in a headless EGL context
+make check            # 94 GoogleTest binaries, about 1780 tests; GL tests in a headless EGL context
 make check-asan       # the same under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer
 ```
 

@@ -18,10 +18,12 @@ by the program. Terms and credits for every item: `THIRD_PARTY.md`.
 ## The PFSS demo
 
 ```sh
-tools/fetch_external.sh demo        # CSPICE, the kernels, the textures, SOHO/MDI's map of Carrington rotation 2066
-make -j"$(nproc)"
+./setup.sh                          # the packages, the downloads below, the build; offers the computation
 cd bin && ./hyperpac                # scene 2, the star system, shows first
 ```
+
+`setup.sh` fetches with `tools/fetch_external.sh demo`: CSPICE, the kernels, the textures and SOHO/MDI's map of
+Carrington rotation 2066. By hand: that line, then `make -j"$(nproc)"`.
 
 **A build without CUDA warns that this takes a very long time** - possibly several hours a map, step 1 on the CPU -
 when it is built, when it starts and in the scene's notice.

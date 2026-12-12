@@ -404,7 +404,8 @@ int main(int argc, char **argv)
                                         engine.path + "engine/shaders/TextureShader.fs");
     PRINTMSG(1, "main: starting the main loop");
     PRINTMSG(1, "keys: F1 lists the scenes, Alt+digit shows one; Tab hands the camera to the mouse or frees it; W A S D, "
-                "Space and Ctrl move; Home is a scene's start view; Esc ends");
+                "Space and Ctrl move; Home is a scene's start view; F2 shows or hides the overlay and the frame rate; "
+                "H shows the welcome again; Esc ends");
 
     // checkOGLError() throws where it used to call exit(1): a GL error is reported here and
     // becomes a non-zero exit status, instead of ending the process from inside a helper

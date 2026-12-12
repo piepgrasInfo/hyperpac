@@ -52,12 +52,12 @@ digraph hyperpac_modules {
   obs -> pfss [label="6" penwidth=2.0];
   pfss -> grid [label="6" penwidth=2.0];
   pfss -> math [label="6" penwidth=2.0];
+  render -> ui [label="5" penwidth=1.8];
   image -> core [label="5" penwidth=1.8];
   world -> scenegraph [label="5" penwidth=1.8];
   pfss -> magfield [label="5" penwidth=1.8];
   obs -> image [label="5" penwidth=1.8];
   magfield -> grid [label="5" penwidth=1.8];
-  render -> ui [label="4" penwidth=1.7];
   main -> ui [label="4" penwidth=1.7];
   magfield -> scenegraph [label="4" penwidth=1.7];
   obs -> world [label="4" penwidth=1.7];

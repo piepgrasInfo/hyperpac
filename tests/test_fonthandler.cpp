@@ -159,3 +159,15 @@ TEST_F(Fonthandler_, AStartRowAddsItsPixels)
 	const Fonthandler font(fontFile.c_str(), 14);
 	EXPECT_EQ(measure(font, "Hello", 0, 5), (std::pair{45u, 29u}));
 }
+
+TEST_F(Fonthandler_, ALongTextIsDrawnWhole)
+{
+	// each glyph was rendered at the pen's whole position: some 25 characters into a line FreeType 2.14's rasterizer
+	// overflowed (error 98, Raster_Overflow), the rest was not drawn, and drawing it read a glyph slot that held no
+	// glyph - a crash. The glyph is rendered at the pen's fraction of a pixel now, and placed by its whole pixels
+	Fonthandler font(fontFile.c_str(), 14);
+	const std::string first		= "computes the PFSS solution, in the ";
+	const std::string second	= "background, while the program goes on";
+	EXPECT_EQ(drawn(font, first + second), drawn(font, first) + drawn(font, second));
+	EXPECT_EQ(measure(font, first + second).first, measure(font, first).first + measure(font, second).first - 1);
+}

@@ -3,6 +3,8 @@
 // HYPERPAC_SHOTS="5 15 25" (seconds after the first frame) and HYPERPAC_SHOT_DIR: the framebuffer then, as PPM files.
 // The null platform's default framebuffer is never drawn into: with shots asked for, the program's framebuffer 0 is
 // one of the shim's, of the window's size - through glXGetProcAddressARB, where GLEW finds glBindFramebuffer.
+// HYPERPAC_FPS=1: the frames swapped in each second, printed to stderr as "shim: <n> fps" (the program shows its
+// frame rate in the window only, since 0.7).
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <stdio.h>
@@ -96,6 +98,23 @@ unsigned int glewInit(void)
 	return r == 4 ? 0 : r;		// GLEW_ERROR_NO_GLX_DISPLAY: accepted
 }
 
+// HYPERPAC_FPS: the frames counted, each second's printed - the seconds follow each other from the first frame
+static void countFrame(double now)
+{
+	static int enabled = -1, frames = 0;
+	static double secondStart = -1;
+	if (enabled < 0) enabled = getenv("HYPERPAC_FPS") != 0;
+	if (!enabled) return;
+	if (secondStart < 0) secondStart = now;
+	++frames;
+	if (now - secondStart >= 1.0)
+	{
+		fprintf(stderr, "shim: %d fps\n", frames);
+		frames = 0;
+		secondStart += 1.0;
+	}
+}
+
 // the frames asked for, read back before the swap
 void glfwSwapBuffers(GLFWwindow *win)
 {
@@ -114,6 +133,7 @@ void glfwSwapBuffers(GLFWwindow *win)
 		}
 	}
 	const double now = glfwGetTime();
+	countFrame(now);
 	if (first < 0) first = now;
 	if (next < numShots && now - first >= shots[next])
 	{

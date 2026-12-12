@@ -154,6 +154,8 @@ def source_files():
     out = []
     for base in ("engine", "src", "extern"):
         for dp, dn, fn in os.walk(os.path.join(ROOT, base)):
+            # extern/cspice is fetched by tools/fetch_external.sh, not the project's
+            dn[:] = [d for d in dn if os.path.relpath(os.path.join(dp, d), ROOT) != os.path.join("extern", "cspice")]
             for f in sorted(fn):
                 if f.endswith((".cpp", ".h", ".cu", ".c")):
                     out.append(os.path.relpath(os.path.join(dp, f), ROOT))

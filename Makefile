@@ -8,7 +8,7 @@ CUDA			:= $(shell command -v nvcc >/dev/null 2>&1 && echo 1 || echo 0)
 endif
 TARGET        	= hyperpac				# name of the binary
 VERSION_MAJOR	= 0						# Major Version Number
-VERSION_MINOR	= 6						# Minor Version Number
+VERSION_MINOR	= 7						# Minor Version Number
 
 ####### Compiler, tools and options
 DEFINES       	=  -D_DEBUG
@@ -500,7 +500,7 @@ $(OBJ_DIR)main.o: ./main.cpp $(H_hcEngine) $(H_commandLine) $(H_drawfunc) $(H_hc
 	$(CXX) $(CXXFLAGS) $(SAN_FLAGS) $(INCPATH) -c -o $(OBJ_DIR)main.o ./main.cpp
 
 $(OBJ_DIR)drawfunc.o: ./engine/drawfunc.cpp $(H_drawfunc) $(H_hcEngine) $(H_hcWindowState) \
-		$(H_glDebug) $(H_hcTools) $(H_hcMenu) $(H_application) $(H_shaders)
+		$(H_glDebug) $(H_hcTools) $(H_hcMenu) $(H_overlay) $(H_application) $(H_shaders)
 	$(CXX) $(CXXFLAGS) $(SAN_FLAGS) $(INCPATH) -c -o $(OBJ_DIR)drawfunc.o ./engine/drawfunc.cpp
 
 $(OBJ_DIR)input.o: ./engine/input.cpp $(H_input)

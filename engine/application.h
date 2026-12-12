@@ -100,6 +100,14 @@ public:
      */
     [[nodiscard]] const KeyBindings &keyBindings() const { return keys; }
 
+    /*!	\brief shows or hides the application's part of the 2D overlay: the main loop's F2, which shows or hides the
+     * 		   frame rate as well, tells every application, shown or not
+     * 	\param	shown	whether the overlay is shown
+     *
+     * 	Nothing by default: only the star system has an overlay of its own.
+     */
+    virtual void showOverlay([[maybe_unused]] bool shown) {}
+
 protected:
 
     KeyBindings keys;			/*!< \brief the application's keys, bound in its constructor	*/
@@ -386,6 +394,11 @@ public:
      * 	\return	whether the star system took it
      */
     bool handle(const InputEvent &event) override { return starSystem.handle(event); }
+
+    /*!	\brief shows or hides the star system's overlay: its maps and labels
+     * 	\param	shown	whether it is shown
+     */
+    void showOverlay(bool shown) override { starSystem.overlay.visible = shown; }
 
 private:
     starSystemApp(GLuint program, GLFWwindow *appWindow):

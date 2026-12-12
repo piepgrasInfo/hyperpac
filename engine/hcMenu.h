@@ -619,6 +619,7 @@ public:
     std::vector<std::vector<uint>> rowspan; /*!< \brief the rows each cell spans, likewise                          */
 
     uint commonCheckboxSize = 0;            /*!< \brief what determineCommonCheckboxSize() found, pixels            */
+    uint background = char2RGBA8(255, 255, 255, 155);  /*!< \brief behind the cells, packed RGBA8: a translucent white	*/
 
     /*!	\brief an empty table, every cell spanning itself, requiring no size
      * 	\param	tablePadding	around each payload, relative to the window

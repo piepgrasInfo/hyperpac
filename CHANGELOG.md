@@ -3,6 +3,45 @@
 hyperpac's version is `VERSION_MAJOR.VERSION_MINOR` in the Makefile; the program writes it into the headers of the
 files it produces (`src/filenames.cpp`, `src/magMapping.cpp`, `engine/hcTrajectory.cpp`). Nothing reads it back.
 
+## 0.7 - the setup (2026-12-12)
+
+From a fresh clone to a running program in one command, greeted by the basic keys; the frame rate in the window.
+
+- **`setup.sh`** at the root: checks the compiler (C++20, GCC 13 or newer) and every library the build links, names
+  what is missing and - with apt, pacman or dnf - offers to install it through `sudo` (`--yes` without asking,
+  `--no-install` never); fetches what the repository does not redistribute (`tools/fetch_external.sh demo`: CSPICE,
+  the SPICE kernels, the textures, SOHO/MDI's map of rotation 2066); builds, with CUDA where `nvcc` is, telling the
+  Makefile where CUDA lies when it is not in `/opt/cuda`; and offers to compute the demo's PFSS solution - yes by
+  default with CUDA, no without. `--check` runs the tests as well. Run again, it keeps what is there. Tried on a clean
+  Ubuntu 26.04 (GCC 15.2): the packages installed, the downloads, the build and `make check`. The package names for
+  Arch and Fedora are not tried.
+- **A welcome** over the scene at every start: the version and the basic keys - F1, Alt + digit, Tab, the camera's
+  keys, Home, F11, X in scene 2, Esc. Any key or click closes it, and does nothing else (Escape does not end the
+  program there, and F1 or Tab do not act on their release); **H** shows it again (`engine/drawfunc`: `welcomeRows()`,
+  `welcomeControl()`, `welcomeTable()`). The terminal's line of keys names H.
+- **The frame rate in the window's top right corner**, part of the 2D overlay, instead of a line in the terminal each
+  second. **F2** shows or hides the whole 2D overlay in every scene: the frame rate and scene 2's maps and labels
+  together - F2 is the main loop's key now, not scene 2's, and tells every scene (`Application::showOverlay()`), so
+  the two cannot fall out of step. Shown at the start (`engine/drawfunc`: `FrameCounter`, `frameRateText()`,
+  `topRight()`); the welcome names F2. `tools/perf`: the shim counts the frames itself (`HYPERPAC_FPS=1`, `shim: 158
+  fps`), and `measure.sh` reads its lines only - in an A/B run an older commit's own lines are left out.
+- Fixed: **a text of more than about 20 characters lost its end, and could crash the program** with FreeType 2.14
+  (Ubuntu 26.04): each glyph was rendered at the pen's whole position, which overflowed FreeType's rasterizer (error
+  98, `Raster_Overflow`); the glyph that failed was not measured, and drawing it read a glyph slot without a glyph. A
+  glyph is rendered at the pen's fraction of a pixel and placed by its whole pixels now (`engine/fonthandler.cpp`) -
+  what rendered before renders byte for byte the same (52 texts, sizes and start positions compared) - and a glyph
+  that fails is left out. `ALongTextIsDrawnWhole` crashed before.
+- `hcTable::background`: the colour behind a table's cells, the translucent white of before by default; the welcome's
+  is a dark one.
+- `.gitignore`: `extern/cspice/`, which `tools/fetch_external.sh cspice` unpacks. `tools/genmakedeps.py` and
+  `tools/gendepgraph.py` leave it out - with CSPICE fetched, `genmakedeps.py --check` called the Makefile stale.
+- Tests without an OpenGL context skip instead of crashing or failing: `hcDTrajectoryWindow` and `VisMagfield_` went on
+  after their base's skip and crashed; `hcEngine_` found GLFW's null platform but no EGL driver, and failed.
+- The README starts with `setup.sh`; the packages by hand need Boost's headers only (`libboost-dev`).
+- New tests: the welcome (8, in `test_drawfunc`), F2 and the frame rate (6, there too), the long text
+  (`test_fonthandler`). Without CUDA and without an OpenGL context (`make CUDA=0 check` on Ubuntu 26.04): 89
+  binaries, 1129 tests passed, 519 skipped.
+
 ## 0.6 - the first view (2026-12-12)
 
 What someone sees who has just cloned, fetched and built.

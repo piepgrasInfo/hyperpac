@@ -1258,7 +1258,7 @@ bool hcTable::hasToBeRedrawn(uint width, uint height){
 
     // the content: every cell, the first row at the top, as determinePayloadPositions() places them
     imgReal.init(max(visibleWidth,  accWidth  + addWidth  * numCols),
-                 max(visibleHeight, accHeight + addHeight * numRows), char2RGBA8(255,255,255,155));
+                 max(visibleHeight, accHeight + addHeight * numRows), background);
     determinePayloadPositions();
 
     const uint pad  = windowState().pixelLength(padding);

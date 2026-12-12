@@ -62,12 +62,18 @@ protected:
 	void SetUp() override
 	{
 		HeadlessGL::SetUp();
+		if (IsSkipped())								// no GL context: GTEST_SKIP() returned from the base only
+			return;
 		solution = std::make_unique<DPFSSsolution>(scene().helioMagfield);
 		ASSERT_TRUE(solution->solver.init(true, 14.5 / 15.0, 2.5 * r_sol, 15, 1.0));
 		solution->solver.solutionComputed = true;
 		scene().helioMagfield.activeSolutionPtr = solution.get();
 	}
-	void TearDown() override { scene().helioMagfield.activeSolutionPtr = nullptr; }
+	void TearDown() override
+	{
+		if (!IsSkipped())								// skipped, the scene was never made: nor is it here
+			scene().helioMagfield.activeSolutionPtr = nullptr;
+	}
 
 	// the inverse map's lines by hand, from the source surface's lattice down to feet drawn towards a centre by the
 	// factor `spread` (1: radial, no tube; below 1: one tube)

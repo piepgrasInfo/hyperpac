@@ -6,7 +6,9 @@ by pixel, and by timing them in A/B runs between commits. These are those tools.
 - **`headless.c`** - an `LD_PRELOAD` shim that runs the unmodified program on GLFW's null platform with an EGL context
   (Mesa's software rasteriser, llvmpipe), as the tests' `tests/support/headlessGL.h` does. With `HYPERPAC_SHOTS="5 20"`
   it reads the framebuffer back at those seconds into `HYPERPAC_SHOT_DIR` as PPM files; `HYPERPAC_KEYS="3:73"` presses
-  GLFW key 73 (I) at 3 s; `HYPERPAC_QUIT_AFTER=N` presses Escape at N s, so the program ends through main(). Built by the
+  GLFW key 73 (I) at 3 s; `HYPERPAC_QUIT_AFTER=N` presses Escape at N s, so the program ends through main();
+  `HYPERPAC_FPS=1` prints the frames of each second, `shim: 158 fps` (the program itself shows its frame rate only in
+  the window, since 0.7 - older commits print theirs as well, which `measure.sh` does not read). Built by the
   scripts on first use (`gcc ... -ldl -lglfw`).
 - **`shots.sh <scene> <outdir> [seconds] [tree]`** - a copy of the working tree built showing a scene, one frame read
   back. `compare_ppm.py a.ppm b.ppm` says whether two frames are identical, or how much they differ.

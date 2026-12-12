@@ -1046,7 +1046,6 @@ void InterplanetaryMagField::control(GLFWwindow *window, int128 dt, double scrol
 
 void InterplanetaryMagField::bindKeys()
 {
-    keys.onPress(GLFW_KEY_F2,  "show or hide the overlay",                    [this]{ overlay.visible = !overlay.visible; });
     keys.onPress(GLFW_KEY_F3,  "show or hide the flares",                     [this]{ flaresVisible = !flaresVisible; });
     keys.onPress(GLFW_KEY_F5,  "show or hide the EUV images",                 [this]{ euvVisible = !euvVisible; });
     keys.onPress(GLFW_KEY_F6,  "the next EUV image",                          [this]

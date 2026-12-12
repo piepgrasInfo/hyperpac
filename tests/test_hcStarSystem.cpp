@@ -118,7 +118,7 @@ TEST_F(hcStarSystem_, TheInterplanetaryFieldBindsItsKeysNextToTheSystems)
 	// static, as the program's (starSystemApp::exemplar()); made anywhere since IM1 (test_interpMagField)
 	static InterplanetaryMagField field("../data/PFSS/", "../data/starSystem0", HeadlessGL::window());
 
-	for (int key : {GLFW_KEY_F2, GLFW_KEY_F3, GLFW_KEY_F5, GLFW_KEY_F6, GLFW_KEY_F8, GLFW_KEY_F9, GLFW_KEY_F10,
+	for (int key : {GLFW_KEY_F3, GLFW_KEY_F5, GLFW_KEY_F6, GLFW_KEY_F8, GLFW_KEY_F9, GLFW_KEY_F10,
 					GLFW_KEY_F11, GLFW_KEY_F12, GLFW_KEY_I, GLFW_KEY_G, GLFW_KEY_X, GLFW_KEY_Y, GLFW_KEY_T, GLFW_KEY_C,
 					GLFW_KEY_U, GLFW_KEY_V, GLFW_KEY_PAGE_UP, GLFW_KEY_PAGE_DOWN, GLFW_KEY_P, GLFW_KEY_INSERT,
 					GLFW_KEY_DELETE, GLFW_KEY_HOME})
@@ -128,15 +128,10 @@ TEST_F(hcStarSystem_, TheInterplanetaryFieldBindsItsKeysNextToTheSystems)
 		EXPECT_TRUE(field.keyBindings().binds(key, GLFW_PRESS, GLFW_MOD_SHIFT))	<< "whatever modifiers are held";
 		EXPECT_FALSE(field.keyBindings().binds(key, GLFW_RELEASE))				<< "they act on the press";
 	}
-	EXPECT_EQ(field.keyBindings().list().size(), 23u)								<< "no more than these";
+	EXPECT_EQ(field.keyBindings().list().size(), 22u)								<< "no more than these";
+	EXPECT_FALSE(field.keyBindings().binds(GLFW_KEY_F2, GLFW_PRESS, 0))			<< "the main loop's: the 2D overlay";
 
 	// the toggles, pressed twice; X starts a computation, Y ends the program, and the rest need solutions or spacecraft
-	const bool overlay = field.overlay.visible;
-	EXPECT_TRUE(field.handle(press(GLFW_KEY_F2)));
-	EXPECT_NE(field.overlay.visible, overlay);
-	EXPECT_TRUE(field.handle(press(GLFW_KEY_F2)));
-	EXPECT_EQ(field.overlay.visible, overlay);
-
 	EXPECT_TRUE(field.handle(press(GLFW_KEY_F3)));
 	EXPECT_TRUE(field.flaresVisible);
 	EXPECT_TRUE(field.handle(press(GLFW_KEY_T)));

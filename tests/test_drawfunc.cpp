@@ -39,6 +39,9 @@ class FakeApp : public Application
 public:
 	explicit FakeApp(const char *title) : Application(title, 0, nullptr) {}
 	void control(float, int128, double, double, bool) override {}
+	void showOverlay(bool shown) override { overlayShown = shown; }
+
+	bool overlayShown = true;	// what showOverlay() last said
 };
 
 // applications 0 to 9, for the ten digits
@@ -55,6 +58,8 @@ public:
 			apps.add(*fakes.back());
 		}
 	}
+
+	[[nodiscard]] const FakeApp &fake(std::size_t i) const { return *fakes.at(i); }
 
 private:
 	std::vector<std::unique_ptr<FakeApp>> fakes;
@@ -271,13 +276,172 @@ TEST_F(LoopKeys, AltAndPageDownOrUpStepsThroughTheApplications)
 	EXPECT_EQ(apps.drawOrder(), std::vector<Application *>{&apps.at(9)});
 }
 
+TEST_F(LoopKeys, HShowsTheWelcomeAgain)
+{
+	state.welcomeOpen = false;
+	EXPECT_TRUE(keys.dispatch(keyEvent(GLFW_KEY_H, GLFW_PRESS)));
+	EXPECT_TRUE(state.welcomeOpen);
+}
+
 TEST_F(LoopKeys, TheApplicationsKeysPassThrough)
 {
 	EXPECT_FALSE(keys.dispatch(keyEvent(GLFW_KEY_3, GLFW_PRESS)))			<< "a digit alone";
 	EXPECT_FALSE(keys.dispatch(keyEvent(GLFW_KEY_PAGE_UP, GLFW_PRESS)))		<< "Delaunay's and the star system's";
 	EXPECT_FALSE(keys.dispatch(keyEvent(GLFW_KEY_3, GLFW_PRESS, GLFW_MOD_CONTROL)));
-	EXPECT_FALSE(keys.dispatch(keyEvent(GLFW_KEY_F2, GLFW_PRESS)));
+	EXPECT_FALSE(keys.dispatch(keyEvent(GLFW_KEY_F3, GLFW_PRESS)))			<< "the star system's";
 	EXPECT_TRUE(apps.drawOrder().empty());
+}
+
+TEST_F(LoopKeys, F2ShowsOrHidesTheOverlayOfEveryApplication)
+{
+	EXPECT_TRUE(state.overlayVisible)										<< "shown at the start";
+	EXPECT_FALSE(keys.dispatch(keyEvent(GLFW_KEY_F2, GLFW_RELEASE)))		<< "the release is not the loop's";
+
+	EXPECT_TRUE(keys.dispatch(keyEvent(GLFW_KEY_F2, GLFW_PRESS)));
+	EXPECT_FALSE(state.overlayVisible);
+	for (std::size_t i = 0; i < apps.size(); ++i)
+		EXPECT_FALSE(ten.fake(i).overlayShown)								<< "application " << i << ", shown or not";
+
+	EXPECT_TRUE(keys.dispatch(keyEvent(GLFW_KEY_F2, GLFW_PRESS)));
+	EXPECT_TRUE(state.overlayVisible);
+	for (std::size_t i = 0; i < apps.size(); ++i)
+		EXPECT_TRUE(ten.fake(i).overlayShown)								<< "application " << i;
+}
+
+//------------------------------------------------------------------------------------------------------------
+// the frame rate
+
+TEST(FrameCounter, SaysNothingBeforeTheFirstSecondIsFull)
+{
+	FrameCounter frames(10.0);
+	for (double t = 10.0; t < 10.99; t += 0.1)
+		EXPECT_FALSE(frames.frame(t))			<< t;
+	EXPECT_EQ(frames.perSecond(), 0u);
+}
+
+TEST(FrameCounter, CountsTheFramesOfEachSecond)
+{
+	FrameCounter frames(0.0);
+	int ended = 0;
+	for (int i = 1; i <= 120; ++i)				// 60 frames a second for two seconds, and the frame at 2 s
+		if (frames.frame(i / 60.0))
+		{
+			++ended;
+			EXPECT_EQ(frames.perSecond(), 60u)	<< "the second ending at frame " << i;
+		}
+	EXPECT_EQ(ended, 2);
+}
+
+TEST(FrameCounter, ASlowFrameStartsTheNextSecond)
+{
+	FrameCounter frames(0.0);
+	EXPECT_FALSE(frames.frame(0.5));
+	EXPECT_TRUE(frames.frame(3.5))				<< "a frame of three seconds";
+	EXPECT_EQ(frames.perSecond(), 2u);
+	EXPECT_FALSE(frames.frame(4.4))				<< "the next second began at 3.5, not at 1.0";
+	EXPECT_TRUE(frames.frame(4.5));
+	EXPECT_EQ(frames.perSecond(), 2u);
+}
+
+TEST(drawfunc, TheFrameRateReadsAsFramesPerSecond)
+{
+	EXPECT_EQ(frameRateText(60), "60 fps");
+	EXPECT_EQ(frameRateText(0), "0 fps");
+}
+
+TEST(drawfunc, TheFrameRateSitsInTheTopRightCorner)
+{
+	// a text of 50 x 20 pixels in a window of 1024 x 768 (512 and 384 pixels per relative unit), 8 pixels in
+	const OverlayBox box = topRight(50, 20, 512.0f, 384.0f, 8);
+	EXPECT_FLOAT_EQ(box.width, 50.0f / 512.0f);
+	EXPECT_FLOAT_EQ(box.height, 20.0f / 384.0f);
+	EXPECT_FLOAT_EQ(box.x + box.width / 2.0f, 1.0f - 8.0f / 512.0f)	<< "the right edge, 8 pixels from the window's";
+	EXPECT_FLOAT_EQ(box.y + box.height / 2.0f, 1.0f - 8.0f / 384.0f)	<< "the top, 8 pixels from the window's";
+}
+
+//------------------------------------------------------------------------------------------------------------
+// the welcome
+
+namespace {
+
+InputEvent buttonEvent(int button, int action)
+{
+	return InputEvent{.kind = InputEvent::Kind::mouseButton, .code = button, .action = action};
+}
+
+}	// namespace
+
+TEST(drawfunc, TheWelcomeIsShownAtTheStart)
+{
+	EXPECT_TRUE(LoopState{}.welcomeOpen);
+}
+
+TEST(drawfunc, AnyKeyClosesTheWelcomeAndDoesNothingElse)
+{
+	LoopState state;
+	EXPECT_TRUE(welcomeControl(state, keyEvent(GLFW_KEY_ESCAPE, GLFW_PRESS)))	<< "taken: Escape does not end here";
+	EXPECT_FALSE(state.welcomeOpen);
+	EXPECT_TRUE(state.running);
+	EXPECT_TRUE(welcomeControl(state, keyEvent(GLFW_KEY_ESCAPE, GLFW_RELEASE)))	<< "its release is taken too";
+	EXPECT_FALSE(welcomeControl(state, keyEvent(GLFW_KEY_ESCAPE, GLFW_PRESS)))	<< "afterwards Escape is the loop's";
+}
+
+TEST(drawfunc, TheKeyThatClosedTheWelcomeDoesNotActOnItsRelease)
+{
+	// F1 and Tab act on the release: the one that closed the welcome must not open the menu
+	LoopState state;
+	TenApps ten;
+	KeyBindings keys = loopKeys(ten.apps, state, nullptr);
+	const auto route = [&](const InputEvent &event){ return welcomeControl(state, event) || keys.dispatch(event); };
+
+	EXPECT_TRUE(route(keyEvent(GLFW_KEY_F1, GLFW_PRESS)));
+	EXPECT_TRUE(route(keyEvent(GLFW_KEY_F1, GLFW_RELEASE)));
+	EXPECT_FALSE(state.menuOpen);
+	EXPECT_FALSE(route(keyEvent(GLFW_KEY_F1, GLFW_PRESS)))							<< "the press is no one's";
+	EXPECT_TRUE(route(keyEvent(GLFW_KEY_F1, GLFW_RELEASE)));
+	EXPECT_TRUE(state.menuOpen)															<< "the next F1 is the loop's";
+}
+
+TEST(drawfunc, AClickClosesTheWelcomeAndItsReleaseIsTaken)
+{
+	LoopState state;
+	EXPECT_TRUE(welcomeControl(state, buttonEvent(GLFW_MOUSE_BUTTON_LEFT, GLFW_PRESS)));
+	EXPECT_FALSE(state.welcomeOpen);
+	EXPECT_FALSE(welcomeControl(state, buttonEvent(GLFW_MOUSE_BUTTON_RIGHT, GLFW_RELEASE)))	<< "another button's";
+	EXPECT_TRUE(welcomeControl(state, buttonEvent(GLFW_MOUSE_BUTTON_LEFT, GLFW_RELEASE)));
+	EXPECT_FALSE(welcomeControl(state, buttonEvent(GLFW_MOUSE_BUTTON_LEFT, GLFW_RELEASE)))	<< "once";
+}
+
+TEST(drawfunc, TheWelcomeTakesEveryKeyWhileShownButNotTheWheel)
+{
+	LoopState state;
+	EXPECT_TRUE(welcomeControl(state, keyEvent(GLFW_KEY_W, GLFW_RELEASE)))	<< "a key held from before";
+	EXPECT_TRUE(state.welcomeOpen)											<< "a release does not close it";
+	EXPECT_FALSE(welcomeControl(state, InputEvent{.kind = InputEvent::Kind::scroll, .y = 1.0}));
+	EXPECT_TRUE(state.welcomeOpen);
+}
+
+TEST(drawfunc, TheWelcomeNamesTheVersionAndTheBasicKeys)
+{
+	const std::vector<WelcomeRow> rows = welcomeRows();
+	ASSERT_FALSE(rows.empty());
+	EXPECT_EQ(rows.front().key, "hyperpac " + std::to_string(VERSION_MAJOR) + "." + std::to_string(VERSION_MINOR));
+	for (const char *key : {"F1", "F2", "Tab", "Home", "H", "Esc"})
+		EXPECT_TRUE(std::ranges::any_of(rows, [key](const WelcomeRow &row){ return row.key == key; }))	<< key;
+}
+
+TEST(drawfunc, TheWelcomeTableHasARowPerLine)
+{
+	static const bool once = (initLabelFont("../data/Roboto-Regular.ttf", 14), initCheckboxImages(), true);
+	(void)once;										// as main() does before drawFunc()
+
+	const std::vector<WelcomeRow> rows = welcomeRows();
+	const std::unique_ptr<hcTable> table = welcomeTable();
+	ASSERT_EQ(table->numRows, rows.size());
+	ASSERT_EQ(table->numCols, 2u);
+	EXPECT_EQ(dynamic_cast<hcMenuLabel &>(table->payloads.elementAt(1 * 2 + 0)).text, rows[1].key);
+	EXPECT_EQ(dynamic_cast<hcMenuLabel &>(table->payloads.elementAt(1 * 2 + 1)).text, rows[1].does);
+	EXPECT_GT(table->reqPixelWidth(), 0u);
 }
 
 //------------------------------------------------------------------------------------------------------------

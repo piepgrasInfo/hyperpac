@@ -124,7 +124,19 @@ private:
 			return "glfwInit() on the null platform";
 		anyContext			= false;										// Mesa's handler registered anew
 		terminateRegistered	= false;
-		return "";
+
+		// a context has to be possible as well: without a working EGL driver every window failed, and with it the tests
+		glfwWindowHint(GLFW_CONTEXT_CREATION_API, GLFW_EGL_CONTEXT_API);
+		glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
+		if (GLFWwindow *probe = glfwCreateWindow(16, 16, "probe", nullptr, nullptr))
+		{
+			glfwDestroyWindow(probe);
+			anyContext = true;								// Mesa's handler is registered: glfwTerminate() goes after it
+			return "";
+		}
+		const char *why = nullptr;
+		glfwGetError(&why);
+		return std::string("no OpenGL context on the null platform: ") + (why != nullptr ? why : "unknown");
 #else
 		return "GLFW older than 3.4 has no null platform";
 #endif

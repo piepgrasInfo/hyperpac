@@ -766,6 +766,8 @@ protected:
 	void SetUp() override
 	{
 		HeadlessGL::SetUp();
+		if (IsSkipped())								// no GL context: GTEST_SKIP() returned from the base only
+			return;
 		writeUK(dir / "t.uk", fixes);
 		trajectory	= std::make_unique<hcTrajectory>(dir / "t.uk", TRAJ_UK);
 		line		= std::make_unique<hcDTrajectory>(*trajectory);

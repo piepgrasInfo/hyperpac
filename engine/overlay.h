@@ -39,7 +39,7 @@ class Overlay : public hcScene2D{
 public:
 
     inline static GLuint gl_programID = 0;	/*!< \brief what every overlay draws with: main() sets TextureShader	*/
-    bool visible = true;					/*!< \brief whether draw() draws; F2 toggles scene 2's menu			*/
+    bool visible = true;					/*!< \brief whether draw() draws; F2 toggles the frame rate's and scene 2's	*/
 
     Fonthandler font;						/*!< \brief unused: hcMenu2D declares a font of its own				*/
 

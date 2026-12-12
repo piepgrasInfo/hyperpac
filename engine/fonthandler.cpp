@@ -13,6 +13,14 @@ FT_Matrix noTransform()
     return FT_Matrix{0x10000L, 0, 0, 0x10000L};
 }
 
+// the pen's position within its pixel, in 1/64 pixel: what a glyph is rendered at. The whole pixels are added when it
+// is drawn - handed to FreeType, they overflowed its rasterizer some 500 pixels into a line (FreeType 2.14: error 98,
+// Raster_Overflow), and the glyph was neither measured nor drawn
+FT_Vector fractionOf(const FT_Vector &pen)
+{
+    return FT_Vector{pen.x & 63, pen.y & 63};
+}
+
 }	// namespace
 
 Fonthandler::Fonthandler(const char *fontFile, uint charSize)
@@ -123,11 +131,16 @@ void Fonthandler::getImgDim(const string &text, uint startPosX, uint startPosY, 
 
     while(text[i] != '\0')
     {
-        FT_Set_Transform(face.get(), &matrix, &pen);
+        FT_Vector subpixel = fractionOf(pen);
+        FT_Set_Transform(face.get(), &matrix, &subpixel);
         error = FT_Load_Char(face.get(), static_cast<FT_ULong>(text[i]), FT_LOAD_RENDER);	// as a char converts
 
         if(error)
+        {
             PRINTERR("the character '" + string(1, text[i]) + "' could not be loaded (FreeType error " + to_string(error) + ")");
+            ++i;										// the glyph slot holds no glyph of it: nothing to measure
+            continue;
+        }
 
         const auto top = (pen.y >> 6) + face->glyph->bitmap.rows - ((face->bbox.yMin)>>6);		// the pen in 1/64 pixel
         if(top > yMax)
@@ -160,14 +173,22 @@ void Fonthandler::printTextToImage(const string &text, uint color, uint startPos
     i=0;
     while(text[i] != '\0')
     {
-        FT_Set_Transform(face.get(), &matrix, &pen);
+        FT_Vector subpixel = fractionOf(pen);
+        FT_Set_Transform(face.get(), &matrix, &subpixel);
         error = FT_Load_Char(face.get(), static_cast<FT_ULong>(text.data()[i]), FT_LOAD_RENDER);
 
         if(error)
+        {
             PRINTERR("the character '" + string(1, text[i]) + "' could not be loaded (FreeType error " + to_string(error) + ")");
+            ++i;										// the glyph slot holds no glyph of it: nothing to draw
+            continue;
+        }
 
-        drawBitmap(&face->glyph->bitmap, face->glyph->bitmap_left,
-                   static_cast<FT_Int>(static_cast<FT_Int>(height) - face->glyph->bitmap_top + ((face->bbox.yMin)>>6)),
+        // the glyph was rendered at the pen's fraction of a pixel: its whole pixels are added here
+        const auto penX = static_cast<FT_Int>(pen.x >> 6);
+        const auto penY = static_cast<FT_Int>(pen.y >> 6);
+        drawBitmap(&face->glyph->bitmap, penX + face->glyph->bitmap_left,
+                   static_cast<FT_Int>(static_cast<FT_Int>(height) - (penY + face->glyph->bitmap_top) + ((face->bbox.yMin)>>6)),
                    color, static_cast<FT_Int>(width), static_cast<FT_Int>(height), img);
 
         pen.x += face->glyph->advance.x;

@@ -70,7 +70,7 @@ public:
 	// parked (refactored at the gate): the EIT images of the rotations, shown by F5 and F6
 	//EITcontainer *EITobs = nullptr;
 
-    hcMenu2D overlay;								/*!< \brief the maps and labels over the scene; F2 shows or hides it	*/
+    hcMenu2D overlay;								/*!< \brief the maps and labels over the scene; the loop's F2 shows or hides it (showOverlay())	*/
     hcMenuScribbleImage *sourceSurfaceIMG	= nullptr;	/*!< \brief the source surface's polarity map, top right; the overlay's	*/
     hcMenuScribbleImage *photosphereIMG		= nullptr;	/*!< \brief the photosphere's, below it; the overlay's					*/
     std::string sourceSurfaceIMG_fn;				/*!< \brief the source surface's map shown: its file, or the name it would have	*/
@@ -264,7 +264,7 @@ private:
     bool init(const char *dataPath);
 
     void bindKeys();
-    	/*!< \brief binds F2, F3, F5, F6, F8 – F12, Home, I, G, X, Y, T, C, U, V and Page Up/Down to their actions,
+    	/*!< \brief binds F3, F5, F6, F8 – F12, Home, I, G, X, Y, T, C, U, V and Page Up/Down to their actions,
     	 *		   next to the star system's own															*/
 
     /*!	\brief the notice brought up to date: composeNotice() for the scene's state, its lines and bar set

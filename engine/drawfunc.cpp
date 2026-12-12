@@ -6,6 +6,7 @@
 #include "engine/glDebug.h"
 #include "engine/hcTools.h"
 #include "engine/hcMenu.h"
+#include "engine/overlay.h"
 #include "engine/application.h"
 #include "engine/shaders.h"
 
@@ -67,6 +68,26 @@ int digitOf(int key)
 
 }	// namespace
 
+namespace {
+
+// the overlay made anew to show a text in the window's top right corner, in the font's size: 14 points, as
+// Overlay::addTextTexture() prints it
+void showFrameRate(Overlay &overlay, const std::string &text, const Fonthandler &font)
+{
+    uint width = 0;
+    uint height = 0;
+    font.getImgDim(text, 0, 0, width, height);
+    const hcWindowState &window = windowState();
+    const OverlayBox box = topRight(width + 2, height + 2, window.widthPixelScale, window.heightPixelScale, 8);   // 2: rounding
+
+    overlay.init();
+    const int screen = overlay.createTextScreen(Vec2D(box.x, box.y), box.width, box.height);
+    if(screen >= 0)
+        (void)overlay.addTextTexture(text, box.height, box.width, static_cast<uint>(screen));
+}
+
+}   // namespace
+
 void drawFunc(GLFWwindow *window, int firstScene){
 
 	PRINTMSG(1, "main loop: started");
@@ -102,14 +123,18 @@ void drawFunc(GLFWwindow *window, int firstScene){
     PRINTMSG(1, "main loop: application menu created");
     checkOGLError("Application Menu created");
 
+    hcMenu2D welcome(welcomeTable(), stdFont, window, 0.0, 0.0);                       // shown at the start
+    checkOGLError("Welcome created");
+
     InputQueue input(window);                               // the window's events, until the loop ends
     LoopState state;
     const KeyBindings keys = loopKeys(apps, state, window);
 
+    Overlay frameRate;                          // the 2D overlay's frame rate, top right: F2 shows or hides it
+
     const double startTime  = glfwGetTime();
-    double lastPrintTime    = startTime;        // when the frame rate was last printed
     double lastRendTime     = startTime;        // when the last frame began
-    uint numFrames          = 0;
+    FrameCounter frames(startTime);
 
     hcDate lastTimeRendered, currentTime;
     lastTimeRendered.setFromSystemTime();
@@ -132,16 +157,11 @@ void drawFunc(GLFWwindow *window, int firstScene){
         dt                  = currentTime - lastTimeRendered;
         lastTimeRendered    = currentTime;
 
-        numFrames++;
-        if ( thisTime - lastPrintTime >= 1.0 )
-        {
-            PRINTMSG(2, toStr(1000.0/double(numFrames)) + " ms/frame, " + std::to_string(numFrames) + " fps");
-            numFrames 		= 0;
-            lastPrintTime 	+= 1.0;
-        }
+        if(frames.frame(thisTime))              // a second is full: its count shown, not printed
+            showFrameRate(frameRate, frameRateText(frames.perSecond()), stdFont);
 
-        // the events since the last frame, each to the first layer that takes it: the open menu takes them all;
-        // closed, the loop's keys come first, then the shown applications, the topmost first
+        // the events since the last frame, each to the first layer that takes it: the welcome while it is shown,
+        // the open menu - each takes them all; then the loop's keys, then the shown applications, the topmost first
         const bool menuWasOpen  = state.menuOpen;
         double scrollX          = 0.0;          // the frame's scrolling
         double scrollY          = 0.0;
@@ -153,6 +173,8 @@ void drawFunc(GLFWwindow *window, int firstScene){
                 scrollY += event.y;
             }
 
+            if(welcomeControl(state, event))
+                continue;
             if(state.menuOpen)
                 state.menuOpen = menuControl(apps, event, window);
             else if(!keys.dispatch(event))
@@ -161,7 +183,9 @@ void drawFunc(GLFWwindow *window, int firstScene){
 
         if(!state.running || glfwWindowShouldClose(window))	// Escape, or a request to close (the window's button,
             break;												// scene 2's keys X and Y)
-        appMenu.visible = state.menuOpen;
+        appMenu.visible     = state.menuOpen;
+        welcome.visible     = state.welcomeOpen;
+        frameRate.visible   = state.overlayVisible;
 
         if(!menuWasOpen)        // what is held: the camera, the animation clock
             for(Application *app : apps.drawOrder())
@@ -183,6 +207,8 @@ void drawFunc(GLFWwindow *window, int firstScene){
             below = true;
         }
 
+        frameRate.draw();
+        welcome.draw();
         appMenu.draw();
         appMenu.userInput();
 
@@ -210,6 +236,13 @@ KeyBindings loopKeys(ApplicationManager &apps, LoopState &state, GLFWwindow *win
         freeMouse(window);
     });
     keys.onRelease(GLFW_KEY_TAB, "capture or free the mouse", [window]{ toggleMouse(window); });
+    keys.onPress(GLFW_KEY_H, "show the welcome and the basic keys again", [&state]{ state.welcomeOpen = true; });
+    keys.onPress(GLFW_KEY_F2, "show or hide the 2D overlay: the frame rate, and the applications' own", [&apps, &state]
+    {
+        state.overlayVisible = !state.overlayVisible;
+        for(std::size_t i = 0; i < apps.size(); ++i)    // every application, so that a hidden one follows as well
+            apps.at(i).showOverlay(state.overlayVisible);
+    });
     keys.onPress(GLFW_KEY_F11, "maximize the window, or restore it", [window]
     {
         if(hcEngine *engine = hcEngine::of(window))
@@ -233,6 +266,103 @@ KeyBindings loopKeys(ApplicationManager &apps, LoopState &state, GLFWwindow *win
     keys.onPress(GLFW_KEY_PAGE_UP,   "show the previous application alone", [&apps]{ apps.showPrevious(); }, GLFW_MOD_ALT);
 
     return keys;
+}
+
+bool FrameCounter::frame(double now)
+{
+    ++count;
+    if(now - secondStart < 1.0)
+        return false;
+
+    lastCount   = count;
+    count       = 0;
+    secondStart = now - secondStart >= 2.0 ? now : secondStart + 1.0;    // a slow frame starts the next second
+    return true;
+}
+
+std::string frameRateText(uint perSecond)
+{
+    return std::to_string(perSecond) + " fps";
+}
+
+OverlayBox topRight(uint pixelWidth, uint pixelHeight, float pixelScaleX, float pixelScaleY, uint margin)
+{
+    OverlayBox box;
+    box.width   = static_cast<float>(pixelWidth)  / pixelScaleX;
+    box.height  = static_cast<float>(pixelHeight) / pixelScaleY;
+    box.x       = 1.0f - static_cast<float>(margin) / pixelScaleX - box.width  / 2.0f;
+    box.y       = 1.0f - static_cast<float>(margin) / pixelScaleY - box.height / 2.0f;
+    return box;
+}
+
+std::vector<WelcomeRow> welcomeRows()
+{
+    const std::string version = std::to_string(VERSION_MAJOR) + "." + std::to_string(VERSION_MINOR);
+    return {
+        {"hyperpac " + version,     "welcome - any key or click closes this"},
+        {"F1",                      "the scenes: pick one with its digit, D shows or hides it"},
+        {"Alt + digit",             "shows that scene alone"},
+        {"Tab",                     "hands the camera to the mouse, or frees the mouse again"},
+        {"W A S D, Space, Ctrl",    "move the camera; Q and E roll it, the wheel zooms"},
+        {"Home",                    "the scene's start view"},
+        {"F2",                      "shows or hides the overlay: the frame rate, scene 2's maps"},
+        {"F11, Shift + F11",        "maximizes the window, makes it full screen"},
+        {"X in scene 2",            "computes the PFSS solution, in the background"},
+        {"H",                       "shows this again"},
+        {"Esc",                     "ends the program"},
+    };
+}
+
+bool welcomeControl(LoopState &state, const InputEvent &event)
+{
+    if(event.kind == InputEvent::Kind::scroll)
+        return false;
+
+    const bool key = event.kind == InputEvent::Kind::key;
+    if(state.welcomeOpen)
+    {
+        if(event.action == GLFW_PRESS)
+        {
+            state.welcomeOpen       = false;
+            state.welcomeClosedBy   = key ? event.code : -1;
+            state.welcomeClickedBy  = key ? -1 : event.code;
+        }
+        return true;                                        // its repeats and releases too: nothing goes past it
+    }
+
+    if(event.action != GLFW_RELEASE)
+        return false;
+    int &closer = key ? state.welcomeClosedBy : state.welcomeClickedBy;
+    if(closer < 0 || closer != event.code)
+        return false;
+    closer = -1;                                            // the release of what closed it: taken, once
+    return true;
+}
+
+std::unique_ptr<hcTable> welcomeTable()
+{
+    constexpr uint columns  = 2;            // the key, what it does
+    constexpr float padding = 0.01f;        // around each cell, relative to the window's half width
+    const std::vector<WelcomeRow> rows = welcomeRows();
+    auto table = std::make_unique<hcTable>(padding, static_cast<uint>(rows.size()), columns);
+    table->background = char2RGBA8(25, 25, 35, 250);  // nearly opaque: the scene's own labels do not show through
+
+    for(std::size_t i = 0; i < rows.size(); ++i)
+        for(uint column = 0; column < columns; ++column)
+        {
+            const uint colour = i == 0 ? char2RGBA8(110, 180, 255, 255) : char2RGBA8(255, 255, 255, 255);	// the heading blue
+            auto label = std::make_unique<hcMenuLabel>(column == 0 ? rows[i].key : rows[i].does, char2RGBA8(0, 0, 0, 0),
+                                                       colour);
+            if(table->payloads.appendElementAtPos(*label, static_cast<uint>(i) * columns + column))
+                (void)label.release();                                      // the table's now
+            else
+                PRINTERR("welcomeTable: no room in the table at row " + std::to_string(i));
+        }
+
+    table->determineRequiredSize();
+    table->draw(table->reqPixelWidth(), table->reqPixelHeight());
+    table->determinePayloadPositions();
+    return table;
 }
 
 bool menuControl(ApplicationManager &apps, const InputEvent &event, GLFWwindow *window){

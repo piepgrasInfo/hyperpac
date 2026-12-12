@@ -36,6 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAKEFILE = os.path.join(ROOT, "Makefile")
 
 SRC_DIRS = ("engine", "src", "extern")
+# fetched by tools/fetch_external.sh, not the project's: its headers come from the include path, as a library's do
+FETCHED_DIRS = (os.path.join("extern", "cspice"),)
 HDR_EXT = (".h", ".cuh")
 
 INC_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]*)"')
@@ -109,7 +111,9 @@ def var_for(path):
 def all_headers():
     hs = set()
     for base in SRC_DIRS:
-        for dirpath, _, filenames in os.walk(os.path.join(ROOT, base)):
+        for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, base)):
+            dirnames[:] = [d for d in dirnames
+                           if os.path.relpath(os.path.join(dirpath, d), ROOT) not in FETCHED_DIRS]
             for f in filenames:
                 if f.endswith(HDR_EXT):
                     p = os.path.relpath(os.path.join(dirpath, f), ROOT)
