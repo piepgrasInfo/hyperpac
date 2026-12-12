@@ -1,0 +1,857 @@
+{
+  "command": "/usr/bin/clang-tidy engine/math/hcVec.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcVec\\.h$' --quiet -- -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -std=c++20",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 14,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 17,
+      "col": 9,
+      "kind": "warning",
+      "message": "macro 'num_eps' used to declare a constant; consider using a 'constexpr' constant",
+      "check": "cppcoreguidelines-macro-usage"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 25,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Vec' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 28,
+      "col": 7,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 38,
+      "col": 7,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 48,
+      "col": 10,
+      "kind": "warning",
+      "message": "function 'Vec::operator()' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 53,
+      "col": 9,
+      "kind": "warning",
+      "message": "function 'Vec::operator[]' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 89,
+      "col": 12,
+      "kind": "warning",
+      "message": "function 'Vec::operator==' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 94,
+      "col": 58,
+      "kind": "warning",
+      "message": "1E-6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 115,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'sp' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 120,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'sp_double' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 130,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'length' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 151,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'isNullVector' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 156,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'isValid' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 230,
+      "col": 14,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 399,
+      "col": 14,
+      "kind": "warning",
+      "message": "1E-10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 487,
+      "col": 11,
+      "kind": "warning",
+      "message": "converting integer literal to bool, use bool literal instead",
+      "check": "modernize-use-bool-literals"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 488,
+      "col": 9,
+      "kind": "warning",
+      "message": "converting integer literal to bool, use bool literal instead",
+      "check": "modernize-use-bool-literals"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 540,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Vec2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 563,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 610,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Vec3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 627,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 696,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convCoordSpher2Cart' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 701,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convCoordCart2Spher' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 706,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convCoordCart2Ell' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 711,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convCoordEll2Cart' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 726,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convVecSpher2Cart' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 736,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convCoordCart2Cart' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 742,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convVecSpher2Ell' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 747,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convVecEll2Spher' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 752,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convVecEll2Cart' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 757,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convVecCart2Ell' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 770,
+      "col": 1,
+      "kind": "warning",
+      "message": "function 'convVecHAE2SW' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 801,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'cp' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 807,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getAngle' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 812,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getAngle2' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 834,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Vec4D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 850,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 856,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 913,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Vec5D' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 913,
+      "col": 26,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 5,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 6,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 7,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 17,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posS' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 27,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 't' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 28,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 30,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'st' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 30,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 31,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 31,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 32,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ct' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 32,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 33,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 33,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 56,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial default constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 65,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial copy constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 70,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 111,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'temp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 112,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'sine' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 113,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'cosine' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 139,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial copy constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 152,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 279,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'r' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 280,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 't' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 281,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'p' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 283,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'x' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 284,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'y' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 285,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'z' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 288,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 289,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 290,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 297,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'x' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 298,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'y' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 299,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'z' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 301,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'r' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 302,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 't' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 309,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 310,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 311,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 321,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'vecCart' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 329,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sol' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 329,
+      "col": 7,
+      "kind": "warning",
+      "message": "Value stored to 'sol' during its initialization is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 339,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 363,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_11' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 364,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_12' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 365,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_13' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 367,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_21' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 368,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_22' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 369,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_23' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 371,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_31' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 372,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_32' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 373,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cos_33' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 396,
+      "col": 40,
+      "kind": "warning",
+      "message": "the parameter 'tangent' of type 'Vec2D' is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 407,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 407,
+      "col": 16,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 421,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'radius' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 450,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'radius' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 521,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial default constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 547,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial copy constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 552,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 613,
+      "col": 22,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 616,
+      "col": 45,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcVec.cpp",
+      "line": 625,
+      "col": 8,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 36,
+    "modernize-use-nodiscard": 19,
+    "modernize-use-equals-default": 10,
+    "cppcoreguidelines-narrowing-conversions": 10,
+    "cppcoreguidelines-avoid-magic-numbers": 6,
+    "cppcoreguidelines-special-member-functions": 5,
+    "google-explicit-constructor": 5,
+    "readability-inconsistent-declaration-parameter-name": 3,
+    "modernize-deprecated-headers": 3,
+    "modernize-use-bool-literals": 2,
+    "modernize-use-using": 1,
+    "cppcoreguidelines-macro-usage": 1,
+    "modernize-avoid-c-arrays": 1,
+    "clang-analyzer-deadcode.DeadStores": 1,
+    "performance-unnecessary-value-param": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

@@ -1,0 +1,31 @@
+# doxygen warnings for engine/fonthandler.h, engine/fonthandler.cpp: 19 (config 2, other 2, param-mismatch 5, undocumented 10)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (10)
+- `engine/fonthandler.h:9` Compound Fonthandler is not documented.
+- `engine/fonthandler.h:14` Member slot (variable) of class Fonthandler is not documented.
+- `engine/fonthandler.h:15` Member size (variable) of class Fonthandler is not documented.
+- `engine/fonthandler.h:16` Member filename (variable) of class Fonthandler is not documented.
+- `engine/fonthandler.h:19` Member Fonthandler(const char *filename, uint size) (function) of class Fonthandler is not documented.
+- `engine/fonthandler.h:20` Member Fonthandler(const Fonthandler &font) (function) of class Fonthandler is not documented.
+- `engine/fonthandler.h:23` Member init(const std::string &filename, uint size) (function) of class Fonthandler is not documented.
+- `engine/fonthandler.h:24` Member clear() (function) of class Fonthandler is not documented.
+- `engine/fonthandler.h:26` Member setCharSize(uint size) (function) of class Fonthandler is not documented.
+- `engine/fonthandler.h:28` Member drawBitmap(FT_Bitmap *bitmap, FT_Int xStart, FT_Int yStart, uint color, FT_Int imgWidth, FT_Int imgHeight, hcImageRGBA &img) (function) of class Fonthandler is not documented.
+
+## param-mismatch (5)
+- `engine/fonthandler.cpp:105` argument 'textLength' of command @param is not found in the argument list of Fonthandler::getImgDim(const std::string &text, uint startPosX, uint startPosY, uint &width, uint &height) const
+- `engine/fonthandler.cpp:157` argument 'textLength' of command @param is not found in the argument list of Fonthandler::printTextToImage(const std::string &text, uint color, uint startPosX, uint startPosY, uint width, uint height, hcImageRGBA &img)
+- `engine/fonthandler.cpp:157` argument 'sartPosY' of command @param is not found in the argument list of Fonthandler::printTextToImage(const std::string &text, uint color, uint startPosX, uint startPosY, uint width, uint height, hcImageRGBA &img)
+- `engine/fonthandler.cpp:157` argument 'image' of command @param is not found in the argument list of Fonthandler::printTextToImage(const std::string &text, uint color, uint startPosX, uint startPosY, uint width, uint height, hcImageRGBA &img)
+- `engine/fonthandler.cpp:157` The following parameters of Fonthandler::printTextToImage(const std::string &text, uint color, uint startPosX, uint startPosY, uint width, uint height, hcImageRGBA &img) are not documented:
+
+## other (2)
+- `engine/fonthandler.cpp:105` too many @param commands for function Fonthandler::getImgDim. Found 6 while function has 5 parameters
+- `engine/fonthandler.cpp:157` too many @param commands for function Fonthandler::printTextToImage. Found 8 while function has 7 parameters
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

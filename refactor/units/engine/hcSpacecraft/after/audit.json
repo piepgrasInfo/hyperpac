@@ -1,0 +1,84 @@
+{
+  "files": [
+    "engine/hcSpacecraft.h",
+    "engine/hcSpacecraft.cpp"
+  ],
+  "classes": [
+    "hcSpacecraft",
+    "hcDSpacecraft"
+  ],
+  "score": 5,
+  "counts": {
+    "low": 5,
+    "info": 1
+  },
+  "documented": [
+    16,
+    16
+  ],
+  "tests": [
+    "tests/test_hcSpacecraft.cpp:11"
+  ],
+  "by_id": {
+    "S09": 2,
+    "D05": 2,
+    "M08": 1,
+    "L01": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSpacecraft.h",
+      "line": 33,
+      "subject": "hcSpacecraft",
+      "message": "3 public data member(s) (id, trajectory, instruments) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcSpacecraft.h",
+      "line": 30,
+      "subject": "hcSpacecraft",
+      "message": "identical brief on several members ('one craft, its instruments pointing at i' \u00d74): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSpacecraft.h",
+      "line": 90,
+      "subject": "hcDSpacecraft",
+      "message": "1 public data member(s) (trajectoryLine) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcSpacecraft.h",
+      "line": 129,
+      "subject": "hcDSpacecraft",
+      "message": "1 raw pointer parameter(s) in the public API (update(hcCamera3D *cam=nullptr)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcSpacecraft.h",
+      "line": 87,
+      "subject": "hcDSpacecraft",
+      "message": "identical brief on several members ('one craft' \u00d74): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 6,
+      "subject": "hcSpacecraft.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    }
+  ]
+}

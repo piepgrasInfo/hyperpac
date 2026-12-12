@@ -1,0 +1,152 @@
+# engine/math/hcFunction
+# from: Makefile dry run
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/math/hcFunction.cpp -o <tmp>/hcFunction.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/math/hcFunction.cpp:50:17: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+   50 |     float eps = 1E-2; // TODO: make more accurate
+      |                 ^~~~
+engine/math/hcFunction.cpp:276:45: warning: declaration of ‘n’ shadows a member of ‘Polynomial’ [-Wshadow]
+  276 | Polynomial::Polynomial(double *factor, uint n)
+      |                                        ~~~~~^
+In file included from engine/math/hcFunction.cpp:1:
+   46 |     uint n;
+      |          ^
+engine/math/hcFunction.cpp:276:32: warning: declaration of ‘factor’ shadows a member of ‘Polynomial’ [-Wshadow]
+  276 | Polynomial::Polynomial(double *factor, uint n)
+      |                        ~~~~~~~~^~~~~~
+   45 |     double *factor;
+      |             ^~~~~~
+engine/math/hcFunction.cpp:314:39: warning: use of old-style cast to ‘long double’ [-Wold-style-cast]
+  314 |         if(isnan((long double)factor[i]) || isnan((long double)pow(x, (double)i)))
+      |                                       ^
+      |                  -
+      |                  static_cast<-
+      |                              > (       )
+engine/math/hcFunction.cpp:314:79: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  314 |         if(isnan((long double)factor[i]) || isnan((long double)pow(x, (double)i)))
+      |                                                                               ^
+      |                                                                       ---------
+      |                                                                       static_cast<double> (i)
+engine/math/hcFunction.cpp:314:80: warning: use of old-style cast to ‘long double’ [-Wold-style-cast]
+  314 |         if(isnan((long double)factor[i]) || isnan((long double)pow(x, (double)i)))
+      |                                                                                ^
+      |                                                   -
+      |                                                   static_cast<-
+      |                                                               > (               )
+engine/math/hcFunction.cpp:317:91: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  317 |             printf("i: %u, factor[i]: %E, pow: %E, x: %E\n", i, factor[i], pow(x, (double)i), x);
+      |                                                                                           ^
+      |                                                                                   ---------
+      |                                                                                   static_cast<double> (i)
+engine/math/hcFunction.cpp:320:45: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  320 |         result += factor[i] * pow(x,(double)i);
+      |                                             ^
+      |                                     ---------
+      |                                     static_cast<double> (i)
+engine/math/hcFunction.cpp:338:28: warning: declaration of ‘n’ shadows a member of ‘Polynomial’ [-Wshadow]
+  338 | void Polynomial::init(uint n)
+      |                       ~~~~~^
+   46 |     uint n;
+      |          ^
+engine/math/hcFunction.cpp:448:57: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  448 |                 if(std::isnan((double)(factor[order-2*i])))
+      |                                                         ^
+      |                               --------
+      |                               static_cast<double> (      )
+engine/math/hcFunction.cpp:474:51: warning: declaration of ‘m’ shadows a member of ‘AssocLegendrePoly’ [-Wshadow]
+  474 | AssocLegendrePoly::AssocLegendrePoly(uint l, uint m) :
+      |                                              ~~~~~^
+   86 |     uint m;
+      |          ^
+engine/math/hcFunction.cpp:474:43: warning: declaration of ‘l’ shadows a member of ‘AssocLegendrePoly’ [-Wshadow]
+  474 | AssocLegendrePoly::AssocLegendrePoly(uint l, uint m) :
+      |                                      ~~~~~^
+   85 |         uint l;
+      |              ^
+engine/math/hcFunction.cpp:484:16: warning: member ‘AssocLegendrePoly::l’ is used uninitialized [-Wuninitialized]
+  484 |         dm_1Pl(l)
+      |                ^
+engine/math/hcFunction.cpp:524:43: warning: declaration of ‘m’ shadows a member of ‘AssocLegendrePoly’ [-Wshadow]
+  524 | void AssocLegendrePoly::init(uint l, uint m)
+      |                                      ~~~~~^
+   86 |     uint m;
+      |          ^
+engine/math/hcFunction.cpp:524:35: warning: declaration of ‘l’ shadows a member of ‘AssocLegendrePoly’ [-Wshadow]
+  524 | void AssocLegendrePoly::init(uint l, uint m)
+      |                              ~~~~~^
+   85 |         uint l;
+      |              ^
+engine/math/hcFunction.cpp:537:76: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  537 |         hcFloat retval  = (cos(theta) * m * pow(sin(theta), (hcFloat)((int)m-1)) * dmPl(cos(theta)) - pow(sin(theta), (hcFloat)(m+1)) * dm_1Pl(cos(theta)));
+      |                                                                            ^
+      |                                                                       ------
+      |                                                                       static_cast<int> (m)
+engine/math/hcFunction.cpp:537:79: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  537 |         hcFloat retval  = (cos(theta) * m * pow(sin(theta), (hcFloat)((int)m-1)) * dmPl(cos(theta)) - pow(sin(theta), (hcFloat)(m+1)) * dm_1Pl(cos(theta)));
+      |                                                                               ^
+      |                                                             -------------------
+      |                                                             static_cast<hcFloat> (((int)m-1))
+engine/math/hcFunction.cpp:537:132: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  537 |         hcFloat retval  = (cos(theta) * m * pow(sin(theta), (hcFloat)((int)m-1)) * dmPl(cos(theta)) - pow(sin(theta), (hcFloat)(m+1)) * dm_1Pl(cos(theta)));
+      |                                                                                                                                    ^
+      |                                                                                                                       --------------
+      |                                                                                                                       static_cast<hcFloat> ((m+1))
+engine/math/hcFunction.cpp:559:59: warning: declaration of ‘m’ shadows a member of ‘AssocLegendrePoly_sun’ [-Wshadow]
+  559 | AssocLegendrePoly_sun::AssocLegendrePoly_sun(uint l, uint m) :
+      |                                                      ~~~~~^
+   86 |     uint m;
+      |          ^
+engine/math/hcFunction.cpp:559:51: warning: declaration of ‘l’ shadows a member of ‘AssocLegendrePoly_sun’ [-Wshadow]
+  559 | AssocLegendrePoly_sun::AssocLegendrePoly_sun(uint l, uint m) :
+      |                                              ~~~~~^
+   85 |         uint l;
+      |              ^
+engine/math/hcFunction.cpp:591:66: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  591 |         hcFloat clm             = sqrt(q * (hcFloat)factorial(l-m) / (hcFloat)factorial(l+m));
+      |                                                                  ^
+      |                                            ---------
+      |                                            static_cast<hcFloat> ( )
+engine/math/hcFunction.cpp:591:44: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  591 |         hcFloat clm             = sqrt(q * (hcFloat)factorial(l-m) / (hcFloat)factorial(l+m));
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcFunction.cpp:591:92: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  591 |         hcFloat clm             = sqrt(q * (hcFloat)factorial(l-m) / (hcFloat)factorial(l+m));
+      |                                                                                            ^
+      |                                                                      ---------
+      |                                                                      static_cast<hcFloat> ( )
+engine/math/hcFunction.cpp:591:70: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  591 |         hcFloat clm             = sqrt(q * (hcFloat)factorial(l-m) / (hcFloat)factorial(l+m));
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcFunction.cpp:599:66: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  599 |         hcFloat clm             = sqrt(q * (hcFloat)factorial(l-m)/(hcFloat)factorial(l+m));
+      |                                                                  ^
+      |                                            ---------
+      |                                            static_cast<hcFloat> ( )
+engine/math/hcFunction.cpp:599:44: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  599 |         hcFloat clm             = sqrt(q * (hcFloat)factorial(l-m)/(hcFloat)factorial(l+m));
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcFunction.cpp:599:90: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  599 |         hcFloat clm             = sqrt(q * (hcFloat)factorial(l-m)/(hcFloat)factorial(l+m));
+      |                                                                                          ^
+      |                                                                    ---------
+      |                                                                    static_cast<hcFloat> ( )
+engine/math/hcFunction.cpp:599:68: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  599 |         hcFloat clm             = sqrt(q * (hcFloat)factorial(l-m)/(hcFloat)factorial(l+m));
+      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcFunction.cpp:600:75: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  600 |         hcFloat term1   = m * cos(theta) * pow(sin(theta), (hcFloat)((int)m-1)) * dmPl(cos(theta));
+      |                                                                           ^
+      |                                                                      ------
+      |                                                                      static_cast<int> (m)
+engine/math/hcFunction.cpp:600:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  600 |         hcFloat term1   = m * cos(theta) * pow(sin(theta), (hcFloat)((int)m-1)) * dmPl(cos(theta));
+      |                                                                              ^
+      |                                                            -------------------
+      |                                                            static_cast<hcFloat> (((int)m-1))
+engine/math/hcFunction.cpp:601:56: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  601 |         hcFloat term2   = pow(sin(theta), (hcFloat)(m+1)) * dm_1Pl(cos(theta));
+      |                                                        ^
+      |                                           --------------
+      |                                           static_cast<hcFloat> ((m+1))
+
+check: 31 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

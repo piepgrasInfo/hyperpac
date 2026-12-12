@@ -1,0 +1,137 @@
+{
+  "files": [
+    "src/visMagfield.h",
+    "src/visMagfield.cpp"
+  ],
+  "classes": [
+    "VisMagfield"
+  ],
+  "score": 12,
+  "counts": {
+    "low": 12
+  },
+  "documented": [
+    53,
+    53
+  ],
+  "tests": [
+    "tests/test_visMagfield.cpp:11"
+  ],
+  "by_id": {
+    "S09": 1,
+    "C02": 1,
+    "C05": 1,
+    "M08": 1,
+    "L05": 8
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 46,
+      "subject": "VisMagfield",
+      "message": "39 public data member(s) (testlight, path, date, crInfo, surfaceShape, surfaceShapeID \u2026) next to 12 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 149,
+      "subject": "VisMagfield",
+      "message": "2 class-type parameter(s) passed by value (draw(GLuint programID), draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 169,
+      "subject": "VisMagfield",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (handle, initMaglines) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 163,
+      "subject": "VisMagfield",
+      "message": "1 raw pointer parameter(s) in the public API (control(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 119,
+      "subject": "visMagfield.h",
+      "message": "commented-out code L119\u2013L121: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 123,
+      "subject": "visMagfield.h",
+      "message": "commented-out code L123\u2013L127: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 51,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L51\u2013L52: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 396,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L396\u2013L401: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 423,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L423\u2013L424: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 579,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L579\u2013L580: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 582,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L582\u2013L587: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 589,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L589\u2013L594: delete it (git remembers).",
+      "verify": false
+    }
+  ]
+}

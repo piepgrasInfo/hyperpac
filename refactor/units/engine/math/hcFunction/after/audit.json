@@ -1,0 +1,66 @@
+{
+  "files": [
+    "engine/math/hcFunction.h",
+    "engine/math/hcFunction.cpp"
+  ],
+  "classes": [
+    "Polynomial",
+    "LegendrePoly",
+    "AssocLegendrePoly",
+    "AssocLegendrePoly_sun"
+  ],
+  "score": 6,
+  "counts": {
+    "low": 2,
+    "medium": 2
+  },
+  "documented": [
+    24,
+    24
+  ],
+  "tests": [
+    "tests/test_hcFunction.cpp:22"
+  ],
+  "by_id": {
+    "S09": 2,
+    "S07": 2
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcFunction.h",
+      "line": 122,
+      "subject": "Polynomial",
+      "message": "1 public data member(s) (factor) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/math/hcFunction.h",
+      "line": 186,
+      "subject": "LegendrePoly",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/math/hcFunction.h",
+      "line": 253,
+      "subject": "AssocLegendrePoly",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcFunction.h",
+      "line": 206,
+      "subject": "AssocLegendrePoly",
+      "message": "4 public data member(s) (l, m, dmPl, dm_1Pl) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    }
+  ]
+}

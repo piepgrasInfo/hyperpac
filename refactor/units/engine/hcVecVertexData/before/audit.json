@@ -1,0 +1,222 @@
+{
+  "files": [
+    "engine/hcVecVertexData.h",
+    "engine/hcVecVertexData.cpp"
+  ],
+  "classes": [
+    "VecVertexData",
+    "VecVertexData2D",
+    "VecVertexData3D",
+    "VecVertexData4D"
+  ],
+  "score": 35,
+  "counts": {
+    "medium": 10,
+    "low": 10,
+    "high": 1
+  },
+  "documented": [
+    11,
+    48
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 8,
+    "S06": 4,
+    "D01": 6,
+    "L02": 1,
+    "D04": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 8,
+      "subject": "VecVertexData",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 14,
+      "subject": "VecVertexData",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 18,
+      "subject": "VecVertexData",
+      "message": "6 virtual function(s) in a derived class without `override` (setPos, setTex, setTex, setTex, setColor, setColor): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 8,
+      "subject": "VecVertexData",
+      "message": "class VecVertexData has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 12,
+      "subject": "VecVertexData",
+      "message": "10/10 public members undocumented: VecVertexData (L12), VecVertexData (L13), ~VecVertexData (L14), operator= (L16), setPos (L18), setTex (L19), setTex (L20), setTex (L21), setColor (L22), setColor (L23).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 46,
+      "subject": "VecVertexData2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 52,
+      "subject": "VecVertexData2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 58,
+      "subject": "VecVertexData2D",
+      "message": "6 virtual function(s) in a derived class without `override` (setPos, setTex, setTex, setTex, setColor, setColor): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 46,
+      "subject": "VecVertexData2D",
+      "message": "class VecVertexData2D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 54,
+      "subject": "VecVertexData2D",
+      "message": "8/12 public members undocumented: operator= (L54), setPos (L57), setPos (L58), setTex (L59), setTex (L60), setTex (L61), setColor (L62), setColor (L63).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 81,
+      "subject": "VecVertexData3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 86,
+      "subject": "VecVertexData3D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 91,
+      "subject": "VecVertexData3D",
+      "message": "6 virtual function(s) in a derived class without `override` (setPos, setTex, setTex, setTex, setColor, setColor): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 88,
+      "subject": "VecVertexData3D",
+      "message": "11/15 public members undocumented: operator= (L88), setPos (L91), setTex (L93), setTex (L94), setTex (L95), setNorm (L96), setNorm (L97), setNorm (L98), setColor (L99), setColor (L100), dump (L102).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 108,
+      "subject": "VecVertexData4D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 113,
+      "subject": "VecVertexData4D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 118,
+      "subject": "VecVertexData4D",
+      "message": "6 virtual function(s) in a derived class without `override` (setPos, setTex, setTex, setTex, setColor, setColor): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcVecVertexData.h",
+      "line": 115,
+      "subject": "VecVertexData4D",
+      "message": "8/11 public members undocumented: operator= (L115), setPos (L117), setPos (L118), setTex (L119), setTex (L120), setTex (L121), setColor (L122), setColor (L123).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 1,
+      "subject": "hcVecVertexData.h",
+      "message": "include guard `HCVECVERTAXDATA_H` does not contain the file name `hcVecVertexData`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcVecVertexData.h",
+      "line": 1,
+      "subject": "hcVecVertexData.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcVecVertexData.h",
+      "line": 1,
+      "subject": "VecVertexData, VecVertexData2D, VecVertexData3D, VecVertexData4D",
+      "message": "no test file references VecVertexData, VecVertexData2D, VecVertexData3D, VecVertexData4D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

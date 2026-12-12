@@ -1,0 +1,184 @@
+{
+  "files": [
+    "src/pfssSolutionInfo.h",
+    "src/pfssSolutionInfo.cpp"
+  ],
+  "classes": [
+    "PFSSsolutionInfo",
+    "CoutFormat"
+  ],
+  "score": 15,
+  "counts": {
+    "low": 15,
+    "info": 1
+  },
+  "documented": [
+    22,
+    22
+  ],
+  "tests": [
+    "tests/test_XuBorovskyCompare.cpp:16",
+    "tests/test_euv.cpp:203",
+    "tests/test_filenames.cpp:11",
+    "tests/test_footpointData.cpp:9",
+    "tests/test_pfssSolutionInfo.cpp:10"
+  ],
+  "by_id": {
+    "S09": 1,
+    "C05": 1,
+    "S01": 1,
+    "C08": 2,
+    "L10": 5,
+    "L01": 1,
+    "M03": 1,
+    "M09": 1,
+    "L04": 1,
+    "L06": 2
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 37,
+      "subject": "PFSSsolutionInfo",
+      "message": "12 public data member(s) (sizeofFloat, model, method, group, rss, ell \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 104,
+      "subject": "PFSSsolutionInfo",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 18,
+      "subject": "CoutFormat",
+      "message": "rule of zero possible: no owning resources, yet dtor are user-defined \u2014 `= default` them or remove them (verify they do nothing beyond memberwise copy).",
+      "verify": true
+    },
+    {
+      "id": "C08",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 20,
+      "subject": "CoutFormat",
+      "message": "flags returns `const std::ios::fmtflags flags = cout.` by const value: blocks move-from and gains nothing.",
+      "verify": false
+    },
+    {
+      "id": "C08",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 21,
+      "subject": "CoutFormat",
+      "message": "fill returns `const char fill = cout.` by const value: blocks move-from and gains nothing.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 47,
+      "subject": "PFSSsolutionInfo::hcDate",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 66,
+      "subject": "PFSSsolutionInfo::PFSSsolutionInfo",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 96,
+      "subject": "PFSSsolutionInfo::init",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 13,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 137,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "2 call(s) to memcpy (L137, L141): std::copy / assignment (memcpy on non-trivial types is UB).",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 102,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "22 byte-reinterpreting cast(s) for binary I/O (L102, L104, L105, L106 \u2026 (+18)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 20,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "4 write(s) to std streams outside dump/print functions (L20, L21, L32, L33): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 97,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "marker: TODO (PI4, deferred, refactor/units/src/pfssSolutionInfo/binary-record.pdf): rss and ell are written",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 119,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "marker: TODO (PI3, PI5, deferred, binary-record.pdf): the record's float size is not kept in sizeofFloat; Sy",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 50,
+      "subject": "PFSSsolutionInfo::PFSSsolutionInfo",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 80,
+      "subject": "PFSSsolutionInfo::init",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

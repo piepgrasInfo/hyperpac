@@ -1,0 +1,92 @@
+{
+  "files": [
+    "src/fluxtube.h",
+    "src/fluxtube.cpp"
+  ],
+  "classes": [
+    "Fluxtube"
+  ],
+  "score": 7,
+  "counts": {
+    "low": 7
+  },
+  "documented": [
+    26,
+    26
+  ],
+  "tests": [
+    "tests/test_fluxtube.cpp:11"
+  ],
+  "by_id": {
+    "S09": 1,
+    "C05": 1,
+    "L10": 2,
+    "L11": 2,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 52,
+      "subject": "Fluxtube",
+      "message": "10 public data member(s) (grid, maglineContainer, numMaxMaglines, numMaglines, delPointStorage, triangulations \u2026) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 109,
+      "subject": "Fluxtube",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (refineTriangulationLevel, appendMagline, expandFluxtube, checkBoundaryVertex) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 79,
+      "subject": "Fluxtube::Fluxtube",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 140,
+      "subject": "Fluxtube::checkBoundaryVertex",
+      "message": "3 bool parameters (edge0inFT, edge1inFT, edge2inFT).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 39,
+      "subject": "Fluxtube::Fluxtube",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 287,
+      "subject": "Fluxtube::expandFluxtube",
+      "message": "107-line function.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 407,
+      "subject": "Fluxtube::checkBoundaryVertex",
+      "message": "3 bool parameters (edge0inFT, edge1inFT, edge2inFT): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    }
+  ]
+}

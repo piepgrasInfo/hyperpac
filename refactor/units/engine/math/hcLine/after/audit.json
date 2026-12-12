@@ -1,0 +1,102 @@
+{
+  "files": [
+    "engine/math/hcLine.h",
+    "engine/math/hcLine.cpp"
+  ],
+  "classes": [
+    "hcLine",
+    "hcLine2D",
+    "hcLine3D"
+  ],
+  "score": 8,
+  "counts": {
+    "low": 8
+  },
+  "documented": [
+    19,
+    19
+  ],
+  "tests": [
+    "tests/test_hcLine.cpp:13"
+  ],
+  "by_id": {
+    "S09": 1,
+    "C05": 2,
+    "L04": 2,
+    "L06": 3
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 34,
+      "subject": "hcLine",
+      "message": "2 public data member(s) (pos, dir) next to 9 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 53,
+      "subject": "hcLine",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (intersectsL, intersectsP) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 327,
+      "subject": "hcLine3D",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (intersectsSphere3D, getIntersectionsWithSphere) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 233,
+      "subject": "hcLine.h",
+      "message": "1 write(s) to std streams outside dump/print functions (L233): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 200,
+      "subject": "hcLine.h",
+      "message": "marker: TODO: actually, we don't need the entire result-vector, the first entry would suffice -> make more e",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/math/hcLine.cpp",
+      "line": 85,
+      "subject": "hcLine.cpp",
+      "message": "6 write(s) to std streams outside dump/print functions (L85, L175, L181, L190, L196, L214): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcLine.cpp",
+      "line": 50,
+      "subject": "hcLine.cpp",
+      "message": "marker: TODO H4, left open by decision: the arithmetic is float, which from 1 AU loses about 0.3% of the",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcLine.cpp",
+      "line": 207,
+      "subject": "hcLine.cpp",
+      "message": "marker: TODO: has to be amended in accordance with getInsidePos parameter",
+      "verify": false
+    }
+  ]
+}

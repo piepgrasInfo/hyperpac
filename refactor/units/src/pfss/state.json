@@ -1,0 +1,154 @@
+{
+  "unit": "src/pfss",
+  "files": [
+    "src/pfss.h",
+    "src/pfss.cpp"
+  ],
+  "classes": [
+    "PFSSsolution_SHC",
+    "PFSSsolution_SHC_sun",
+    "PFSSsolution_SHC_hoek",
+    "CSSS_magfield",
+    "PFSS_visualization"
+  ],
+  "status": "done",
+  "created": "2026-10-04T16:51:58",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-04T16:51:39",
+      "label": "",
+      "head": "a012209",
+      "dirty_files": 0,
+      "audit": {
+        "score": 131,
+        "high": 7,
+        "medium": 33,
+        "low": 30,
+        "info": 2,
+        "documented": 46,
+        "public_total": 80,
+        "tests": []
+      },
+      "warnings": {
+        "target": 96,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wold-style-cast": 54,
+          "-Wsign-conversion": 13,
+          "-Wfloat-conversion": 11,
+          "-Wunused-parameter": 4,
+          "-Wsign-compare": 4,
+          "-Wconversion": 4,
+          "-Wunused-variable": 2,
+          "-Wextra": 2,
+          "-Wshadow": 2
+        }
+      },
+      "tidy": {
+        "total": 696,
+        "by_check": {
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 124,
+          "cppcoreguidelines-avoid-magic-numbers": 118,
+          "misc-const-correctness": 78,
+          "cppcoreguidelines-owning-memory": 56,
+          "cert-err33-c": 37,
+          "cppcoreguidelines-init-variables": 29,
+          "bugprone-pointer-arithmetic-on-polymorphic-object": 25,
+          "bugprone-unchecked-string-to-number-conversion": 23,
+          "modernize-use-nullptr": 21,
+          "modernize-avoid-c-arrays": 17,
+          "cppcoreguidelines-no-malloc": 16,
+          "clang-analyzer-security.insecureAPI.strcpy": 14,
+          "cppcoreguidelines-prefer-member-initializer": 14,
+          "clang-analyzer-deadcode.DeadStores": 12,
+          "cppcoreguidelines-narrowing-conversions": 10,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 8,
+          "cppcoreguidelines-pro-type-cstyle-cast": 8,
+          "cppcoreguidelines-pro-type-member-init": 7,
+          "clang-analyzer-core.NonNullParamChecker": 6,
+          "bugprone-inc-dec-in-conditions": 6,
+          "clang-analyzer-security.ArrayBound": 6,
+          "cppcoreguidelines-special-member-functions": 5,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 5,
+          "misc-unused-parameters": 4,
+          "bugprone-suspicious-string-compare": 4,
+          "readability-make-member-function-const": 4,
+          "modernize-use-auto": 4,
+          "clang-analyzer-unix.MallocSizeof": 4,
+          "clang-analyzer-optin.taint.TaintedAlloc": 4,
+          "bugprone-multi-level-implicit-pointer-conversion": 4,
+          "cppcoreguidelines-macro-usage": 3,
+          "clang-analyzer-optin.core.EnumCastOutOfRange": 3,
+          "google-explicit-constructor": 2,
+          "bugprone-derived-method-shadowing-base-method": 2,
+          "modernize-deprecated-headers": 2,
+          "google-build-using-namespace": 2,
+          "clang-analyzer-optin.cplusplus.UninitializedObject": 2,
+          "bugprone-copy-constructor-init": 2,
+          "clang-analyzer-unix.Stream": 2,
+          "readability-convert-member-functions-to-static": 1,
+          "clang-analyzer-core.UndefinedBinaryOperatorResult": 1,
+          "readability-simplify-boolean-expr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 40,
+        "by_category": {
+          "config": 2,
+          "undocumented": 17,
+          "incomplete": 21
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-04T18:17:17",
+      "label": "",
+      "head": "7010063",
+      "dirty_files": 5,
+      "audit": {
+        "score": 12,
+        "high": 0,
+        "medium": 1,
+        "low": 10,
+        "info": 1,
+        "documented": 55,
+        "public_total": 55,
+        "tests": [
+          "tests/test_pfss.cpp:8"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 78,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 44,
+          "misc-const-correctness": 16,
+          "bugprone-unchecked-string-to-number-conversion": 12,
+          "modernize-avoid-c-arrays": 3,
+          "bugprone-derived-method-shadowing-base-method": 2,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "7010063"
+  ],
+  "notes": "",
+  "updated": "2026-10-04T18:19:11"
+}

@@ -1,0 +1,81 @@
+# src/instrumentsUlysses
+$ /usr/bin/clang-tidy src/instrumentsUlysses.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrumentsUlysses\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 89 diagnostic(s) in 7 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (67)
+- `src/instrumentsUlysses.cpp:52` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:52` 1900 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:52` 2000 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:58` 100 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:66` 5 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:74` 5 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:90` 60 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:175` 30 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:181` 6 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:181` 1E6 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:182` 7 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:182` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:183` 8 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:184` 9 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:185` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:185` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:186` 11 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:187` 12 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:188` 13 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:188` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:189` 14 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:190` 15 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:191` 16 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:191` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:192` 17 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:193` 18 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:194` 19 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:194` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:195` 20 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:196` 21 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:197` 22 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:197` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:198` 23 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:199` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:200` 25 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:200` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:201` 26 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:202` 27 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:203` 28 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:203` 1E3 is a magic number; consider replacing it with a named constant
+- … +27 more
+
+## modernize-use-auto (7)
+- `src/instrumentsUlysses.cpp:87` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:88` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:302` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:303` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:454` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:455` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:456` use auto when initializing with a template cast to avoid duplicating the type name
+
+## misc-const-correctness (7)
+- `src/instrumentsUlysses.cpp:138` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:177` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:297` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:450` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:645` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:648` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:681` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## modernize-return-braced-init-list (3)
+- `src/instrumentsUlysses.cpp:64` avoid repeating the return type from the declaration; use a braced initializer list instead
+- `src/instrumentsUlysses.cpp:72` avoid repeating the return type from the declaration; use a braced initializer list instead
+- `src/instrumentsUlysses.cpp:89` avoid repeating the return type from the declaration; use a braced initializer list instead
+
+## cppcoreguidelines-owning-memory (3)
+- `src/instrumentsUlysses.cpp:231` returning a newly created resource of type 'ObsULYSSES_SWICS *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrumentsUlysses.cpp:359` returning a newly created resource of type 'ObsULYSSES_SWOOPS *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrumentsUlysses.cpp:492` returning a newly created resource of type 'ObsULYSSES_VHMFGM *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+
+## google-build-using-namespace (1)
+- `src/instrumentsUlysses.cpp:21` do not use namespace using-directives; use using-declarations instead
+
+## performance-inefficient-vector-operation (1)
+- `src/instrumentsUlysses.cpp:132` 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop

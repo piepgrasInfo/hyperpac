@@ -1,0 +1,233 @@
+{
+  "files": [
+    "engine/hcDObjectND.h",
+    "engine/hcDObjectND.cpp"
+  ],
+  "classes": [
+    "hcDObjectND"
+  ],
+  "score": 32,
+  "counts": {
+    "medium": 7,
+    "low": 13,
+    "high": 1
+  },
+  "documented": [
+    16,
+    23
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S02": 1,
+    "S06": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C05": 1,
+    "M08": 1,
+    "D01": 1,
+    "D02": 1,
+    "D04": 1,
+    "L08": 1,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "L04": 1,
+    "L06": 2,
+    "L03": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDObjectND.h",
+      "line": 120,
+      "subject": "hcDObjectND",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDObjectND.h",
+      "line": 136,
+      "subject": "hcDObjectND",
+      "message": "constructor `hcDObjectND(hcDFragmentND<dim, vboDim> &fragment)` is callable with one argument and not `explicit`: `hcDObjectND x = fragment;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 145,
+      "subject": "hcDObjectND",
+      "message": "2 virtual function(s) in a derived class without `override` (update, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDObjectND.h",
+      "line": 141,
+      "subject": "hcDObjectND",
+      "message": "two-phase initialisation (init(), init(), init(), initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 125,
+      "subject": "hcDObjectND",
+      "message": "4 fundamental/pointer member(s) without default member initializer (myIDInScene, containingScene, actual, visible): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 125,
+      "subject": "hcDObjectND",
+      "message": "6 public data member(s) (myIDInScene, containingScene, actual, visible, texContainer, TFmodel) next to 12 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcDObjectND.h",
+      "line": 147,
+      "subject": "hcDObjectND",
+      "message": "4 member function(s) look const-correct but are not declared const (verify each): appendFragment (L147, body reads only), appendFragment (L153, body reads only), appendFragmentWithoutTexture (L156, body reads only), removeFragment (L159, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 165,
+      "subject": "hcDObjectND",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isVisible) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 147,
+      "subject": "hcDObjectND",
+      "message": "2 raw pointer parameter(s) in the public API (appendFragment(typename hcDFragmentND<dim, vboDim>::Vertex *vbo_data), appendFragment(uint *ibo_data)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDObjectND.h",
+      "line": 137,
+      "subject": "hcDObjectND",
+      "message": "7/23 public members undocumented: ~hcDObjectND (L137), operator= (L139), init (L141), init (L142), init (L143), update (L145), dump (L168).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 172,
+      "subject": "hcDObjectND",
+      "message": "2 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/hcDObjectND.h",
+      "line": 1,
+      "subject": "hcDObjectND.h",
+      "message": "no `\\file` block although the header declares 1 free function(s) (numberOf1sEven): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 13,
+      "subject": "hcDObjectND.h",
+      "message": "1 typedef(s): `using X = ...;` (L13).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcDObjectND.h",
+      "line": 46,
+      "subject": "hcDObjectND.h",
+      "message": "6 `new` and 1 `delete` expression(s) (L46, L47, L91, L271, L287, L328 \u2026 (+1)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 188,
+      "subject": "hcDObjectND.h",
+      "message": "2 use(s) of NULL: `nullptr` (L188, L226).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 91,
+      "subject": "hcDObjectND.h",
+      "message": "3 C-style cast(s) (L91, L103, L106): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 281,
+      "subject": "hcDObjectND.h",
+      "message": "3 write(s) to std streams outside dump/print functions (L281, L294, L324): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 247,
+      "subject": "hcDObjectND.h",
+      "message": "marker: TODO: initNULL",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObjectND.h",
+      "line": 285,
+      "subject": "hcDObjectND.h",
+      "message": "marker: TODO: this is not very sophisticated...",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcDObjectND.cpp",
+      "line": 4,
+      "subject": "hcDObjectND.cpp",
+      "message": "1 C / quoted standard header include(s) (L4): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcDObjectND.h",
+      "line": 1,
+      "subject": "hcDObjectND",
+      "message": "no test file references hcDObjectND (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

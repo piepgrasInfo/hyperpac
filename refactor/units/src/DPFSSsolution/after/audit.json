@@ -1,0 +1,127 @@
+{
+  "files": [
+    "src/DPFSSsolution.h",
+    "src/DPFSSsolution.cpp"
+  ],
+  "classes": [
+    "DGrid",
+    "DPFSSsolution"
+  ],
+  "score": 15,
+  "counts": {
+    "low": 6,
+    "medium": 2,
+    "high": 1,
+    "info": 1
+  },
+  "documented": [
+    29,
+    29
+  ],
+  "tests": [
+    "tests/test_DPFSSsolution.cpp:11",
+    "tests/test_euv.cpp:200"
+  ],
+  "by_id": {
+    "S09": 2,
+    "S01": 1,
+    "C05": 1,
+    "M01": 1,
+    "L01": 1,
+    "M02": 1,
+    "L04": 1,
+    "L05": 2
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 38,
+      "subject": "DGrid",
+      "message": "1 public data member(s) (solver) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 125,
+      "subject": "DPFSSsolution",
+      "message": "rule of five incomplete: user-defined dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 128,
+      "subject": "DPFSSsolution",
+      "message": "6 public data member(s) (sun, dGrid, dSurfaceShape, sunTexPtr, invMap, forwMap) next to 14 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 170,
+      "subject": "DPFSSsolution",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadPhotBoundary, createInvMapping, createForwMapping) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/DPFSSsolution.h",
+      "line": 130,
+      "subject": "DPFSSsolution",
+      "message": "owning raw pointer member(s): dGrid (DGrid *), invMap (DMagMapping *), forwMap (DMagMapping *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 11,
+      "subject": "DPFSSsolution.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 159,
+      "subject": "DPFSSsolution.cpp",
+      "message": "5 `new` and 5 `delete` expression(s) (L159, L160, L161, L298, L319, L173 \u2026 (+4)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 330,
+      "subject": "DPFSSsolution.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L330, L331, L332): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 142,
+      "subject": "DPFSSsolution.cpp",
+      "message": "commented-out code L142\u2013L143: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 366,
+      "subject": "DPFSSsolution.cpp",
+      "message": "commented-out code L366\u2013L367: delete it (git remembers).",
+      "verify": false
+    }
+  ]
+}

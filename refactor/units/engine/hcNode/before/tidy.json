@@ -1,0 +1,934 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcNode.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcNode\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcNode.h",
+      "line": 8,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcNode' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 18,
+      "col": 5,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 26,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'clone' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 26,
+      "col": 35,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'hcNode *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 33,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcAstarNode' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 41,
+      "col": 5,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 43,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcAstarNode::clear' shadows method with the same name in class 'hcNode'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 44,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcAstarNode::initNULL' shadows method with the same name in class 'hcNode'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 47,
+      "col": 18,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 49,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'clone' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 49,
+      "col": 21,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 49,
+      "col": 35,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'hcNode *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 52,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 58,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcAstarNode_dirGraph' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 66,
+      "col": 5,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 68,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcAstarNode_dirGraph::clear' shadows method with the same name in class 'hcAstarNode'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 69,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcAstarNode_dirGraph::initNULL' shadows method with the same name in class 'hcAstarNode'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 72,
+      "col": 18,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 73,
+      "col": 18,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 75,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'clone' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 75,
+      "col": 21,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 75,
+      "col": 36,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'hcNode *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 76,
+      "col": 10,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 77,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 78,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 84,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'findElement' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 87,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'hasElement' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 90,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 100,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcAstarSearch' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 112,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 139,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcAstarGraphSearch' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 154,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcAstarGraphSearch::dump' shadows method with the same name in class 'hcAstarSearch'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 17,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: parent, children, numChildren",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 22,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: parent, children, numChildren",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 28,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: parent, children, numChildren",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 31,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'hcNode::copy' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 42,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 43,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 44,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 48,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 51,
+      "col": 17,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 55,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 63,
+      "col": 19,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 64,
+      "col": 19,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 75,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcNode **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 78,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcNode *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 81,
+      "col": 14,
+      "kind": "warning",
+      "message": "method 'getNumLeaves' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 96,
+      "col": 27,
+      "kind": "warning",
+      "message": "Out of bound access to memory after the end of the heap area",
+      "check": "clang-analyzer-security.ArrayBound"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 104,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 109,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 135,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: forwardCost, backwardCost",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 140,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: forwardCost, backwardCost",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 140,
+      "col": 14,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 143,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'hcAstarNode::copy' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 170,
+      "col": 38,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 207,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: graphNode",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 207,
+      "col": 23,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial default constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 211,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: graphNode",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 217,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: graphNode",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 217,
+      "col": 23,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 220,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'hcAstarNode_dirGraph::copy' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 247,
+      "col": 47,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 252,
+      "col": 52,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 274,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcNode **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 280,
+      "col": 17,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcNode *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 288,
+      "col": 16,
+      "kind": "warning",
+      "message": "redundant boolean literal in conditional return statement",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 296,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 325,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 333,
+      "col": 16,
+      "kind": "warning",
+      "message": "redundant boolean literal in conditional return statement",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 347,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: root, goalNode, numStepsToGoal, pathToGoal, solutionCost",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 360,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 363,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 364,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 364,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 371,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 372,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 373,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 398,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 399,
+      "col": 33,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 403,
+      "col": 9,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 409,
+      "col": 18,
+      "kind": "warning",
+      "message": "variable 'bestBet' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 413,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 427,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 445,
+      "col": 36,
+      "kind": "warning",
+      "message": "do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 468,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 469,
+      "col": 33,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 473,
+      "col": 9,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 481,
+      "col": 18,
+      "kind": "warning",
+      "message": "variable 'bestBet' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 487,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 505,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 513,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 532,
+      "col": 36,
+      "kind": "warning",
+      "message": "do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 539,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 540,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 540,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 542,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 544,
+      "col": 26,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 550,
+      "col": 5,
+      "kind": "warning",
+      "message": "pointee of variable 'tempNode' of type 'hcAstarNode *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 553,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 561,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 561,
+      "col": 29,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 561,
+      "col": 36,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 568,
+      "col": 15,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 595,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 600,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 601,
+      "col": 33,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 605,
+      "col": 9,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 609,
+      "col": 5,
+      "kind": "warning",
+      "message": "pointee of variable 'tempNode' of type 'hcAstarNode *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 617,
+      "col": 17,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 618,
+      "col": 41,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 628,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'dump' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 630,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 636,
+      "col": 5,
+      "kind": "warning",
+      "message": "pointee of variable 'tempNode' of type 'hcAstarNode *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "modernize-use-nullptr": 30,
+    "cppcoreguidelines-owning-memory": 18,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 11,
+    "cppcoreguidelines-pro-type-member-init": 9,
+    "cppcoreguidelines-special-member-functions": 5,
+    "modernize-use-nodiscard": 5,
+    "bugprone-derived-method-shadowing-base-method": 5,
+    "google-explicit-constructor": 3,
+    "clang-analyzer-optin.cplusplus.VirtualCall": 3,
+    "misc-unused-parameters": 3,
+    "cppcoreguidelines-no-malloc": 3,
+    "cppcoreguidelines-pro-type-cstyle-cast": 3,
+    "misc-const-correctness": 3,
+    "readability-make-member-function-const": 2,
+    "bugprone-copy-constructor-init": 2,
+    "readability-simplify-boolean-expr": 2,
+    "cppcoreguidelines-narrowing-conversions": 2,
+    "cppcoreguidelines-init-variables": 2,
+    "clang-analyzer-security.ArrayBound": 1,
+    "modernize-use-equals-default": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

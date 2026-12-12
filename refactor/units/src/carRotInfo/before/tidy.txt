@@ -1,0 +1,162 @@
+# src/carRotInfo
+$ /usr/bin/clang-tidy src/carRotInfo.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/carRotInfo\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 116 diagnostic(s) in 21 check(s)
+
+## modernize-use-nullptr (27)
+- `src/carRotInfo.cpp:17` use nullptr
+- `src/carRotInfo.cpp:18` use nullptr
+- `src/carRotInfo.cpp:19` use nullptr
+- `src/carRotInfo.cpp:20` use nullptr
+- `src/carRotInfo.cpp:176` use nullptr
+- `src/carRotInfo.cpp:181` use nullptr
+- `src/carRotInfo.cpp:193` use nullptr
+- `src/carRotInfo.cpp:194` use nullptr
+- `src/carRotInfo.cpp:206` use nullptr
+- `src/carRotInfo.cpp:209` use nullptr
+- `src/carRotInfo.cpp:209` use nullptr
+- `src/carRotInfo.cpp:211` use nullptr
+- `src/carRotInfo.cpp:218` use nullptr
+- `src/carRotInfo.cpp:228` use nullptr
+- `src/carRotInfo.cpp:248` use nullptr
+- `src/carRotInfo.cpp:438` use nullptr
+- `src/carRotInfo.cpp:500` use nullptr
+- `src/carRotInfo.cpp:501` use nullptr
+- `src/carRotInfo.cpp:502` use nullptr
+- `src/carRotInfo.cpp:503` use nullptr
+- `src/carRotInfo.cpp:504` use nullptr
+- `src/carRotInfo.cpp:505` use nullptr
+- `src/carRotInfo.cpp:506` use nullptr
+- `src/carRotInfo.cpp:507` use nullptr
+- `src/carRotInfo.cpp:508` use nullptr
+- `src/carRotInfo.cpp:559` use nullptr
+- `src/carRotInfo.cpp:561` use nullptr
+
+## cppcoreguidelines-avoid-magic-numbers (21)
+- `src/carRotInfo.cpp:112` 20 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:113` 20 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:114` 20 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:285` 6 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:285` 100 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:288` 1000 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:293` 1000 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:306` 5 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:310` 5 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:311` 100 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:318` 5 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:320` 5 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:323` 5 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:324` 5 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:324` 10 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:355` 1000000000 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:361` 1000000000 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:390` 1000000000 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:396` 1000000000 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:407` 25.38 is a magic number; consider replacing it with a named constant
+- `src/carRotInfo.cpp:407` 86400 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-owning-memory (13)
+- `src/carRotInfo.cpp:184` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/carRotInfo.cpp:221` assigning newly created 'gsl::owner<>' to non-owner 'crListElement *'
+- `src/carRotInfo.cpp:224` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/carRotInfo.cpp:299` assigning newly created 'gsl::owner<>' to non-owner 'int *'
+- `src/carRotInfo.cpp:300` assigning newly created 'gsl::owner<>' to non-owner 'long *'
+- `src/carRotInfo.cpp:301` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/carRotInfo.cpp:302` assigning newly created 'gsl::owner<>' to non-owner 'hcDate *'
+- `src/carRotInfo.cpp:337` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/carRotInfo.cpp:338` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/carRotInfo.cpp:339` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/carRotInfo.cpp:340` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/carRotInfo.cpp:527` assigning newly created 'gsl::owner<>' to non-owner 'int *'
+- `src/carRotInfo.cpp:533` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (8)
+- `src/carRotInfo.cpp:293` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/carRotInfo.cpp:308` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/carRotInfo.cpp:320` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/carRotInfo.cpp:320` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/carRotInfo.cpp:321` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/carRotInfo.cpp:324` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/carRotInfo.cpp:324` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/carRotInfo.cpp:325` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## bugprone-derived-method-shadowing-base-method (7)
+- `src/carRotInfo.h:120` 'crListElement::clear' shadows method with the same name in class 'crInfo'
+- `src/carRotInfo.h:121` 'crListElement::initNULL' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:37` 'SynopticInfo::exportBinary' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:39` 'SynopticInfo::importBinary' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:41` 'SynopticInfo::initNULL' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:42` 'SynopticInfo::clear' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:45` 'SynopticInfo::dump' shadows method with the same name in class 'crInfo'
+
+## cppcoreguidelines-pro-type-member-init (6)
+- `src/carRotInfo.cpp:32` constructor does not initialize these fields: CRnum
+- `src/carRotInfo.cpp:38` constructor does not initialize these fields: CRnum
+- `src/carRotInfo.cpp:146` constructor does not initialize these fields: first, last
+- `src/carRotInfo.cpp:151` constructor does not initialize these fields: first, last
+- `src/carRotInfo.cpp:457` constructor does not initialize these fields: prev, next, WSO_solution, KPVT_solution, MDI_solution, MDIDAILY_solution, GONG_solution, HMI_solution, OWN_solution, numWSO, numKPVT, numMDI, numMDIDAILY, numGONG, numHMI, numOWN
+- `src/carRotInfo.cpp:463` constructor does not initialize these fields: prev, next, WSO_solution, KPVT_solution, MDI_solution, MDIDAILY_solution, GONG_solution, HMI_solution, OWN_solution, numWSO, numKPVT, numMDI, numMDIDAILY, numGONG, numHMI, numOWN
+
+## readability-make-member-function-const (6)
+- `src/carRotInfo.cpp:61` method 'operator==' can be made const
+- `src/carRotInfo.cpp:66` method 'operator>' can be made const
+- `src/carRotInfo.cpp:71` method 'operator>=' can be made const
+- `src/carRotInfo.cpp:76` method 'operator<' can be made const
+- `src/carRotInfo.cpp:81` method 'operator<=' can be made const
+- `src/carRotInfo.cpp:202` method 'getcrListElement' can be made const
+
+## cppcoreguidelines-narrowing-conversions (5)
+- `src/carRotInfo.cpp:102` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/carRotInfo.cpp:103` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/carRotInfo.cpp:109` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/carRotInfo.cpp:221` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/carRotInfo.cpp:530` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+
+## cppcoreguidelines-special-member-functions (3)
+- `src/carRotInfo.h:11` class 'crInfo' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/carRotInfo.h:44` class 'crInfoList' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/carRotInfo.h:92` class 'crListElement' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## misc-const-correctness (3)
+- `src/carRotInfo.cpp:178` pointee of variable 'element0' of type 'crListElement *' can be declared 'const'
+- `src/carRotInfo.cpp:275` variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/carRotInfo.cpp:526` pointee of variable 'oldarray' of type 'int *' can be declared 'const'
+
+## modernize-avoid-c-arrays (3)
+- `src/carRotInfo.cpp:285` do not declare C-style arrays, use 'std::array' instead
+- `src/carRotInfo.cpp:288` do not declare C-style arrays, use 'std::array' instead
+- `src/carRotInfo.cpp:311` do not declare C-style arrays, use 'std::array' instead
+
+## bugprone-unchecked-string-to-number-conversion (3)
+- `src/carRotInfo.cpp:308` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/carRotInfo.cpp:321` 'atol' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/carRotInfo.cpp:325` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+
+## google-explicit-constructor (2)
+- `src/carRotInfo.h:18` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/carRotInfo.h:114` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## misc-unused-parameters (2)
+- `src/carRotInfo.cpp:151` parameter 'other' is unused
+- `src/carRotInfo.cpp:463` parameter 'other' is unused
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (1)
+- `src/carRotInfo.h:116` annotate this function with 'override' or (rarely) 'final'
+
+## google-build-using-namespace (1)
+- `src/carRotInfo.cpp:14` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-init-variables (1)
+- `src/carRotInfo.cpp:179` variable 'element1' is not initialized
+
+## clang-analyzer-security.ArrayBound (1)
+- `src/carRotInfo.cpp:323` Out of bound access to memory after the end of 'instrings'
+
+## modernize-return-braced-init-list (1)
+- `src/carRotInfo.cpp:413` avoid repeating the return type from the declaration; use a braced initializer list instead
+
+## bugprone-copy-constructor-init (1)
+- `src/carRotInfo.cpp:463` calling a base constructor other than the copy constructor
+
+## readability-convert-member-functions-to-static (1)
+- `src/carRotInfo.cpp:524` method 'addElementToArray' can be made static

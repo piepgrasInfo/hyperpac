@@ -1,0 +1,260 @@
+# src/instrumentsUlysses
+$ /usr/bin/clang-tidy src/instrumentsUlysses.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrumentsUlysses\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 332 diagnostic(s) in 24 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (114)
+- `src/instrumentsUlysses.cpp:33` 29 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:43` 5 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:45` 6 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:45` 1E6 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:46` 7 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:46` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:47` 8 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:48` 9 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:49` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:49` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:50` 11 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:51` 12 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:52` 13 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:52` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:53` 14 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:54` 15 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:55` 16 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:55` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:56` 17 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:57` 18 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:58` 19 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:58` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:59` 20 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:60` 21 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:61` 22 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:61` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:62` 23 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:63` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:64` 25 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:64` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:65` 26 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:66` 27 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:67` 28 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:67` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:68` 29 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:230` 16 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:237` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:238` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:239` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsUlysses.cpp:240` 10 is a magic number; consider replacing it with a named constant
+- … +74 more
+
+## misc-const-correctness (73)
+- `src/instrumentsUlysses.cpp:39` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:40` variable 'doy' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:41` variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:42` variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:43` variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:193` variable 'instr' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:237` variable 'yr' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:238` variable 'doy' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:239` variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:240` variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:241` variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:242` variable 'rau' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:243` variable 'hlat' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:244` variable 'hlon' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:249` variable 'vr' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:250` variable 'vt' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:251` variable 'vn' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:254` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:256` variable 'velRTN' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsUlysses.cpp:383` variable 't' of type 'bool' can be declared 'const'
+- `src/instrumentsUlysses.cpp:384` variable 'yr' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:385` variable 'doy' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:386` variable 'hour' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:387` variable 'Br' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:388` variable 'Bt' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:389` variable 'Bn' of type 'double' can be declared 'const'
+- `src/instrumentsUlysses.cpp:390` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:393` variable 'B_HGRTN' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsUlysses.cpp:394` variable 'B_HAE' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsUlysses.cpp:496` variable 'year_start' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:497` variable 'year_end' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:503` variable 'breaker' of type 'bool' can be declared 'const'
+- `src/instrumentsUlysses.cpp:504` variable 'regexFN' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:505` variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/instrumentsUlysses.cpp:511` variable 'yr' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:512` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:522` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:523` variable 'doy' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:524` variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsUlysses.cpp:525` variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- … +33 more
+
+## bugprone-unchecked-string-to-number-conversion (60)
+- `src/instrumentsUlysses.cpp:39` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/instrumentsUlysses.cpp:40` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/instrumentsUlysses.cpp:41` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/instrumentsUlysses.cpp:42` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/instrumentsUlysses.cpp:43` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/instrumentsUlysses.cpp:45` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:46` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:47` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:48` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:49` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:50` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:51` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:52` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:53` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:54` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:55` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:56` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:57` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:58` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:59` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:60` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:61` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:62` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:63` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:64` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:65` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:66` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:67` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:68` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:242` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:243` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:244` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:245` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:246` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:247` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:248` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:249` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:250` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:251` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsUlysses.cpp:384` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- … +20 more
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (12)
+- `src/instrumentsUlysses.h:50` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:56` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:78` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:84` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:104` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:110` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:133` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:137` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:150` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:154` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:167` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsUlysses.h:171` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-use-auto (10)
+- `src/instrumentsUlysses.cpp:116` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:186` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:284` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:313` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:419` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:441` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:536` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:646` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:755` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsUlysses.cpp:845` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-special-member-functions (6)
+- `src/instrumentsUlysses.h:18` class 'ObsULYSSES_SWICS' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrumentsUlysses.h:66` class 'ObsULYSSES_SWOOPS' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrumentsUlysses.h:96` class 'ObsULYSSES_VHMFGM' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrumentsUlysses.h:128` class 'InstULYSSES_SWICS' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrumentsUlysses.h:145` class 'InstULYSSES_SWOOPS' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrumentsUlysses.h:162` class 'InstULYSSES_VHMFGM' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (6)
+- `src/instrumentsUlysses.h:48` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/instrumentsUlysses.h:76` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/instrumentsUlysses.h:102` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrumentsUlysses.h:131` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrumentsUlysses.h:148` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrumentsUlysses.h:165` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## readability-container-size-empty (6)
+- `src/instrumentsUlysses.cpp:33` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrumentsUlysses.cpp:33` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrumentsUlysses.cpp:230` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrumentsUlysses.cpp:230` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrumentsUlysses.cpp:377` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrumentsUlysses.cpp:377` the 'empty' method should be used to check for emptiness instead of 'length'
+
+## modernize-use-equals-default (6)
+- `src/instrumentsUlysses.cpp:75` use '= default' to define a trivial destructor
+- `src/instrumentsUlysses.cpp:263` use '= default' to define a trivial destructor
+- `src/instrumentsUlysses.cpp:402` use '= default' to define a trivial destructor
+- `src/instrumentsUlysses.cpp:476` use '= default' to define a trivial destructor
+- `src/instrumentsUlysses.cpp:586` use '= default' to define a trivial destructor
+- `src/instrumentsUlysses.cpp:694` use '= default' to define a trivial destructor
+
+## cppcoreguidelines-narrowing-conversions (6)
+- `src/instrumentsUlysses.cpp:391` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/instrumentsUlysses.cpp:391` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/instrumentsUlysses.cpp:391` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/instrumentsUlysses.cpp:744` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/instrumentsUlysses.cpp:744` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/instrumentsUlysses.cpp:744` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+
+## modernize-use-nodiscard (5)
+- `src/instrumentsUlysses.h:59` function 'clone' should be marked [[nodiscard]]
+- `src/instrumentsUlysses.h:61` function 'toString' should be marked [[nodiscard]]
+- `src/instrumentsUlysses.h:87` function 'clone' should be marked [[nodiscard]]
+- `src/instrumentsUlysses.h:91` function 'toString' should be marked [[nodiscard]]
+- `src/instrumentsUlysses.h:113` function 'clone' should be marked [[nodiscard]]
+
+## cppcoreguidelines-init-variables (5)
+- `src/instrumentsUlysses.cpp:235` variable 'endC' is not initialized
+- `src/instrumentsUlysses.cpp:510` variable 'endC' is not initialized
+- `src/instrumentsUlysses.cpp:620` variable 'endC' is not initialized
+- `src/instrumentsUlysses.cpp:727` variable 'endC' is not initialized
+- `src/instrumentsUlysses.cpp:830` variable 'endC' is not initialized
+
+## modernize-use-nullptr (3)
+- `src/instrumentsUlysses.h:131` use nullptr
+- `src/instrumentsUlysses.h:148` use nullptr
+- `src/instrumentsUlysses.h:165` use nullptr
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `src/instrumentsUlysses.cpp:25` constructor does not initialize these fields: densAlpha, densC6, densO6, densNE8, densMG10, densSI9, densSI10, densFE11, velAlpha, velC6, velO6, velNE8, velMG10, velSI9, velSI10, velFE11, tempAlpha, tempC6, tempO6, tempNE8, tempMG10, tempSI9, tempSI10, tempFE11
+- `src/instrumentsUlysses.cpp:222` constructor does not initialize these fields: densProt, densAlpha, tempLarge, tempSmall, condition
+- `src/instrumentsUlysses.cpp:369` constructor does not initialize these fields: mag, num
+
+## cppcoreguidelines-owning-memory (3)
+- `src/instrumentsUlysses.cpp:186` initializing non-owner 'ObsULYSSES_SWICS *' with a newly created 'gsl::owner<>'
+- `src/instrumentsUlysses.cpp:313` initializing non-owner 'ObsULYSSES_SWOOPS *' with a newly created 'gsl::owner<>'
+- `src/instrumentsUlysses.cpp:441` initializing non-owner 'ObsULYSSES_VHMFGM *' with a newly created 'gsl::owner<>'
+
+## clang-analyzer-deadcode.DeadStores (3)
+- `src/instrumentsUlysses.cpp:533` Value stored to 'breaker' is never read
+- `src/instrumentsUlysses.cpp:643` Value stored to 'breaker' is never read
+- `src/instrumentsUlysses.cpp:750` Value stored to 'breaker' is never read
+
+## bugprone-parent-virtual-call (3)
+- `src/instrumentsUlysses.cpp:559` qualified name 'Instrument::dump' refers to a member overridden in subclass; did you mean 'InstrumentSpeed'?
+- `src/instrumentsUlysses.cpp:669` qualified name 'Instrument::dump' refers to a member overridden in subclass; did you mean 'InstrumentVelocity'?
+- `src/instrumentsUlysses.cpp:777` qualified name 'Instrument::dump' refers to a member overridden in subclass; did you mean 'InstrumentMagnetometer'?
+
+## performance-unnecessary-value-param (2)
+- `src/instrumentsUlysses.cpp:31` the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+- `src/instrumentsUlysses.cpp:228` the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+
+## google-build-using-namespace (1)
+- `src/instrumentsUlysses.cpp:12` do not use namespace using-directives; use using-declarations instead
+
+## modernize-use-using (1)
+- `src/instrumentsUlysses.cpp:13` use 'using' instead of 'typedef'
+
+## bugprone-unused-local-non-trivial-variable (1)
+- `src/instrumentsUlysses.cpp:193` unused local variable 'instr' of type 'string' (aka 'basic_string<char>')
+
+## readability-make-member-function-const (1)
+- `src/instrumentsUlysses.cpp:317` method 'getPos' can be made const
+
+## bugprone-command-processor (1)
+- `src/instrumentsUlysses.cpp:811` calling 'system' uses a command processor
+
+## cert-err33-c (1)
+- `src/instrumentsUlysses.cpp:826` the value returned by this function should not be disregarded; neglecting it may lead to errors

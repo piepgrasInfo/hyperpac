@@ -1,0 +1,381 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcNode.cpp -o <tmp>/hcNode.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 22,
+      "col": 37,
+      "kind": "warning",
+      "message": "declaration of \u2018numChildren\u2019 shadows a member of \u2018hcNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 14,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 22,
+      "col": 24,
+      "kind": "warning",
+      "message": "declaration of \u2018parent\u2019 shadows a member of \u2018hcNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 12,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 69,
+      "col": 45,
+      "kind": "warning",
+      "message": "declaration of \u2018parent\u2019 shadows a member of \u2018hcNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 12,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 69,
+      "col": 24,
+      "kind": "warning",
+      "message": "declaration of \u2018numChildren\u2019 shadows a member of \u2018hcNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 14,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 99,
+      "col": 51,
+      "kind": "warning",
+      "message": "declaration of \u2018name\u2019 shadows a member of \u2018hcNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 11,
+      "col": 17,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 140,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class hcNode\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 163,
+      "col": 51,
+      "kind": "warning",
+      "message": "declaration of \u2018backwardCost\u2019 shadows a member of \u2018hcAstarNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 37,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 163,
+      "col": 37,
+      "kind": "warning",
+      "message": "declaration of \u2018parent\u2019 shadows a member of \u2018hcAstarNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 12,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 170,
+      "col": 38,
+      "kind": "warning",
+      "message": "unused parameter \u2018other\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 211,
+      "col": 111,
+      "kind": "warning",
+      "message": "declaration of \u2018backwardCost\u2019 shadows a member of \u2018hcAstarNode_dirGraph\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 37,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 211,
+      "col": 66,
+      "kind": "warning",
+      "message": "declaration of \u2018parent\u2019 shadows a member of \u2018hcAstarNode_dirGraph\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 12,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 217,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class hcAstarNode\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 238,
+      "col": 100,
+      "kind": "warning",
+      "message": "declaration of \u2018backwardCost\u2019 shadows a member of \u2018hcAstarNode_dirGraph\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 37,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 238,
+      "col": 55,
+      "kind": "warning",
+      "message": "declaration of \u2018parent\u2019 shadows a member of \u2018hcAstarNode_dirGraph\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 12,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 247,
+      "col": 47,
+      "kind": "warning",
+      "message": "unused parameter \u2018other\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 252,
+      "col": 52,
+      "kind": "warning",
+      "message": "unused parameter \u2018other\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 316,
+      "col": 37,
+      "kind": "warning",
+      "message": "declaration of \u2018numMaxSlots\u2019 shadows a member of \u2018hcAstarNodeSet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSet.h",
+      "line": 60,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 325,
+      "col": 24,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 347,
+      "col": 49,
+      "kind": "warning",
+      "message": "declaration of \u2018root\u2019 shadows a member of \u2018hcAstarSearch\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 103,
+      "col": 19,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 378,
+      "col": 45,
+      "kind": "warning",
+      "message": "declaration of \u2018root\u2019 shadows a member of \u2018hcAstarSearch\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 103,
+      "col": 19,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 445,
+      "col": 71,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class hcAstarNode*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 532,
+      "col": 71,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class hcAstarNode*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 537,
+      "col": 47,
+      "kind": "warning",
+      "message": "declaration of \u2018goalNode\u2019 shadows a member of \u2018hcAstarSearch\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 107,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 561,
+      "col": 72,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018using uint = unsigned int*\u2019 {aka \u2018unsigned int*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 568,
+      "col": 29,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 25,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wshadow": 15,
+      "-Wunused-parameter": 3,
+      "-Wold-style-cast": 3,
+      "-Wextra": 2,
+      "-Wsign-conversion": 2
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

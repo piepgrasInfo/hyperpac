@@ -1,0 +1,362 @@
+# engine/hcImage
+$ /usr/bin/clang-tidy engine/hcImage.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcImage\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 491 diagnostic(s) in 31 check(s)
+
+## cppcoreguidelines-narrowing-conversions (127)
+- `engine/hcImage.cpp:152` narrowing conversion from 'double' to 'float'
+- `engine/hcImage.cpp:156` narrowing conversion from 'float' to 'unsigned char'
+- `engine/hcImage.cpp:156` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:156` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:157` narrowing conversion from 'float' to 'unsigned char'
+- `engine/hcImage.cpp:157` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:157` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:158` narrowing conversion from 'float' to 'unsigned char'
+- `engine/hcImage.cpp:158` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:158` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:188` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcImage.cpp:189` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcImage.cpp:203` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcImage.cpp:204` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcImage.cpp:231` narrowing conversion from 'double' to 'unsigned char'
+- `engine/hcImage.cpp:231` narrowing conversion from 'double' to 'unsigned char'
+- `engine/hcImage.cpp:231` narrowing conversion from 'double' to 'unsigned char'
+- `engine/hcImage.cpp:235` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcImage.cpp:253` narrowing conversion from 'double' to 'unsigned char'
+- `engine/hcImage.cpp:253` narrowing conversion from 'double' to 'unsigned char'
+- `engine/hcImage.cpp:253` narrowing conversion from 'double' to 'unsigned char'
+- `engine/hcImage.cpp:257` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcImage.cpp:288` narrowing conversion from 'double' to 'float'
+- `engine/hcImage.cpp:289` narrowing conversion from 'double' to 'float'
+- `engine/hcImage.cpp:290` narrowing conversion from 'double' to 'float'
+- `engine/hcImage.cpp:291` narrowing conversion from 'double' to 'float'
+- `engine/hcImage.cpp:292` narrowing conversion from 'double' to 'float'
+- `engine/hcImage.cpp:293` narrowing conversion from 'double' to 'float'
+- `engine/hcImage.cpp:327` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:327` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:328` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:328` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:329` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:329` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:333` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:333` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:334` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:334` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:335` narrowing conversion from 'int' to 'float'
+- `engine/hcImage.cpp:335` narrowing conversion from 'int' to 'float'
+- … +87 more
+
+## misc-const-correctness (91)
+- `engine/hcImage.h:378` variable 'numElements' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImage.h:413` variable 'sign' of type 'int' can be declared 'const'
+- `engine/hcImage.cpp:43` variable 'dSinLat1' of type 'double' can be declared 'const'
+- `engine/hcImage.cpp:44` variable 'dSinLat2' of type 'double' can be declared 'const'
+- `engine/hcImage.cpp:153` variable 'finalAlpha' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImage.cpp:288` variable 'xOut' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:289` variable 'yOut' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:290` variable 'xi' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:291` variable 'xip' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:292` variable 'yi' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:293` variable 'yip' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:327` variable 'rIntL' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:328` variable 'gIntL' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:329` variable 'bIntL' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:330` variable 'aIntL' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:333` variable 'rIntU' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:334` variable 'gIntU' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:335` variable 'bIntU' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:336` variable 'aIntU' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:342` variable 'red' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:343` variable 'green' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:344` variable 'blue' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:345` variable 'alpha' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:358` variable 'maxValue' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:359` variable 'minValue' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:364` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImage.cpp:366` variable 'sign' of type 'int' can be declared 'const'
+- `engine/hcImage.cpp:393` variable 'maxValue' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:394` variable 'minValue' of type 'float' can be declared 'const'
+- `engine/hcImage.cpp:399` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImage.cpp:401` variable 'sign' of type 'int' can be declared 'const'
+- `engine/hcImage.cpp:484` variable 'color' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImage.cpp:507` variable 'width' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImage.cpp:508` variable 'height' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImage.cpp:590` variable 'finalAlpha' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImage.cpp:726` variable 'ind_i' of type 'int' can be declared 'const'
+- `engine/hcImage.cpp:727` variable 'ind_ip' of type 'int' can be declared 'const'
+- `engine/hcImage.cpp:728` variable 'ind_j' of type 'int' can be declared 'const'
+- `engine/hcImage.cpp:729` variable 'ind_jp' of type 'int' can be declared 'const'
+- `engine/hcImage.cpp:732` variable 'xOut' of type 'float' can be declared 'const'
+- … +51 more
+
+## cppcoreguidelines-avoid-magic-numbers (77)
+- `engine/hcImage.cpp:63` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:64` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:64` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:66` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:66` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:75` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:75` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:105` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:106` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:108` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:111` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:152` 255.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:231` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:231` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:231` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:253` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:253` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:253` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:281` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:281` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:282` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:282` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:288` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:289` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:290` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:291` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:292` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:293` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:367` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:374` 192 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:374` 64 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:376` 64 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:379` 192 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:379` 64 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:381` 64 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:383` 64 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:385` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:402` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:408` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:412` 255 is a magic number; consider replacing it with a named constant
+- … +37 more
+
+## cppcoreguidelines-init-variables (64)
+- `engine/hcImage.cpp:118` variable 'x' is not initialized
+- `engine/hcImage.cpp:118` variable 'y' is not initialized
+- `engine/hcImage.cpp:137` variable 'x' is not initialized
+- `engine/hcImage.cpp:137` variable 'y' is not initialized
+- `engine/hcImage.cpp:138` variable 'alpha' is not initialized
+- `engine/hcImage.cpp:139` variable 'colorDest' is not initialized
+- `engine/hcImage.cpp:139` variable 'colorSrc' is not initialized
+- `engine/hcImage.cpp:140` variable 'rDst' is not initialized
+- `engine/hcImage.cpp:140` variable 'gDst' is not initialized
+- `engine/hcImage.cpp:140` variable 'bDst' is not initialized
+- `engine/hcImage.cpp:140` variable 'aDst' is not initialized
+- `engine/hcImage.cpp:141` variable 'rSrc' is not initialized
+- `engine/hcImage.cpp:141` variable 'gSrc' is not initialized
+- `engine/hcImage.cpp:141` variable 'bSrc' is not initialized
+- `engine/hcImage.cpp:141` variable 'aSrc' is not initialized
+- `engine/hcImage.cpp:184` variable 'i_out' is not initialized
+- `engine/hcImage.cpp:184` variable 'j_out' is not initialized
+- `engine/hcImage.cpp:371` variable 'r' is not initialized
+- `engine/hcImage.cpp:371` variable 'g' is not initialized
+- `engine/hcImage.cpp:371` variable 'b' is not initialized
+- `engine/hcImage.cpp:391` variable 'x' is not initialized
+- `engine/hcImage.cpp:391` variable 'y' is not initialized
+- `engine/hcImage.cpp:406` variable 'r' is not initialized
+- `engine/hcImage.cpp:406` variable 'g' is not initialized
+- `engine/hcImage.cpp:406` variable 'b' is not initialized
+- `engine/hcImage.cpp:483` variable 'r' is not initialized
+- `engine/hcImage.cpp:483` variable 'g' is not initialized
+- `engine/hcImage.cpp:483` variable 'b' is not initialized
+- `engine/hcImage.cpp:483` variable 'a' is not initialized
+- `engine/hcImage.cpp:504` variable 'color1' is not initialized
+- `engine/hcImage.cpp:504` variable 'color2' is not initialized
+- `engine/hcImage.cpp:504` variable 'color' is not initialized
+- `engine/hcImage.cpp:505` variable 'r1' is not initialized
+- `engine/hcImage.cpp:505` variable 'r2' is not initialized
+- `engine/hcImage.cpp:505` variable 'g1' is not initialized
+- `engine/hcImage.cpp:505` variable 'g2' is not initialized
+- `engine/hcImage.cpp:505` variable 'b1' is not initialized
+- `engine/hcImage.cpp:505` variable 'b2' is not initialized
+- `engine/hcImage.cpp:505` variable 'a1' is not initialized
+- `engine/hcImage.cpp:505` variable 'a2' is not initialized
+- … +24 more
+
+## bugprone-derived-method-shadowing-base-method (17)
+- `engine/hcImage.h:101` 'hcImageRGBA::init' shadows method with the same name in class 'hcImage<unsigned int>'
+- `engine/hcImage.h:130` 'hcImageRGBA::dump' shadows method with the same name in class 'hcImage<unsigned int>'
+- `engine/hcImage.h:154` 'hcImageFloat::init' shadows method with the same name in class 'hcImage<double>'
+- `engine/hcImage.h:203` 'hcImageFloat::dump' shadows method with the same name in class 'hcImage<double>'
+- `engine/hcImage.h:227` 'hcImageVec3D::init' shadows method with the same name in class 'hcImage<Vec3D>'
+- `engine/hcImage.h:229` 'hcImageVec3D::dump' shadows method with the same name in class 'hcImage<Vec3D>'
+- `engine/hcImage.h:252` 'hcImageInt::init' shadows method with the same name in class 'hcImage<int>'
+- `engine/hcImage.h:254` 'hcImageInt::dump' shadows method with the same name in class 'hcImage<int>'
+- `engine/hcImage.h:277` 'hcImageBool::init' shadows method with the same name in class 'hcImage<bool>'
+- `engine/hcImage.h:279` 'hcImageBool::dump' shadows method with the same name in class 'hcImage<bool>'
+- `engine/hcImage.h:490` 'hcScribble::initNULL' shadows method with the same name in class 'hcImage<unsigned int>'
+- `engine/hcImage.h:491` 'hcScribble::clear' shadows method with the same name in class 'hcImage<unsigned int>'
+- `engine/hcImage.h:512` 'hcScribble::dump' shadows method with the same name in class 'hcImageRGBA'
+- `engine/hcImage.h:536` 'hcScribbleVertLine::initNULL' shadows method with the same name in class 'hcScribble'
+- `engine/hcImage.h:540` 'hcScribbleVertLine::dump' shadows method with the same name in class 'hcScribble'
+- `engine/hcImage.h:564` 'hcScribbleDot::initNULL' shadows method with the same name in class 'hcScribble'
+- `engine/hcImage.h:568` 'hcScribbleDot::dump' shadows method with the same name in class 'hcScribble'
+
+## cppcoreguidelines-owning-memory (15)
+- `engine/hcImage.h:380` assigning newly created 'gsl::owner<>' to non-owner 'T *'
+- `engine/hcImage.h:418` initializing non-owner 'T *' with a newly created 'gsl::owner<>'
+- `engine/hcImage.h:439` assigning newly created 'gsl::owner<>' to non-owner 'T *'
+- `engine/hcImage.cpp:199` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcImage.cpp:206` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcImage.cpp:351` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImage.cpp:352` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImage.cpp:615` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcImage.cpp:622` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcImage.cpp:623` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcImage.cpp:711` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImage.cpp:712` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImage.cpp:793` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImage.cpp:840` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcImage.cpp:862` calling legacy resource function without passing a 'gsl::owner<>'
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (14)
+- `engine/hcImage.h:97` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:106` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:110` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:150` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:159` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:162` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:223` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:248` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:273` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:486` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:532` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:537` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:560` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImage.h:565` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-use-nullptr (11)
+- `engine/hcImage.h:360` use nullptr
+- `engine/hcImage.cpp:185` use nullptr
+- `engine/hcImage.cpp:186` use nullptr
+- `engine/hcImage.cpp:349` use nullptr
+- `engine/hcImage.cpp:608` use nullptr
+- `engine/hcImage.cpp:1410` use nullptr
+- `engine/hcImage.cpp:1451` use nullptr
+- `engine/hcImage.cpp:1473` use nullptr
+- `engine/hcImage.cpp:1489` use nullptr
+- `engine/hcImage.cpp:1549` use nullptr
+- `engine/hcImage.cpp:1611` use nullptr
+
+## cppcoreguidelines-special-member-functions (9)
+- `engine/hcImage.h:31` class 'hcImage' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcImage.h:90` class 'hcImageRGBA' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcImage.h:143` class 'hcImageFloat' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcImage.h:217` class 'hcImageVec3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcImage.h:242` class 'hcImageInt' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcImage.h:267` class 'hcImageBool' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcImage.h:466` class 'hcScribble' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcImage.h:526` class 'hcScribbleVertLine' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcImage.h:554` class 'hcScribbleDot' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## modernize-avoid-c-arrays (9)
+- `engine/hcImage.cpp:46` do not declare C VLA arrays, use 'std::vector' instead
+- `engine/hcImage.cpp:47` do not declare C VLA arrays, use 'std::vector' instead
+- `engine/hcImage.cpp:48` do not declare C VLA arrays, use 'std::vector' instead
+- `engine/hcImage.cpp:49` do not declare C VLA arrays, use 'std::vector' instead
+- `engine/hcImage.cpp:50` do not declare C VLA arrays, use 'std::vector' instead
+- `engine/hcImage.cpp:51` do not declare C VLA arrays, use 'std::vector' instead
+- `engine/hcImage.cpp:52` do not declare C VLA arrays, use 'std::vector' instead
+- `engine/hcImage.cpp:53` do not declare C VLA arrays, use 'std::vector' instead
+- `engine/hcImage.cpp:1176` do not declare C VLA arrays, use 'std::vector' instead
+
+## bugprone-copy-constructor-init (8)
+- `engine/hcImage.cpp:431` calling a base constructor other than the copy constructor
+- `engine/hcImage.cpp:901` calling a base constructor other than the copy constructor
+- `engine/hcImage.cpp:1237` calling a base constructor other than the copy constructor
+- `engine/hcImage.cpp:1285` calling a base constructor other than the copy constructor
+- `engine/hcImage.cpp:1333` calling a base constructor other than the copy constructor
+- `engine/hcImage.cpp:1381` calling a base constructor other than the copy constructor
+- `engine/hcImage.cpp:1552` calling a base constructor other than the copy constructor
+- `engine/hcImage.cpp:1614` calling a base constructor other than the copy constructor
+
+## bugprone-implicit-widening-of-multiplication-result (7)
+- `engine/hcImage.h:418` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImage.h:439` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImage.cpp:199` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImage.cpp:206` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImage.cpp:615` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImage.cpp:622` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImage.cpp:623` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## cppcoreguidelines-pro-type-member-init (5)
+- `engine/hcImage.h:292` constructor does not initialize these fields: width, height
+- `engine/hcImage.h:298` constructor does not initialize these fields: width, height
+- `engine/hcImage.h:305` constructor does not initialize these fields: width, height
+- `engine/hcImage.cpp:1376` constructor does not initialize these fields: canvas, insertPosX, insertPosY, relPosX, relPosY, newRelPosX, newRelPosY, relWidth
+- `engine/hcImage.cpp:1381` constructor does not initialize these fields: canvas, insertPosX, insertPosY, relPosX, relPosY, newRelPosX, newRelPosY, relWidth
+
+## readability-non-const-parameter (5)
+- `engine/hcImage.cpp:124` pointer parameter 'src' can be pointer to const
+- `engine/hcImage.cpp:356` pointer parameter 'image_in' can be pointer to const
+- `engine/hcImage.cpp:389` pointer parameter 'image_in' can be pointer to const
+- `engine/hcImage.cpp:868` pointer parameter 'array' can be pointer to const
+- `engine/hcImage.cpp:1049` pointer parameter 'array' can be pointer to const
+
+## readability-simplify-boolean-expr (4)
+- `engine/hcImage.h:391` boolean expression can be simplified by DeMorgan's theorem
+- `engine/hcImage.h:402` boolean expression can be simplified by DeMorgan's theorem
+- `engine/hcImage.cpp:565` boolean expression can be simplified by DeMorgan's theorem
+- `engine/hcImage.cpp:1008` boolean expression can be simplified by DeMorgan's theorem
+
+## misc-unused-parameters (3)
+- `engine/hcImage.h:66` parameter 'filename' is unused
+- `engine/hcImage.h:69` parameter 'filename' is unused
+- `engine/hcImage.cpp:1031` parameter 'filename' is unused
+
+## clang-analyzer-core.uninitialized.Assign (3)
+- `engine/hcImage.cpp:267` Assigned value is uninitialized
+- `engine/hcImage.cpp:698` Assigned value is uninitialized
+- `engine/hcImage.cpp:706` Assigned value is uninitialized
+
+## clang-analyzer-optin.cplusplus.VirtualCall (3)
+- `engine/hcImage.cpp:1389` Call to virtual method 'hcScribble::clear' during destruction bypasses virtual dispatch
+- `engine/hcImage.cpp:1566` Call to virtual method 'hcScribbleVertLine::clear' during destruction bypasses virtual dispatch
+- `engine/hcImage.cpp:1628` Call to virtual method 'hcScribbleDot::clear' during destruction bypasses virtual dispatch
+
+## modernize-use-nodiscard (2)
+- `engine/hcImage.h:49` function 'content' should be marked [[nodiscard]]
+- `engine/hcImage.h:114` function 'numNotBlackPixels' should be marked [[nodiscard]]
+
+## clang-analyzer-core.CallAndMessage (2)
+- `engine/hcImage.cpp:316` 1st function call argument is an uninitialized value
+- `engine/hcImage.cpp:318` 1st function call argument is an uninitialized value
+
+## bugprone-macro-parentheses (2)
+- `engine/hcImage.cpp:714` macro argument should be enclosed in parentheses
+- `engine/hcImage.cpp:714` macro argument should be enclosed in parentheses
+
+## clang-analyzer-deadcode.DeadStores (2)
+- `engine/hcImage.cpp:802` Value stored to 'inRowBytes' during its initialization is never read
+- `engine/hcImage.cpp:1113` Value stored to 'ind' during its initialization is never read
+
+## cppcoreguidelines-no-malloc (2)
+- `engine/hcImage.cpp:840` do not manage memory manually; use RAII
+- `engine/hcImage.cpp:862` do not manage memory manually; use RAII
+
+## clang-analyzer-core.UndefinedBinaryOperatorResult (2)
+- `engine/hcImage.cpp:1160` The left operand of '>' is a garbage value
+- `engine/hcImage.cpp:1160` The right operand of '>' is a garbage value
+
+## modernize-use-using (1)
+- `engine/hcImage.h:16` use 'using' instead of 'typedef'
+
+## clang-analyzer-core.NonNullParamChecker (1)
+- `engine/hcImage.h:326` Null pointer passed to 1st parameter expecting 'nonnull'
+
+## google-build-using-namespace (1)
+- `engine/hcImage.cpp:9` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-macro-usage (1)
+- `engine/hcImage.cpp:714` function-like macro 'max' used; consider a 'constexpr' template function
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (1)
+- `engine/hcImage.cpp:1195` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## clang-analyzer-security.ArrayBound (1)
+- `engine/hcImage.cpp:1197` Out of bound access to memory after the end of 'sortArray'
+
+## cppcoreguidelines-slicing (1)
+- `engine/hcImage.cpp:1398` slicing object from type 'hcScribble' to 'hcImageRGBA' discards 104 bytes of state

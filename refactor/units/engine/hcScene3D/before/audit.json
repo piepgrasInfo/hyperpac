@@ -1,0 +1,389 @@
+{
+  "files": [
+    "engine/hcScene3D.h",
+    "engine/hcScene3D.cpp"
+  ],
+  "classes": [
+    "hcScene3D"
+  ],
+  "score": 59,
+  "counts": {
+    "medium": 13,
+    "low": 23,
+    "high": 2
+  },
+  "documented": [
+    9,
+    18
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S02": 1,
+    "S06": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "M01": 1,
+    "D01": 2,
+    "D02": 1,
+    "D04": 1,
+    "L06": 9,
+    "C04": 3,
+    "M03": 3,
+    "M04": 1,
+    "M07": 1,
+    "L04": 1,
+    "L05": 3,
+    "L13": 1,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 14,
+      "subject": "hcScene3D",
+      "message": "rule of five incomplete: user-defined dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 19,
+      "subject": "hcScene3D",
+      "message": "constructor `hcScene3D(bool physicsEnabled = false)` is callable with one argument and not `explicit`: `hcScene3D x = physicsEnabled;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 55,
+      "subject": "hcScene3D",
+      "message": "3 virtual function(s) in a derived class without `override` (draw, dump, prepareDraw): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 26,
+      "subject": "hcScene3D",
+      "message": "two-phase initialisation (init(), initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 62,
+      "subject": "hcScene3D",
+      "message": "10 fundamental/pointer member(s) without default member initializer (physicsEnabled, skeletalAnimated, bibo, bwbo, bibo_data, bwbo_data, shadowsEnabled, shadowProgramID \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 17,
+      "subject": "hcScene3D",
+      "message": "1 public data member(s) (camera) next to 14 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 33,
+      "subject": "hcScene3D",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): removeObject (L33, body reads only), stepPhysicalWorld (L35, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 55,
+      "subject": "hcScene3D",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 38,
+      "subject": "hcScene3D",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isAppended, isOccupied, lastOccSlot) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcScene3D.h",
+      "line": 65,
+      "subject": "hcScene3D",
+      "message": "owning raw pointer member(s): skeletalAnimated (bool *), bibo (GLuint *), bwbo (GLuint *), bibo_data (int *), bwbo_data (float *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 14,
+      "subject": "hcScene3D",
+      "message": "class hcScene3D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 17,
+      "subject": "hcScene3D",
+      "message": "9/18 public members undocumented: camera (L17), init (L26), enableShadows (L28), appendObject (L30), removeObject (L33), stepPhysicalWorld (L35), appendInstance (L36), createNewInstanceSlots (L41), dump (L58).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 62,
+      "subject": "hcScene3D",
+      "message": "9 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 1,
+      "subject": "hcScene3D.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 64,
+      "subject": "hcScene3D.h",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/hcScene3D.cpp",
+      "line": 7,
+      "subject": "hcScene3D.cpp",
+      "message": "`#define NUM_BONES_PER_VERTEX 4`: an untyped macro \u2014 `inline constexpr <type> NUM_BONES_PER_VERTEX = 4;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/hcScene3D.cpp",
+      "line": 176,
+      "subject": "hcScene3D.cpp",
+      "message": "`#define numberOfNewlyCreatedInstances 10`: an untyped macro \u2014 `inline constexpr <type> numberOfNewlyCreatedInstances = 10;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/hcScene3D.cpp",
+      "line": 340,
+      "subject": "hcScene3D.cpp",
+      "message": "`#define NUM_MAX_BONES 100`: an untyped macro \u2014 `inline constexpr <type> NUM_MAX_BONES = 100;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcScene3D.cpp",
+      "line": 79,
+      "subject": "hcScene3D.cpp",
+      "message": "5 call(s) to malloc (L79, L80, L81, L82 \u2026 (+1)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcScene3D.cpp",
+      "line": 37,
+      "subject": "hcScene3D.cpp",
+      "message": "5 call(s) to free (L37, L38, L39, L40 \u2026 (+1)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 348,
+      "subject": "hcScene3D.cpp",
+      "message": "1 call(s) to memset (L348): value-initialisation `T x{}` / std::fill.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 35,
+      "subject": "hcScene3D.cpp",
+      "message": "6 use(s) of NULL: `nullptr` (L35, L48, L49, L50 \u2026 (+2)).",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 347,
+      "subject": "hcScene3D.cpp",
+      "message": "1 fixed char buffer(s) (L347): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 152,
+      "subject": "hcScene3D.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L152, L211, L221): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 274,
+      "subject": "hcScene3D.cpp",
+      "message": "commented-out code L274\u2013L275: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 354,
+      "subject": "hcScene3D.cpp",
+      "message": "commented-out code L354\u2013L355: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 424,
+      "subject": "hcScene3D.cpp",
+      "message": "commented-out code L424\u2013L425: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 65,
+      "subject": "hcScene3D.cpp",
+      "message": "marker: TODO: physics...here",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 181,
+      "subject": "hcScene3D.cpp",
+      "message": "marker: TODO this seems to be done twice, see hcScene3D::createNewInstanceSlots",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 241,
+      "subject": "hcScene3D.cpp",
+      "message": "marker: TODO: instance actual",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 242,
+      "subject": "hcScene3D.cpp",
+      "message": "marker: TODO: this should be done by callback",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 301,
+      "subject": "hcScene3D.cpp",
+      "message": "marker: TODO: somethign is not right here.....",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 302,
+      "subject": "hcScene3D.cpp",
+      "message": "marker: TODO: somethign is not right here.....",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 327,
+      "subject": "hcScene3D.cpp",
+      "message": "marker: TODO: belongs to the init procedure",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 486,
+      "subject": "hcScene3D.cpp",
+      "message": "marker: TODO texturePointer is uint, the first expression is never true",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcScene3D.cpp",
+      "line": 153,
+      "subject": "hcScene3D.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L153).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "engine/hcScene3D.cpp",
+      "line": 258,
+      "subject": "hcScene3D::draw",
+      "message": "301-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcScene3D.h",
+      "line": 1,
+      "subject": "hcScene3D",
+      "message": "no test file references hcScene3D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

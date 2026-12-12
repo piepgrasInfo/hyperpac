@@ -1,0 +1,163 @@
+{
+  "command": "/usr/bin/clang-tidy src/delaunayStereographic.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/delaunayStereographic\\.h$' --quiet -- -std=c++20 -I.",
+  "returncode": 1,
+  "diagnostics": [
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 48,
+      "col": 18,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 592,
+      "col": 29,
+      "kind": "error",
+      "message": "use of undeclared identifier 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 612,
+      "col": 69,
+      "kind": "error",
+      "message": "use of undeclared identifier 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 621,
+      "col": 13,
+      "kind": "error",
+      "message": "use of undeclared identifier 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 638,
+      "col": 6,
+      "kind": "error",
+      "message": "use of undeclared identifier 'content'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 638,
+      "col": 31,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 639,
+      "col": 6,
+      "kind": "error",
+      "message": "use of undeclared identifier 'content'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 639,
+      "col": 31,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 661,
+      "col": 29,
+      "kind": "error",
+      "message": "use of undeclared identifier 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 671,
+      "col": 69,
+      "kind": "error",
+      "message": "use of undeclared identifier 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 681,
+      "col": 6,
+      "kind": "error",
+      "message": "use of undeclared identifier 'content'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 681,
+      "col": 31,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 682,
+      "col": 6,
+      "kind": "error",
+      "message": "use of undeclared identifier 'content'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 724,
+      "col": 42,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 730,
+      "col": 42,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 792,
+      "col": 59,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 792,
+      "col": 76,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 836,
+      "col": 34,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 842,
+      "col": 34,
+      "kind": "error",
+      "message": "unknown type name 'hcFloat'",
+      "check": "clang-diagnostic-error"
+    }
+  ],
+  "by_check": {
+    "clang-diagnostic-error": 19
+  },
+  "skipped": "",
+  "stderr": "Error while processing src/delaunayStereographic.cpp."
+}

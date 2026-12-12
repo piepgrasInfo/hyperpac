@@ -1,0 +1,408 @@
+{
+  "files": [
+    "src/visMagfield.h",
+    "src/visMagfield.cpp"
+  ],
+  "classes": [
+    "VisMagfield"
+  ],
+  "score": 59,
+  "counts": {
+    "medium": 11,
+    "low": 27,
+    "high": 2
+  },
+  "documented": [
+    11,
+    62
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S02": 1,
+    "S04": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C02": 1,
+    "C05": 1,
+    "M01": 1,
+    "M06": 1,
+    "M08": 1,
+    "D01": 2,
+    "D04": 1,
+    "M07": 2,
+    "L10": 1,
+    "M03": 3,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 11,
+    "L06": 1,
+    "L13": 1,
+    "L09": 3,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/visMagfield.h",
+      "line": 18,
+      "subject": "VisMagfield",
+      "message": "rule of five incomplete: user-defined copy_assign/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/visMagfield.h",
+      "line": 70,
+      "subject": "VisMagfield",
+      "message": "constructor `VisMagfield(const char *path)` is callable with one argument and not `explicit`: `VisMagfield x = path;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 75,
+      "subject": "VisMagfield",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/visMagfield.h",
+      "line": 77,
+      "subject": "VisMagfield",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 22,
+      "subject": "VisMagfield",
+      "message": "31 fundamental/pointer member(s) without default member initializer (path, surfaceShape, surfaceShapeID, showSurfaceShape, surfShapeA, surfShapeB, surfShapeC, fluxTubeID \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 21,
+      "subject": "VisMagfield",
+      "message": "39 public data member(s) (testlight, path, date, crInfo, surfaceShape, surfaceShapeID \u2026) next to 19 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 103,
+      "subject": "VisMagfield",
+      "message": "2 class-type parameter(s) passed by value (draw(GLuint programID), draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 84,
+      "subject": "VisMagfield",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadPhotMap, loadSuperConfig, mapSolution, initMaglines) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/visMagfield.h",
+      "line": 32,
+      "subject": "VisMagfield",
+      "message": "owning raw pointer member(s): fluxTubeID (int *), fluxtubes (Fluxtube **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 22,
+      "subject": "VisMagfield",
+      "message": "raw fixed-size array member(s) (path[1000]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 117,
+      "subject": "VisMagfield",
+      "message": "1 raw pointer parameter(s) in the public API (control(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/visMagfield.h",
+      "line": 18,
+      "subject": "VisMagfield",
+      "message": "class VisMagfield has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/visMagfield.h",
+      "line": 21,
+      "subject": "VisMagfield",
+      "message": "51/62 public members undocumented: testlight (L21), path (L22), date (L23), crInfo (L24), surfaceShape (L26), surfaceShapeID (L27), showSurfaceShape (L28), surfShapeA (L29), surfShapeB (L29), surfShapeC (L29), numFluxtubes (L33), fluxtubes (L34) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 1,
+      "subject": "visMagfield.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 22,
+      "subject": "visMagfield.h",
+      "message": "1 fixed char buffer(s) (L22): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/visMagfield.h",
+      "line": 87,
+      "subject": "VisMagfield::initGrid",
+      "message": "16 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/visMagfield.cpp",
+      "line": 157,
+      "subject": "visMagfield.cpp",
+      "message": "1 call(s) to malloc (L157): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/visMagfield.cpp",
+      "line": 53,
+      "subject": "visMagfield.cpp",
+      "message": "2 call(s) to free (L53, L143): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/visMagfield.cpp",
+      "line": 82,
+      "subject": "visMagfield.cpp",
+      "message": "7 call(s) to sprintf (L82, L495, L500, L505 \u2026 (+3)): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/visMagfield.cpp",
+      "line": 122,
+      "subject": "visMagfield.cpp",
+      "message": "5 `new` and 6 `delete` expression(s) (L122, L159, L169, L352, L353, L47 \u2026 (+5)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 49,
+      "subject": "visMagfield.cpp",
+      "message": "17 use(s) of NULL: `nullptr` (L49, L64, L65, L66 \u2026 (+13)).",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 493,
+      "subject": "visMagfield.cpp",
+      "message": "2 fixed char buffer(s) (L493, L594): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 39,
+      "subject": "visMagfield.cpp",
+      "message": "20 write(s) to std streams outside dump/print functions (L39, L105, L111, L120, L129, L134 \u2026 (+14)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 56,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L56\u2013L57: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 548,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L548\u2013L551: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 553,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L553\u2013L554: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 656,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L656\u2013L657: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 660,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L660\u2013L661: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 663,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L663\u2013L664: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 666,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L666\u2013L667: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 669,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L669\u2013L674: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 681,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L681\u2013L682: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 709,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L709\u2013L712: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 784,
+      "subject": "visMagfield.cpp",
+      "message": "commented-out code L784\u2013L785: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 256,
+      "subject": "visMagfield.cpp",
+      "message": "marker: TODO: marker",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/visMagfield.cpp",
+      "line": 40,
+      "subject": "visMagfield.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L40).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 208,
+      "subject": "VisMagfield::initialFluxtubeGuess",
+      "message": "136-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/visMagfield.cpp",
+      "line": 348,
+      "subject": "VisMagfield::mergeFluxtubes",
+      "message": "138-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/visMagfield.cpp",
+      "line": 638,
+      "subject": "VisMagfield::control",
+      "message": "588-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/visMagfield.h",
+      "line": 1,
+      "subject": "VisMagfield",
+      "message": "no test file references VisMagfield (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

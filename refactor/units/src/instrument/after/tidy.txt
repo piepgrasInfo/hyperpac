@@ -1,0 +1,146 @@
+# src/instrument
+$ /usr/bin/clang-tidy src/instrument.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrument\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 115 diagnostic(s) in 16 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (46)
+- `src/instrument.h:61` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:61` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:120` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:120` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:155` 16 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:164` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:164` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:209` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:209` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:252` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:252` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:298` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:298` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:559` 0.5 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:559` 360.0 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:595` 86400 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:732` 255 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:768` 255 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:33` 1.5 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:164` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:165` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:166` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:228` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:230` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:298` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:300` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:380` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:382` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:383` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:461` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:463` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:581` 1024 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:626` 1024 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:626` 1024 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:859` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:860` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:861` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:862` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:888` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:915` 24 is a magic number; consider replacing it with a named constant
+- … +6 more
+
+## misc-const-correctness (31)
+- `src/instrument.h:676` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.h:685` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:286` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:367` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:449` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:488` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:588` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:612` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:634` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:639` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:703` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:709` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:740` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:756` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:768` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:778` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:793` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:799` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:814` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:819` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1015` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1042` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1082` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1098` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1121` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1167` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1283` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1361` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1449` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1462` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:1549` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## performance-inefficient-string-concatenation (9)
+- `src/instrument.cpp:1042` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+- `src/instrument.cpp:1483` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+- `src/instrument.cpp:1483` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+- `src/instrument.cpp:1483` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+- `src/instrument.cpp:1483` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+- `src/instrument.cpp:1483` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+- `src/instrument.cpp:1483` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+- `src/instrument.cpp:1483` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+- `src/instrument.cpp:1543` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead
+
+## cppcoreguidelines-owning-memory (6)
+- `src/instrument.cpp:134` returning a newly created resource of type 'Observation *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrument.cpp:201` returning a newly created resource of type 'ObservationMagnetometer *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrument.cpp:265` returning a newly created resource of type 'ObservationSpeed *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrument.cpp:340` returning a newly created resource of type 'ObservationXuBorovsky *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrument.cpp:422` returning a newly created resource of type 'ObservationVelocity *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrument.cpp:502` returning a newly created resource of type 'ObservationImage *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+
+## modernize-use-auto (5)
+- `src/instrument.cpp:185` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:249` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:320` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:403` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:1137` use auto when initializing with a cast to avoid duplicating the type name
+
+## cppcoreguidelines-special-member-functions (4)
+- `src/instrument.h:51` class 'Observation' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:155` class 'ObservationSpeed' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+- `src/instrument.h:337` class 'Instrument' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:458` class 'InstrumentSpeed' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+
+## modernize-return-braced-init-list (2)
+- `src/instrument.cpp:52` avoid repeating the return type from the declaration; use a braced initializer list instead
+- `src/instrument.cpp:613` avoid repeating the return type from the declaration; use a braced initializer list instead
+
+## bugprone-integer-division (2)
+- `src/instrument.cpp:670` result of integer division used in a floating point context; possible loss of precision
+- `src/instrument.cpp:1141` result of integer division used in a floating point context; possible loss of precision
+
+## performance-inefficient-vector-operation (2)
+- `src/instrument.cpp:1298` 'emplace_back' is called inside a loop; consider pre-allocating the container capacity before the loop
+- `src/instrument.cpp:1443` 'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop
+
+## modernize-raw-string-literal (2)
+- `src/instrument.cpp:1473` escaped string literal can be written as a raw string literal
+- `src/instrument.cpp:1491` escaped string literal can be written as a raw string literal
+
+## modernize-use-nodiscard (1)
+- `src/instrument.h:411` function 'exportBinary' should be marked [[nodiscard]]
+
+## google-build-using-namespace (1)
+- `src/instrument.cpp:21` do not use namespace using-directives; use using-declarations instead
+
+## bugprone-signed-bitwise (1)
+- `src/instrument.cpp:25` use of a signed integer operand with a binary bitwise operator
+
+## modernize-pass-by-value (1)
+- `src/instrument.cpp:531` pass by value and use std::move
+
+## clang-analyzer-deadcode.DeadStores (1)
+- `src/instrument.cpp:1360` Value stored to 'ellipticity' during its initialization is never read
+
+## performance-avoid-endl (1)
+- `src/instrument.cpp:1530` do not use 'endl' with streams; use '\n' instead

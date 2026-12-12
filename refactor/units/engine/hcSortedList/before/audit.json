@@ -1,0 +1,316 @@
+{
+  "files": [
+    "engine/hcSortedList.h"
+  ],
+  "classes": [
+    "hcSortedList",
+    "hcSortedListStorage"
+  ],
+  "score": 45,
+  "counts": {
+    "medium": 11,
+    "low": 18,
+    "high": 1
+  },
+  "documented": [
+    6,
+    25
+  ],
+  "tests": [
+    "tests/test_hcSortedList.cpp:15"
+  ],
+  "by_id": {
+    "S01": 2,
+    "S02": 2,
+    "S04": 4,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C05": 2,
+    "M01": 1,
+    "D01": 4,
+    "S06": 1,
+    "L02": 1,
+    "D04": 1,
+    "L08": 1,
+    "L03": 1,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 1,
+    "L06": 2,
+    "L13": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 23,
+      "subject": "hcSortedList",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 31,
+      "subject": "hcSortedList",
+      "message": "constructor `hcSortedList(uint numMaxSlots = 128)` is callable with one argument and not `explicit`: `hcSortedList x = numMaxSlots;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 35,
+      "subject": "hcSortedList",
+      "message": "copy assignment frees/allocates owned members without a self-assignment guard and without copy-and-swap (verify)",
+      "verify": true
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 35,
+      "subject": "hcSortedList",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 32,
+      "subject": "hcSortedList",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 39,
+      "subject": "hcSortedList",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 27,
+      "subject": "hcSortedList",
+      "message": "3 fundamental/pointer member(s) without default member initializer (numElements, numMaxSlots, elements): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 27,
+      "subject": "hcSortedList",
+      "message": "3 public data member(s) (numElements, numMaxSlots, elements) next to 10 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 45,
+      "subject": "hcSortedList",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasElement, sort) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcSortedList.h",
+      "line": 29,
+      "subject": "hcSortedList",
+      "message": "owning raw pointer member(s): elements (T **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 23,
+      "subject": "hcSortedList",
+      "message": "class hcSortedList has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 27,
+      "subject": "hcSortedList",
+      "message": "17/19 public members undocumented: numElements (L27), numMaxSlots (L28), elements (L29), hcSortedList (L31), hcSortedList (L32), ~hcSortedList (L33), operator= (L35), operator= (L36), operator[] (L37), clear (L39), initNULL (L40), init (L41) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 318,
+      "subject": "hcSortedListStorage",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 322,
+      "subject": "hcSortedListStorage",
+      "message": "constructor `hcSortedListStorage(uint numMaxSlots = 128)` is callable with one argument and not `explicit`: `hcSortedListStorage x = numMaxSlots;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 323,
+      "subject": "hcSortedListStorage",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 328,
+      "subject": "hcSortedListStorage",
+      "message": "1 virtual function(s) in a derived class without `override` (removeElement): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 329,
+      "subject": "hcSortedListStorage",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (extractElement) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 318,
+      "subject": "hcSortedListStorage",
+      "message": "class hcSortedListStorage has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 324,
+      "subject": "hcSortedListStorage",
+      "message": "2/6 public members undocumented: ~hcSortedListStorage (L324), operator= (L326).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 1,
+      "subject": "hcSortedList.h",
+      "message": "include guard `SORTEDLIST_H` does not contain the file name `hcSortedList`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 1,
+      "subject": "hcSortedList.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 9,
+      "subject": "hcSortedList.h",
+      "message": "1 typedef(s): `using X = ...;` (L9).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 4,
+      "subject": "hcSortedList.h",
+      "message": "2 C / quoted standard header include(s) (L4, L5): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 117,
+      "subject": "hcSortedList.h",
+      "message": "5 `new` and 4 `delete` expression(s) (L117, L146, L167, L239, L360, L128 \u2026 (+3)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 124,
+      "subject": "hcSortedList.h",
+      "message": "7 use(s) of NULL: `nullptr` (L124, L139, L149, L170 \u2026 (+3)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 114,
+      "subject": "hcSortedList.h",
+      "message": "4 write(s) to std streams outside dump/print functions (L114, L159, L160, L161): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 373,
+      "subject": "hcSortedList.h",
+      "message": "commented-out code L373\u2013L375: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 113,
+      "subject": "hcSortedList.h",
+      "message": "marker: TODO: This is a really ugly hack! Get some better ideas you dumbass!!",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 158,
+      "subject": "hcSortedList.h",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 116,
+      "subject": "hcSortedList.h",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L116).",
+      "verify": false
+    }
+  ]
+}

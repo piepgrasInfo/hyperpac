@@ -1,0 +1,82 @@
+{
+  "files": [
+    "engine/input.h",
+    "engine/input.cpp"
+  ],
+  "classes": [
+    "InputEvent",
+    "InputQueue",
+    "KeyBindings",
+    "Binding"
+  ],
+  "score": 6,
+  "counts": {
+    "low": 4,
+    "medium": 1
+  },
+  "documented": [
+    25,
+    25
+  ],
+  "tests": [
+    "tests/test_applicationManager.cpp:31",
+    "tests/test_drawfunc.cpp:63",
+    "tests/test_hcStarSystem.cpp:39",
+    "tests/test_input.cpp:10",
+    "tests/test_visMagfield.cpp:50"
+  ],
+  "by_id": {
+    "S08": 1,
+    "C01": 1,
+    "D05": 1,
+    "C03": 1,
+    "C02": 1
+  },
+  "findings": [
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/input.h",
+      "line": 99,
+      "subject": "InputQueue",
+      "message": "1 fundamental/pointer member(s) without default member initializer (window): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/input.h",
+      "line": 95,
+      "subject": "InputQueue",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): take (L95, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/input.h",
+      "line": 70,
+      "subject": "InputQueue",
+      "message": "identical brief on several members ('the window holds this one's address' \u00d74): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/input.h",
+      "line": 156,
+      "subject": "KeyBindings",
+      "message": "2 member function(s) use no instance state (onPress (L156), onPress (L164)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/input.h",
+      "line": 156,
+      "subject": "KeyBindings",
+      "message": "6 class-type parameter(s) passed by value (onPress(std::string what), onPress(Action action), onPress(std::string what), onPress(EventAction action), onRelease(std::string what), onRelease(Action action)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    }
+  ]
+}

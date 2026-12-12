@@ -1,0 +1,77 @@
+# engine/hcMenu
+$ /usr/bin/clang-tidy engine/hcMenu.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcMenu\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 59 diagnostic(s) in 7 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (36)
+- `engine/hcMenu.h:224` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:224` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:224` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:224` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:232` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:232` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:232` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:232` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:451` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:452` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:550` 0.07 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:103` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:114` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:279` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:279` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:279` 3.33 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:470` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:470` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:589` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:599` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:640` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:678` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:689` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:945` 0.01f is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:945` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:945` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1245` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1245` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1245` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1245` 155 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1289` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1289` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1289` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1289` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1372` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1373` 2.0 is a magic number; consider replacing it with a named constant
+
+## misc-const-correctness (17)
+- `engine/hcMenu.cpp:99` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:110` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:133` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:151` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:156` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:399` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:586` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:596` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:637` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:739` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:799` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:815` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:834` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:1023` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:1272` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:1485` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcMenu.cpp:1497` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## bugprone-integer-division (2)
+- `engine/hcMenu.cpp:828` result of integer division used in a floating point context; possible loss of precision
+- `engine/hcMenu.cpp:829` result of integer division used in a floating point context; possible loss of precision
+
+## google-build-using-namespace (1)
+- `engine/hcMenu.cpp:13` do not use namespace using-directives; use using-declarations instead
+
+## clang-analyzer-core.DivideZero (1)
+- `engine/hcMenu.cpp:223` Division by zero
+
+## bugprone-unused-return-value (1)
+- `engine/hcMenu.cpp:962` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## bugprone-branch-clone (1)
+- `engine/hcMenu.cpp:1006` repeated branch body in conditional chain

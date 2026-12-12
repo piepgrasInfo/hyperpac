@@ -1,0 +1,97 @@
+{
+  "unit": "engine/shaders",
+  "files": [
+    "engine/shaders.h",
+    "engine/shaders.cpp"
+  ],
+  "classes": [],
+  "status": "done",
+  "created": "2026-09-28T11:50:41",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-28T11:50:38",
+      "label": "",
+      "head": "d46caea",
+      "dirty_files": 0,
+      "audit": {
+        "score": 10,
+        "high": 1,
+        "medium": 1,
+        "low": 3,
+        "info": 1,
+        "documented": 0,
+        "public_total": 0,
+        "tests": []
+      },
+      "warnings": {
+        "target": 3,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 3
+        }
+      },
+      "tidy": {
+        "total": 14,
+        "by_check": {
+          "modernize-use-nullptr": 5,
+          "misc-const-correctness": 3,
+          "modernize-deprecated-headers": 2,
+          "readability-redundant-string-init": 2,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-init-variables": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-28T12:16:17",
+      "label": "",
+      "head": "81eaead",
+      "dirty_files": 1,
+      "audit": {
+        "score": 1,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "info": 0,
+        "documented": 0,
+        "public_total": 0,
+        "tests": [
+          "tests/test_shaders.cpp:14"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 3,
+        "by_check": {
+          "misc-const-correctness": 3
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "81eaead"
+  ],
+  "notes": "",
+  "updated": "2026-09-28T12:30:57"
+}

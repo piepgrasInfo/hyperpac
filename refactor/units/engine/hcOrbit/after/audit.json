@@ -1,0 +1,63 @@
+{
+  "files": [
+    "engine/hcOrbit.h",
+    "engine/hcOrbit.cpp"
+  ],
+  "classes": [
+    "hcOrbit",
+    "hcObliquity"
+  ],
+  "score": 4,
+  "counts": {
+    "low": 4
+  },
+  "documented": [
+    31,
+    31
+  ],
+  "tests": [
+    "tests/test_hcOrbit.cpp:13"
+  ],
+  "by_id": {
+    "S09": 2,
+    "L10": 2
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcOrbit.h",
+      "line": 38,
+      "subject": "hcOrbit",
+      "message": "13 public data member(s) (epoch, sma0, ecc0, inc0, mlong0, w0 \u2026) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcOrbit.h",
+      "line": 134,
+      "subject": "hcObliquity",
+      "message": "5 public data member(s) (angle, rasc, decl, phi0, rotperiod) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcOrbit.h",
+      "line": 71,
+      "subject": "hcOrbit::hcOrbit",
+      "message": "13 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcOrbit.cpp",
+      "line": 40,
+      "subject": "hcOrbit::hcOrbit",
+      "message": "13 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

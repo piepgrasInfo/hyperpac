@@ -1,0 +1,153 @@
+# main
+$ /usr/bin/clang-tidy main.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=^$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 257 diagnostic(s) in 18 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (185)
+- `main.cpp:44` 1024 is a magic number; consider replacing it with a named constant
+- `main.cpp:44` 1024 is a magic number; consider replacing it with a named constant
+- `main.cpp:101` 20 is a magic number; consider replacing it with a named constant
+- `main.cpp:102` 32 is a magic number; consider replacing it with a named constant
+- `main.cpp:107` 2.0 is a magic number; consider replacing it with a named constant
+- `main.cpp:108` 2.1 is a magic number; consider replacing it with a named constant
+- `main.cpp:109` 2.2 is a magic number; consider replacing it with a named constant
+- `main.cpp:110` 2.3 is a magic number; consider replacing it with a named constant
+- `main.cpp:111` 2.4 is a magic number; consider replacing it with a named constant
+- `main.cpp:112` 5 is a magic number; consider replacing it with a named constant
+- `main.cpp:112` 2.5 is a magic number; consider replacing it with a named constant
+- `main.cpp:113` 6 is a magic number; consider replacing it with a named constant
+- `main.cpp:113` 2.6 is a magic number; consider replacing it with a named constant
+- `main.cpp:114` 7 is a magic number; consider replacing it with a named constant
+- `main.cpp:114` 2.7 is a magic number; consider replacing it with a named constant
+- `main.cpp:115` 8 is a magic number; consider replacing it with a named constant
+- `main.cpp:115` 2.8 is a magic number; consider replacing it with a named constant
+- `main.cpp:116` 9 is a magic number; consider replacing it with a named constant
+- `main.cpp:116` 2.9 is a magic number; consider replacing it with a named constant
+- `main.cpp:117` 10 is a magic number; consider replacing it with a named constant
+- `main.cpp:117` 3.0 is a magic number; consider replacing it with a named constant
+- `main.cpp:118` 11 is a magic number; consider replacing it with a named constant
+- `main.cpp:118` 3.1 is a magic number; consider replacing it with a named constant
+- `main.cpp:119` 12 is a magic number; consider replacing it with a named constant
+- `main.cpp:119` 3.25 is a magic number; consider replacing it with a named constant
+- `main.cpp:120` 13 is a magic number; consider replacing it with a named constant
+- `main.cpp:120` 1.3 is a magic number; consider replacing it with a named constant
+- `main.cpp:121` 14 is a magic number; consider replacing it with a named constant
+- `main.cpp:121` 1.4 is a magic number; consider replacing it with a named constant
+- `main.cpp:122` 15 is a magic number; consider replacing it with a named constant
+- `main.cpp:122` 1.5 is a magic number; consider replacing it with a named constant
+- `main.cpp:123` 16 is a magic number; consider replacing it with a named constant
+- `main.cpp:123` 1.6 is a magic number; consider replacing it with a named constant
+- `main.cpp:124` 17 is a magic number; consider replacing it with a named constant
+- `main.cpp:124` 1.7 is a magic number; consider replacing it with a named constant
+- `main.cpp:125` 18 is a magic number; consider replacing it with a named constant
+- `main.cpp:125` 1.8 is a magic number; consider replacing it with a named constant
+- `main.cpp:126` 19 is a magic number; consider replacing it with a named constant
+- `main.cpp:126` 1.9 is a magic number; consider replacing it with a named constant
+- `main.cpp:129` 0.9 is a magic number; consider replacing it with a named constant
+- … +145 more
+
+## misc-const-correctness (22)
+- `main.cpp:101` variable 'nss' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `main.cpp:102` variable 'nell' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `main.cpp:166` variable 'ss' of type 'double' can be declared 'const'
+- `main.cpp:167` variable 'scid' of type 'spacecraftID' can be declared 'const'
+- `main.cpp:185` variable 'ell' of type 'double' can be declared 'const'
+- `main.cpp:186` variable 'method' of type 'methodID' can be declared 'const'
+- `main.cpp:201` variable 'patternFrac' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `main.cpp:202` variable 'patternErr' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `main.cpp:262` variable 'instMag' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `main.cpp:263` variable 'instXB' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `main.cpp:265` variable 'numRss' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `main.cpp:266` variable 'numEll' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `main.cpp:320` variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `main.cpp:336` variable 'ej' of type 'double' can be declared 'const'
+- `main.cpp:337` variable 'ch' of type 'double' can be declared 'const'
+- `main.cpp:338` variable 'sr' of type 'double' can be declared 'const'
+- `main.cpp:339` variable 'sb' of type 'double' can be declared 'const'
+- `main.cpp:340` variable 'all' of type 'double' can be declared 'const'
+- `main.cpp:359` variable 'typ' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `main.cpp:418` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `main.cpp:559` variable 'dev' of type 'int' can be declared 'const'
+- `main.cpp:640` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## cppcoreguidelines-avoid-non-const-global-variables (9)
+- `main.cpp:44` variable 'hyperpac' is non-const and globally accessible, consider making it const
+- `main.cpp:45` variable 'windowWidth' provides global access to a non-const object; consider making the referenced data 'const'
+- `main.cpp:46` variable 'windowHeight' provides global access to a non-const object; consider making the referenced data 'const'
+- `main.cpp:47` variable 'aspectRatio' provides global access to a non-const object; consider making the referenced data 'const'
+- `main.cpp:48` variable 'framebufferWidth' provides global access to a non-const object; consider making the referenced data 'const'
+- `main.cpp:49` variable 'framebufferHeight' provides global access to a non-const object; consider making the referenced data 'const'
+- `main.cpp:50` variable 'viewAspectRatio' provides global access to a non-const object; consider making the referenced data 'const'
+- `main.cpp:71` variable 'dirData' is non-const and globally accessible, consider making it const
+- `main.cpp:72` variable 'dirConfig' is non-const and globally accessible, consider making it const
+
+## cppcoreguidelines-owning-memory (9)
+- `main.cpp:268` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `main.cpp:269` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `main.cpp:270` initializing non-owner 'double ***' with a newly created 'gsl::owner<>'
+- `main.cpp:273` assigning newly created 'gsl::owner<>' to non-owner 'double **'
+- `main.cpp:276` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `main.cpp:378` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `main.cpp:379` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `main.cpp:380` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `main.cpp:381` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## modernize-avoid-c-arrays (6)
+- `main.cpp:90` do not declare C-style arrays, use 'std::array' instead
+- `main.cpp:91` do not declare C-style arrays, use 'std::array' instead
+- `main.cpp:104` do not declare C VLA arrays, use 'std::vector' instead
+- `main.cpp:105` do not declare C VLA arrays, use 'std::vector' instead
+- `main.cpp:196` do not declare C-style arrays, use 'std::array' instead
+- `main.cpp:197` do not declare C-style arrays, use 'std::array' instead
+
+## cert-err33-c (5)
+- `main.cpp:179` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `main.cpp:325` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `main.cpp:330` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `main.cpp:435` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `main.cpp:648` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-init-variables (4)
+- `main.cpp:207` variable 'endC' is not initialized
+- `main.cpp:217` variable 'endC' is not initialized
+- `main.cpp:326` variable 'endC' is not initialized
+- `main.cpp:557` variable 'numDev' is not initialized
+
+## bugprone-throwing-static-initialization (3)
+- `main.cpp:44` initialization of 'hyperpac' with static storage duration may throw an exception that cannot be caught
+- `main.cpp:71` initialization of 'dirData' with static storage duration may throw an exception that cannot be caught
+- `main.cpp:72` initialization of 'dirConfig' with static storage duration may throw an exception that cannot be caught
+
+## modernize-use-auto (3)
+- `main.cpp:268` use auto when initializing with new to avoid duplicating the type name
+- `main.cpp:269` use auto when initializing with new to avoid duplicating the type name
+- `main.cpp:270` use auto when initializing with new to avoid duplicating the type name
+
+## modernize-deprecated-headers (2)
+- `main.cpp:2` inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead
+- `main.cpp:3` inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead
+
+## modernize-loop-convert (2)
+- `main.cpp:238` use range-based for loop instead
+- `main.cpp:239` use range-based for loop instead
+
+## google-build-using-namespace (1)
+- `main.cpp:42` do not use namespace using-directives; use using-declarations instead
+
+## misc-unused-parameters (1)
+- `main.cpp:74` parameter 'crlist_dir' is unused
+
+## bugprone-command-processor (1)
+- `main.cpp:254` calling 'system' uses a command processor
+
+## readability-make-member-function-const (1)
+- `main.cpp:407` method 'dump' can be made const
+
+## modernize-redundant-void-arg (1)
+- `main.cpp:413` redundant void argument list
+
+## cppcoreguidelines-pro-type-member-init (1)
+- `main.cpp:560` uninitialized record type: 'props'
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (1)
+- `main.cpp:564` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead

@@ -1,0 +1,1495 @@
+{
+  "command": "/usr/bin/clang-tidy src/flares.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/flares\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/flares.h",
+      "line": 11,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Flare' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/flares.h",
+      "line": 65,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'FlareScribble' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/flares.h",
+      "line": 70,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/flares.h",
+      "line": 72,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/flares.h",
+      "line": 75,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'FlareContainer' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/flares.h",
+      "line": 83,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 17,
+      "col": 13,
+      "kind": "warning",
+      "message": "initialization of 'colorA' with static storage duration may throw an exception that cannot be caught",
+      "check": "bugprone-throwing-static-initialization"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 17,
+      "col": 33,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 17,
+      "col": 38,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 17,
+      "col": 43,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 17,
+      "col": 48,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 18,
+      "col": 13,
+      "kind": "warning",
+      "message": "initialization of 'colorB' with static storage duration may throw an exception that cannot be caught",
+      "check": "bugprone-throwing-static-initialization"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 18,
+      "col": 33,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 18,
+      "col": 38,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 18,
+      "col": 43,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 18,
+      "col": 48,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 19,
+      "col": 13,
+      "kind": "warning",
+      "message": "initialization of 'colorC' with static storage duration may throw an exception that cannot be caught",
+      "check": "bugprone-throwing-static-initialization"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 19,
+      "col": 36,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 19,
+      "col": 44,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 20,
+      "col": 13,
+      "kind": "warning",
+      "message": "initialization of 'colorM' with static storage duration may throw an exception that cannot be caught",
+      "check": "bugprone-throwing-static-initialization"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 20,
+      "col": 39,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 20,
+      "col": 44,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 21,
+      "col": 13,
+      "kind": "warning",
+      "message": "initialization of 'colorX' with static storage duration may throw an exception that cannot be caught",
+      "check": "bugprone-throwing-static-initialization"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 21,
+      "col": 33,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 21,
+      "col": 44,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 23,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: type, mag, posInObject, scrib, scribImg",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 27,
+      "col": 15,
+      "kind": "warning",
+      "message": "2000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 27,
+      "col": 27,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 28,
+      "col": 11,
+      "kind": "warning",
+      "message": "2000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 28,
+      "col": 23,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 29,
+      "col": 11,
+      "kind": "warning",
+      "message": "2000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 29,
+      "col": 23,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 34,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: type, mag, posInObject, scrib, scribImg",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 40,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: type, mag, posInObject, scrib, scribImg",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 43,
+      "col": 2,
+      "kind": "warning",
+      "message": "1 uninitialized field at the end of the constructor call",
+      "check": "clang-analyzer-optin.cplusplus.UninitializedObject"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 71,
+      "col": 11,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 72,
+      "col": 13,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 97,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHGC' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 99,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'color' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 110,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcScribbleDot *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 110,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 110,
+      "col": 56,
+      "kind": "warning",
+      "message": "0.03 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 111,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posIMG' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 111,
+      "col": 44,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 111,
+      "col": 69,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 111,
+      "col": 79,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 111,
+      "col": 96,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 115,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'setPos' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 126,
+      "col": 17,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 128,
+      "col": 15,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 134,
+      "col": 11,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 135,
+      "col": 13,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 165,
+      "col": 16,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 165,
+      "col": 51,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 172,
+      "col": 27,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 172,
+      "col": 32,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 172,
+      "col": 36,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 172,
+      "col": 41,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 172,
+      "col": 47,
+      "kind": "warning",
+      "message": "0.02 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 172,
+      "col": 63,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 177,
+      "col": 16,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 195,
+      "col": 17,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 223,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 223,
+      "col": 12,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 224,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 224,
+      "col": 13,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 225,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 225,
+      "col": 12,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 226,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 226,
+      "col": 11,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 227,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 227,
+      "col": 14,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 229,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 234,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDObject3D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 234,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 248,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'c' of type 'char' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 251,
+      "col": 5,
+      "kind": "warning",
+      "message": "Value stored to 'mStop' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 257,
+      "col": 19,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 257,
+      "col": 38,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 257,
+      "col": 41,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 258,
+      "col": 11,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 262,
+      "col": 19,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 267,
+      "col": 19,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 272,
+      "col": 19,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 275,
+      "col": 22,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 279,
+      "col": 7,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 279,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 285,
+      "col": 20,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 285,
+      "col": 49,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 286,
+      "col": 14,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 289,
+      "col": 22,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 293,
+      "col": 22,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 295,
+      "col": 19,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 305,
+      "col": 3,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 314,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 314,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 315,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 315,
+      "col": 16,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 316,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 316,
+      "col": 14,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 321,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 321,
+      "col": 14,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 321,
+      "col": 19,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 322,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 322,
+      "col": 16,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 322,
+      "col": 21,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 16,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 21,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 27,
+      "kind": "warning",
+      "message": "70 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 32,
+      "kind": "warning",
+      "message": "1900 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 39,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 44,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 50,
+      "kind": "warning",
+      "message": "2000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 57,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 323,
+      "col": 62,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 325,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 325,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 326,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 326,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 330,
+      "col": 15,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 330,
+      "col": 20,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 331,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 331,
+      "col": 22,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 333,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'timeStart' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 335,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 335,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 336,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 336,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 339,
+      "col": 10,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 339,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 340,
+      "col": 12,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 340,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 344,
+      "col": 16,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 346,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 346,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 347,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 347,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 350,
+      "col": 10,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 350,
+      "col": 15,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 351,
+      "col": 12,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 351,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 355,
+      "col": 15,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 362,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 362,
+      "col": 16,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 363,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 363,
+      "col": 16,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 366,
+      "col": 30,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 366,
+      "col": 35,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 366,
+      "col": 42,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 366,
+      "col": 47,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 367,
+      "col": 31,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 367,
+      "col": 36,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 367,
+      "col": 43,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 367,
+      "col": 48,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 370,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'merid' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 371,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 373,
+      "col": 53,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 373,
+      "col": 58,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 376,
+      "col": 42,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 381,
+      "col": 15,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 387,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'Flare *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 387,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 389,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'color' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 401,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'vector' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 401,
+      "col": 25,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 402,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dir' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 404,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDVector3D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 404,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 407,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'scale' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 407,
+      "col": 32,
+      "kind": "warning",
+      "message": "10.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 407,
+      "col": 45,
+      "kind": "warning",
+      "message": "99.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 419,
+      "col": 56,
+      "kind": "warning",
+      "message": "parameter 'date' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 419,
+      "col": 83,
+      "kind": "warning",
+      "message": "parameter 'photIMG' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 419,
+      "col": 100,
+      "kind": "warning",
+      "message": "parameter 'minTheta' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 419,
+      "col": 118,
+      "kind": "warning",
+      "message": "parameter 'maxTheta' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 425,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'flare' of type 'Flare &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 426,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'ind1' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 426,
+      "col": 9,
+      "kind": "warning",
+      "message": "Value stored to 'ind1' during its initialization is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 427,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'ind2' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 428,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mappos' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 429,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'frag' of type 'hcDFragmentND<3, 9> &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/flares.cpp",
+      "line": 429,
+      "col": 21,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 49,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 45,
+    "misc-const-correctness": 18,
+    "bugprone-unchecked-string-to-number-conversion": 16,
+    "modernize-use-nullptr": 8,
+    "modernize-avoid-c-arrays": 7,
+    "bugprone-throwing-static-initialization": 5,
+    "misc-unused-parameters": 5,
+    "cppcoreguidelines-owning-memory": 4,
+    "modernize-use-auto": 4,
+    "cppcoreguidelines-narrowing-conversions": 4,
+    "cppcoreguidelines-special-member-functions": 3,
+    "cppcoreguidelines-pro-type-member-init": 3,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 2,
+    "cppcoreguidelines-init-variables": 2,
+    "modernize-use-equals-default": 2,
+    "clang-analyzer-deadcode.DeadStores": 2,
+    "google-explicit-constructor": 1,
+    "clang-analyzer-optin.cplusplus.UninitializedObject": 1,
+    "bugprone-copy-constructor-init": 1,
+    "cert-err33-c": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

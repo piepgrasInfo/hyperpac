@@ -1,0 +1,114 @@
+{
+  "unit": "engine/overlay",
+  "files": [
+    "engine/overlay.h",
+    "engine/overlay.cpp"
+  ],
+  "classes": [
+    "Overlay"
+  ],
+  "status": "done",
+  "created": "2026-10-02T14:49:48",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-02T14:48:07",
+      "label": "",
+      "head": "92cd946",
+      "dirty_files": 0,
+      "audit": {
+        "score": 22,
+        "high": 0,
+        "medium": 6,
+        "low": 10,
+        "info": 0,
+        "documented": 0,
+        "public_total": 19,
+        "tests": [
+          "tests/support/globals.cpp:16"
+        ]
+      },
+      "warnings": {
+        "target": 15,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 5,
+          "-Wunused-parameter": 4,
+          "-Wconversion": 4,
+          "-Wsign-conversion": 2
+        }
+      },
+      "tidy": {
+        "total": 58,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 16,
+          "cppcoreguidelines-narrowing-conversions": 9,
+          "misc-const-correctness": 7,
+          "cppcoreguidelines-init-variables": 6,
+          "misc-unused-parameters": 4,
+          "cppcoreguidelines-owning-memory": 4,
+          "modernize-use-auto": 4,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 2,
+          "cppcoreguidelines-prefer-member-initializer": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "readability-non-const-parameter": 1,
+          "modernize-avoid-c-arrays": 1,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 20,
+        "by_category": {
+          "config": 2,
+          "undocumented": 18
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-02T15:36:34",
+      "label": "",
+      "head": "0feeda9",
+      "dirty_files": 0,
+      "audit": {
+        "score": 4,
+        "high": 0,
+        "medium": 0,
+        "low": 4,
+        "info": 0,
+        "documented": 12,
+        "public_total": 12,
+        "tests": [
+          "tests/test_overlay.cpp:15",
+          "tests/support/globals.cpp:16"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 12,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 7,
+          "misc-const-correctness": 5
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "0feeda9"
+  ],
+  "notes": "",
+  "updated": "2026-10-02T15:40:33"
+}

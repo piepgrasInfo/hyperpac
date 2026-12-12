@@ -1,0 +1,346 @@
+{
+  "files": [
+    "engine/hcStarSystem.h",
+    "engine/hcStarSystem.cpp"
+  ],
+  "classes": [
+    "hcStarSystem",
+    "hcSolarSystem"
+  ],
+  "score": 44,
+  "counts": {
+    "medium": 12,
+    "low": 20,
+    "info": 1
+  },
+  "documented": [
+    11,
+    42
+  ],
+  "tests": [
+    "tests/test_hcStarSystem.cpp:13"
+  ],
+  "by_id": {
+    "S01": 3,
+    "S02": 2,
+    "S06": 2,
+    "S07": 2,
+    "S08": 2,
+    "S09": 2,
+    "C01": 1,
+    "C02": 1,
+    "C05": 2,
+    "M08": 1,
+    "D01": 3,
+    "D02": 1,
+    "D05": 2,
+    "D04": 1,
+    "L01": 1,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 1,
+    "L06": 1,
+    "L13": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 17,
+      "subject": "hcStarSystem",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 36,
+      "subject": "hcStarSystem",
+      "message": "constructor `hcStarSystem(const char *path)` is callable with one argument and not `explicit`: `hcStarSystem x = path;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 50,
+      "subject": "hcStarSystem",
+      "message": "4 virtual function(s) in a derived class without `override` (update, draw, control, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 42,
+      "subject": "hcStarSystem",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 20,
+      "subject": "hcStarSystem",
+      "message": "3 fundamental/pointer member(s) without default member initializer (animationPlaying, animationSpeed, drawScale): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 29,
+      "subject": "hcStarSystem",
+      "message": "4 public data member(s) (date, testlight, path, ssObjects) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 48,
+      "subject": "hcStarSystem",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): removeElement (L48, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 52,
+      "subject": "hcStarSystem",
+      "message": "2 class-type parameter(s) passed by value (draw(GLuint programID), draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 44,
+      "subject": "hcStarSystem",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init, handle) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 54,
+      "subject": "hcStarSystem",
+      "message": "1 raw pointer parameter(s) in the public API (control(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 29,
+      "subject": "hcStarSystem",
+      "message": "13/22 public members undocumented: date (L29), ssObjects (L32), hcStarSystem (L36), ~hcStarSystem (L38), operator= (L40), clear (L42), initNULL (L43), init (L44), removeElement (L48), update (L50), draw (L53), control (L54) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 25,
+      "subject": "hcStarSystem",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 17,
+      "subject": "hcStarSystem",
+      "message": "identical brief on several members ('disabled' \u00d73): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 46,
+      "subject": "hcStarSystem",
+      "message": "3 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (appendObject, removeElement, draw).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 74,
+      "subject": "hcSolarSystem",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 91,
+      "subject": "hcSolarSystem",
+      "message": "constructor `hcSolarSystem(const char *path)` is callable with one argument and not `explicit`: `hcSolarSystem x = path;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 93,
+      "subject": "hcSolarSystem",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 101,
+      "subject": "hcSolarSystem",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 97,
+      "subject": "hcSolarSystem",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 77,
+      "subject": "hcSolarSystem",
+      "message": "11 fundamental/pointer member(s) without default member initializer (sun, sun_h, mercury, venus, earth, mars, jupiter, saturn \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 77,
+      "subject": "hcSolarSystem",
+      "message": "11 public data member(s) (sun, sun_h, mercury, venus, earth, mars \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 99,
+      "subject": "hcSolarSystem",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 74,
+      "subject": "hcSolarSystem",
+      "message": "class hcSolarSystem has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 77,
+      "subject": "hcSolarSystem",
+      "message": "18/20 public members undocumented: sun (L77), sun_h (L78), mercury (L79), venus (L80), earth (L81), mars (L82), jupiter (L83), saturn (L84), uranus (L85), neptune (L86), pluto (L87), hcSolarSystem (L91) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 1,
+      "subject": "hcStarSystem.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 4,
+      "subject": "hcStarSystem.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 357,
+      "subject": "hcStarSystem.cpp",
+      "message": "10 `new` and 0 `delete` expression(s) (L357, L358, L359, L360, L361, L362 \u2026 (+4)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 265,
+      "subject": "hcStarSystem.cpp",
+      "message": "10 use(s) of NULL: `nullptr` (L265, L266, L267, L268 \u2026 (+6)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 19,
+      "subject": "hcStarSystem.cpp",
+      "message": "11 write(s) to std streams outside dump/print functions (L19, L47, L61, L84, L121, L139 \u2026 (+5)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 90,
+      "subject": "hcStarSystem.cpp",
+      "message": "commented-out code L90\u2013L91: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 101,
+      "subject": "hcStarSystem.cpp",
+      "message": "marker: TODO: This has to be remedied",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 20,
+      "subject": "hcStarSystem.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (5, L20, L48, L233, L240 \u2026 (+1)).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 282,
+      "subject": "hcSolarSystem::init",
+      "message": "130-line function.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# engine/textureContainer
+$ /usr/bin/clang-tidy engine/textureContainer.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/textureContainer\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 64 diagnostic(s) in 8 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (36)
+- `engine/textureContainer.h:230` 1E10 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.h:231` 1E10 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.h:258` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.h:287` 8 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:159` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:268` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:501` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:501` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:504` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:504` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:507` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:507` 50 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:507` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:510` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:510` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:513` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:513` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:516` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:516` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:516` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:519` 200 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:519` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:519` 100 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:519` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:522` 155 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:522` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:525` 128 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:525` 50 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:525` 80 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:525` 30 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:528` 50 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:528` 99 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:528` 80 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:528` 30 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:531` 255 is a magic number; consider replacing it with a named constant
+- `engine/textureContainer.cpp:531` 255 is a magic number; consider replacing it with a named constant
+
+## misc-const-correctness (21)
+- `engine/textureContainer.h:212` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.h:264` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:35` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:104` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:129` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:141` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:147` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:177` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:186` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:197` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:208` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:219` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:238` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:259` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:308` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:314` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:344` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:377` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:414` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:422` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/textureContainer.cpp:427` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## modernize-use-auto (2)
+- `engine/textureContainer.h:257` use auto when initializing with a cast to avoid duplicating the type name
+- `engine/textureContainer.cpp:266` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/textureContainer.h:47` class 'hcTextureStruct' defines a non-default destructor, a copy constructor, a copy assignment operator and a move constructor but does not define a move assignment operator
+
+## bugprone-unused-return-value (1)
+- `engine/textureContainer.cpp:25` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## modernize-avoid-c-arrays (1)
+- `engine/textureContainer.cpp:138` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-owning-memory (1)
+- `engine/textureContainer.cpp:266` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+
+## clang-analyzer-cplusplus.NewDeleteLeaks (1)
+- `engine/textureContainer.cpp:268` Potential leak of memory pointed to by 'fColor'

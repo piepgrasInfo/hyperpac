@@ -1,0 +1,1163 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcCSP.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcCSP\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcCSP.h",
+      "line": 7,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcCSP_node' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 12,
+      "col": 5,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 14,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_node::clear' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 15,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_node::initNULL' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 26,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcCSP_variableNode' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 38,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 39,
+      "col": 5,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 43,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_variableNode::clear' shadows method with the same name in class 'hcCSP_node'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 44,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_variableNode::initNULL' shadows method with the same name in class 'hcCSP_node'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 45,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_variableNode::init' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 53,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 56,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcCSP_allowedCombination' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 64,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'hcCSP_allowedCombination::hcCSP_allowedCombination' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 71,
+      "col": 10,
+      "kind": "warning",
+      "message": "function 'hcCSP_allowedCombination::init' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 80,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcCSP_constraintNode' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 88,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 90,
+      "col": 5,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 92,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_constraintNode::clear' shadows method with the same name in class 'hcCSP_node'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 93,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_constraintNode::initNULL' shadows method with the same name in class 'hcCSP_node'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 94,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_constraintNode::init' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 98,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_constraintNode::setNeighbor' shadows method with the same name in class 'hcGraphNode_NdirNweight'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 104,
+      "col": 30,
+      "kind": "warning",
+      "message": "parameter 'a' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions",
+      "check": "readability-avoid-const-params-in-decls"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 104,
+      "col": 44,
+      "kind": "warning",
+      "message": "parameter 'b' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions",
+      "check": "readability-avoid-const-params-in-decls"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 124,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 129,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcCSP_graph' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 139,
+      "col": 5,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 141,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_graph::clear' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 142,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCSP_graph::initNULL' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 147,
+      "col": 10,
+      "kind": "warning",
+      "message": "function 'hcCSP_graph::removeConstraint' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 168,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcCSP_assignment' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 181,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 64,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 69,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 69,
+      "col": 21,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 69,
+      "col": 66,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 74,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 106,
+      "col": 36,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 110,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 111,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 145,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'tempValue' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 146,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'tempAssigned' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 171,
+      "col": 26,
+      "kind": "warning",
+      "message": "method 'assign' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 185,
+      "col": 26,
+      "kind": "warning",
+      "message": "method 'unassign' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 207,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: arity, values",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 214,
+      "col": 5,
+      "kind": "warning",
+      "message": "'arity' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 215,
+      "col": 5,
+      "kind": "warning",
+      "message": "'values' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 215,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 215,
+      "col": 20,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 215,
+      "col": 27,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 220,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: arity, values",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 245,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 246,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 246,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 253,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 256,
+      "col": 55,
+      "kind": "warning",
+      "message": "pointer parameter 'combination' can be pointer to const",
+      "check": "readability-non-const-parameter"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 260,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 260,
+      "col": 22,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 260,
+      "col": 29,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 267,
+      "col": 32,
+      "kind": "warning",
+      "message": "method 'dump' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 284,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: arity, variables, initialized",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 296,
+      "col": 5,
+      "kind": "warning",
+      "message": "'arity' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 297,
+      "col": 5,
+      "kind": "warning",
+      "message": "'variables' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 297,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcCSP_variableNode **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 297,
+      "col": 19,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 297,
+      "col": 41,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 298,
+      "col": 5,
+      "kind": "warning",
+      "message": "'initialized' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 309,
+      "col": 21,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 310,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 310,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 310,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'hcCSP_variableNode **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 321,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 329,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcCSP_variableNode **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 329,
+      "col": 23,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 329,
+      "col": 45,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 330,
+      "col": 19,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 352,
+      "col": 28,
+      "kind": "warning",
+      "message": "method 'setNeighbor' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 352,
+      "col": 65,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 352,
+      "col": 77,
+      "kind": "warning",
+      "message": "parameter 'setOtherNeighbor' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 375,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'comb' of type 'hcCSP_allowedCombination &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 391,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'combo' of type 'hcCSP_allowedCombination &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 417,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'combo' of type 'hcCSP_allowedCombination &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 424,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'var' of type 'hcCSP_variableNode &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 455,
+      "col": 25,
+      "kind": "warning",
+      "message": "variable 'toNode' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 456,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'revDirection' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 483,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'consistent' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 587,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: initialized, solution",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 600,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 610,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 617,
+      "col": 22,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 618,
+      "col": 20,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 683,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 685,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 686,
+      "col": 22,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 687,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcCSP_assignment *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 687,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 706,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcCSP_assignment *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 725,
+      "col": 29,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcCSP_assignment *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 725,
+      "col": 29,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 730,
+      "col": 29,
+      "kind": "warning",
+      "message": "variable 'result' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 763,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: numVariables, variables, offsets, assigned, assignedValues, numDomainBools, domains",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 768,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: numVariables, variables, offsets, assigned, assignedValues",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 772,
+      "col": 5,
+      "kind": "warning",
+      "message": "'numDomainBools' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 773,
+      "col": 5,
+      "kind": "warning",
+      "message": "'domains' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 773,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'bool *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 773,
+      "col": 23,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 773,
+      "col": 30,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 775,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not use 'memcpy' to cast between pointers",
+      "check": "bugprone-bitwise-pointer-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 775,
+      "col": 12,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'hcCSP_variableNode **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 775,
+      "col": 29,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'hcCSP_variableNode **' to 'const void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 785,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: numVariables, variables, offsets, assigned, assignedValues",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 793,
+      "col": 5,
+      "kind": "warning",
+      "message": "'numDomainBools' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 810,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'bool *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 810,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 810,
+      "col": 24,
+      "kind": "warning",
+      "message": "Call to 'malloc' has an allocation size of 0 bytes",
+      "check": "clang-analyzer-optin.portability.UnixAPI"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 810,
+      "col": 24,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 822,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'clear' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 824,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 824,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 824,
+      "col": 10,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'hcCSP_variableNode **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 825,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 825,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 826,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 826,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 827,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 827,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 846,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcCSP_variableNode **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 846,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 846,
+      "col": 54,
+      "kind": "warning",
+      "message": "Result of 'malloc' is converted to a pointer of type 'hcCSP_variableNode *', which is incompatible with sizeof operand type 'hcCSP_node *'",
+      "check": "clang-analyzer-unix.MallocSizeof"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 846,
+      "col": 54,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 847,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 847,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 847,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 848,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'bool *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 848,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 848,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 849,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 849,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 849,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 852,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'isComplete' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 860,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'linkNodes' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 873,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'dump' can be made const",
+      "check": "readability-make-member-function-const"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-owning-memory": 19,
+    "cppcoreguidelines-no-malloc": 16,
+    "bugprone-derived-method-shadowing-base-method": 11,
+    "modernize-use-nullptr": 11,
+    "cppcoreguidelines-pro-type-member-init": 10,
+    "cppcoreguidelines-pro-type-cstyle-cast": 10,
+    "cppcoreguidelines-prefer-member-initializer": 8,
+    "misc-const-correctness": 7,
+    "readability-make-member-function-const": 7,
+    "cppcoreguidelines-special-member-functions": 6,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 6,
+    "bugprone-multi-level-implicit-pointer-conversion": 4,
+    "cppcoreguidelines-avoid-magic-numbers": 4,
+    "google-explicit-constructor": 3,
+    "readability-inconsistent-declaration-parameter-name": 3,
+    "misc-unused-parameters": 3,
+    "cppcoreguidelines-init-variables": 3,
+    "readability-avoid-const-params-in-decls": 2,
+    "modernize-use-auto": 2,
+    "bugprone-copy-constructor-init": 1,
+    "readability-non-const-parameter": 1,
+    "readability-convert-member-functions-to-static": 1,
+    "bugprone-bitwise-pointer-cast": 1,
+    "clang-analyzer-optin.portability.UnixAPI": 1,
+    "clang-analyzer-unix.MallocSizeof": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

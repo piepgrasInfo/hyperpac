@@ -1,0 +1,137 @@
+{
+  "unit": "src/euv",
+  "files": [
+    "src/euv.h",
+    "src/euv.cpp"
+  ],
+  "classes": [
+    "EUVdata",
+    "EUVmapSolution",
+    "DEUVdata",
+    "EITobservation",
+    "EITcontainer"
+  ],
+  "status": "done",
+  "created": "2026-10-03T18:24:58",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-03T18:24:51",
+      "label": "",
+      "head": "0c89ac3",
+      "dirty_files": 0,
+      "audit": {
+        "score": 104,
+        "high": 2,
+        "medium": 31,
+        "low": 32,
+        "info": 1,
+        "documented": 56,
+        "public_total": 74,
+        "tests": []
+      },
+      "warnings": {
+        "target": 27,
+        "other": 21,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 8,
+          "-Wunused-parameter": 7,
+          "-Wformat-overflow=": 4,
+          "-Wsign-conversion": 3,
+          "-Wfloat-conversion": 2,
+          "-Wextra": 2,
+          "-Wformat=": 1
+        }
+      },
+      "tidy": {
+        "total": 124,
+        "by_check": {
+          "modernize-use-nullptr": 18,
+          "cppcoreguidelines-avoid-magic-numbers": 14,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 13,
+          "cppcoreguidelines-pro-type-member-init": 12,
+          "misc-const-correctness": 9,
+          "cppcoreguidelines-owning-memory": 9,
+          "misc-unused-parameters": 7,
+          "readability-make-member-function-const": 7,
+          "cppcoreguidelines-special-member-functions": 5,
+          "cert-err33-c": 5,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 4,
+          "bugprone-derived-method-shadowing-base-method": 4,
+          "google-explicit-constructor": 3,
+          "modernize-use-auto": 3,
+          "cppcoreguidelines-narrowing-conversions": 2,
+          "bugprone-copy-constructor-init": 2,
+          "modernize-use-using": 1,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "google-build-using-namespace": 1,
+          "clang-diagnostic-non-pod-varargs": 1,
+          "bugprone-exception-escape": 1,
+          "modernize-avoid-c-arrays": 1,
+          "readability-convert-member-functions-to-static": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 9,
+        "by_category": {
+          "config": 2,
+          "stale-doc": 1,
+          "incomplete": 6
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-03T19:17:17",
+      "label": "",
+      "head": "8752688",
+      "dirty_files": 6,
+      "audit": {
+        "score": 34,
+        "high": 0,
+        "medium": 7,
+        "low": 20,
+        "info": 1,
+        "documented": 58,
+        "public_total": 58,
+        "tests": [
+          "tests/test_euv.cpp:10"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 21,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 18,
+        "by_check": {
+          "bugprone-derived-method-shadowing-base-method": 5,
+          "misc-const-correctness": 3,
+          "cppcoreguidelines-avoid-magic-numbers": 3,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+          "google-build-using-namespace": 1,
+          "bugprone-exception-escape": 1,
+          "clang-analyzer-core.CallAndMessage": 1,
+          "readability-make-member-function-const": 1,
+          "readability-convert-member-functions-to-static": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "8752688"
+  ],
+  "notes": "",
+  "updated": "2026-10-03T19:17:33"
+}

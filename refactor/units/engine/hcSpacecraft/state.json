@@ -1,0 +1,121 @@
+{
+  "unit": "engine/hcSpacecraft",
+  "files": [
+    "engine/hcSpacecraft.h",
+    "engine/hcSpacecraft.cpp"
+  ],
+  "classes": [
+    "hcSpacecraft",
+    "hcDSpacecraft"
+  ],
+  "status": "done",
+  "created": "2026-10-02T10:24:08",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-02T10:24:02",
+      "label": "",
+      "head": "ba78461",
+      "dirty_files": 0,
+      "audit": {
+        "score": 39,
+        "high": 1,
+        "medium": 9,
+        "low": 16,
+        "info": 1,
+        "documented": 13,
+        "public_total": 24,
+        "tests": []
+      },
+      "warnings": {
+        "target": 7,
+        "other": 50,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 4,
+          "-Wold-style-cast": 1,
+          "-Wfloat-conversion": 1,
+          "-Wunused-parameter": 1
+        }
+      },
+      "tidy": {
+        "total": 36,
+        "by_check": {
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 6,
+          "misc-const-correctness": 5,
+          "cppcoreguidelines-special-member-functions": 2,
+          "bugprone-derived-method-shadowing-base-method": 2,
+          "modernize-use-nullptr": 2,
+          "performance-unnecessary-value-param": 2,
+          "modernize-use-equals-default": 2,
+          "cppcoreguidelines-avoid-magic-numbers": 2,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 2,
+          "google-explicit-constructor": 1,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "modernize-deprecated-headers": 1,
+          "google-build-using-namespace": 1,
+          "modernize-use-using": 1,
+          "cppcoreguidelines-pro-type-member-init": 1,
+          "cert-err33-c": 1,
+          "cppcoreguidelines-narrowing-conversions": 1,
+          "misc-unused-parameters": 1,
+          "cppcoreguidelines-owning-memory": 1,
+          "modernize-use-auto": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 16,
+        "by_category": {
+          "config": 2,
+          "undocumented": 1,
+          "stale-doc": 2,
+          "incomplete": 11
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-02T12:30:17",
+      "label": "",
+      "head": "2caec2d",
+      "dirty_files": 3,
+      "audit": {
+        "score": 5,
+        "high": 0,
+        "medium": 0,
+        "low": 5,
+        "info": 1,
+        "documented": 16,
+        "public_total": 16,
+        "tests": [
+          "tests/test_hcSpacecraft.cpp:11"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 50,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 3,
+        "by_check": {
+          "misc-const-correctness": 2,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "2caec2d"
+  ],
+  "notes": "",
+  "updated": "2026-10-02T12:32:01"
+}

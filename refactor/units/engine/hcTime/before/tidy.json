@@ -1,0 +1,3093 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcTime.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcTime\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcTime.h",
+      "line": 7,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 13,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 15,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 17,
+      "col": 6,
+      "kind": "warning",
+      "message": "enum 'hcCalendarIdentifier' uses a larger base type ('unsigned int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size",
+      "check": "performance-enum-size"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 18,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 20,
+      "col": 6,
+      "kind": "warning",
+      "message": "enum 'hcTimeStandard' uses a larger base type ('unsigned int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size",
+      "check": "performance-enum-size"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 21,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 23,
+      "col": 6,
+      "kind": "warning",
+      "message": "enum 'hcEpochIdentifier' uses a larger base type ('unsigned int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size",
+      "check": "performance-enum-size"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 24,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 28,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcDate' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 70,
+      "col": 5,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 72,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 134,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getUnixTime' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 137,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getCarringtonLongitude' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 140,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getCarringtonTime' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 143,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getTOD' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 146,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getCarringtonRotationNum' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 165,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'numLSsinceBeginning' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 167,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'isLeapSec' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 169,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getWeekDay' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 171,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'toString' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.h",
+      "line": 173,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'toSpiceString' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 5,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 6,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 13,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 14,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 15,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 16,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 19,
+      "col": 7,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 38,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 38,
+      "col": 17,
+      "kind": "warning",
+      "message": "70 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 39,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 39,
+      "col": 18,
+      "kind": "warning",
+      "message": "41 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 41,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'negative' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 41,
+      "col": 32,
+      "kind": "warning",
+      "message": "redundant boolean literal in ternary expression result",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 47,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 48,
+      "col": 22,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 67,
+      "col": 13,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 85,
+      "col": 15,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 85,
+      "col": 31,
+      "kind": "warning",
+      "message": "400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 87,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 93,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 103,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 112,
+      "col": 21,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 114,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'monthLength' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 114,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 124,
+      "col": 16,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 126,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 130,
+      "col": 12,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 138,
+      "col": 21,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 140,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'monthLength' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 140,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 150,
+      "col": 16,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 152,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 156,
+      "col": 12,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 185,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: calendarID, timeStandard, absoluteTime, equTTtime, timeSinceJ2000, year, doy, month, dom, hour, minute, second, millisec, microsec, nanosec",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 191,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: calendarID, timeStandard, absoluteTime, equTTtime, timeSinceJ2000, year, doy, month, dom, hour, minute, second, millisec, microsec, nanosec",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 197,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: calendarID, timeStandard, absoluteTime, equTTtime, timeSinceJ2000, year, doy, month, dom, hour, minute, second, millisec, microsec, nanosec",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 204,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: calendarID, timeStandard, absoluteTime, equTTtime, timeSinceJ2000, year, doy, month, dom, hour, minute, second, millisec, microsec, nanosec",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 211,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: calendarID, timeStandard, absoluteTime, equTTtime, timeSinceJ2000, year, doy, month, dom, hour, minute, second, millisec, microsec, nanosec",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 214,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yr' of type 'long' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 214,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'long'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 215,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numDays' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 215,
+      "col": 54,
+      "kind": "warning",
+      "message": "366 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 215,
+      "col": 60,
+      "kind": "warning",
+      "message": "365 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 216,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'doy' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 216,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 216,
+      "col": 26,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 217,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 's' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 217,
+      "col": 13,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 217,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 217,
+      "col": 49,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 218,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 218,
+      "col": 17,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 219,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 219,
+      "col": 20,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 219,
+      "col": 31,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 220,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 220,
+      "col": 20,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 220,
+      "col": 30,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 225,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: calendarID, timeStandard, absoluteTime, equTTtime, timeSinceJ2000, year, doy, month, dom, hour, minute, second, millisec, microsec, nanosec",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 225,
+      "col": 23,
+      "kind": "warning",
+      "message": "the parameter 'timestamp' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 314,
+      "col": 51,
+      "kind": "warning",
+      "message": "redundant boolean literal in ternary expression result",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 319,
+      "col": 52,
+      "kind": "warning",
+      "message": "redundant boolean literal in ternary expression result",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 324,
+      "col": 51,
+      "kind": "warning",
+      "message": "redundant boolean literal in ternary expression result",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 329,
+      "col": 52,
+      "kind": "warning",
+      "message": "redundant boolean literal in ternary expression result",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 347,
+      "col": 8,
+      "kind": "warning",
+      "message": "boolean expression can be simplified by DeMorgan's theorem",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 354,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mon' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 355,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dom' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 359,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 377,
+      "col": 15,
+      "kind": "warning",
+      "message": "23 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 377,
+      "col": 30,
+      "kind": "warning",
+      "message": "59 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 378,
+      "col": 31,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 379,
+      "col": 31,
+      "kind": "warning",
+      "message": "59 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 380,
+      "col": 31,
+      "kind": "warning",
+      "message": "59 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 387,
+      "col": 65,
+      "kind": "warning",
+      "message": "365 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 387,
+      "col": 78,
+      "kind": "warning",
+      "message": "365 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 403,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 408,
+      "col": 8,
+      "kind": "warning",
+      "message": "boolean expression can be simplified by DeMorgan's theorem",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 410,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 427,
+      "col": 15,
+      "kind": "warning",
+      "message": "23 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 427,
+      "col": 30,
+      "kind": "warning",
+      "message": "59 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 428,
+      "col": 31,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 429,
+      "col": 31,
+      "kind": "warning",
+      "message": "59 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 430,
+      "col": 31,
+      "kind": "warning",
+      "message": "59 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 437,
+      "col": 16,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 459,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Jan1st1970' of type 'ptime' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 459,
+      "col": 27,
+      "kind": "warning",
+      "message": "1970 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 460,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Now' of type 'ptime' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 461,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'diff' of type 'time_duration' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 462,
+      "col": 49,
+      "kind": "warning",
+      "message": "performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'fractional_seconds_type' (aka 'long')",
+      "check": "bugprone-implicit-widening-of-multiplication-result"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 462,
+      "col": 77,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 468,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'regex1' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 469,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'regex2' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 471,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pattern1' of type 'std::regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 472,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pattern2' of type 'std::regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 479,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'end' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 480,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 480,
+      "col": 51,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 481,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 481,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 482,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 482,
+      "col": 51,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 483,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 483,
+      "col": 50,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 484,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 484,
+      "col": 29,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 484,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 485,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 485,
+      "col": 29,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 485,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 493,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'end' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 494,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 494,
+      "col": 51,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 495,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 495,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 496,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 496,
+      "col": 51,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 497,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 497,
+      "col": 50,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 498,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 498,
+      "col": 29,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 498,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 499,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 499,
+      "col": 29,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 499,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 520,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numLSinList' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 522,
+      "col": 65,
+      "kind": "warning",
+      "message": "816000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 537,
+      "col": 44,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 557,
+      "col": 14,
+      "kind": "warning",
+      "message": "method 'financeGetDayCountSince' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 559,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yearStart' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 560,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'monthStart' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 561,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dayStart' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 563,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yearEnd' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 564,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'monthEnd' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 565,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dayEnd' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 575,
+      "col": 13,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 577,
+      "col": 13,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 581,
+      "col": 13,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 583,
+      "col": 13,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 583,
+      "col": 20,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 584,
+      "col": 13,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 585,
+      "col": 13,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 592,
+      "col": 16,
+      "kind": "warning",
+      "message": "method 'getCarringtonRotStartDate' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 597,
+      "col": 16,
+      "kind": "warning",
+      "message": "method 'getCarringtonRotEndDate' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 614,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a' of type 'long' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 614,
+      "col": 16,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 614,
+      "col": 34,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 615,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'y' of type 'long' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 615,
+      "col": 22,
+      "kind": "warning",
+      "message": "4800 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 616,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'm' of type 'long' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 616,
+      "col": 27,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 618,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'JD' of type 'long' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 618,
+      "col": 27,
+      "kind": "warning",
+      "message": "153 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 618,
+      "col": 42,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 618,
+      "col": 46,
+      "kind": "warning",
+      "message": "365 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 618,
+      "col": 68,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 618,
+      "col": 78,
+      "kind": "warning",
+      "message": "400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 618,
+      "col": 84,
+      "kind": "warning",
+      "message": "32045 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 620,
+      "col": 33,
+      "kind": "warning",
+      "message": "43200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 621,
+      "col": 15,
+      "kind": "warning",
+      "message": "performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'uint' (aka 'unsigned int')",
+      "check": "bugprone-implicit-widening-of-multiplication-result"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 621,
+      "col": 24,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 622,
+      "col": 15,
+      "kind": "warning",
+      "message": "performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'uint' (aka 'unsigned int')",
+      "check": "bugprone-implicit-widening-of-multiplication-result"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 622,
+      "col": 25,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 624,
+      "col": 37,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 625,
+      "col": 37,
+      "kind": "warning",
+      "message": "1000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 626,
+      "col": 37,
+      "kind": "warning",
+      "message": "1000000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 647,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'numLSinList' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 649,
+      "col": 72,
+      "kind": "warning",
+      "message": "816000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 654,
+      "col": 27,
+      "kind": "warning",
+      "message": "performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'uint' (aka 'unsigned int')",
+      "check": "bugprone-implicit-widening-of-multiplication-result"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 656,
+      "col": 22,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 680,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'jd' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 681,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'jdfrac' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 683,
+      "col": 13,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 683,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 684,
+      "col": 15,
+      "kind": "warning",
+      "message": "2400000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 696,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a1' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 696,
+      "col": 19,
+      "kind": "warning",
+      "message": "0.26109 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 697,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a2' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 697,
+      "col": 20,
+      "kind": "warning",
+      "message": "3.61907E-5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 698,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a3' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 698,
+      "col": 19,
+      "kind": "warning",
+      "message": "365.26103 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 699,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a4' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 699,
+      "col": 19,
+      "kind": "warning",
+      "message": "1.91670 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 700,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a5' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 700,
+      "col": 20,
+      "kind": "warning",
+      "message": "0.13059 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 701,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a6' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 701,
+      "col": 20,
+      "kind": "warning",
+      "message": "0.00501286 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 702,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a7' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 702,
+      "col": 20,
+      "kind": "warning",
+      "message": "0.0835779 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 703,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a8' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 703,
+      "col": 20,
+      "kind": "warning",
+      "message": "0.17530 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 704,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a9' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 704,
+      "col": 20,
+      "kind": "warning",
+      "message": "0.00560569 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 705,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a10' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 705,
+      "col": 20,
+      "kind": "warning",
+      "message": "0.0134916 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 707,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ret' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 708,
+      "col": 65,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 709,
+      "col": 65,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 709,
+      "col": 81,
+      "kind": "warning",
+      "message": "364 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 709,
+      "col": 90,
+      "kind": "warning",
+      "message": "713 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 711,
+      "col": 9,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 717,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ep' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 717,
+      "col": 12,
+      "kind": "warning",
+      "message": "1995 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 718,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'x' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 718,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'int128' (aka '__int128') to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 718,
+      "col": 20,
+      "kind": "warning",
+      "message": "result of integer division used in a floating point context; possible loss of precision",
+      "check": "bugprone-integer-division"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 718,
+      "col": 40,
+      "kind": "warning",
+      "message": "86400.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 719,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'lon' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 719,
+      "col": 21,
+      "kind": "warning",
+      "message": "349.03 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 719,
+      "col": 31,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 719,
+      "col": 43,
+      "kind": "warning",
+      "message": "27.2753 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 719,
+      "col": 64,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 720,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'n' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 720,
+      "col": 23,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 721,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ret' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 721,
+      "col": 30,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 722,
+      "col": 9,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 732,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'longitude' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 733,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'n' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 734,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 734,
+      "col": 20,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 734,
+      "col": 38,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 740,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ep' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 740,
+      "col": 12,
+      "kind": "warning",
+      "message": "1995 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 741,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'x' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 741,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'int128' (aka '__int128') to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 741,
+      "col": 20,
+      "kind": "warning",
+      "message": "result of integer division used in a floating point context; possible loss of precision",
+      "check": "bugprone-integer-division"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 741,
+      "col": 40,
+      "kind": "warning",
+      "message": "86400.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 742,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'lon' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 742,
+      "col": 21,
+      "kind": "warning",
+      "message": "349.03 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 742,
+      "col": 31,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 742,
+      "col": 43,
+      "kind": "warning",
+      "message": "27.2753 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 742,
+      "col": 64,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 743,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'n' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 743,
+      "col": 23,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 744,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 744,
+      "col": 18,
+      "kind": "warning",
+      "message": "1891 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 765,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'thisIsLeapSecond' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 769,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'JD' of type 'long' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 771,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'a' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 771,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'b' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 771,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'c' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 771,
+      "col": 20,
+      "kind": "warning",
+      "message": "variable 'd' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 771,
+      "col": 23,
+      "kind": "warning",
+      "message": "variable 'e' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 771,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'm' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 772,
+      "col": 9,
+      "kind": "warning",
+      "message": "32044 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 774,
+      "col": 36,
+      "kind": "warning",
+      "message": "146097 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 775,
+      "col": 21,
+      "kind": "warning",
+      "message": "146097 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 777,
+      "col": 21,
+      "kind": "warning",
+      "message": "146097 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 779,
+      "col": 5,
+      "kind": "warning",
+      "message": "146097 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 779,
+      "col": 24,
+      "kind": "warning",
+      "message": "146097 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 780,
+      "col": 12,
+      "kind": "warning",
+      "message": "146097 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 782,
+      "col": 12,
+      "kind": "warning",
+      "message": "146097 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 784,
+      "col": 38,
+      "kind": "warning",
+      "message": "1461 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 785,
+      "col": 22,
+      "kind": "warning",
+      "message": "1461 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 787,
+      "col": 22,
+      "kind": "warning",
+      "message": "1461 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 789,
+      "col": 5,
+      "kind": "warning",
+      "message": "1461 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 789,
+      "col": 22,
+      "kind": "warning",
+      "message": "1461 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 790,
+      "col": 12,
+      "kind": "warning",
+      "message": "1461 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 792,
+      "col": 12,
+      "kind": "warning",
+      "message": "1461 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 794,
+      "col": 5,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 794,
+      "col": 23,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 794,
+      "col": 36,
+      "kind": "warning",
+      "message": "153 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 795,
+      "col": 8,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 795,
+      "col": 21,
+      "kind": "warning",
+      "message": "153 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 797,
+      "col": 8,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 797,
+      "col": 21,
+      "kind": "warning",
+      "message": "153 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 800,
+      "col": 10,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 800,
+      "col": 24,
+      "kind": "warning",
+      "message": "4800 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 800,
+      "col": 35,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 801,
+      "col": 19,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 801,
+      "col": 29,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 802,
+      "col": 14,
+      "kind": "warning",
+      "message": "153 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 802,
+      "col": 29,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 804,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'tempVal' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 806,
+      "col": 42,
+      "kind": "warning",
+      "message": "43200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 808,
+      "col": 16,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 810,
+      "col": 14,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 814,
+      "col": 16,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 832,
+      "col": 19,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 834,
+      "col": 22,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 835,
+      "col": 21,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 837,
+      "col": 22,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 841,
+      "col": 24,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 843,
+      "col": 44,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 844,
+      "col": 24,
+      "kind": "warning",
+      "message": "1000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 846,
+      "col": 46,
+      "kind": "warning",
+      "message": "1000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 847,
+      "col": 23,
+      "kind": "warning",
+      "message": "1000000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 888,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'numLSinList' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 890,
+      "col": 66,
+      "kind": "warning",
+      "message": "816000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 912,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numLSinList' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 914,
+      "col": 65,
+      "kind": "warning",
+      "message": "816000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 922,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numLSinList' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 925,
+      "col": 65,
+      "kind": "warning",
+      "message": "816000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 927,
+      "col": 54,
+      "kind": "warning",
+      "message": "816000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 947,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'jd' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 948,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'frac' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 950,
+      "col": 12,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 980,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'absT' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 984,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'timeStd' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 996,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dow' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1000,
+      "col": 115,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1002,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'jd' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1003,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'jdFrac' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1007,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1008,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1009,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1010,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1016,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1017,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1018,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1019,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1020,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1021,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1021,
+      "col": 102,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1022,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1023,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1024,
+      "col": 18,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1035,
+      "col": 15,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1035,
+      "col": 43,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1047,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'jd' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1047,
+      "col": 20,
+      "kind": "warning",
+      "message": "2451545.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1047,
+      "col": 32,
+      "kind": "warning",
+      "message": "narrowing conversion from 'int128' (aka '__int128') to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1047,
+      "col": 41,
+      "kind": "warning",
+      "message": "86400.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1048,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'long' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1065,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'y' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1066,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'm' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1066,
+      "col": 41,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1067,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1067,
+      "col": 30,
+      "kind": "warning",
+      "message": "24.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1067,
+      "col": 44,
+      "kind": "warning",
+      "message": "1440.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1067,
+      "col": 60,
+      "kind": "warning",
+      "message": "86400.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1068,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'b' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1068,
+      "col": 62,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'int'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1068,
+      "col": 72,
+      "kind": "warning",
+      "message": "400.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1070,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'jdFrac' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1070,
+      "col": 29,
+      "kind": "warning",
+      "message": "365.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1070,
+      "col": 39,
+      "kind": "warning",
+      "message": "4716 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1070,
+      "col": 54,
+      "kind": "warning",
+      "message": "30.6001 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1070,
+      "col": 79,
+      "kind": "warning",
+      "message": "1524.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1079,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'crNum' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1079,
+      "col": 29,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1080,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'crLong' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1080,
+      "col": 23,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1080,
+      "col": 45,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1082,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ep' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1082,
+      "col": 12,
+      "kind": "warning",
+      "message": "1995 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1083,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'epRotNum' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1083,
+      "col": 19,
+      "kind": "warning",
+      "message": "1891 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1086,
+      "col": 18,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1091,
+      "col": 44,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1091,
+      "col": 52,
+      "kind": "warning",
+      "message": "349.03 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1091,
+      "col": 71,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1091,
+      "col": 77,
+      "kind": "warning",
+      "message": "27.2753 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1091,
+      "col": 85,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1092,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'newDate' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1092,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'int128' (aka '__int128')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1092,
+      "col": 46,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1102,
+      "col": 35,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1102,
+      "col": 57,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1107,
+      "col": 35,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcTime.cpp",
+      "line": 1107,
+      "col": 61,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 198,
+    "misc-const-correctness": 92,
+    "cppcoreguidelines-narrowing-conversions": 20,
+    "cppcoreguidelines-init-variables": 17,
+    "modernize-use-nodiscard": 10,
+    "readability-simplify-boolean-expr": 7,
+    "cppcoreguidelines-pro-type-member-init": 6,
+    "google-build-using-namespace": 5,
+    "modernize-use-using": 5,
+    "modernize-avoid-c-arrays": 4,
+    "bugprone-implicit-widening-of-multiplication-result": 4,
+    "performance-enum-size": 3,
+    "readability-make-member-function-const": 3,
+    "google-explicit-constructor": 2,
+    "modernize-deprecated-headers": 2,
+    "bugprone-integer-division": 2,
+    "cppcoreguidelines-special-member-functions": 1,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+    "performance-unnecessary-value-param": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

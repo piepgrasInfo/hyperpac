@@ -1,0 +1,192 @@
+# src/laplaceSolver
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/laplaceSolver.cpp -o <tmp>/laplaceSolver.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from src/laplaceSolver.cpp:1:
+./src/laplaceSolver.h:27:83: warning: declaration of ‘grid’ shadows a member of ‘threadParameterLaplace’ [-Wshadow]
+   27 |                         volatile _Atomic_word *threadRunning=NULL, SphericalGrid *grid=NULL)
+      |                                                                                   ^
+   17 |     SphericalGrid *grid;
+      |                    ^~~~
+./src/laplaceSolver.h:27:48: warning: declaration of ‘threadRunning’ shadows a member of ‘threadParameterLaplace’ [-Wshadow]
+   27 |                         volatile _Atomic_word *threadRunning=NULL, SphericalGrid *grid=NULL)
+      |                                                ^
+   19 |     volatile _Atomic_word *threadRunning;
+      |                            ^~~~~~~~~~~~~
+./src/laplaceSolver.h:26:98: warning: declaration of ‘runningMutex’ shadows a member of ‘threadParameterLaplace’ [-Wshadow]
+   26 |     void init(  uint threadID=0, volatile _Atomic_word *numRunningThreads=NULL, pthread_mutex_t *runningMutex=NULL,
+      |                                                                                                  ^
+   16 |     pthread_mutex_t *runningMutex;
+      |                      ^~~~~~~~~~~~
+./src/laplaceSolver.h:26:57: warning: declaration of ‘numRunningThreads’ shadows a member of ‘threadParameterLaplace’ [-Wshadow]
+   26 |     void init(  uint threadID=0, volatile _Atomic_word *numRunningThreads=NULL, pthread_mutex_t *runningMutex=NULL,
+      |                                                         ^
+   18 |     volatile _Atomic_word *numRunningThreads;
+      |                            ^~~~~~~~~~~~~~~~~
+./src/laplaceSolver.h:26:22: warning: declaration of ‘threadID’ shadows a member of ‘threadParameterLaplace’ [-Wshadow]
+   26 |     void init(  uint threadID=0, volatile _Atomic_word *numRunningThreads=NULL, pthread_mutex_t *runningMutex=NULL,
+      |                 ~~~~~^~~~~~~~~~
+   15 |     uint threadID;
+      |          ^~~~~~~~
+./src/laplaceSolver.h:38:43: warning: declaration of ‘gppt’ shadows a member of ‘threadParameterLaplace’ [-Wshadow]
+   38 |     void set(const uint &idx, const uint &gppt)
+      |                               ~~~~~~~~~~~~^~~~
+   22 |     uint gppt;  /*!< \brief grid points per thread                                                                                                                      */
+      |          ^~~~
+./src/laplaceSolver.h:38:26: warning: declaration of ‘idx’ shadows a member of ‘threadParameterLaplace’ [-Wshadow]
+   38 |     void set(const uint &idx, const uint &gppt)
+      |              ~~~~~~~~~~~~^~~
+   21 |     uint idx;   /*!< \brief id of grid point to be computed, as in CUDA version                                                         */
+      |          ^~~
+In file included from ./src/delaunayTriangulationSpherical.h:4,
+                 from ./src/fluxtube.h:6,
+                 from src/laplaceSolver.cpp:9:
+src/laplaceSolver.cpp:36:51: warning: unused parameter ‘solver’ [-Wunused-parameter]
+   36 | LaplaceSolver::LaplaceSolver(const LaplaceSolver &solver)
+      |                              ~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/laplaceSolver.cpp:105:14: warning: declaration of ‘numR’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  105 |         uint numR               = gr.numR;
+      |              ^~~~
+In file included from ./src/laplaceSolver.h:7:
+   65 |     uint numR = 0;              /*!< \brief the shells                                                                                                  */
+      |          ^~~~
+src/laplaceSolver.cpp:109:18: warning: declaration of ‘psi’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  109 |         hcFloat *psi            = gr.getPsiArray();
+      |                  ^~~
+  350 |         hcFloat *psi = nullptr;         /*!< \brief the potential, the solver's unknown                                                 */
+      |                  ^~~
+src/laplaceSolver.cpp:186:25: warning: declaration of ‘s_ijk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  186 |                 hcFloat s_ijk           = gr.s_ijk[ind];
+      |                         ^~~~~
+  364 |         hcFloat *s_ijk = nullptr;               /*!< \brief the stencil: the point's own factor                                                         */
+      |                  ^~~~~
+src/laplaceSolver.cpp:187:25: warning: declaration of ‘s_imjk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  187 |                 hcFloat s_imjk          = gr.s_imjk[ind];
+      |                         ^~~~~~
+  365 |         hcFloat *s_imjk = nullptr;              /*!< \brief the stencil: shell below                                                                    */
+      |                  ^~~~~~
+src/laplaceSolver.cpp:188:25: warning: declaration of ‘s_ipjk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  188 |                 hcFloat s_ipjk          = gr.s_ipjk[ind];
+      |                         ^~~~~~
+  366 |         hcFloat *s_ipjk = nullptr;              /*!< \brief the stencil: shell above                                                                    */
+      |                  ^~~~~~
+src/laplaceSolver.cpp:190:25: warning: declaration of ‘s_ijmk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  190 |                 hcFloat s_ijmk          = gr.s_ijmk[ind];
+      |                         ^~~~~~
+  368 |         hcFloat *s_ijmk = nullptr;              /*!< \brief the stencil: latitude below                                                         */
+      |                  ^~~~~~
+src/laplaceSolver.cpp:191:25: warning: declaration of ‘s_ijpk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  191 |                 hcFloat s_ijpk          = gr.s_ijpk[ind];
+      |                         ^~~~~~
+  369 |         hcFloat *s_ijpk = nullptr;              /*!< \brief the stencil: latitude above                                                         */
+      |                  ^~~~~~
+src/laplaceSolver.cpp:193:25: warning: declaration of ‘s_ijkm’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  193 |                 hcFloat s_ijkm          = gr.s_ijkm[ind];
+      |                         ^~~~~~
+  371 |         hcFloat *s_ijkm = nullptr;              /*!< \brief the stencil: longitude below                                                                */
+      |                  ^~~~~~
+src/laplaceSolver.cpp:194:25: warning: declaration of ‘s_ijkp’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  194 |                 hcFloat s_ijkp          = gr.s_ijkp[ind];
+      |                         ^~~~~~
+  372 |         hcFloat *s_ijkp = nullptr;              /*!< \brief the stencil: longitude above                                                                */
+      |                  ^~~~~~
+src/laplaceSolver.cpp:196:25: warning: declaration of ‘s_imjmk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  196 |                 hcFloat s_imjmk         = gr.s_imjmk[ind];
+      |                         ^~~~~~~
+  374 |         hcFloat *s_imjmk = nullptr;             /*!< \brief the stencil: shell below, latitude below                                    */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:197:25: warning: declaration of ‘s_imjpk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  197 |                 hcFloat s_imjpk         = gr.s_imjpk[ind];
+      |                         ^~~~~~~
+  375 |         hcFloat *s_imjpk = nullptr;             /*!< \brief the stencil: shell below, latitude above                                    */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:198:25: warning: declaration of ‘s_ipjmk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  198 |                 hcFloat s_ipjmk         = gr.s_ipjmk[ind];
+      |                         ^~~~~~~
+  376 |         hcFloat *s_ipjmk = nullptr;             /*!< \brief the stencil: shell above, latitude below                                    */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:199:25: warning: declaration of ‘s_ipjpk’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  199 |                 hcFloat s_ipjpk         = gr.s_ipjpk[ind];
+      |                         ^~~~~~~
+  377 |         hcFloat *s_ipjpk = nullptr;             /*!< \brief the stencil: shell above, latitude above                                    */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:201:25: warning: declaration of ‘s_imjkm’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  201 |                 hcFloat s_imjkm         = gr.s_imjkm[ind];
+      |                         ^~~~~~~
+  379 |         hcFloat *s_imjkm = nullptr;             /*!< \brief the stencil: shell below, longitude below                                   */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:202:25: warning: declaration of ‘s_imjkp’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  202 |                 hcFloat s_imjkp         = gr.s_imjkp[ind];
+      |                         ^~~~~~~
+  380 |         hcFloat *s_imjkp = nullptr;             /*!< \brief the stencil: shell below, longitude above                                   */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:203:25: warning: declaration of ‘s_ipjkm’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  203 |                 hcFloat s_ipjkm         = gr.s_ipjkm[ind];
+      |                         ^~~~~~~
+  381 |         hcFloat *s_ipjkm = nullptr;             /*!< \brief the stencil: shell above, longitude below                                   */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:204:25: warning: declaration of ‘s_ipjkp’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  204 |                 hcFloat s_ipjkp         = gr.s_ipjkp[ind];
+      |                         ^~~~~~~
+  382 |         hcFloat *s_ipjkp = nullptr;             /*!< \brief the stencil: shell above, longitude above                                   */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:206:25: warning: declaration of ‘s_ijmkm’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  206 |                 hcFloat s_ijmkm         = gr.s_ijmkm[ind];
+      |                         ^~~~~~~
+  384 |         hcFloat *s_ijmkm = nullptr;             /*!< \brief the stencil: latitude below, longitude below                                */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:207:25: warning: declaration of ‘s_ijmkp’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  207 |                 hcFloat s_ijmkp         = gr.s_ijmkp[ind];
+      |                         ^~~~~~~
+  385 |         hcFloat *s_ijmkp = nullptr;             /*!< \brief the stencil: latitude below, longitude above                                */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:208:25: warning: declaration of ‘s_ijpkm’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  208 |                 hcFloat s_ijpkm         = gr.s_ijpkm[ind];
+      |                         ^~~~~~~
+  386 |         hcFloat *s_ijpkm = nullptr;             /*!< \brief the stencil: latitude above, longitude below                                */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:209:25: warning: declaration of ‘s_ijpkp’ shadows a member of ‘SphericalGrid’ [-Wshadow]
+  209 |                 hcFloat s_ijpkp         = gr.s_ijpkp[ind];
+      |                         ^~~~~~~
+  387 |         hcFloat *s_ijpkp = nullptr;             /*!< \brief the stencil: latitude above, longitude above                                */
+      |                  ^~~~~~~
+src/laplaceSolver.cpp:224:78: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  224 |                 gr.setRelError(ind, fabsf((gr.getTemp(ind) - gr.getPsi(ind)) / gr.getTemp(ind)));
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+src/laplaceSolver.cpp:238:64: warning: use of old-style cast to ‘threadParamLaplace*’ {aka ‘struct threadParameterLaplace*’} [-Wold-style-cast]
+  238 |         threadParamLaplace *param       = (threadParamLaplace*)parameter;
+      |                                                                ^~~~~~~~~
+      |                                           -
+      |                                           static_cast<        -
+      |                                                               > (       )
+src/laplaceSolver.cpp:270:12: warning: ‘--’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+  270 |         --(*param->numRunningThreads);
+      |           ~^~~~~~~~~~~~~~~~~~~~~~~~~~
+src/laplaceSolver.cpp:326:59: warning: ‘++’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+  326 |                                                         ++numRunningThreads;
+      |                                                           ^~~~~~~~~~~~~~~~~
+src/laplaceSolver.cpp:331:163: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  331 |                                                         int rc = pthread_create(&threads[j], NULL, LaplaceSolver::iterateElliptic_threadEntry, (void*)(&tParams[j]));
+      |                                                                                                                                                                   ^
+      |                                                                                                                                                -------
+      |                                                                                                                                                static_cast<void*> ()
+src/laplaceSolver.cpp:500:53: warning: use of old-style cast to ‘class EllipticalGrid*’ [-Wold-style-cast]
+  500 |         EllipticalGrid &gr      = *(EllipticalGrid*)grid;
+      |                                                     ^~~~
+      |                                    -
+      |                                    static_cast<    -
+      |                                                    > (  )
+src/laplaceSolver.cpp:558:52: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  558 |     retval = computeSolution_GPU(numMaxIterations, threshold, photBoundary);
+      |                                                    ^~~~~~~~~
+src/laplaceSolver.cpp:563:39: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  563 |     uint seconds        = (stop-start)/hcDate::facSec;
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~~~~
+src/laplaceSolver.cpp:629:23: warning: variable ‘pos’ set but not used [-Wunused-but-set-variable=]
+  629 |                 Vec3D pos               = grid->pos[ind];
+      |                       ^~~
+src/laplaceSolver.cpp:635:12: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  635 |     return loopnum;
+      |            ^~~~~~~
+
+check: 39 warning(s), 0 error(s) in the target files; 11 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

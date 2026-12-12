@@ -1,0 +1,175 @@
+# engine/hcScene3D
+$ /usr/bin/clang-tidy engine/hcScene3D.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcScene3D\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 131 diagnostic(s) in 20 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (36)
+- `engine/hcScene3D.h:14` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:13` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:62` 128 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:64` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:74` 6.0 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:75` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:75` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:75` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:100` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:110` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:136` 1024 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:136` 1024 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:161` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:161` 60 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:166` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:199` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:209` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:223` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:270` 1024 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:270` 1024 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:293` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:347` 128 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:358` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:359` 0.15 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:376` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:377` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:378` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:378` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:379` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:379` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:380` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:380` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:381` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:381` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:382` 15 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:563` 9 is a magic number; consider replacing it with a named constant
+
+## misc-const-correctness (23)
+- `engine/hcScene3D.cpp:62` variable 'n' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcScene3D.cpp:184` variable 'retval' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcScene3D.cpp:209` variable 'retval' of type 'int' can be declared 'const'
+- `engine/hcScene3D.cpp:280` variable 'uni_tf_DepthMVP' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:286` variable 'object' of type 'hcDObject3D &' can be declared 'const'
+- `engine/hcScene3D.cpp:293` variable 'frag' of type 'hcDFragmentND<3, 9> &' can be declared 'const'
+- `engine/hcScene3D.cpp:328` variable 'uni_tf_ModelWorld' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:329` variable 'uni_tf_MVP' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:330` variable 'uniformLSColor' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:331` variable 'uniformLSAmbientIntensity' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:332` variable 'uniformLSDiffuseIntensity' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:333` variable 'uniformLSPos' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:334` variable 'uni_texture' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:335` variable 'uni_useTexColor' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:336` variable 'uni_monoColorTexture' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:337` variable 'uni_computeLighting' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:338` variable 'uni_seamlessTextures' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:342` variable 'uni_skeletalAnimEnabled' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:369` variable 'uni_tf_DepthBiasMVP' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:370` variable 'uni_shadowMap' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:371` variable 'uni_shadowsEnabled' of type 'GLint' (aka 'int') can be declared 'const'
+- `engine/hcScene3D.cpp:402` variable 'frag' of type 'hcDFragment3D &' can be declared 'const'
+- `engine/hcScene3D.cpp:493` variable 'texStruct' of type 'hcTextureStruct &' can be declared 'const'
+
+## cppcoreguidelines-owning-memory (10)
+- `engine/hcScene3D.cpp:37` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcScene3D.cpp:38` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcScene3D.cpp:39` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcScene3D.cpp:40` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcScene3D.cpp:41` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcScene3D.cpp:79` assigning newly created 'gsl::owner<>' to non-owner 'bool *'
+- `engine/hcScene3D.cpp:80` assigning newly created 'gsl::owner<>' to non-owner 'GLuint *' (aka 'unsigned int *')
+- `engine/hcScene3D.cpp:81` assigning newly created 'gsl::owner<>' to non-owner 'GLuint *' (aka 'unsigned int *')
+- `engine/hcScene3D.cpp:82` assigning newly created 'gsl::owner<>' to non-owner 'int *'
+- `engine/hcScene3D.cpp:83` assigning newly created 'gsl::owner<>' to non-owner 'float *'
+
+## cppcoreguidelines-no-malloc (10)
+- `engine/hcScene3D.cpp:37` do not manage memory manually; use RAII
+- `engine/hcScene3D.cpp:38` do not manage memory manually; use RAII
+- `engine/hcScene3D.cpp:39` do not manage memory manually; use RAII
+- `engine/hcScene3D.cpp:40` do not manage memory manually; use RAII
+- `engine/hcScene3D.cpp:41` do not manage memory manually; use RAII
+- `engine/hcScene3D.cpp:79` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcScene3D.cpp:80` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcScene3D.cpp:81` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcScene3D.cpp:82` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcScene3D.cpp:83` do not manage memory manually; consider a container or a smart pointer
+
+## cppcoreguidelines-narrowing-conversions (9)
+- `engine/hcScene3D.cpp:194` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcScene3D.cpp:309` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined
+- `engine/hcScene3D.cpp:356` narrowing conversion from 'double' to 'GLfloat' (aka 'float')
+- `engine/hcScene3D.cpp:356` narrowing conversion from 'double' to 'GLfloat' (aka 'float')
+- `engine/hcScene3D.cpp:356` narrowing conversion from 'double' to 'GLfloat' (aka 'float')
+- `engine/hcScene3D.cpp:357` narrowing conversion from 'double' to 'GLfloat' (aka 'float')
+- `engine/hcScene3D.cpp:357` narrowing conversion from 'double' to 'GLfloat' (aka 'float')
+- `engine/hcScene3D.cpp:357` narrowing conversion from 'double' to 'GLfloat' (aka 'float')
+- `engine/hcScene3D.cpp:533` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined
+
+## modernize-use-nullptr (7)
+- `engine/hcScene3D.cpp:35` use nullptr
+- `engine/hcScene3D.cpp:48` use nullptr
+- `engine/hcScene3D.cpp:49` use nullptr
+- `engine/hcScene3D.cpp:50` use nullptr
+- `engine/hcScene3D.cpp:51` use nullptr
+- `engine/hcScene3D.cpp:52` use nullptr
+- `engine/hcScene3D.cpp:136` use nullptr
+
+## cppcoreguidelines-pro-type-cstyle-cast (7)
+- `engine/hcScene3D.cpp:79` do not use C-style cast to convert between unrelated types
+- `engine/hcScene3D.cpp:80` do not use C-style cast to convert between unrelated types
+- `engine/hcScene3D.cpp:81` do not use C-style cast to convert between unrelated types
+- `engine/hcScene3D.cpp:82` do not use C-style cast to convert between unrelated types
+- `engine/hcScene3D.cpp:83` do not use C-style cast to convert between unrelated types
+- `engine/hcScene3D.cpp:309` do not use C-style cast to convert between unrelated types
+- `engine/hcScene3D.cpp:533` do not use C-style cast to convert between unrelated types
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (7)
+- `engine/hcScene3D.cpp:306` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:348` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:349` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:350` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:445` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:446` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:453` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (4)
+- `engine/hcScene3D.h:21` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcScene3D.h:55` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcScene3D.h:58` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcScene3D.h:82` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-use-nodiscard (3)
+- `engine/hcScene3D.h:43` function 'isOccupied' should be marked [[nodiscard]]
+- `engine/hcScene3D.h:46` function 'objectAt' should be marked [[nodiscard]]
+- `engine/hcScene3D.h:49` function 'lastOccSlot' should be marked [[nodiscard]]
+
+## cppcoreguidelines-macro-usage (3)
+- `engine/hcScene3D.cpp:7` macro 'NUM_BONES_PER_VERTEX' used to declare a constant; consider using a 'constexpr' constant
+- `engine/hcScene3D.cpp:176` macro 'numberOfNewlyCreatedInstances' used to declare a constant; consider using a 'constexpr' constant
+- `engine/hcScene3D.cpp:340` macro 'NUM_MAX_BONES' used to declare a constant; consider using a 'constexpr' constant
+
+## bugprone-inc-dec-in-conditions (2)
+- `engine/hcScene3D.cpp:191` decrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcScene3D.cpp:192` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+
+## performance-no-int-to-ptr (2)
+- `engine/hcScene3D.cpp:309` integer to pointer cast pessimizes optimization opportunities
+- `engine/hcScene3D.cpp:533` integer to pointer cast pessimizes optimization opportunities
+
+## modernize-avoid-c-arrays (2)
+- `engine/hcScene3D.cpp:343` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcScene3D.cpp:347` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/hcScene3D.h:14` class 'hcScene3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (1)
+- `engine/hcScene3D.h:19` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## clang-analyzer-core.uninitialized.Assign (1)
+- `engine/hcSceneND.h:205` Assigned value is uninitialized
+
+## cppcoreguidelines-pro-type-member-init (1)
+- `engine/hcScene3D.cpp:12` constructor does not initialize these fields: physicsEnabled, skeletalAnimated, bibo, bwbo, bibo_data, bwbo_data, shadowsEnabled, shadowProgramID, FramebufferName, depthTexture
+
+## readability-make-member-function-const (1)
+- `engine/hcScene3D.cpp:159` method 'stepPhysicalWorld' can be made const
+
+## cert-err33-c (1)
+- `engine/hcScene3D.cpp:349` the value returned by this function should not be disregarded; neglecting it may lead to errors

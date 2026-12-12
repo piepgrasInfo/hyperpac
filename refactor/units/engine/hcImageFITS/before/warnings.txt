@@ -1,0 +1,165 @@
+# engine/hcImageFITS
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcImageFITS.cpp -o <tmp>/hcImageFITS.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcImageFITS.cpp:40:1: warning: base class ‘class hcImageFloat’ should be explicitly initialized in the copy constructor [-Wextra]
+   40 | hcImageFITS::hcImageFITS(const hcImageFITS &other)
+      | ^~~~~~~~~~~
+engine/hcImageFITS.cpp:47:43: warning: declaration of ‘height’ shadows a member of ‘hcImageFITS’ [-Wshadow]
+   47 | hcImageFITS::hcImageFITS(uint width, uint height)
+      |                                      ~~~~~^~~~~~
+In file included from ./engine/hcImageFITS.h:5,
+                 from engine/hcImageFITS.cpp:1:
+   65 |     uint height = 0;                                    /*!< \brief rows; read it, change it through init()                                     */
+      |          ^~~~~~
+engine/hcImageFITS.cpp:47:31: warning: declaration of ‘width’ shadows a member of ‘hcImageFITS’ [-Wshadow]
+   47 | hcImageFITS::hcImageFITS(uint width, uint height)
+      |                          ~~~~~^~~~~
+   64 |     uint width  = 0;                                    /*!< \brief pixels per row; read it, change it through init()                   */
+      |          ^~~~~
+engine/hcImageFITS.cpp:53:40: warning: declaration of ‘filename’ shadows a member of ‘hcImageFITS’ [-Wshadow]
+   53 | hcImageFITS::hcImageFITS(const string &filename)
+      |                          ~~~~~~~~~~~~~~^~~~~~~~
+   25 |     std::string filename;
+      |                 ^~~~~~~~
+engine/hcImageFITS.cpp:107:35: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.9999999999999995e-21’ to ‘9.99999968e-21f’ [-Wfloat-conversion]
+  107 |         float nullval           = 1E-20;
+      |                                   ^~~~~
+engine/hcImageFITS.cpp:163:33: warning: use of old-style cast to ‘class hcImageFloat*’ [-Wold-style-cast]
+  163 |                 ((hcImageFloat*)this)->init(numAxes[0], numAxes[1]);
+      |                                 ^~~~
+      |                  -
+      |                  static_cast<  -
+      |                                > (  )
+engine/hcImageFITS.cpp:163:54: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  163 |                 ((hcImageFloat*)this)->init(numAxes[0], numAxes[1]);
+      |                                             ~~~~~~~~~^
+engine/hcImageFITS.cpp:163:66: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  163 |                 ((hcImageFloat*)this)->init(numAxes[0], numAxes[1]);
+      |                                                         ~~~~~~~~~^
+engine/hcImageFITS.cpp:285:27: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  285 |         float val       = value;
+      |                           ^~~~~
+engine/hcImageFITS.cpp:285:15: warning: unused variable ‘val’ [-Wunused-variable]
+  285 |         float val       = value;
+      |               ^~~
+engine/hcImageFITS.cpp:334:98: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  334 |         if (fits_update_key(filePtr, TSTRING, keyname.data(), const_cast<void*>((void*)val.c_str()), comment.data(), &status))
+      |                                                                                                  ^
+engine/hcImageFITS.cpp:334:63: warning: useless cast to type ‘void*’ [-Wuseless-cast]
+  334 |         if (fits_update_key(filePtr, TSTRING, keyname.data(), const_cast<void*>((void*)val.c_str()), comment.data(), &status))
+      |                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcImageFITS.cpp:368:38: warning: declaration of ‘filename’ shadows a member of ‘hcImageFITS’ [-Wshadow]
+  368 | bool hcImageFITS::save(const string &filename)
+      |                        ~~~~~~~~~~~~~~^~~~~~~~
+   25 |     std::string filename;
+      |                 ^~~~~~~~
+engine/hcImageFITS.cpp:388:59: warning: conversion from ‘long int’ to ‘int’ may change value [-Wconversion]
+  388 |                 else if (fits_create_img(filePtr, bitpix, naxis, naxes, &status))
+      |                                                           ^~~~~
+engine/hcImageFITS.cpp:403:61: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  403 |                         outArray[y * width + x] = operator()(x,y);
+      |                                                   ~~~~~~~~~~^~~~~
+engine/hcImageFITS.cpp:445:49: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  445 |                                 uint ind = floor(val/dVal);
+      |                                            ~~~~~^~~~~~~~~~
+engine/hcImageFITS.cpp:573:42: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  573 |                         if(!isnan((float)thisVal))
+      |                                          ^~~~~~~
+      |                                   --------------
+      |                                   static_cast<float> (thisVal)
+engine/hcImageFITS.cpp:576:42: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  576 |                         if(!isnan((float)otherVal))
+      |                                          ^~~~~~~~
+      |                                   ---------------
+      |                                   static_cast<float> (otherVal)
+engine/hcImageFITS.cpp:554:62: warning: unused parameter ‘i’ [-Wunused-parameter]
+  554 | hcFloat hcImageFITS::crosscor(const hcImageFITS &other, uint i, uint j)
+      |                                                         ~~~~~^
+engine/hcImageFITS.cpp:554:70: warning: unused parameter ‘j’ [-Wunused-parameter]
+  554 | hcFloat hcImageFITS::crosscor(const hcImageFITS &other, uint i, uint j)
+      |                                                                 ~~~~~^
+engine/hcImageFITS.cpp:613:106: warning: use of old-style cast to ‘double (*)[2]’ [-Wold-style-cast]
+  613 |         fftw_complex *out       = (fftw_complex*)       fftw_malloc(sizeof(fftw_complex) * width * height);
+      |                                                                                                          ^
+      |                                   -
+      |                                   static_cast<  -
+      |                                                 > (                                                       )
+engine/hcImageFITS.cpp:624:64: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  624 |         fftw_plan p                     = fftw_plan_dft_r2c_2d(width, height, in, out, FFTW_ESTIMATE);
+      |                                                                ^~~~~
+engine/hcImageFITS.cpp:624:71: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  624 |         fftw_plan p                     = fftw_plan_dft_r2c_2d(width, height, in, out, FFTW_ESTIMATE);
+      |                                                                       ^~~~~~
+engine/hcImageFITS.cpp:654:106: warning: use of old-style cast to ‘double (*)[2]’ [-Wold-style-cast]
+  654 |         fftw_complex *in        = (fftw_complex*)       fftw_malloc(sizeof(fftw_complex) * width * height);
+      |                                                                                                          ^
+      |                                   -
+      |                                   static_cast<  -
+      |                                                 > (                                                       )
+engine/hcImageFITS.cpp:664:64: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  664 |         fftw_plan p                     = fftw_plan_dft_c2r_2d(width, height, in, out, FFTW_ESTIMATE);
+      |                                                                ^~~~~
+engine/hcImageFITS.cpp:664:71: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  664 |         fftw_plan p                     = fftw_plan_dft_c2r_2d(width, height, in, out, FFTW_ESTIMATE);
+      |                                                                       ^~~~~~
+engine/hcImageFITS.cpp:695:55: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  695 |                         imgCopy1[y*widthIn+x] = dataIn(x,y);
+      |                                                 ~~~~~~^~~~~
+engine/hcImageFITS.cpp:697:66: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  697 |         FIBITMAP *imgIn         = FreeImage_AllocateT(FIT_FLOAT, widthIn, heightIn);
+      |                                                                  ^~~~~~~
+engine/hcImageFITS.cpp:697:75: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  697 |         FIBITMAP *imgIn         = FreeImage_AllocateT(FIT_FLOAT, widthIn, heightIn);
+      |                                                                           ^~~~~~~~
+engine/hcImageFITS.cpp:700:30: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  700 |         for (int i=0; i<(int)heightIn; ++i)
+      |                              ^~~~~~~~
+      |                         -------------
+      |                         static_cast<int> (heightIn)
+engine/hcImageFITS.cpp:703:76: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  703 |             memcpy(ptr2Line, reinterpret_cast<BYTE*>(imgCopy1)+(inRowBytes*i), inRowBytes);
+      |                                                                            ^
+engine/hcImageFITS.cpp:706:60: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  706 |         FIBITMAP *imgOut        = FreeImage_Rescale(imgIn, widthOut, heightOut, filter);
+      |                                                            ^~~~~~~~
+engine/hcImageFITS.cpp:706:70: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  706 |         FIBITMAP *imgOut        = FreeImage_Rescale(imgIn, widthOut, heightOut, filter);
+      |                                                                      ^~~~~~~~~
+engine/hcImageFITS.cpp:709:30: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  709 |         for (int i=0; i<(int)heightOut; ++i)
+      |                              ^~~~~~~~~
+      |                         --------------
+      |                         static_cast<int> (heightOut)
+engine/hcImageFITS.cpp:712:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  712 |                 memcpy(reinterpret_cast<BYTE*>(imgCopy2)+(outRowBytes*i), ptr2Line, outRowBytes);
+      |                                                                       ^
+engine/hcImageFITS.cpp:684:124: warning: unused parameter ‘debug’ [-Wunused-parameter]
+  684 | bool rescaleImage(hcImageFITS &dataIn, hcImageFITS &dataOut, uint widthOut, uint heightOut, FREE_IMAGE_FILTER filter, bool debug)
+      |                                                                                                                       ~~~~~^~~~~
+engine/hcImageFITS.cpp:999:127: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  999 |                         hcFloat val_m   = imgOut((nPhiO==0              ? wOut-1        : nPhiO-1)      , hOut - 1 - (nThetaO + 1));
+      |                                                                                                                      ~~~~~~~~~^~~~
+engine/hcImageFITS.cpp:1000:151: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                                                                                                              ~~~~~~~~~^~~~
+engine/hcImageFITS.cpp:1001:119: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                                                                              ~~~~~~~~~^~~~
+engine/hcImageFITS.cpp:1003:45: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                             ^~~~~~~
+engine/hcImageFITS.cpp:1014:32: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+      |                                ^~~~
+      |                           ---------
+      |                           static_cast<int> (hOut)
+engine/hcImageFITS.cpp:1018:118: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                                                                              ~~~~~~~~^~~
+engine/hcImageFITS.cpp:1019:142: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                                                                                                      ~~~~~~~~^~~
+engine/hcImageFITS.cpp:1020:110: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                                                                      ~~~~~~~~^~~
+engine/hcImageFITS.cpp:1022:46: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                              ^~~~~~~
+engine/hcImageFITS.cpp:753:126: warning: unused parameter ‘debug’ [-Wunused-parameter]
+  753 |                                            hcImageFITS &imgOut, uint wOut, uint hOut, hcFloat maxSLout, bool linSinLat, bool debug)
+      |                                                                                                                         ~~~~~^~~~~
+
+check: 46 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

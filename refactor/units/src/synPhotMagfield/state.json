@@ -1,0 +1,153 @@
+{
+  "unit": "src/synPhotMagfield",
+  "files": [
+    "src/synPhotMagfield.h",
+    "src/synPhotMagfield.cpp"
+  ],
+  "classes": [
+    "SynopticInfo",
+    "SynPhotMagfield"
+  ],
+  "status": "done",
+  "created": "2026-10-10T18:51:17",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-10T18:51:08",
+      "label": "",
+      "head": "74216c4",
+      "dirty_files": 0,
+      "audit": {
+        "score": 58,
+        "high": 0,
+        "medium": 13,
+        "low": 32,
+        "info": 1,
+        "documented": 30,
+        "public_total": 45,
+        "tests": [
+          "tests/test_DPFSSsolution.cpp:65",
+          "tests/test_XuBorovskyCompare.cpp:460",
+          "tests/test_euv.cpp:201",
+          "tests/test_filenames.cpp:30",
+          "tests/test_footpointData.cpp:26",
+          "tests/test_pfss.cpp:111",
+          "tests/test_pfssSolution.cpp:376",
+          "tests/test_pfssSolutionInfo.cpp:39"
+        ]
+      },
+      "warnings": {
+        "target": 52,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 17,
+          "-Wshadow": 16,
+          "-Wold-style-cast": 8,
+          "-Wfloat-conversion": 3,
+          "-Wconversion": 3,
+          "-Wextra": 2,
+          "-Wunused-parameter": 2,
+          "-Wunused-but-set-variable=": 1
+        }
+      },
+      "tidy": {
+        "total": 217,
+        "by_check": {
+          "misc-const-correctness": 66,
+          "cppcoreguidelines-avoid-magic-numbers": 57,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 29,
+          "cert-err33-c": 9,
+          "bugprone-derived-method-shadowing-base-method": 8,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 7,
+          "cppcoreguidelines-narrowing-conversions": 7,
+          "modernize-avoid-c-arrays": 6,
+          "cppcoreguidelines-init-variables": 4,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "bugprone-copy-constructor-init": 2,
+          "misc-unused-parameters": 2,
+          "modernize-raw-string-literal": 2,
+          "readability-static-accessed-through-instance": 2,
+          "bugprone-unchecked-string-to-number-conversion": 2,
+          "modernize-use-using": 1,
+          "modernize-use-equals-default": 1,
+          "modernize-deprecated-headers": 1,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-owning-memory": 1,
+          "performance-unnecessary-copy-initialization": 1,
+          "clang-analyzer-deadcode.DeadStores": 1,
+          "modernize-use-nullptr": 1,
+          "bugprone-implicit-widening-of-multiplication-result": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 48,
+        "by_category": {
+          "config": 2,
+          "undocumented": 15,
+          "incomplete": 31
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-10T20:34:53",
+      "label": "",
+      "head": "ac5587b",
+      "dirty_files": 3,
+      "audit": {
+        "score": 7,
+        "high": 0,
+        "medium": 1,
+        "low": 5,
+        "info": 1,
+        "documented": 31,
+        "public_total": 31,
+        "tests": [
+          "tests/test_DPFSSsolution.cpp:65",
+          "tests/test_XuBorovskyCompare.cpp:460",
+          "tests/test_euv.cpp:201",
+          "tests/test_filenames.cpp:30",
+          "tests/test_footpointData.cpp:26",
+          "tests/test_pfss.cpp:111",
+          "tests/test_pfssSolution.cpp:376",
+          "tests/test_pfssSolutionInfo.cpp:39",
+          "tests/test_synPhotMagfield.cpp:8"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 77,
+        "by_check": {
+          "misc-const-correctness": 32,
+          "cppcoreguidelines-avoid-magic-numbers": 31,
+          "bugprone-derived-method-shadowing-base-method": 7,
+          "modernize-raw-string-literal": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-build-using-namespace": 1,
+          "modernize-use-nullptr": 1,
+          "modernize-avoid-c-arrays": 1,
+          "bugprone-unchecked-string-to-number-conversion": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "ac5587b"
+  ],
+  "notes": "",
+  "updated": "2026-10-10T20:53:12"
+}

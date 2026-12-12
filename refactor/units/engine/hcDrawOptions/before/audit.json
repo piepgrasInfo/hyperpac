@@ -1,0 +1,172 @@
+{
+  "files": [
+    "engine/hcDrawOptions.h",
+    "engine/hcDrawOptions.cpp"
+  ],
+  "classes": [
+    "hcDrawOptions"
+  ],
+  "score": 22,
+  "counts": {
+    "medium": 3,
+    "low": 11,
+    "high": 1
+  },
+  "documented": [
+    4,
+    15
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S04": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "D01": 1,
+    "D04": 1,
+    "L08": 1,
+    "L10": 2,
+    "L11": 2,
+    "L03": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDrawOptions.h",
+      "line": 19,
+      "subject": "hcDrawOptions",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 34,
+      "subject": "hcDrawOptions",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 22,
+      "subject": "hcDrawOptions",
+      "message": "9 fundamental/pointer member(s) without default member initializer (depthTest, backfaceCulling, useTexColor, monoColorTexture, computeLighting, useBlending, seamlessTextures, visible \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 22,
+      "subject": "hcDrawOptions",
+      "message": "10 public data member(s) (depthTest, backfaceCulling, useTexColor, monoColorTexture, computeLighting, useBlending \u2026) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcDrawOptions.h",
+      "line": 40,
+      "subject": "hcDrawOptions",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L40, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 35,
+      "subject": "hcDrawOptions",
+      "message": "1 class-type parameter(s) passed by value (hcDrawOptions(GLuint renderingMode)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDrawOptions.h",
+      "line": 22,
+      "subject": "hcDrawOptions",
+      "message": "11/15 public members undocumented: depthTest (L22), backfaceCulling (L23), useTexColor (L24), monoColorTexture (L25), computeLighting (L26), useBlending (L27), seamlessTextures (L28), renderingMode (L31), hcDrawOptions (L35), operator= (L38), dump (L40).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 1,
+      "subject": "hcDrawOptions.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 5,
+      "subject": "hcDrawOptions.h",
+      "message": "1 typedef(s): `using X = ...;` (L5).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 35,
+      "subject": "hcDrawOptions::hcDrawOptions",
+      "message": "10 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 35,
+      "subject": "hcDrawOptions::hcDrawOptions",
+      "message": "7 bool parameters (depthTest, backfaceCulling, useTexColor, monoColorTexture, computeLighting, seamlessTextures, visible).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.cpp",
+      "line": 6,
+      "subject": "hcDrawOptions.cpp",
+      "message": "1 C / quoted standard header include(s) (L6): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.cpp",
+      "line": 37,
+      "subject": "hcDrawOptions::hcDrawOptions",
+      "message": "10 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.cpp",
+      "line": 37,
+      "subject": "hcDrawOptions::hcDrawOptions",
+      "message": "7 bool parameters (depthTest, backfaceCulling, useTexColor, monoColorTexture, computeLighting, seamlessTextures, visible): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcDrawOptions.h",
+      "line": 1,
+      "subject": "hcDrawOptions",
+      "message": "no test file references hcDrawOptions (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

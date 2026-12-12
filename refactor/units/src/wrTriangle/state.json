@@ -1,0 +1,118 @@
+{
+  "unit": "src/wrTriangle",
+  "files": [
+    "src/wrTriangle.h",
+    "src/wrTriangle.cpp"
+  ],
+  "classes": [
+    "hcWrapTriangle"
+  ],
+  "status": "done",
+  "created": "2026-10-09T20:51:28",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-09T20:51:33",
+      "label": "",
+      "head": "20b5e04",
+      "dirty_files": 2,
+      "audit": {
+        "score": 35,
+        "high": 3,
+        "medium": 7,
+        "low": 6,
+        "info": 0,
+        "documented": 0,
+        "public_total": 13,
+        "tests": []
+      },
+      "warnings": {
+        "target": 10,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 5,
+          "-Wold-style-cast": 3,
+          "-Wsign-compare": 2
+        }
+      },
+      "tidy": {
+        "total": 92,
+        "by_check": {
+          "modernize-use-nullptr": 30,
+          "cppcoreguidelines-owning-memory": 20,
+          "cppcoreguidelines-no-malloc": 19,
+          "misc-const-correctness": 6,
+          "cppcoreguidelines-pro-type-cstyle-cast": 3,
+          "readability-convert-member-functions-to-static": 2,
+          "readability-make-member-function-const": 2,
+          "bugprone-multi-level-implicit-pointer-conversion": 2,
+          "modernize-use-auto": 2,
+          "cppcoreguidelines-pro-type-member-init": 1,
+          "cppcoreguidelines-narrowing-conversions": 1,
+          "bugprone-implicit-widening-of-multiplication-result": 1,
+          "modernize-avoid-c-arrays": 1,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+          "cert-err33-c": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 15,
+        "by_category": {
+          "config": 2,
+          "undocumented": 13
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-09T21:29:59",
+      "label": "",
+      "head": "e9b4f6c",
+      "dirty_files": 0,
+      "audit": {
+        "score": 12,
+        "high": 0,
+        "medium": 5,
+        "low": 2,
+        "info": 0,
+        "documented": 11,
+        "public_total": 11,
+        "tests": [
+          "tests/test_wrTriangle.cpp:7"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 42,
+        "by_check": {
+          "cppcoreguidelines-owning-memory": 15,
+          "cppcoreguidelines-no-malloc": 15,
+          "misc-const-correctness": 4,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 3,
+          "modernize-avoid-c-arrays": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "cppcoreguidelines-pro-type-member-init": 1,
+          "bugprone-implicit-widening-of-multiplication-result": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "e9b4f6c"
+  ],
+  "notes": "",
+  "updated": "2026-10-09T21:45:14"
+}

@@ -1,0 +1,56 @@
+{
+  "files": [
+    "engine/math/hcPlane.h",
+    "engine/math/hcPlane.cpp"
+  ],
+  "classes": [
+    "hcPlaneND",
+    "hcPlane3D"
+  ],
+  "score": 4,
+  "counts": {
+    "medium": 1,
+    "low": 2
+  },
+  "documented": [
+    8,
+    8
+  ],
+  "tests": [
+    "tests/test_hcPlane.cpp:13"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S09": 1,
+    "C05": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/math/hcPlane.h",
+      "line": 65,
+      "subject": "hcPlane3D",
+      "message": "two-phase initialisation (init(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcPlane.h",
+      "line": 32,
+      "subject": "hcPlane3D",
+      "message": "2 public data member(s) (pos, normal) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/math/hcPlane.h",
+      "line": 65,
+      "subject": "hcPlane3D",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init, init) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    }
+  ]
+}

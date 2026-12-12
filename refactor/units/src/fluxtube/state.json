@@ -1,0 +1,133 @@
+{
+  "unit": "src/fluxtube",
+  "files": [
+    "src/fluxtube.h",
+    "src/fluxtube.cpp"
+  ],
+  "classes": [
+    "Fluxtube"
+  ],
+  "status": "done",
+  "created": "2026-10-11T16:10:39",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-11T16:10:25",
+      "label": "",
+      "head": "26e97b3",
+      "dirty_files": 0,
+      "audit": {
+        "score": 64,
+        "high": 3,
+        "medium": 11,
+        "low": 27,
+        "info": 0,
+        "documented": 17,
+        "public_total": 43,
+        "tests": []
+      },
+      "warnings": {
+        "target": 62,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wreorder": 18,
+          "-Wold-style-cast": 17,
+          "-Wfloat-conversion": 12,
+          "-Wshadow": 9,
+          "-Wunused-parameter": 3,
+          "-Wvla": 3
+        }
+      },
+      "tidy": {
+        "total": 237,
+        "by_check": {
+          "cppcoreguidelines-owning-memory": 49,
+          "modernize-use-nullptr": 31,
+          "cppcoreguidelines-no-malloc": 25,
+          "misc-const-correctness": 23,
+          "cppcoreguidelines-avoid-magic-numbers": 20,
+          "cppcoreguidelines-pro-type-cstyle-cast": 16,
+          "modernize-use-auto": 12,
+          "cppcoreguidelines-narrowing-conversions": 11,
+          "bugprone-multi-level-implicit-pointer-conversion": 7,
+          "bugprone-pointer-arithmetic-on-polymorphic-object": 6,
+          "cert-err33-c": 6,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "bugprone-derived-method-shadowing-base-method": 3,
+          "cppcoreguidelines-init-variables": 3,
+          "misc-unused-parameters": 3,
+          "modernize-avoid-c-arrays": 3,
+          "readability-simplify-boolean-expr": 2,
+          "cppcoreguidelines-macro-usage": 1,
+          "modernize-use-equals-default": 1,
+          "modernize-use-using": 1,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-explicit-constructor": 1,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+          "clang-analyzer-unix.MallocSizeof": 1,
+          "clang-analyzer-core.NonNullParamChecker": 1,
+          "clang-analyzer-core.uninitialized.Assign": 1,
+          "clang-analyzer-security.ArrayBound": 1,
+          "clang-analyzer-core.CallAndMessage": 1,
+          "bugprone-bitwise-pointer-cast": 1,
+          "clang-analyzer-unix.Malloc": 1,
+          "readability-make-member-function-const": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 36,
+        "by_category": {
+          "config": 2,
+          "undocumented": 24,
+          "incomplete": 10
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-11T17:13:41",
+      "label": "",
+      "head": "b383eaf",
+      "dirty_files": 2,
+      "audit": {
+        "score": 7,
+        "high": 0,
+        "medium": 0,
+        "low": 7,
+        "info": 0,
+        "documented": 26,
+        "public_total": 26,
+        "tests": [
+          "tests/test_fluxtube.cpp:11"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 37,
+        "by_check": {
+          "misc-const-correctness": 21,
+          "cppcoreguidelines-avoid-magic-numbers": 14,
+          "modernize-avoid-c-arrays": 2
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "b383eaf"
+  ],
+  "notes": "",
+  "updated": "2026-10-11T17:14:23"
+}

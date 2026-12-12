@@ -1,0 +1,121 @@
+# engine/hcNode
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcNode.cpp -o <tmp>/hcNode.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcNode.cpp:22:37: warning: declaration of ‘numChildren’ shadows a member of ‘hcNode’ [-Wshadow]
+   22 | hcNode::hcNode(hcNode *parent, uint numChildren){
+      |                                ~~~~~^~~~~~~~~~~
+In file included from engine/hcNode.cpp:1:
+   14 |     uint numChildren;
+      |          ^~~~~~~~~~~
+engine/hcNode.cpp:22:24: warning: declaration of ‘parent’ shadows a member of ‘hcNode’ [-Wshadow]
+   22 | hcNode::hcNode(hcNode *parent, uint numChildren){
+      |                ~~~~~~~~^~~~~~
+   12 |     hcNode *parent;
+      |             ^~~~~~
+engine/hcNode.cpp:69:45: warning: declaration of ‘parent’ shadows a member of ‘hcNode’ [-Wshadow]
+   69 | void hcNode::init(uint numChildren, hcNode *parent){
+      |                                     ~~~~~~~~^~~~~~
+   12 |     hcNode *parent;
+      |             ^~~~~~
+engine/hcNode.cpp:69:24: warning: declaration of ‘numChildren’ shadows a member of ‘hcNode’ [-Wshadow]
+   69 | void hcNode::init(uint numChildren, hcNode *parent){
+      |                   ~~~~~^~~~~~~~~~~
+   14 |     uint numChildren;
+      |          ^~~~~~~~~~~
+engine/hcNode.cpp:99:51: warning: declaration of ‘name’ shadows a member of ‘hcNode’ [-Wshadow]
+   99 | hcNode* hcNode::findNodeByName(const std::string *name) const
+      |                                ~~~~~~~~~~~~~~~~~~~^~~~
+   11 |     std::string name;
+      |                 ^~~~
+engine/hcNode.cpp:140:1: warning: base class ‘class hcNode’ should be explicitly initialized in the copy constructor [-Wextra]
+  140 | hcAstarNode::hcAstarNode(const hcAstarNode &other){
+      | ^~~~~~~~~~~
+engine/hcNode.cpp:163:51: warning: declaration of ‘backwardCost’ shadows a member of ‘hcAstarNode’ [-Wshadow]
+  163 | void hcAstarNode::init(hcAstarNode *parent, float backwardCost){
+      |                                             ~~~~~~^~~~~~~~~~~~
+   37 |     float backwardCost;
+      |           ^~~~~~~~~~~~
+engine/hcNode.cpp:163:37: warning: declaration of ‘parent’ shadows a member of ‘hcAstarNode’ [-Wshadow]
+  163 | void hcAstarNode::init(hcAstarNode *parent, float backwardCost){
+      |                        ~~~~~~~~~~~~~^~~~~~
+   12 |     hcNode *parent;
+      |             ^~~~~~
+engine/hcNode.cpp:170:38: warning: unused parameter ‘other’ [-Wunused-parameter]
+  170 | void hcAstarNode::copy(const hcNode &other)
+      |                        ~~~~~~~~~~~~~~^~~~~
+engine/hcNode.cpp:211:111: warning: declaration of ‘backwardCost’ shadows a member of ‘hcAstarNode_dirGraph’ [-Wshadow]
+  211 | hcAstarNode_dirGraph::hcAstarNode_dirGraph(hcAstarNode_dirGraph *parent, hcGraphNode_YdirYweight *node, float backwardCost){
+      |                                                                                                         ~~~~~~^~~~~~~~~~~~
+   37 |     float backwardCost;
+      |           ^~~~~~~~~~~~
+engine/hcNode.cpp:211:66: warning: declaration of ‘parent’ shadows a member of ‘hcAstarNode_dirGraph’ [-Wshadow]
+  211 | hcAstarNode_dirGraph::hcAstarNode_dirGraph(hcAstarNode_dirGraph *parent, hcGraphNode_YdirYweight *node, float backwardCost){
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+   12 |     hcNode *parent;
+      |             ^~~~~~
+engine/hcNode.cpp:217:1: warning: base class ‘class hcAstarNode’ should be explicitly initialized in the copy constructor [-Wextra]
+  217 | hcAstarNode_dirGraph::hcAstarNode_dirGraph(const hcAstarNode_dirGraph &other)
+      | ^~~~~~~~~~~~~~~~~~~~
+engine/hcNode.cpp:238:100: warning: declaration of ‘backwardCost’ shadows a member of ‘hcAstarNode_dirGraph’ [-Wshadow]
+  238 | void hcAstarNode_dirGraph::init(hcAstarNode_dirGraph *parent, hcGraphNode_YdirYweight *node, float backwardCost)
+      |                                                                                              ~~~~~~^~~~~~~~~~~~
+   37 |     float backwardCost;
+      |           ^~~~~~~~~~~~
+engine/hcNode.cpp:238:55: warning: declaration of ‘parent’ shadows a member of ‘hcAstarNode_dirGraph’ [-Wshadow]
+  238 | void hcAstarNode_dirGraph::init(hcAstarNode_dirGraph *parent, hcGraphNode_YdirYweight *node, float backwardCost)
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+   12 |     hcNode *parent;
+      |             ^~~~~~
+engine/hcNode.cpp:247:47: warning: unused parameter ‘other’ [-Wunused-parameter]
+  247 | void hcAstarNode_dirGraph::copy(const hcNode &other)
+      |                                 ~~~~~~~~~~~~~~^~~~~
+engine/hcNode.cpp:252:52: warning: unused parameter ‘other’ [-Wunused-parameter]
+  252 | void hcAstarNode_dirGraph::copy(const hcAstarNode &other)
+      |                                 ~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcNode.cpp:316:37: warning: declaration of ‘numMaxSlots’ shadows a member of ‘hcAstarNodeSet’ [-Wshadow]
+  316 | hcAstarNodeSet::hcAstarNodeSet(uint numMaxSlots) : hcSet<hcAstarNode>(numMaxSlots){}
+      |                                ~~~~~^~~~~~~~~~~
+In file included from ./engine/hcNode.h:4:
+   60 |     uint numMaxSlots        = 0;        /*!< \brief how many slots exist, occupied or not                                       */
+      |          ^~~~~~~~~~~
+engine/hcNode.cpp:325:24: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  325 |                 return i;
+      |                        ^
+engine/hcNode.cpp:347:49: warning: declaration of ‘root’ shadows a member of ‘hcAstarSearch’ [-Wshadow]
+  347 | hcAstarSearch::hcAstarSearch(const hcAstarNode &root){
+      |                              ~~~~~~~~~~~~~~~~~~~^~~~
+  103 |     hcAstarNode  *root;
+      |                   ^~~~
+engine/hcNode.cpp:378:45: warning: declaration of ‘root’ shadows a member of ‘hcAstarSearch’ [-Wshadow]
+  378 | void hcAstarSearch::init(const hcAstarNode &root){
+      |                          ~~~~~~~~~~~~~~~~~~~^~~~
+  103 |     hcAstarNode  *root;
+      |                   ^~~~
+engine/hcNode.cpp:445:71: warning: use of old-style cast to ‘class hcAstarNode*’ [-Wold-style-cast]
+  445 |             fringe.appendElement(*((hcAstarNode*)(bestBet->children[i])));
+      |                                                                       ^
+      |                                    -
+      |                                    static_cast< -
+      |                                                 > (                    )
+engine/hcNode.cpp:532:71: warning: use of old-style cast to ‘class hcAstarNode*’ [-Wold-style-cast]
+  532 |             fringe.appendElement(*((hcAstarNode*)(bestBet->children[i])));
+      |                                                                       ^
+      |                                    -
+      |                                    static_cast< -
+      |                                                 > (                    )
+engine/hcNode.cpp:537:47: warning: declaration of ‘goalNode’ shadows a member of ‘hcAstarSearch’ [-Wshadow]
+  537 | void hcAstarSearch::saveSolution(hcAstarNode *goalNode){
+      |                                  ~~~~~~~~~~~~~^~~~~~~~
+  107 |     hcAstarNode *goalNode;
+      |                  ^~~~~~~~
+engine/hcNode.cpp:561:72: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  561 |     this->pathToGoal      = (uint*)malloc(sizeof(uint) * numStepsToGoal);
+      |                                                                        ^
+      |                             -------
+      |                             static_cast<uint*> (                        )
+engine/hcNode.cpp:568:29: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  568 |     for(int i=numStepsToGoal-2;i >= 0;--i)
+      |               ~~~~~~~~~~~~~~^~
+
+check: 25 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

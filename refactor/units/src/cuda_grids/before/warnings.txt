@@ -1,0 +1,307 @@
+# src/cuda_grids
+# from: compile_commands.json
+$ clang++ -x cuda --cuda-path=/opt/cuda --cuda-gpu-arch=sm_75 --no-cuda-version-check -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/cuda_grids.cu -o <tmp>/cuda_grids.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2 -Wno-unknown-warning-option
+
+In file included from src/cuda_grids.cu:4:
+In file included from ./src/grids.h:11:
+In file included from ./src/pfss.h:6:
+In file included from ./engine/hcScene3D.h:6:
+In file included from ./engine/hcDObject3D.h:7:
+In file included from ./engine/hcDFragment3D.h:9:
+In file included from ./engine/math/hcSphere.h:9:
+In file included from ./engine/math/hcCircle.h:16:
+src/cuda_grids.cu:44:34: warning: use of old-style cast [-Wold-style-cast]
+   44 |         long unsigned newCudaMemAddr    = (long unsigned)d_memStruct + index;
+      |                                           ^              ~~~~~~~~~~~
+src/cuda_grids.cu:46:19: warning: use of old-style cast [-Wold-style-cast]
+   46 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:50:19: warning: use of old-style cast [-Wold-style-cast]
+   50 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:54:19: warning: use of old-style cast [-Wold-style-cast]
+   54 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:58:19: warning: use of old-style cast [-Wold-style-cast]
+   58 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:62:19: warning: use of old-style cast [-Wold-style-cast]
+   62 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:66:19: warning: use of old-style cast [-Wold-style-cast]
+   66 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:70:19: warning: use of old-style cast [-Wold-style-cast]
+   70 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:74:19: warning: use of old-style cast [-Wold-style-cast]
+   74 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:78:19: warning: use of old-style cast [-Wold-style-cast]
+   78 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:82:19: warning: use of old-style cast [-Wold-style-cast]
+   82 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:86:19: warning: use of old-style cast [-Wold-style-cast]
+   86 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:90:19: warning: use of old-style cast [-Wold-style-cast]
+   90 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:94:19: warning: use of old-style cast [-Wold-style-cast]
+   94 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:98:19: warning: use of old-style cast [-Wold-style-cast]
+   98 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:102:19: warning: use of old-style cast [-Wold-style-cast]
+  102 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:106:19: warning: use of old-style cast [-Wold-style-cast]
+  106 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:110:19: warning: use of old-style cast [-Wold-style-cast]
+  110 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:114:19: warning: use of old-style cast [-Wold-style-cast]
+  114 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:118:19: warning: use of old-style cast [-Wold-style-cast]
+  118 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:122:19: warning: use of old-style cast [-Wold-style-cast]
+  122 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:126:19: warning: use of old-style cast [-Wold-style-cast]
+  126 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:130:19: warning: use of old-style cast [-Wold-style-cast]
+  130 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:134:19: warning: use of old-style cast [-Wold-style-cast]
+  134 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:138:19: warning: use of old-style cast [-Wold-style-cast]
+  138 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:142:19: warning: use of old-style cast [-Wold-style-cast]
+  142 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:146:19: warning: use of old-style cast [-Wold-style-cast]
+  146 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:150:19: warning: use of old-style cast [-Wold-style-cast]
+  150 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:154:19: warning: use of old-style cast [-Wold-style-cast]
+  154 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:158:19: warning: use of old-style cast [-Wold-style-cast]
+  158 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:162:19: warning: use of old-style cast [-Wold-style-cast]
+  162 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:180:13: warning: use of old-style cast [-Wold-style-cast]
+  180 |         cudaMalloc((void **) &d_memStruct, memsize);
+      |                    ^         ~~~~~~~~~~~~
+src/cuda_grids.cu:181:13: warning: use of old-style cast [-Wold-style-cast]
+  181 |         cudaMemcpy((char *)d_memStruct, &empty, sizeof(SphericalGrid), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~
+src/cuda_grids.cu:200:34: warning: use of old-style cast [-Wold-style-cast]
+  200 |         long unsigned newCudaMemAddr    = (long unsigned)d_memStruct + index;
+      |                                           ^              ~~~~~~~~~~~
+src/cuda_grids.cu:202:13: warning: use of old-style cast [-Wold-style-cast]
+  202 |         cudaMemcpy((char *)newCudaMemAddr, this, sizeof(SphericalGrid), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:207:19: warning: use of old-style cast [-Wold-style-cast]
+  207 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:208:13: warning: use of old-style cast [-Wold-style-cast]
+  208 |         cudaMemcpy((char *)newCudaMemAddr, pos, numGridPoints * sizeof(Vec3D), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:211:19: warning: use of old-style cast [-Wold-style-cast]
+  211 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:212:13: warning: use of old-style cast [-Wold-style-cast]
+  212 |         cudaMemcpy((char *)newCudaMemAddr, B, numGridPoints * sizeof(Vec3D), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:215:19: warning: use of old-style cast [-Wold-style-cast]
+  215 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:216:13: warning: use of old-style cast [-Wold-style-cast]
+  216 |         cudaMemcpy((char *)newCudaMemAddr, psi, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:219:19: warning: use of old-style cast [-Wold-style-cast]
+  219 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:220:13: warning: use of old-style cast [-Wold-style-cast]
+  220 |         cudaMemcpy((char *)newCudaMemAddr, relError, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:223:19: warning: use of old-style cast [-Wold-style-cast]
+  223 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:224:13: warning: use of old-style cast [-Wold-style-cast]
+  224 |         cudaMemcpy((char *)newCudaMemAddr, temp, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:227:19: warning: use of old-style cast [-Wold-style-cast]
+  227 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:228:13: warning: use of old-style cast [-Wold-style-cast]
+  228 |         cudaMemcpy((char *)newCudaMemAddr, s_ijk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:231:19: warning: use of old-style cast [-Wold-style-cast]
+  231 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:232:13: warning: use of old-style cast [-Wold-style-cast]
+  232 |         cudaMemcpy((char *)newCudaMemAddr, s_imjk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:235:19: warning: use of old-style cast [-Wold-style-cast]
+  235 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:236:13: warning: use of old-style cast [-Wold-style-cast]
+  236 |         cudaMemcpy((char *)newCudaMemAddr, s_ipjk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:239:19: warning: use of old-style cast [-Wold-style-cast]
+  239 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:240:13: warning: use of old-style cast [-Wold-style-cast]
+  240 |         cudaMemcpy((char *)newCudaMemAddr, s_ijmk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:243:19: warning: use of old-style cast [-Wold-style-cast]
+  243 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:244:13: warning: use of old-style cast [-Wold-style-cast]
+  244 |         cudaMemcpy((char *)newCudaMemAddr, s_ijpk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:247:19: warning: use of old-style cast [-Wold-style-cast]
+  247 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:248:13: warning: use of old-style cast [-Wold-style-cast]
+  248 |         cudaMemcpy((char *)newCudaMemAddr, s_ijkm, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:251:19: warning: use of old-style cast [-Wold-style-cast]
+  251 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:252:13: warning: use of old-style cast [-Wold-style-cast]
+  252 |         cudaMemcpy((char *)newCudaMemAddr, s_ijkp, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:255:19: warning: use of old-style cast [-Wold-style-cast]
+  255 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:256:13: warning: use of old-style cast [-Wold-style-cast]
+  256 |         cudaMemcpy((char *)newCudaMemAddr, s_imjmk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:259:19: warning: use of old-style cast [-Wold-style-cast]
+  259 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:260:13: warning: use of old-style cast [-Wold-style-cast]
+  260 |         cudaMemcpy((char *)newCudaMemAddr, s_imjpk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:263:19: warning: use of old-style cast [-Wold-style-cast]
+  263 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:264:13: warning: use of old-style cast [-Wold-style-cast]
+  264 |         cudaMemcpy((char *)newCudaMemAddr, s_ipjmk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:267:19: warning: use of old-style cast [-Wold-style-cast]
+  267 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:268:13: warning: use of old-style cast [-Wold-style-cast]
+  268 |         cudaMemcpy((char *)newCudaMemAddr, s_ipjpk, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:271:19: warning: use of old-style cast [-Wold-style-cast]
+  271 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:272:13: warning: use of old-style cast [-Wold-style-cast]
+  272 |         cudaMemcpy((char *)newCudaMemAddr, s_imjkm, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:275:19: warning: use of old-style cast [-Wold-style-cast]
+  275 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:276:13: warning: use of old-style cast [-Wold-style-cast]
+  276 |         cudaMemcpy((char *)newCudaMemAddr, s_imjkp, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:279:19: warning: use of old-style cast [-Wold-style-cast]
+  279 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:280:13: warning: use of old-style cast [-Wold-style-cast]
+  280 |         cudaMemcpy((char *)newCudaMemAddr, s_ipjkm, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:283:19: warning: use of old-style cast [-Wold-style-cast]
+  283 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:284:13: warning: use of old-style cast [-Wold-style-cast]
+  284 |         cudaMemcpy((char *)newCudaMemAddr, s_ipjkp, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:287:19: warning: use of old-style cast [-Wold-style-cast]
+  287 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:288:13: warning: use of old-style cast [-Wold-style-cast]
+  288 |         cudaMemcpy((char *)newCudaMemAddr, s_ijmkm, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:291:19: warning: use of old-style cast [-Wold-style-cast]
+  291 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:292:13: warning: use of old-style cast [-Wold-style-cast]
+  292 |         cudaMemcpy((char *)newCudaMemAddr, s_ijmkp, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:295:19: warning: use of old-style cast [-Wold-style-cast]
+  295 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:296:13: warning: use of old-style cast [-Wold-style-cast]
+  296 |         cudaMemcpy((char *)newCudaMemAddr, s_ijpkm, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:299:19: warning: use of old-style cast [-Wold-style-cast]
+  299 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:300:13: warning: use of old-style cast [-Wold-style-cast]
+  300 |         cudaMemcpy((char *)newCudaMemAddr, s_ijpkp, numGridPoints * sizeof(hcFloat), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:303:19: warning: use of old-style cast [-Wold-style-cast]
+  303 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:304:13: warning: use of old-style cast [-Wold-style-cast]
+  304 |         cudaMemcpy((char *)newCudaMemAddr, g, numGridPoints * sizeof(Matrix3x3), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:307:19: warning: use of old-style cast [-Wold-style-cast]
+  307 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:308:13: warning: use of old-style cast [-Wold-style-cast]
+  308 |         cudaMemcpy((char *)newCudaMemAddr, h, numGridPoints * sizeof(Matrix3x3), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:311:19: warning: use of old-style cast [-Wold-style-cast]
+  311 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:312:13: warning: use of old-style cast [-Wold-style-cast]
+  312 |         cudaMemcpy((char *)newCudaMemAddr, p, numGridPoints * sizeof(Matrix3x3), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:315:19: warning: use of old-style cast [-Wold-style-cast]
+  315 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:316:13: warning: use of old-style cast [-Wold-style-cast]
+  316 |         cudaMemcpy((char *)newCudaMemAddr, p_r, numGridPoints * sizeof(Matrix3x3), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:319:19: warning: use of old-style cast [-Wold-style-cast]
+  319 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:320:13: warning: use of old-style cast [-Wold-style-cast]
+  320 |         cudaMemcpy((char *)newCudaMemAddr, p_t, numGridPoints * sizeof(Matrix3x3), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:323:19: warning: use of old-style cast [-Wold-style-cast]
+  323 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:324:13: warning: use of old-style cast [-Wold-style-cast]
+  324 |         cudaMemcpy((char *)newCudaMemAddr, p_p, numGridPoints * sizeof(Matrix3x3), cudaMemcpyHostToDevice);
+      |                    ^       ~~~~~~~~~~~~~~
+src/cuda_grids.cu:387:34: warning: use of old-style cast [-Wold-style-cast]
+  387 |         long unsigned newCudaMemAddr    = (long unsigned)d_memStruct + index;
+      |                                           ^              ~~~~~~~~~~~
+src/cuda_grids.cu:389:19: warning: use of old-style cast [-Wold-style-cast]
+  389 |         newCudaMemAddr = (long unsigned)d_memStruct + index;
+      |                          ^              ~~~~~~~~~~~
+src/cuda_grids.cu:390:16: warning: use of old-style cast [-Wold-style-cast]
+… 946 more lines
+
+check: 410 warning(s), 0 error(s) in the target files; 164 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

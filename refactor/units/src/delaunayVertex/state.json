@@ -1,0 +1,136 @@
+{
+  "unit": "src/delaunayVertex",
+  "files": [
+    "src/delaunayVertex.h",
+    "src/delaunayVertex.cpp"
+  ],
+  "classes": [
+    "DelVert",
+    "DelVertPayload",
+    "DelVertPayloadMag"
+  ],
+  "status": "done",
+  "created": "2026-10-09T18:21:04",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-09T18:21:00",
+      "label": "",
+      "head": "a1050e4",
+      "dirty_files": 0,
+      "audit": {
+        "score": 58,
+        "high": 1,
+        "medium": 17,
+        "low": 19,
+        "info": 0,
+        "documented": 29,
+        "public_total": 59,
+        "tests": [
+          "tests/support/globals.cpp:21"
+        ]
+      },
+      "warnings": {
+        "target": 35,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 10,
+          "-Wshadow": 7,
+          "-Wsign-conversion": 6,
+          "-Wold-style-cast": 4,
+          "-Wnon-virtual-dtor": 3,
+          "-Wextra": 1,
+          "-Wunused-parameter": 1,
+          "-Wdelete-non-virtual-dtor": 1,
+          "-Wreturn-type": 1,
+          "-Wuninitialized": 1
+        }
+      },
+      "tidy": {
+        "total": 121,
+        "by_check": {
+          "misc-const-correctness": 28,
+          "modernize-use-nullptr": 25,
+          "readability-make-member-function-const": 11,
+          "cppcoreguidelines-avoid-magic-numbers": 11,
+          "cppcoreguidelines-narrowing-conversions": 10,
+          "cppcoreguidelines-prefer-member-initializer": 9,
+          "cppcoreguidelines-pro-type-member-init": 4,
+          "cert-err33-c": 4,
+          "cppcoreguidelines-special-member-functions": 3,
+          "cppcoreguidelines-owning-memory": 3,
+          "readability-simplify-boolean-expr": 3,
+          "cppcoreguidelines-virtual-class-destructor": 2,
+          "google-explicit-constructor": 2,
+          "modernize-use-nodiscard": 1,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+          "bugprone-copy-constructor-init": 1,
+          "misc-unused-parameters": 1,
+          "clang-analyzer-deadcode.DeadStores": 1,
+          "clang-analyzer-optin.cplusplus.UninitializedObject": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 57,
+        "by_category": {
+          "config": 2,
+          "undocumented": 29,
+          "incomplete": 26
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-09T20:36:25",
+      "label": "",
+      "head": "167809a",
+      "dirty_files": 0,
+      "audit": {
+        "score": 11,
+        "high": 0,
+        "medium": 0,
+        "low": 11,
+        "info": 0,
+        "documented": 51,
+        "public_total": 51,
+        "tests": [
+          "tests/test_delaunayVertex.cpp:7",
+          "tests/support/globals.cpp:21"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 32,
+        "by_check": {
+          "misc-const-correctness": 8,
+          "cppcoreguidelines-avoid-magic-numbers": 6,
+          "modernize-use-auto": 5,
+          "cert-err33-c": 4,
+          "cppcoreguidelines-special-member-functions": 3,
+          "readability-simplify-boolean-expr": 3,
+          "bugprone-derived-method-shadowing-base-method": 1,
+          "cppcoreguidelines-prefer-member-initializer": 1,
+          "clang-analyzer-deadcode.DeadStores": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "167809a"
+  ],
+  "notes": "",
+  "updated": "2026-10-09T20:50:12"
+}

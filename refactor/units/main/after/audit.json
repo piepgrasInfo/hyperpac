@@ -1,0 +1,91 @@
+{
+  "files": [
+    "main.cpp"
+  ],
+  "classes": [
+    "UlyssesTrajEl"
+  ],
+  "score": 10,
+  "counts": {
+    "low": 5,
+    "info": 1,
+    "high": 1
+  },
+  "documented": [
+    18,
+    18
+  ],
+  "tests": [],
+  "by_id": {
+    "S09": 1,
+    "L01": 1,
+    "L04": 1,
+    "L05": 3,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 59,
+      "subject": "UlyssesTrajEl",
+      "message": "17 public data member(s) (year, doy, month, day, ESP, SPE \u2026) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "main.cpp",
+      "line": 41,
+      "subject": "main.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 84,
+      "subject": "main.cpp",
+      "message": "1 write(s) to std streams outside dump/print functions (L84): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 241,
+      "subject": "main.cpp",
+      "message": "commented-out code L241\u2013L243: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 261,
+      "subject": "main.cpp",
+      "message": "commented-out code L261\u2013L262: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 264,
+      "subject": "main.cpp",
+      "message": "commented-out code L264\u2013L277: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "main.cpp",
+      "line": 1,
+      "subject": "UlyssesTrajEl",
+      "message": "no test file references UlyssesTrajEl (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

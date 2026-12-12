@@ -1,0 +1,127 @@
+{
+  "unit": "engine/hcDFragment2D",
+  "files": [
+    "engine/hcDFragment2D.h",
+    "engine/hcDFragment2D.cpp"
+  ],
+  "classes": [
+    "hcDFragment2D",
+    "hcDPoint2D",
+    "hcDLineSeg2D",
+    "hcDCircle2D",
+    "hcDRectangle2D",
+    "hcDFrame2D",
+    "hcDHypLineSeg2D"
+  ],
+  "status": "done",
+  "created": "2026-09-29T00:54:33",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-29T00:54:13",
+      "label": "",
+      "head": "14c20fe",
+      "dirty_files": 0,
+      "audit": {
+        "score": 95,
+        "high": 1,
+        "medium": 32,
+        "low": 26,
+        "info": 0,
+        "documented": 14,
+        "public_total": 51,
+        "tests": []
+      },
+      "warnings": {
+        "target": 114,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 76,
+          "-Wshadow": 24,
+          "-Wreorder": 6,
+          "-Wconversion": 4,
+          "-Wold-style-cast": 3,
+          "-Wuseless-cast": 1
+        }
+      },
+      "tidy": {
+        "total": 457,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 265,
+          "cppcoreguidelines-narrowing-conversions": 79,
+          "misc-const-correctness": 25,
+          "cppcoreguidelines-owning-memory": 14,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 13,
+          "modernize-use-equals-default": 10,
+          "cppcoreguidelines-init-variables": 8,
+          "cppcoreguidelines-special-member-functions": 7,
+          "google-explicit-constructor": 7,
+          "cppcoreguidelines-slicing": 6,
+          "bugprone-derived-method-shadowing-base-method": 5,
+          "modernize-use-auto": 5,
+          "cppcoreguidelines-prefer-member-initializer": 5,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "performance-type-promotion-in-math-fn": 3,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "readability-simplify-boolean-expr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 53,
+        "by_category": {
+          "config": 2,
+          "other": 6,
+          "undocumented": 38,
+          "incomplete": 7
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-29T02:38:49",
+      "label": "",
+      "head": "89d4e94",
+      "dirty_files": 2,
+      "audit": {
+        "score": 3,
+        "high": 0,
+        "medium": 1,
+        "low": 1,
+        "info": 0,
+        "documented": 13,
+        "public_total": 13,
+        "tests": [
+          "tests/test_hcDFragment2D.cpp:16"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 73,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 53,
+          "cppcoreguidelines-owning-memory": 14,
+          "modernize-avoid-c-arrays": 5,
+          "bugprone-derived-method-shadowing-base-method": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "89d4e94"
+  ],
+  "notes": "",
+  "updated": "2026-09-29T02:39:22"
+}

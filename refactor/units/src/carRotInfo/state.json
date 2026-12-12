@@ -1,0 +1,127 @@
+{
+  "unit": "src/carRotInfo",
+  "files": [
+    "src/carRotInfo.h",
+    "src/carRotInfo.cpp"
+  ],
+  "classes": [
+    "crInfo",
+    "crInfoList",
+    "crListElement"
+  ],
+  "status": "done",
+  "created": "2026-10-03T17:48:17",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-03T17:48:13",
+      "label": "",
+      "head": "bcb2d96",
+      "dirty_files": 0,
+      "audit": {
+        "score": 80,
+        "high": 3,
+        "medium": 21,
+        "low": 23,
+        "info": 1,
+        "documented": 31,
+        "public_total": 66,
+        "tests": []
+      },
+      "warnings": {
+        "target": 18,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 13,
+          "-Wunused-parameter": 2,
+          "-Wshadow": 1,
+          "-Wextra": 1,
+          "-Wold-style-cast": 1
+        }
+      },
+      "tidy": {
+        "total": 116,
+        "by_check": {
+          "modernize-use-nullptr": 27,
+          "cppcoreguidelines-avoid-magic-numbers": 21,
+          "cppcoreguidelines-owning-memory": 13,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 8,
+          "bugprone-derived-method-shadowing-base-method": 7,
+          "cppcoreguidelines-pro-type-member-init": 6,
+          "readability-make-member-function-const": 6,
+          "cppcoreguidelines-narrowing-conversions": 5,
+          "cppcoreguidelines-special-member-functions": 3,
+          "misc-const-correctness": 3,
+          "modernize-avoid-c-arrays": 3,
+          "bugprone-unchecked-string-to-number-conversion": 3,
+          "google-explicit-constructor": 2,
+          "misc-unused-parameters": 2,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-init-variables": 1,
+          "clang-analyzer-security.ArrayBound": 1,
+          "modernize-return-braced-init-list": 1,
+          "bugprone-copy-constructor-init": 1,
+          "readability-convert-member-functions-to-static": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 63,
+        "by_category": {
+          "config": 2,
+          "incomplete": 28,
+          "undocumented": 33
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-03T18:13:31",
+      "label": "",
+      "head": "e77cb20",
+      "dirty_files": 0,
+      "audit": {
+        "score": 24,
+        "high": 0,
+        "medium": 6,
+        "low": 12,
+        "info": 1,
+        "documented": 57,
+        "public_total": 57,
+        "tests": [
+          "tests/test_carRotInfo.cpp:11"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 22,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 7,
+          "bugprone-derived-method-shadowing-base-method": 6,
+          "misc-const-correctness": 6,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-owning-memory": 1,
+          "readability-make-member-function-const": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "e77cb20"
+  ],
+  "notes": "",
+  "updated": "2026-10-03T18:24:01"
+}

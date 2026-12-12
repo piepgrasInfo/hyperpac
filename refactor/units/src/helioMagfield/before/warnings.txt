@@ -1,0 +1,77 @@
+# src/helioMagfield
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/helioMagfield.cpp -o <tmp>/helioMagfield.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./src/pfssSolution.h:8,
+                 from ./src/DPFSSsolution.h:6,
+                 from ./src/helioMagfield.h:6,
+                 from src/helioMagfield.cpp:1:
+src/helioMagfield.cpp:30:1: warning: base class ‘class hcPlanet’ should be explicitly initialized in the copy constructor [-Wextra]
+   30 | HelioMagfield::HelioMagfield(const HelioMagfield &other)
+      | ^~~~~~~~~~~~~
+src/helioMagfield.cpp:30:51: warning: unused parameter ‘other’ [-Wunused-parameter]
+   30 | HelioMagfield::HelioMagfield(const HelioMagfield &other)
+      |                              ~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/helioMagfield.cpp:37:44: warning: declaration of ‘workDir’ shadows a member of ‘HelioMagfield’ [-Wshadow]
+   37 | HelioMagfield::HelioMagfield(const string &workDir)
+      |                              ~~~~~~~~~~~~~~^~~~~~~
+   17 |         std::string workDir;
+      |                     ^~~~~~~
+src/helioMagfield.cpp:70:40: warning: declaration of ‘workDir’ shadows a member of ‘HelioMagfield’ [-Wshadow]
+   70 | void HelioMagfield::init(const string &workDir)
+      |                          ~~~~~~~~~~~~~~^~~~~~~
+   17 |         std::string workDir;
+      |                     ^~~~~~~
+src/helioMagfield.cpp:149:68: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  149 |     if(listEl.numWSO > 0)   return &solutions[listEl.WSO_solution[0]];
+      |                                               ~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:150:73: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  150 |     if(listEl.numKPVT > 0)      return &solutions[listEl.KPVT_solution[0]];
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:151:73: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  151 |     if(listEl.numGONG > 0)      return &solutions[listEl.GONG_solution[0]];
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:152:72: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  152 |     if(listEl.numMDI > 0)       return &solutions[listEl.MDI_solution[0]];
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:153:72: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  153 |     if(listEl.numHMI > 0)       return &solutions[listEl.HMI_solution[0]];
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:160:90: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  160 |         crListElement *listEl           = crInfo.getcrListElement(crInfoList::getCRnumber(date));
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/helioMagfield.cpp:203:77: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  203 |                         DPFSSsolution *sol      = &solutions[solutionID[i][j]];
+      |                                                              ~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:222:79: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  222 |                                 activeSolutionPtr = &solutions[solutionID[i][j]];
+      |                                                                ~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:236:78: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  236 |     crListElement *listEl   = crInfo.getcrListElement(crInfoList::getCRnumber(date));
+      |                                                       ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/helioMagfield.cpp:249:158: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  249 |                 if(             preferredObservatory == ORIGIN_WSO              && listEl->numWSO  > 0) activeSolutionPtr = &solutions[listEl->WSO_solution[0]];
+      |                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:250:143: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  250 |                 else if(preferredObservatory == ORIGIN_NSOGONG  && listEl->numGONG > 0) activeSolutionPtr = &solutions[listEl->GONG_solution[0]];
+      |                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:251:143: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  251 |                 else if(preferredObservatory == ORIGIN_NSOKPVT  && listEl->numKPVT > 0) activeSolutionPtr = &solutions[listEl->KPVT_solution[0]];
+      |                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:252:142: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  252 |                 else if(preferredObservatory == ORIGIN_SDOHMI   && listEl->numHMI  > 0) activeSolutionPtr = &solutions[listEl->HMI_solution[0]];
+      |                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:253:142: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  253 |                 else if(preferredObservatory == ORIGIN_SOHOMDI  && listEl->numMDI  > 0) activeSolutionPtr = &solutions[listEl->MDI_solution[0]];
+      |                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~^
+src/helioMagfield.cpp:426:47: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  426 |         uint min = (stop-start)/hcDate::facSec/60;
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+src/helioMagfield.cpp:427:32: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  427 |         uint sec = (stop-start)/hcDate::facSec;
+      |                    ~~~~~~~~~~~~^~~~~~~~~~~~~~~
+src/helioMagfield.cpp:451:41: warning: unused parameter ‘window’ [-Wunused-parameter]
+  451 | void HelioMagfield::control(GLFWwindow *window)
+      |                             ~~~~~~~~~~~~^~~~~~
+
+check: 21 warning(s), 0 error(s) in the target files; 9 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

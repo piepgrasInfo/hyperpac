@@ -1,0 +1,108 @@
+{
+  "unit": "engine/imageStatistics",
+  "files": [
+    "engine/imageStatistics.h",
+    "engine/imageStatistics.cpp"
+  ],
+  "classes": [
+    "ImageStatistics"
+  ],
+  "status": "done",
+  "created": "2026-10-03T02:36:39",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-03T02:36:38",
+      "label": "",
+      "head": "7ae0c7e",
+      "dirty_files": 0,
+      "audit": {
+        "score": 14,
+        "high": 0,
+        "medium": 4,
+        "low": 6,
+        "info": 1,
+        "documented": 7,
+        "public_total": 13,
+        "tests": [
+          "tests/test_hcImageFITS.cpp:517"
+        ]
+      },
+      "warnings": {
+        "target": 5,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 4,
+          "-Wfloat-conversion": 1
+        }
+      },
+      "tidy": {
+        "total": 16,
+        "by_check": {
+          "cppcoreguidelines-prefer-member-initializer": 4,
+          "cppcoreguidelines-avoid-magic-numbers": 4,
+          "modernize-use-using": 2,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "modernize-use-nodiscard": 1,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-narrowing-conversions": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 12,
+        "by_category": {
+          "config": 2,
+          "undocumented": 6,
+          "incomplete": 4
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-03T09:06:23",
+      "label": "",
+      "head": "fe44959",
+      "dirty_files": 0,
+      "audit": {
+        "score": 1,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "info": 1,
+        "documented": 9,
+        "public_total": 9,
+        "tests": [
+          "tests/test_hcImageFITS.cpp:517",
+          "tests/test_imageStatistics.cpp:10"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 5,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 4,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "fe44959"
+  ],
+  "notes": " | moved from src/imageStatistics in pass D, as decided; the before-snapshot is of src/",
+  "updated": "2026-10-03T09:15:10"
+}

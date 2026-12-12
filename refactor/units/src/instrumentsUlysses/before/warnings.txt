@@ -1,0 +1,214 @@
+# src/instrumentsUlysses
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/instrumentsUlysses.cpp -o <tmp>/instrumentsUlysses.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/instrumentsUlysses.cpp:25:1: warning: base class ‘class Observation’ should be explicitly initialized in the copy constructor [-Wextra]
+   25 | ObsULYSSES_SWICS::ObsULYSSES_SWICS(const ObsULYSSES_SWICS &other)
+      | ^~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:39:31: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   39 |         uint year       = atoi(strParser(line, " ", 1).data());
+      |                           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:40:63: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   40 |         uint doy        = atoi(strParser(line, " ", 2).data())-1;
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/instrumentsUlysses.cpp:41:31: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   41 |         uint hour       = atoi(strParser(line, " ", 3).data());
+      |                           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:42:31: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   42 |         uint minute     = atoi(strParser(line, " ", 4).data());
+      |                           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:43:31: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   43 |         uint second     = atoi(strParser(line, " ", 5).data());
+      |                           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:222:1: warning: base class ‘class Observation’ should be explicitly initialized in the copy constructor [-Wextra]
+  222 | ObsULYSSES_SWOOPS::ObsULYSSES_SWOOPS(const ObsULYSSES_SWOOPS &other)
+      | ^~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:222:1: warning: base class ‘class ObservationSpeed’ should be explicitly initialized in the copy constructor [-Wextra]
+src/instrumentsUlysses.cpp:237:41: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  237 |         uint yr                 = strtol(strParser(line, " \t", 1).data(), &endC, 10);
+      |                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:238:41: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  238 |         uint doy                = strtol(strParser(line, " \t", 2).data(), &endC, 10);
+      |                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:239:41: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  239 |         uint hour               = strtol(strParser(line, " \t", 3).data(), &endC, 10);
+      |                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:240:41: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  240 |         uint minute             = strtol(strParser(line, " \t", 4).data(), &endC, 10);
+      |                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:241:41: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  241 |         uint second             = strtol(strParser(line, " \t", 5).data(), &endC, 10);
+      |                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:255:67: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  255 |         pos_HAE                 = Vec3D(rau, (hcFloat)(PI/2.0-hlat), hlon);
+      |                                                                   ^
+      |                                              ---------
+      |                                              static_cast<hcFloat> ()
+src/instrumentsUlysses.cpp:255:46: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  255 |         pos_HAE                 = Vec3D(rau, (hcFloat)(PI/2.0-hlat), hlon);
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:369:1: warning: base class ‘class Observation’ should be explicitly initialized in the copy constructor [-Wextra]
+  369 | ObsULYSSES_VHMFGM::ObsULYSSES_VHMFGM(const ObsULYSSES_VHMFGM &other)
+      | ^~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:384:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  384 |         uint yr                 = atoi(strParser(line, " ", t ? 1 : 0).data());
+      |                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:391:58: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  391 |         date                    = hcDate(year, trunc(doy)-1, trunc(hour), trunc((hour-trunc(hour))*60), 0, HC_TT, HC_GREGORIAN);
+      |                                                ~~~~~~~~~~^~
+src/instrumentsUlysses.cpp:391:67: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  391 |         date                    = hcDate(year, trunc(doy)-1, trunc(hour), trunc((hour-trunc(hour))*60), 0, HC_TT, HC_GREGORIAN);
+      |                                                              ~~~~~^~~~~~
+src/instrumentsUlysses.cpp:391:80: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  391 |         date                    = hcDate(year, trunc(doy)-1, trunc(hour), trunc((hour-trunc(hour))*60), 0, HC_TT, HC_GREGORIAN);
+      |                                                                           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:398:47: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  398 |         num                             = atoi(strParser(line, " ", t ? 8 : 7).data());
+      |                                           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:429:56: warning: declaration of ‘num’ shadows a member of ‘ObsULYSSES_VHMFGM’ [-Wshadow]
+  429 | ObsULYSSES_VHMFGM &ObsULYSSES_VHMFGM::operator /=(uint num)
+      |                                                   ~~~~~^~~
+In file included from src/instrumentsUlysses.cpp:1:
+  100 |         uint num;                       /*!< \brief number of full resolution vectors contributing to B                                                                                                 */
+      |              ^~~
+src/instrumentsUlysses.cpp:464:77: warning: declaration of ‘spacecraft’ shadows a member of ‘InstULYSSES_SWICS’ [-Wshadow]
+  464 | InstULYSSES_SWICS::InstULYSSES_SWICS(const string &directory, hcSpacecraft *spacecraft) :
+      |                                                               ~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from ./src/instrumentsUlysses.h:4:
+  345 |         hcSpacecraft *spacecraft        = nullptr;                      /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrumentsUlysses.cpp:464:52: warning: declaration of ‘directory’ shadows a member of ‘InstULYSSES_SWICS’ [-Wshadow]
+  464 | InstULYSSES_SWICS::InstULYSSES_SWICS(const string &directory, hcSpacecraft *spacecraft) :
+      |                                      ~~~~~~~~~~~~~~^~~~~~~~~
+  343 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrumentsUlysses.cpp:496:33: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  496 |         uint year_start = start.year;
+      |                           ~~~~~~^~~~
+src/instrumentsUlysses.cpp:497:31: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  497 |         uint year_end   = end.year;
+      |                           ~~~~^~~~
+src/instrumentsUlysses.cpp:511:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  511 |                         uint yr         = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:521:46: warning: declaration of ‘breaker’ shadows a previous local [-Wshadow]
+  521 |                                         bool breaker    = false;
+      |                                              ^~~~~~~
+  503 |                 bool breaker    = false;
+      |                      ^~~~~~~
+src/instrumentsUlysses.cpp:522:46: warning: declaration of ‘year’ shadows a previous local [-Wshadow]
+  522 |                                         uint year               = atoi(strParser(line, " ", 1).data());
+      |                                              ^~~~
+  512 |                         uint year       = yr > 10 ? yr + 1900 : yr + 2000;
+      |                              ^~~~
+src/instrumentsUlysses.cpp:522:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  522 |                                         uint year               = atoi(strParser(line, " ", 1).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:523:103: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  523 |                                         uint doy                = atoi(strParser(line, " ", 2).data())-1;
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/instrumentsUlysses.cpp:524:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  524 |                                         uint hour               = atoi(strParser(line, " ", 3).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:525:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  525 |                                         uint minute             = atoi(strParser(line, " ", 4).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:526:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  526 |                                         uint second             = atoi(strParser(line, " ", 5).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:503:22: warning: unused variable ‘breaker’ [-Wunused-variable]
+  503 |                 bool breaker    = false;
+      |                      ^~~~~~~
+src/instrumentsUlysses.cpp:572:79: warning: declaration of ‘spacecraft’ shadows a member of ‘InstULYSSES_SWOOPS’ [-Wshadow]
+  572 | InstULYSSES_SWOOPS::InstULYSSES_SWOOPS(const string &directory, hcSpacecraft *spacecraft) :
+      |                                                                 ~~~~~~~~~~~~~~^~~~~~~~~~
+  345 |         hcSpacecraft *spacecraft        = nullptr;                      /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrumentsUlysses.cpp:572:54: warning: declaration of ‘directory’ shadows a member of ‘InstULYSSES_SWOOPS’ [-Wshadow]
+  572 | InstULYSSES_SWOOPS::InstULYSSES_SWOOPS(const string &directory, hcSpacecraft *spacecraft) :
+      |                                        ~~~~~~~~~~~~~~^~~~~~~~~
+  343 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrumentsUlysses.cpp:606:33: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  606 |         uint year_start = start.year;
+      |                           ~~~~~~^~~~
+src/instrumentsUlysses.cpp:607:31: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  607 |         uint year_end   = end.year;
+      |                           ~~~~^~~~
+src/instrumentsUlysses.cpp:621:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  621 |                         uint year       = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:630:46: warning: declaration of ‘breaker’ shadows a previous local [-Wshadow]
+  630 |                                         bool breaker    = false;
+      |                                              ^~~~~~~
+  613 |                 bool breaker    = false;
+      |                      ^~~~~~~
+src/instrumentsUlysses.cpp:631:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  631 |                                         uint yr                 = atoi(strParser(line, " ", 1).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:632:103: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  632 |                                         uint doy                = atoi(strParser(line, " ", 2).data())-1;
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/instrumentsUlysses.cpp:633:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  633 |                                         uint hour               = atoi(strParser(line, " ", 3).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:634:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  634 |                                         uint minute             = atoi(strParser(line, " ", 4).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:635:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  635 |                                         uint second             = atoi(strParser(line, " ", 5).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:613:22: warning: unused variable ‘breaker’ [-Wunused-variable]
+  613 |                 bool breaker    = false;
+      |                      ^~~~~~~
+src/instrumentsUlysses.cpp:682:79: warning: declaration of ‘spacecraft’ shadows a member of ‘InstULYSSES_VHMFGM’ [-Wshadow]
+  682 | InstULYSSES_VHMFGM::InstULYSSES_VHMFGM(const string &directory, hcSpacecraft *spacecraft) :
+      |                                                                 ~~~~~~~~~~~~~~^~~~~~~~~~
+  345 |         hcSpacecraft *spacecraft        = nullptr;                      /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrumentsUlysses.cpp:682:54: warning: declaration of ‘directory’ shadows a member of ‘InstULYSSES_VHMFGM’ [-Wshadow]
+  682 | InstULYSSES_VHMFGM::InstULYSSES_VHMFGM(const string &directory, hcSpacecraft *spacecraft) :
+      |                                        ~~~~~~~~~~~~~~^~~~~~~~~
+  343 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrumentsUlysses.cpp:714:33: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  714 |         uint year_start = start.year;
+      |                           ~~~~~~^~~~
+src/instrumentsUlysses.cpp:715:31: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  715 |         uint year_end   = end.year;
+      |                           ~~~~^~~~
+src/instrumentsUlysses.cpp:728:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  728 |                         uint yr         = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:740:46: warning: declaration of ‘yr’ shadows a previous local [-Wshadow]
+  740 |                                         uint yr                 = atoi(strParser(line, " ", t ? 1 : 0).data());
+      |                                              ^~
+  728 |                         uint yr         = strtol(what[1].str().data(), &endC, 10);
+      |                              ^~
+src/instrumentsUlysses.cpp:740:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  740 |                                         uint yr                 = atoi(strParser(line, " ", t ? 1 : 0).data());
+      |                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:743:46: warning: declaration of ‘year’ shadows a previous local [-Wshadow]
+  743 |                                         uint year               = yr > 10 ? yr + 1900 : yr + 2000;
+      |                                              ^~~~
+  729 |                         uint year       = yr > 10 ? yr + 1900 : yr + 2000;
+      |                              ^~~~
+src/instrumentsUlysses.cpp:744:82: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  744 |                                         hcDate date     = hcDate(year, trunc(doy)-1, trunc(hour), trunc((hour-trunc(hour))*60), 0, HC_TT, HC_GREGORIAN);
+      |                                                                        ~~~~~~~~~~^~
+src/instrumentsUlysses.cpp:744:91: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  744 |                                         hcDate date     = hcDate(year, trunc(doy)-1, trunc(hour), trunc((hour-trunc(hour))*60), 0, HC_TT, HC_GREGORIAN);
+      |                                                                                      ~~~~~^~~~~~
+src/instrumentsUlysses.cpp:744:104: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  744 |                                         hcDate date     = hcDate(year, trunc(doy)-1, trunc(hour), trunc((hour-trunc(hour))*60), 0, HC_TT, HC_GREGORIAN);
+      |                                                                                                   ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:834:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  834 |                                 uint yr         = strtol(what[1].str().data(), &endC, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsUlysses.cpp:852:26: warning: declaration of ‘i’ shadows a previous local [-Wshadow]
+  852 |                 for(uint i=0; i<obslist.numElements; ++i)
+      |                          ^
+  817 |         for(uint i=1990; i<2010; ++i)
+      |                  ^
+
+check: 60 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

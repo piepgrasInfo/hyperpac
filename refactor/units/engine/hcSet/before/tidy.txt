@@ -1,0 +1,59 @@
+# engine/hcSet
+$ /usr/bin/clang-tidy <tmp>/hcSet_tu.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcSet\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 33 diagnostic(s) in 11 check(s)
+
+## bugprone-inc-dec-in-conditions (9)
+- `engine/hcSet.h:207` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcSet.h:213` decrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcSet.h:260` decrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcSet.h:261` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcSet.h:269` decrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcSet.h:298` decrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcSet.h:299` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcSet.h:305` decrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcSet.h:342` decrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+
+## cppcoreguidelines-owning-memory (7)
+- `engine/hcSet.h:157` assigning newly created 'gsl::owner<>' to non-owner 'T **'
+- `engine/hcSet.h:158` assigning newly created 'gsl::owner<>' to non-owner 'bool *'
+- `engine/hcSet.h:182` initializing non-owner 'T **' with a newly created 'gsl::owner<>'
+- `engine/hcSet.h:183` initializing non-owner 'bool *' with a newly created 'gsl::owner<>'
+- `engine/hcSet.h:421` assigning newly created 'gsl::owner<>' to non-owner '<dependent type>'
+- `engine/hcSet.h:444` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcSet.h:546` assigning newly created 'gsl::owner<>' to non-owner 'T2 **'
+
+## cppcoreguidelines-narrowing-conversions (4)
+- `engine/hcSet.h:224` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcSet.h:274` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcSet.h:345` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcSet.h:456` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+
+## cppcoreguidelines-special-member-functions (3)
+- `engine/hcSet.h:23` class 'hcSet' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcSet.h:378` class 'hcSetStorage' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcSet.h:496` class 'hcDualSet' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## google-explicit-constructor (3)
+- `engine/hcSet.h:34` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcSet.h:381` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcSet.h:501` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## cppcoreguidelines-pro-type-member-init (2)
+- `engine/hcSet.h:70` constructor does not initialize these fields: numMaxSlots, numOccupiedSlots, numFreeSlots, firstFreeSlot, lastOccSlot, occupied
+- `engine/hcSet.h:77` constructor does not initialize these fields: numMaxSlots, numOccupiedSlots, numFreeSlots, firstFreeSlot, lastOccSlot, occupied
+
+## modernize-use-using (1)
+- `engine/hcSet.h:10` use 'using' instead of 'typedef'
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/hcSet.h:39` function 'hcSet::operator[]' has a definition with different parameter names
+
+## modernize-use-nodiscard (1)
+- `engine/hcSet.h:50` function 'isSlotOccupied' should be marked [[nodiscard]]
+
+## modernize-use-nullptr (1)
+- `engine/hcSet.h:150` use nullptr
+
+## readability-simplify-boolean-expr (1)
+- `engine/hcSet.h:233` redundant boolean literal in conditional return statement

@@ -1,0 +1,28 @@
+# src/imageStatistics
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/imageStatistics.cpp -o <tmp>/imageStatistics.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/imageStatistics.cpp:22:90: warning: declaration of ‘stddev’ shadows a member of ‘ImageStatistics’ [-Wshadow]
+   22 | ImageStatistics::ImageStatistics(percentiles perc, uint numPixels, hcFloat mean, hcFloat stddev)
+In file included from src/imageStatistics.cpp:1:
+   15 |         hcFloat stddev;         /*!< \brief standard deviation of mean of image content                                                                                                                 */
+      |                 ^~~~~~
+src/imageStatistics.cpp:22:76: warning: declaration of ‘mean’ shadows a member of ‘ImageStatistics’ [-Wshadow]
+   22 | ImageStatistics::ImageStatistics(percentiles perc, uint numPixels, hcFloat mean, hcFloat stddev)
+   14 |         hcFloat mean;           /*!< \brief mean value of image content                                                                                                                                                 */
+      |                 ^~~~
+src/imageStatistics.cpp:22:57: warning: declaration of ‘numPixels’ shadows a member of ‘ImageStatistics’ [-Wshadow]
+   22 | ImageStatistics::ImageStatistics(percentiles perc, uint numPixels, hcFloat mean, hcFloat stddev)
+      |                                                    ~~~~~^~~~~~~~~
+   12 |         uint numPixels;         /*!< \brief number of non-zero pixels                                                                                                                                                   */
+      |              ^~~~~~~~~
+src/imageStatistics.cpp:22:46: warning: declaration of ‘perc’ shadows a member of ‘ImageStatistics’ [-Wshadow]
+   22 | ImageStatistics::ImageStatistics(percentiles perc, uint numPixels, hcFloat mean, hcFloat stddev)
+      |                                  ~~~~~~~~~~~~^~~~
+   13 |         percentiles perc;       /*!< \brief percentiles of content                                                                                                                                                              */
+      |                     ^~~~
+src/imageStatistics.cpp:52:25: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+   52 |         numPixels       /= factor;
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~
+
+check: 5 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

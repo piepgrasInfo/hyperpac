@@ -1,0 +1,307 @@
+# src/grids
+# from: compile_commands.json
+$ clang++ -x cuda --cuda-path=/opt/cuda --cuda-gpu-arch=sm_75 --no-cuda-version-check -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/grids.cpp -o <tmp>/grids.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2 -Wno-unknown-warning-option
+
+In file included from src/grids.cpp:1:
+In file included from ./src/grids.h:11:
+In file included from ./src/pfss.h:6:
+In file included from ./engine/hcScene3D.h:6:
+In file included from ./engine/hcDObject3D.h:7:
+In file included from ./engine/hcDFragment3D.h:9:
+In file included from ./engine/math/hcSphere.h:9:
+In file included from ./engine/math/hcCircle.h:16:
+./src/grids.h:246:40: warning: implicit conversion loses floating-point precision: 'double' to 'float' [-Wimplicit-float-conversion]
+  246 |     return((pos[ind1][0]-pos[ind0][0]) / 10);
+      |     ~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./src/grids.h:380:22: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  380 |                         Vec3D n0 = getPos(indices[0], elliptical);
+      |                                    ~~~~~~ ^~~~~~~~~~
+./src/grids.h:381:22: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  381 |                         Vec3D n1 = getPos(indices[1], elliptical);
+      |                                    ~~~~~~ ^~~~~~~~~~
+./src/grids.h:382:22: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  382 |                         Vec3D n2 = getPos(indices[2], elliptical);
+      |                                    ~~~~~~ ^~~~~~~~~~
+./src/grids.h:383:22: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  383 |                         Vec3D n3 = getPos(indices[3], elliptical);
+      |                                    ~~~~~~ ^~~~~~~~~~
+./src/grids.h:384:22: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  384 |                         Vec3D n4 = getPos(indices[4], elliptical);
+      |                                    ~~~~~~ ^~~~~~~~~~
+./src/grids.h:385:22: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  385 |                         Vec3D n5 = getPos(indices[5], elliptical);
+      |                                    ~~~~~~ ^~~~~~~~~~
+./src/grids.h:386:22: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  386 |                         Vec3D n6 = getPos(indices[6], elliptical);
+      |                                    ~~~~~~ ^~~~~~~~~~
+./src/grids.h:387:22: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  387 |                         Vec3D n7 = getPos(indices[7], elliptical);
+      |                                    ~~~~~~ ^~~~~~~~~~
+./src/grids.h:389:20: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  389 |                         Vec3D m0 = getB(indices[0], elliptical);
+      |                                    ~~~~ ^~~~~~~~~~
+./src/grids.h:390:20: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  390 |                         Vec3D m1 = getB(indices[1], elliptical);
+      |                                    ~~~~ ^~~~~~~~~~
+./src/grids.h:391:20: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  391 |                         Vec3D m2 = getB(indices[2], elliptical);
+      |                                    ~~~~ ^~~~~~~~~~
+./src/grids.h:392:20: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  392 |                         Vec3D m3 = getB(indices[3], elliptical);
+      |                                    ~~~~ ^~~~~~~~~~
+./src/grids.h:393:20: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  393 |                         Vec3D m4 = getB(indices[4], elliptical);
+      |                                    ~~~~ ^~~~~~~~~~
+./src/grids.h:394:20: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  394 |                         Vec3D m5 = getB(indices[5], elliptical);
+      |                                    ~~~~ ^~~~~~~~~~
+./src/grids.h:395:20: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  395 |                         Vec3D m6 = getB(indices[6], elliptical);
+      |                                    ~~~~ ^~~~~~~~~~
+./src/grids.h:396:20: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  396 |                         Vec3D m7 = getB(indices[7], elliptical);
+      |                                    ~~~~ ^~~~~~~~~~
+./src/grids.h:399:24: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  399 |                         getIndicesFromIndex(indices[0], i0, j0, k0);
+      |                         ~~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+./src/grids.h:400:24: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  400 |                         getIndicesFromIndex(indices[1], i1, j1, k1);
+      |                         ~~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+./src/grids.h:401:24: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  401 |                         getIndicesFromIndex(indices[2], i2, j2, k2);
+      |                         ~~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+./src/grids.h:402:24: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  402 |                         getIndicesFromIndex(indices[3], i3, j3, k3);
+      |                         ~~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+./src/grids.h:403:24: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  403 |                         getIndicesFromIndex(indices[4], i4, j4, k4);
+      |                         ~~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+./src/grids.h:404:24: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  404 |                         getIndicesFromIndex(indices[5], i5, j5, k5);
+      |                         ~~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+./src/grids.h:405:24: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  405 |                         getIndicesFromIndex(indices[6], i6, j6, k6);
+      |                         ~~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+./src/grids.h:406:24: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  406 |                         getIndicesFromIndex(indices[7], i7, j7, k7);
+      |                         ~~~~~~~~~~~~~~~~~~~ ^~~~~~~~~~
+./src/grids.h:339:81: warning: while loop has empty body [-Wempty-body]
+  339 |         while(getPos(getIndex(0, 0, k), elliptical)[2]  <= position[2] && ++k < numPhi);
+      |                                                                                        ^
+./src/grids.h:476:28: warning: use of old-style cast [-Wold-style-cast]
+  476 |     EllipticalGrid &egr = *(EllipticalGrid*)this;
+      |                            ^                ~~~~
+./src/grids.h:478:21: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  478 |     uint ind_000        = ind[0];
+      |          ~~~~~~~          ^~~~~~
+./src/grids.h:479:18: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  479 |         uint ind_100    = ind[1];
+      |              ~~~~~~~      ^~~~~~
+./src/grids.h:480:18: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  480 |         uint ind_010    = ind[2];
+      |              ~~~~~~~      ^~~~~~
+./src/grids.h:481:18: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  481 |         uint ind_110    = ind[3];
+      |              ~~~~~~~      ^~~~~~
+./src/grids.h:482:18: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  482 |         uint ind_001    = ind[4];
+      |              ~~~~~~~      ^~~~~~
+./src/grids.h:483:18: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  483 |         uint ind_101    = ind[5];
+      |              ~~~~~~~      ^~~~~~
+./src/grids.h:484:18: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  484 |         uint ind_011    = ind[6];
+      |              ~~~~~~~      ^~~~~~
+./src/grids.h:485:18: warning: implicit conversion turns floating-point number into integer: 'double' to 'uint' (aka 'unsigned int') [-Wfloat-conversion]
+  485 |         uint ind_111    = ind[7];
+      |              ~~~~~~~      ^~~~~~
+./src/grids.h:525:28: warning: use of old-style cast [-Wold-style-cast]
+  525 |             Vec3D pos_plow((double)pos_000[0],  (error & (1<<2) ? 0.0 : (double)PI), 0.0);
+      |                            ^       ~~~~~~~~~~
+./src/grids.h:525:73: warning: use of old-style cast [-Wold-style-cast]
+  525 |             Vec3D pos_plow((double)pos_000[0],  (error & (1<<2) ? 0.0 : (double)PI), 0.0);
+      |                                                                         ^       ~~
+./src/grids.h:526:29: warning: use of old-style cast [-Wold-style-cast]
+  526 |             Vec3D pos_phigh((double)pos_100[0], (error & (1<<2) ? 0.0 : (double)PI), 0.0);
+      |                             ^       ~~~~~~~~~~
+./src/grids.h:526:73: warning: use of old-style cast [-Wold-style-cast]
+  526 |             Vec3D pos_phigh((double)pos_100[0], (error & (1<<2) ? 0.0 : (double)PI), 0.0);
+      |                                                                         ^       ~~
+./src/grids.h:655:78: warning: use of old-style cast [-Wold-style-cast]
+  655 |         sstream << __FILE__ << ":" << __LINE__ << " returning true, error: " << (uint)error << ", mag: " << B_out[0] << "/" << B_out[0] <<  "/" << B_out[0] << "\n";
+      |                                                                                 ^     ~~~~~
+src/grids.cpp:55:12: warning: use of old-style cast [-Wold-style-cast]
+   55 |     memcpy((char*)pos,  (char*)other.getPosArray(),     numGridPoints * sizeof(Vec3D));
+      |            ^      ~~~
+src/grids.cpp:55:25: warning: use of old-style cast [-Wold-style-cast]
+   55 |     memcpy((char*)pos,  (char*)other.getPosArray(),     numGridPoints * sizeof(Vec3D));
+      |                         ^      ~~~~~~~~~~~~~~~~~~~
+src/grids.cpp:56:12: warning: use of old-style cast [-Wold-style-cast]
+   56 |     memcpy((char*)B,    (char*)other.getBArray(),       numGridPoints * sizeof(Vec3D));
+      |            ^      ~
+src/grids.cpp:56:25: warning: use of old-style cast [-Wold-style-cast]
+   56 |     memcpy((char*)B,    (char*)other.getBArray(),       numGridPoints * sizeof(Vec3D));
+      |                         ^      ~~~~~~~~~~~~~~~~~
+src/grids.cpp:57:12: warning: use of old-style cast [-Wold-style-cast]
+   57 |     memcpy((char*)psi,  (char*)other.getPsiArray(),     numGridPoints * sizeof(hcFloat));
+      |            ^      ~~~
+src/grids.cpp:57:25: warning: use of old-style cast [-Wold-style-cast]
+   57 |     memcpy((char*)psi,  (char*)other.getPsiArray(),     numGridPoints * sizeof(hcFloat));
+      |                         ^      ~~~~~~~~~~~~~~~~~~~
+src/grids.cpp:175:31: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  175 | void SphericalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR,
+      |                               ^
+   37 |     bool sinLatGrid;                /*!< \brief is the grid equally spaced in latitude (=false) or sin(lat) (=true)                     */
+      |          ^
+src/grids.cpp:175:51: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  175 | void SphericalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR,
+      |                                                   ^
+   38 |     hcFloat maxSinLat;                          /*!< \brief sin(latitude) of northernmost pixel border                                                                                  */
+      |             ^
+src/grids.cpp:175:70: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  175 | void SphericalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR,
+      |                                                                      ^
+   39 |     hcFloat minSinLat;                          /*!< \brief sin(latitude) of southernmost pixel border                                                                                  */
+      |             ^
+src/grids.cpp:175:89: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  175 | void SphericalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR,
+      |                                                                                         ^
+   41 |     hcFloat lowerR;                                     /*!< \brief lowest radial coordinate (photosphere)                                                                                              */
+      |             ^
+src/grids.cpp:175:105: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  175 | void SphericalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR,
+      |                                                                                                         ^
+   42 |     hcFloat upperR;                                     /*!< \brief uppermost radial coordinate (source surface)                                                                                */
+      |             ^
+src/grids.cpp:176:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  176 |                                                  uint numR, bool clearGPU, hcFloat a)
+      |                                                       ^
+   31 |     uint numR;                          /*!< \brief number of r-steps                                                                                   */
+      |          ^
+src/grids.cpp:183:10: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  183 |         hcFloat geometricFactor;
+      |                 ^
+   43 |     hcFloat geometricFactor;            /*!< \brief factor by which radial spacing increases from shell to shell                                                */
+      |             ^
+src/grids.cpp:231:6: warning: use of old-style cast [-Wold-style-cast]
+  231 |                                 *(Matrix<3,3,hcFloat>*)(&p[ind])                = h[ind] * sqrt(g[ind].det());
+      |                                  ^                     ~~~~~~~~~
+src/grids.cpp:176:42: warning: unused parameter 'a' [-Wunused-parameter]
+  176 |                                                  uint numR, bool clearGPU, hcFloat a)
+      |                                                                                    ^
+src/grids.cpp:243:38: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  243 | void SphericalGrid::initMembers(uint numR, uint numT, uint numP,
+      |                                      ^
+   31 |     uint numR;                          /*!< \brief number of r-steps                                                                                   */
+      |          ^
+src/grids.cpp:244:8: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  244 |                 bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR)
+      |                      ^
+   37 |     bool sinLatGrid;                /*!< \brief is the grid equally spaced in latitude (=false) or sin(lat) (=true)                     */
+      |          ^
+src/grids.cpp:244:28: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  244 |                 bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR)
+      |                                          ^
+   38 |     hcFloat maxSinLat;                          /*!< \brief sin(latitude) of northernmost pixel border                                                                                  */
+      |             ^
+src/grids.cpp:244:47: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  244 |                 bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR)
+      |                                                             ^
+   39 |     hcFloat minSinLat;                          /*!< \brief sin(latitude) of southernmost pixel border                                                                                  */
+      |             ^
+src/grids.cpp:244:66: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  244 |                 bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR)
+      |                                                                                ^
+   41 |     hcFloat lowerR;                                     /*!< \brief lowest radial coordinate (photosphere)                                                                                              */
+      |             ^
+src/grids.cpp:244:82: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  244 |                 bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR)
+      |                                                                                                ^
+   42 |     hcFloat upperR;                                     /*!< \brief uppermost radial coordinate (source surface)                                                                                */
+      |             ^
+src/grids.cpp:300:7: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  300 |         uint numR       = this->numR;
+      |              ^
+   31 |     uint numR;                          /*!< \brief number of r-steps                                                                                   */
+      |          ^
+src/grids.cpp:381:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  381 |                                 hcFloat s_imjk          = -t_r*dr_p2 + t_rt*dr_p2*(dt_m2-dt_p2) + t_rp*dr_p2*(dp_m2-dp_p2) + 2*p[ind](0,0)*Cr*dr_p;
+      |                                         ^
+  191 |         hcFloat *s_imjk;
+      |                  ^
+src/grids.cpp:382:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  382 |                                 hcFloat s_ipjk          =  t_r*dr_m2 - t_rt*dr_m2*(dt_m2-dt_p2) - t_rp*dr_m2*(dp_m2-dp_p2) + 2*p[ind](0,0)*Cr*dr_m;
+      |                                         ^
+  192 |         hcFloat *s_ipjk;
+      |                  ^
+src/grids.cpp:384:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  384 |                                 hcFloat s_ijmk          = -t_t*dt_p2 + t_rt*(dr_m2-dr_p2)*dt_p2 + t_tp*dt_p2*(dp_m2-dp_p2) + 2*p[ind](1,1)*Ct*dt_p;
+      |                                         ^
+  194 |         hcFloat *s_ijmk;
+      |                  ^
+src/grids.cpp:385:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  385 |                                 hcFloat s_ijpk          =  t_t*dt_m2 - t_rt*(dr_m2-dr_p2)*dt_m2 - t_tp*dt_m2*(dp_m2-dp_p2) + 2*p[ind](1,1)*Ct*dt_m;
+      |                                         ^
+  195 |         hcFloat *s_ijpk;
+      |                  ^
+src/grids.cpp:387:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  387 |                                 hcFloat s_ijkm          = -t_p*dp_p2 + t_rp*(dr_m2-dr_p2)*dp_p2 + t_tp*(dt_m2-dt_p2)*dp_p2 + 2*p[ind](2,2)*Cp*dp_p;
+      |                                         ^
+  197 |         hcFloat *s_ijkm;
+      |                  ^
+src/grids.cpp:388:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  388 |                                 hcFloat s_ijkp          =  t_p*dp_m2 - t_rp*(dr_m2-dr_p2)*dp_m2 - t_tp*(dt_m2-dt_p2)*dp_m2 + 2*p[ind](2,2)*Cp*dp_m;
+      |                                         ^
+  198 |         hcFloat *s_ijkp;
+      |                  ^
+src/grids.cpp:390:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  390 |                                 hcFloat s_imjmk         =  t_rt*dr_p2*dt_p2;
+      |                                         ^
+  200 |         hcFloat *s_imjmk;
+      |                  ^
+src/grids.cpp:391:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  391 |                                 hcFloat s_imjpk         = -t_rt*dr_p2*dt_m2;
+      |                                         ^
+  201 |         hcFloat *s_imjpk;
+      |                  ^
+src/grids.cpp:392:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  392 |                                 hcFloat s_ipjmk         = -t_rt*dr_m2*dt_p2;
+      |                                         ^
+  202 |         hcFloat *s_ipjmk;
+      |                  ^
+src/grids.cpp:393:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  393 |                                 hcFloat s_ipjpk         =  t_rt*dr_m2*dt_m2;
+      |                                         ^
+  203 |         hcFloat *s_ipjpk;
+      |                  ^
+src/grids.cpp:395:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  395 |                                 hcFloat s_imjkm         =  t_rp*dr_p2*dp_p2;
+      |                                         ^
+  205 |         hcFloat *s_imjkm;
+      |                  ^
+src/grids.cpp:396:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  396 |                                 hcFloat s_imjkp         = -t_rp*dr_p2*dp_m2;
+      |                                         ^
+  206 |         hcFloat *s_imjkp;
+      |                  ^
+src/grids.cpp:397:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  397 |                                 hcFloat s_ipjkm         = -t_rp*dr_m2*dp_p2;
+      |                                         ^
+  207 |         hcFloat *s_ipjkm;
+      |                  ^
+src/grids.cpp:398:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  398 |                                 hcFloat s_ipjkp         =  t_rp*dr_m2*dp_m2;
+      |                                         ^
+  208 |         hcFloat *s_ipjkp;
+      |                  ^
+src/grids.cpp:400:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  400 |                                 hcFloat s_ijmkm         =  t_tp*dt_p2*dp_p2;
+      |                                         ^
+  210 |         hcFloat *s_ijmkm;
+      |                  ^
+src/grids.cpp:401:13: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  401 |                                 hcFloat s_ijmkp         = -t_tp*dt_p2*dp_m2;
+      |                                         ^
+… 418 more lines
+
+check: 188 warning(s), 0 error(s) in the target files; 7 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

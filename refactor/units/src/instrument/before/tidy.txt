@@ -1,0 +1,406 @@
+# src/instrument
+$ /usr/bin/clang-tidy src/instrument.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrument\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 520 diagnostic(s) in 36 check(s)
+
+## misc-const-correctness (165)
+- `src/instrument.h:348` pointee of variable 'obs' of type 'ObservationImage *' can be declared 'const'
+- `src/instrument.h:367` variable 'cam' of type 'hcCamera3D' can be declared 'const'
+- `src/instrument.h:368` variable 'pos' of type 'Vec3D' can be declared 'const'
+- `src/instrument.h:374` variable 'percentile' of type 'percentileDataStruct' can be declared 'const'
+- `src/instrument.h:375` variable 'maxV' of type 'double' can be declared 'const'
+- `src/instrument.h:376` variable 'minV' of type 'double' can be declared 'const'
+- `src/instrument.h:378` variable 'colorScale' of type 'double' can be declared 'const'
+- `src/instrument.h:379` variable 'projImager' of type 'hcPerspectiveProjection3D &' can be declared 'const'
+- `src/instrument.h:381` variable 'distCam' of type 'double' can be declared 'const'
+- `src/instrument.h:382` variable 'near' of type 'double' can be declared 'const'
+- `src/instrument.h:385` variable 'tfx' of type 'double' can be declared 'const'
+- `src/instrument.h:386` variable 'tfy' of type 'double' can be declared 'const'
+- `src/instrument.h:391` variable 'posX' of type 'double' can be declared 'const'
+- `src/instrument.h:392` variable 'posY' of type 'double' can be declared 'const'
+- `src/instrument.h:393` variable 'posZ' of type 'double' can be declared 'const'
+- `src/instrument.h:394` variable 'posPix' of type 'Vec3D' can be declared 'const'
+- `src/instrument.h:396` variable 'posPixHom' of type 'Vec4D' can be declared 'const'
+- `src/instrument.h:400` variable 'projX' of type 'double' can be declared 'const'
+- `src/instrument.h:401` variable 'projY' of type 'double' can be declared 'const'
+- `src/instrument.h:405` variable 'pixX' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrument.h:406` variable 'pixY' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrument.h:408` variable 'col' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrument.cpp:157` variable 'retval' of type 'stringstream' (aka 'basic_stringstream<char>') can be declared 'const'
+- `src/instrument.cpp:158` variable 'instr' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:221` pointee of variable 'oth' of type 'ObservationMagnetometer *' can be declared 'const'
+- `src/instrument.cpp:222` variable 'zero' of type 'Vec3D' can be declared 'const'
+- `src/instrument.cpp:304` pointee of variable 'oth' of type 'ObservationSpeed *' can be declared 'const'
+- `src/instrument.cpp:397` pointee of variable 'oth' of type 'ObservationXuBorovsky *' can be declared 'const'
+- `src/instrument.cpp:500` pointee of variable 'oth' of type 'ObservationVelocity *' can be declared 'const'
+- `src/instrument.cpp:501` variable 'zero' of type 'Vec3D' can be declared 'const'
+- `src/instrument.cpp:530` variable 'vel' of type 'Vec3D' can be declared 'const'
+- `src/instrument.cpp:592` variable 'dateStr' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:593` variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:594` variable 'instr' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:621` variable 'instr' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:688` variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'
+- `src/instrument.cpp:692` variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrument.cpp:694` variable 'pattern1' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/instrument.cpp:695` variable 'pattern2' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/instrument.cpp:739` variable 'within' of type 'double' can be declared 'const'
+- … +125 more
+
+## cppcoreguidelines-avoid-magic-numbers (102)
+- `src/instrument.h:29` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:29` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:62` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:62` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:88` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:88` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:115` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:115` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:143` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:143` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:171` 1977 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:171` 12 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:307` 0.5 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:307` 360.0 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:323` 86400 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:378` 255 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:385` 2.0 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:386` 2.0 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:391` 2.0 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:392` 2.0 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:408` 255.0 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:409` 255 is a magic number; consider replacing it with a named constant
+- `src/instrument.h:441` 255 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:180` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:181` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:182` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:264` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:266` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:353` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:355` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:457` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:459` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:460` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:558` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:560` 24 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:680` 1024 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:715` 1024 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:715` 1024 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:739` 86400 is a magic number; consider replacing it with a named constant
+- `src/instrument.cpp:827` 1000 is a magic number; consider replacing it with a named constant
+- … +62 more
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (46)
+- `src/instrument.h:64` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:68` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:70` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:72` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:76` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:78` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:80` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:90` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:94` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:96` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:98` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:102` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:104` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:106` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:117` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:121` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:123` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:125` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:131` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:133` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:135` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:145` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:149` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:151` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:153` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:157` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:159` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:161` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:163` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:174` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:178` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:180` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:182` 'virtual' is redundant since the function is already declared 'override'
+- `src/instrument.h:184` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:186` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:241` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:248` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:256` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:262` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrument.h:270` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- … +6 more
+
+## modernize-use-nullptr (22)
+- `src/instrument.h:199` use nullptr
+- `src/instrument.h:239` use nullptr
+- `src/instrument.h:254` use nullptr
+- `src/instrument.h:268` use nullptr
+- `src/instrument.h:284` use nullptr
+- `src/instrument.h:307` use nullptr
+- `src/instrument.h:350` use nullptr
+- `src/instrument.cpp:669` use nullptr
+- `src/instrument.cpp:743` use nullptr
+- `src/instrument.cpp:778` use nullptr
+- `src/instrument.cpp:783` use nullptr
+- `src/instrument.cpp:1018` use nullptr
+- `src/instrument.cpp:1067` use nullptr
+- `src/instrument.cpp:1118` use nullptr
+- `src/instrument.cpp:1130` use nullptr
+- `src/instrument.cpp:1182` use nullptr
+- `src/instrument.cpp:1193` use nullptr
+- `src/instrument.cpp:1414` use nullptr
+- `src/instrument.cpp:1447` use nullptr
+- `src/instrument.cpp:1575` use nullptr
+- `src/instrument.cpp:1623` use nullptr
+- `src/instrument.cpp:1782` use nullptr
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (18)
+- `src/instrument.cpp:828` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:871` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1856` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1857` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1857` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1858` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1859` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1860` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1913` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1914` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1914` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1915` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1916` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1918` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1921` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1942` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1942` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/instrument.cpp:1943` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## modernize-use-auto (17)
+- `src/instrument.cpp:151` use auto when initializing with new to avoid duplicating the type name
+- `src/instrument.cpp:221` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:237` use auto when initializing with new to avoid duplicating the type name
+- `src/instrument.cpp:304` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:320` use auto when initializing with new to avoid duplicating the type name
+- `src/instrument.cpp:397` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:417` use auto when initializing with new to avoid duplicating the type name
+- `src/instrument.cpp:500` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:519` use auto when initializing with new to avoid duplicating the type name
+- `src/instrument.cpp:614` use auto when initializing with new to avoid duplicating the type name
+- `src/instrument.cpp:702` use auto when initializing with new to avoid duplicating the type name
+- `src/instrument.cpp:1016` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:1065` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:1116` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:1128` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:1180` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrument.cpp:1191` use auto when initializing with a cast to avoid duplicating the type name
+
+## cppcoreguidelines-narrowing-conversions (14)
+- `src/instrument.h:405` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/instrument.h:406` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/instrument.h:408` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/instrument.cpp:834` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- `src/instrument.cpp:868` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- `src/instrument.cpp:942` narrowing conversion from 'double' to 'int128' (aka '__int128')
+- `src/instrument.cpp:1421` narrowing conversion from 'typename __gnu_cxx::__enable_if<__is_integer<int>::__value, double>::__type' (aka 'double') to 'uint' (aka 'unsigned int')
+- `src/instrument.cpp:1422` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/instrument.cpp:1459` narrowing conversion from 'double' to 'float'
+- `src/instrument.cpp:1459` narrowing conversion from 'double' to 'float'
+- `src/instrument.cpp:1459` narrowing conversion from 'double' to 'float'
+- `src/instrument.cpp:1459` narrowing conversion from 'double' to 'float'
+- `src/instrument.cpp:1459` narrowing conversion from 'double' to 'float'
+- `src/instrument.cpp:1459` narrowing conversion from 'double' to 'float'
+
+## google-explicit-constructor (13)
+- `src/instrument.h:29` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:62` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:88` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:115` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:143` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:171` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:172` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:199` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:239` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:254` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:268` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:284` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrument.h:307` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## modernize-use-equals-default (13)
+- `src/instrument.h:31` use '= default' to define a trivial destructor
+- `src/instrument.h:64` use '= default' to define a trivial destructor
+- `src/instrument.h:90` use '= default' to define a trivial destructor
+- `src/instrument.h:117` use '= default' to define a trivial destructor
+- `src/instrument.h:145` use '= default' to define a trivial destructor
+- `src/instrument.h:174` use '= default' to define a trivial destructor
+- `src/instrument.cpp:46` use '= default' to define a trivial default constructor
+- `src/instrument.cpp:654` use '= default' to define a trivial destructor
+- `src/instrument.cpp:1001` use '= default' to define a trivial destructor
+- `src/instrument.cpp:1048` use '= default' to define a trivial destructor
+- `src/instrument.cpp:1099` use '= default' to define a trivial destructor
+- `src/instrument.cpp:1163` use '= default' to define a trivial destructor
+- `src/instrument.cpp:1224` use '= default' to define a trivial destructor
+
+## cert-err33-c (13)
+- `src/instrument.cpp:723` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:728` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:925` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:930` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1567` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1656` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1730` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1856` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1857` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1913` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1914` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1917` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/instrument.cpp:1942` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-special-member-functions (12)
+- `src/instrument.h:23` class 'Observation' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:57` class 'ObservationMagnetometer' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:83` class 'ObservationSpeed' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:109` class 'ObservationXuBorovsky' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:138` class 'ObservationVelocity' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:166` class 'ObservationImage' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:189` class 'Instrument' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:236` class 'InstrumentMagnetometer' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:251` class 'InstrumentSpeed' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:265` class 'InstrumentVelocity' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:281` class 'InstrumentXuBorovsky' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrument.h:298` class 'Imager' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## cppcoreguidelines-owning-memory (9)
+- `src/instrument.cpp:151` initializing non-owner 'Observation *' with a newly created 'gsl::owner<>'
+- `src/instrument.cpp:237` initializing non-owner 'ObservationMagnetometer *' with a newly created 'gsl::owner<>'
+- `src/instrument.cpp:320` initializing non-owner 'ObservationSpeed *' with a newly created 'gsl::owner<>'
+- `src/instrument.cpp:417` initializing non-owner 'ObservationXuBorovsky *' with a newly created 'gsl::owner<>'
+- `src/instrument.cpp:519` initializing non-owner 'ObservationVelocity *' with a newly created 'gsl::owner<>'
+- `src/instrument.cpp:614` initializing non-owner 'ObservationImage *' with a newly created 'gsl::owner<>'
+- `src/instrument.cpp:702` initializing non-owner 'string *' (aka 'basic_string<char> *') with a newly created 'gsl::owner<>'
+- `src/instrument.cpp:1592` initializing non-owner 'bool *' with a newly created 'gsl::owner<>'
+- `src/instrument.cpp:1660` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## cppcoreguidelines-init-variables (9)
+- `src/instrument.cpp:855` variable 'sizeofFloat' is not initialized
+- `src/instrument.cpp:855` variable 'len' is not initialized
+- `src/instrument.cpp:855` variable 'numEl' is not initialized
+- `src/instrument.cpp:1334` variable 'end' is not initialized
+- `src/instrument.cpp:1517` variable 'resN' is not initialized
+- `src/instrument.cpp:1711` variable 'resN' is not initialized
+- `src/instrument.cpp:1758` variable 'err' is not initialized
+- `src/instrument.cpp:1850` variable 'end' is not initialized
+- `src/instrument.cpp:1925` variable 'end' is not initialized
+
+## modernize-use-nodiscard (8)
+- `src/instrument.h:217` function 'getObservation' should be marked [[nodiscard]]
+- `src/instrument.h:245` function 'getB' should be marked [[nodiscard]]
+- `src/instrument.h:260` function 'getSpeed' should be marked [[nodiscard]]
+- `src/instrument.h:274` function 'getSpeed' should be marked [[nodiscard]]
+- `src/instrument.h:276` function 'getVelocity' should be marked [[nodiscard]]
+- `src/instrument.h:290` function 'getDensity' should be marked [[nodiscard]]
+- `src/instrument.h:292` function 'getTemperature' should be marked [[nodiscard]]
+- `src/instrument.h:323` function 'getObservation' should be marked [[nodiscard]]
+
+## cppcoreguidelines-pro-type-member-init (8)
+- `src/instrument.cpp:46` constructor does not initialize these fields: threadID, workID, numRunningThreads, runningMutex, grid, threadRunning, width, height, imager, canvas, occ, radiusAroundTarget, sizeHor, sizeVert
+- `src/instrument.cpp:108` constructor does not initialize these fields: instrument
+- `src/instrument.cpp:285` constructor does not initialize these fields: speed
+- `src/instrument.cpp:376` constructor does not initialize these fields: densProton, tempProton
+- `src/instrument.cpp:644` constructor does not initialize these fields: id, samplePeriod, spacecraft
+- `src/instrument.cpp:649` constructor does not initialize these fields: id, samplePeriod, spacecraft
+- `src/instrument.cpp:1213` constructor does not initialize these fields: fov
+- `src/instrument.cpp:1218` constructor does not initialize these fields: fov
+
+## modernize-avoid-c-arrays (7)
+- `src/instrument.cpp:827` do not declare C-style arrays, use 'std::array' instead
+- `src/instrument.cpp:856` do not declare C-style arrays, use 'std::array' instead
+- `src/instrument.cpp:1579` do not declare C-style arrays, use 'std::array' instead
+- `src/instrument.cpp:1580` do not declare C-style arrays, use 'std::array' instead
+- `src/instrument.cpp:1581` do not declare C-style arrays, use 'std::array' instead
+- `src/instrument.cpp:1855` do not declare C-style arrays, use 'std::array' instead
+- `src/instrument.cpp:1912` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-prefer-member-initializer (6)
+- `src/instrument.cpp:104` 'date' should be initialized in a member initializer of the constructor
+- `src/instrument.cpp:105` 'instrument' should be initialized in a member initializer of the constructor
+- `src/instrument.cpp:282` 'speed' should be initialized in a member initializer of the constructor
+- `src/instrument.cpp:372` 'densProton' should be initialized in a member initializer of the constructor
+- `src/instrument.cpp:373` 'tempProton' should be initialized in a member initializer of the constructor
+- `src/instrument.cpp:577` 'filename' should be initialized in a member initializer of the constructor
+
+## readability-make-member-function-const (5)
+- `src/instrument.cpp:124` method 'operator==' can be made const
+- `src/instrument.cpp:129` method 'operator>' can be made const
+- `src/instrument.cpp:134` method 'operator>=' can be made const
+- `src/instrument.cpp:139` method 'operator<' can be made const
+- `src/instrument.cpp:144` method 'operator<=' can be made const
+
+## performance-unnecessary-value-param (4)
+- `src/instrument.cpp:577` parameter 'filename' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies
+- `src/instrument.cpp:584` the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+- `src/instrument.cpp:1800` the parameter 'fn' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+- `src/instrument.cpp:1869` the parameter 'fn' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+
+## modernize-raw-string-literal (4)
+- `src/instrument.cpp:1820` escaped string literal can be written as a raw string literal
+- `src/instrument.cpp:1838` escaped string literal can be written as a raw string literal
+- `src/instrument.cpp:1888` escaped string literal can be written as a raw string literal
+- `src/instrument.cpp:1902` escaped string literal can be written as a raw string literal
+
+## clang-analyzer-optin.cplusplus.VirtualCall (3)
+- `src/instrument.cpp:646` Call to virtual method 'Instrument::init' during construction bypasses virtual dispatch
+- `src/instrument.cpp:661` Call to virtual method 'Instrument::init' during construction bypasses virtual dispatch
+- `src/instrument.cpp:1215` Call to virtual method 'Imager::init' during construction bypasses virtual dispatch
+
+## bugprone-command-processor (3)
+- `src/instrument.cpp:1860` calling 'system' uses a command processor
+- `src/instrument.cpp:1918` calling 'system' uses a command processor
+- `src/instrument.cpp:1943` calling 'system' uses a command processor
+
+## readability-inconsistent-declaration-parameter-name (2)
+- `src/instrument.h:245` function 'InstrumentMagnetometer::getB' has a definition with different parameter names
+- `src/instrument.h:260` function 'InstrumentSpeed::getSpeed' has a definition with different parameter names
+
+## modernize-use-using (2)
+- `src/instrument.cpp:22` use 'using' instead of 'typedef'
+- `src/instrument.cpp:77` use 'using' instead of 'typedef'
+
+## clang-analyzer-deadcode.DeadStores (2)
+- `src/instrument.cpp:552` Value stored to 'retval' is never read
+- `src/instrument.cpp:1421` Value stored to 'minDist' is never read
+
+## readability-container-size-empty (2)
+- `src/instrument.cpp:586` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrument.cpp:1358` the 'empty' method should be used to check for emptiness instead of 'length'
+
+## cppcoreguidelines-pro-type-cstyle-cast (2)
+- `src/instrument.cpp:1673` do not use C-style cast to convert between unrelated types
+- `src/instrument.cpp:1675` do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead
+
+## modernize-deprecated-headers (1)
+- `src/instrument.cpp:15` inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead
+
+## google-build-using-namespace (1)
+- `src/instrument.cpp:21` do not use namespace using-directives; use using-declarations instead
+
+## bugprone-unused-local-non-trivial-variable (1)
+- `src/instrument.cpp:158` unused local variable 'instr' of type 'string' (aka 'basic_string<char>')
+
+## misc-unused-parameters (1)
+- `src/instrument.cpp:170` parameter 'sizeofFloat' is unused
+
+## bugprone-integer-division (1)
+- `src/instrument.cpp:739` result of integer division used in a floating point context; possible loss of precision
+
+## readability-simplify-boolean-expr (1)
+- `src/instrument.cpp:877` redundant boolean literal in ternary expression result
+
+## modernize-return-braced-init-list (1)
+- `src/instrument.cpp:1019` avoid repeating the return type from the declaration; use a braced initializer list instead
+
+## readability-redundant-string-init (1)
+- `src/instrument.cpp:1345` redundant string initialization
+
+## bugprone-unchecked-string-to-number-conversion (1)
+- `src/instrument.cpp:1847` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead

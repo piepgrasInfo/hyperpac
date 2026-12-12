@@ -1,0 +1,206 @@
+# engine/application
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/application.cpp -o <tmp>/application.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./src/laplaceSolver.h:7,
+                 from ./src/pfssSolution.h:7,
+                 from ./src/DPFSSsolution.h:6,
+                 from ./src/interpMagField.h:9,
+                 from ./engine/application.h:13,
+                 from engine/application.cpp:2:
+./engine/application.h:45:33: warning: unused parameter ‘timediff’ [-Wunused-parameter]
+   45 |     virtual void drawFunc(float timediff){}
+      |                           ~~~~~~^~~~~~~~
+./engine/application.h:108:45: warning: declaration of ‘window’ shadows a member of ‘test2Dapp’ [-Wshadow]
+  108 |     test2Dapp(GLuint programID, GLFWwindow *window):
+      |                                 ~~~~~~~~~~~~^~~~~~
+   36 |     GLFWwindow *window;
+      |                 ^~~~~~
+./engine/application.h:108:22: warning: declaration of ‘programID’ shadows a member of ‘test2Dapp’ [-Wshadow]
+  108 |     test2Dapp(GLuint programID, GLFWwindow *window):
+      |               ~~~~~~~^~~~~~~~~
+   34 |     GLuint programID;
+      |            ^~~~~~~~~
+./engine/application.h:117:42: warning: conversion from ‘double’ to ‘float’ changes value from ‘2.48e+0’ to ‘2.48000002e+0f’ [-Wfloat-conversion]
+  117 |         testkreis2(*(new hcDCircle2D(v8, 2.48))),
+      |                                          ^~~~
+./engine/application.h:195:45: warning: declaration of ‘window’ shadows a member of ‘test3Dapp’ [-Wshadow]
+  195 |     test3Dapp(GLuint programID, GLFWwindow *window):
+      |                                 ~~~~~~~~~~~~^~~~~~
+   36 |     GLFWwindow *window;
+      |                 ^~~~~~
+./engine/application.h:195:22: warning: declaration of ‘programID’ shadows a member of ‘test3Dapp’ [-Wshadow]
+  195 |     test3Dapp(GLuint programID, GLFWwindow *window):
+      |               ~~~~~~~^~~~~~~~~
+   34 |     GLuint programID;
+      |            ^~~~~~~~~
+./engine/application.h:254:49: warning: declaration of ‘window’ shadows a member of ‘starSystemApp’ [-Wshadow]
+  254 |     starSystemApp(GLuint programID, GLFWwindow *window):
+      |                                     ~~~~~~~~~~~~^~~~~~
+   36 |     GLFWwindow *window;
+      |                 ^~~~~~
+./engine/application.h:254:26: warning: declaration of ‘programID’ shadows a member of ‘starSystemApp’ [-Wshadow]
+  254 |     starSystemApp(GLuint programID, GLFWwindow *window):
+      |                   ~~~~~~~^~~~~~~~~
+   34 |     GLuint programID;
+      |            ^~~~~~~~~
+./engine/application.h:256:21: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+  256 |         perspective(0.01, 1100.0, -0.01*aspectRatio, 0.01*aspectRatio, -0.01, 0.01),
+      |                     ^~~~
+./engine/application.h:256:40: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  256 |         perspective(0.01, 1100.0, -0.01*aspectRatio, 0.01*aspectRatio, -0.01, 0.01),
+      |                                   ~~~~~^~~~~~~~~~~~
+./engine/application.h:256:58: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  256 |         perspective(0.01, 1100.0, -0.01*aspectRatio, 0.01*aspectRatio, -0.01, 0.01),
+      |                                                      ~~~~^~~~~~~~~~~~
+./engine/application.h:256:72: warning: conversion from ‘double’ to ‘float’ changes value from ‘-1.0e-2’ to ‘-9.99999978e-3f’ [-Wfloat-conversion]
+  256 |         perspective(0.01, 1100.0, -0.01*aspectRatio, 0.01*aspectRatio, -0.01, 0.01),
+      |                                                                        ^~~~~
+./engine/application.h:256:79: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+  256 |         perspective(0.01, 1100.0, -0.01*aspectRatio, 0.01*aspectRatio, -0.01, 0.01),
+      |                                                                               ^~~~
+./engine/application.h:329:44: warning: declaration of ‘window’ shadows a member of ‘Delaunay’ [-Wshadow]
+  329 |     Delaunay(GLuint programID, GLFWwindow *window):
+      |                                ~~~~~~~~~~~~^~~~~~
+   36 |     GLFWwindow *window;
+      |                 ^~~~~~
+./engine/application.h:329:21: warning: declaration of ‘programID’ shadows a member of ‘Delaunay’ [-Wshadow]
+  329 |     Delaunay(GLuint programID, GLFWwindow *window):
+      |              ~~~~~~~^~~~~~~~~
+   34 |     GLuint programID;
+      |            ^~~~~~~~~
+./engine/application.h:331:21: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0000000000000001e-1’ to ‘1.00000001e-1f’ [-Wfloat-conversion]
+  331 |         perspective(0.1, 110.0, -0.1*aspectRatio, 0.1*aspectRatio, -0.1, 0.1),
+      |                     ^~~
+./engine/application.h:331:37: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  331 |         perspective(0.1, 110.0, -0.1*aspectRatio, 0.1*aspectRatio, -0.1, 0.1),
+      |                                 ~~~~^~~~~~~~~~~~
+./engine/application.h:331:54: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  331 |         perspective(0.1, 110.0, -0.1*aspectRatio, 0.1*aspectRatio, -0.1, 0.1),
+      |                                                   ~~~^~~~~~~~~~~~
+./engine/application.h:331:68: warning: conversion from ‘double’ to ‘float’ changes value from ‘-1.0000000000000001e-1’ to ‘-1.00000001e-1f’ [-Wfloat-conversion]
+  331 |         perspective(0.1, 110.0, -0.1*aspectRatio, 0.1*aspectRatio, -0.1, 0.1),
+      |                                                                    ^~~~
+./engine/application.h:331:74: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0000000000000001e-1’ to ‘1.00000001e-1f’ [-Wfloat-conversion]
+  331 |         perspective(0.1, 110.0, -0.1*aspectRatio, 0.1*aspectRatio, -0.1, 0.1),
+      |                                                                          ^~~
+engine/application.cpp:31:75: warning: declaration of ‘window’ shadows a member of ‘Application’ [-Wshadow]
+   31 | Application::Application(const char *title, GLuint programID, GLFWwindow *window){
+      |                                                               ~~~~~~~~~~~~^~~~~~
+   36 |     GLFWwindow *window;
+      |                 ^~~~~~
+engine/application.cpp:31:52: warning: declaration of ‘programID’ shadows a member of ‘Application’ [-Wshadow]
+   31 | Application::Application(const char *title, GLuint programID, GLFWwindow *window){
+      |                                             ~~~~~~~^~~~~~~~~
+   34 |     GLuint programID;
+      |            ^~~~~~~~~
+engine/application.cpp:31:38: warning: declaration of ‘title’ shadows a member of ‘Application’ [-Wshadow]
+   31 | Application::Application(const char *title, GLuint programID, GLFWwindow *window){
+      |                          ~~~~~~~~~~~~^~~~~
+   32 |     char *title;
+      |           ^~~~~
+engine/application.cpp:39:49: warning: use of old-style cast to ‘char*’ [-Wold-style-cast]
+   39 |     this->title = (char*)malloc(sizeof(char) * i);
+      |                                                 ^
+      |                   -------
+      |                   static_cast<char*> (           )
+engine/application.cpp:98:31: warning: unused parameter ‘timediff’ [-Wunused-parameter]
+   98 | void test2Dapp::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                         ~~~~~~^~~~~~~~
+engine/application.cpp:98:48: warning: unused parameter ‘dt’ [-Wunused-parameter]
+   98 | void test2Dapp::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                                         ~~~~~~~^~
+engine/application.cpp:98:59: warning: unused parameter ‘scrollX’ [-Wunused-parameter]
+   98 | void test2Dapp::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                                                    ~~~~~~~^~~~~~~
+engine/application.cpp:98:75: warning: unused parameter ‘scrollY’ [-Wunused-parameter]
+   98 | void test2Dapp::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                                                                    ~~~~~~~^~~~~~~
+engine/application.cpp:98:89: warning: unused parameter ‘updateCamera’ [-Wunused-parameter]
+   98 | void test2Dapp::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                                                                                    ~~~~~^~~~~~~~~~~~
+engine/application.cpp:144:48: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-3’ to ‘1.00000005e-3f’ [-Wfloat-conversion]
+  144 |     orthotope   = new hcDOrthotope3D(2.0, 2.0, 0.001);
+      |                                                ^~~~~
+engine/application.cpp:235:15: warning: declaration of ‘cube’ shadows a member of ‘test3Dapp’ [-Wshadow]
+  235 |         auto *cube = new hcDCubeSimple3D(Vec3D(0.0, 0.0, 0.0), 0.8f);
+      |               ^~~~
+  141 |     hcDCube3D *cube;
+      |                ^~~~
+engine/application.cpp:316:30: warning: declaration of ‘cube’ shadows a member of ‘test3Dapp’ [-Wshadow]
+  316 |     for(const TurningCube3D &cube : planeCubes3D)
+      |                              ^~~~
+  141 |     hcDCube3D *cube;
+      |                ^~~~
+engine/application.cpp:318:30: warning: declaration of ‘cube’ shadows a member of ‘test3Dapp’ [-Wshadow]
+  318 |     for(const TurningCube4D &cube : planeCubes4D)
+      |                              ^~~~
+  141 |     hcDCube3D *cube;
+      |                ^~~~
+engine/application.cpp:323:30: warning: declaration of ‘cube’ shadows a member of ‘test3Dapp’ [-Wshadow]
+  323 |     for(const TurningCube5D &cube : planeCubes5D)
+      |                              ^~~~
+  141 |     hcDCube3D *cube;
+      |                ^~~~
+engine/application.cpp:336:12: warning: declaration of ‘speedConstant’ shadows a global declaration [-Wshadow]
+  336 |     double speedConstant    = 10.0;
+      |            ^~~~~~~~~~~~~
+In file included from ./engine/hcDFragmentND.h:6,
+                 from ./engine/hcDObjectND.h:7:
+   50 | extern float speedConstant;
+      |              ^~~~~~~~~~~~~
+engine/application.cpp:342:39: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘double’ may change value [-Wconversion]
+  342 |     double delta    = speedConstant * dt / hcDate::facSec;
+      |                                       ^~
+engine/application.cpp:343:39: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘double’ may change value [-Wconversion]
+  343 |     double rollang  = rollConstant  * dt / hcDate::facSec;
+      |                                       ^~
+engine/application.cpp:345:46: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  345 |     if(updateCamera)    scene.camera.control(delta, rollang, scrollX, scrollY, window);
+      |                                              ^~~~~
+engine/application.cpp:345:53: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  345 |     if(updateCamera)    scene.camera.control(delta, rollang, scrollX, scrollY, window);
+      |                                                     ^~~~~~~
+engine/application.cpp:334:31: warning: unused parameter ‘timediff’ [-Wunused-parameter]
+  334 | void test3Dapp::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera)
+      |                         ~~~~~~^~~~~~~~
+engine/application.cpp:401:35: warning: unused parameter ‘timediff’ [-Wunused-parameter]
+  401 | void starSystemApp::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                             ~~~~~~^~~~~~~~
+engine/application.cpp:577:31: warning: unused parameter ‘timediff’ [-Wunused-parameter]
+  577 | void Delaunay::drawFunc(float timediff)
+      |                         ~~~~~~^~~~~~~~
+engine/application.cpp:584:30: warning: unused parameter ‘timediff’ [-Wunused-parameter]
+  584 | void Delaunay::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                        ~~~~~~^~~~~~~~
+engine/application.cpp:584:47: warning: unused parameter ‘dt’ [-Wunused-parameter]
+  584 | void Delaunay::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                                        ~~~~~~~^~
+engine/application.cpp:584:58: warning: unused parameter ‘scrollX’ [-Wunused-parameter]
+  584 | void Delaunay::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                                                   ~~~~~~~^~~~~~~
+engine/application.cpp:584:74: warning: unused parameter ‘scrollY’ [-Wunused-parameter]
+  584 | void Delaunay::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                                                                   ~~~~~~~^~~~~~~
+engine/application.cpp:584:88: warning: unused parameter ‘updateCamera’ [-Wunused-parameter]
+  584 | void Delaunay::control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera){
+      |                                                                                   ~~~~~^~~~~~~~~~~~
+engine/application.cpp:616:48: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0000000000000001e-5’ to ‘9.99999975e-6f’ [-Wfloat-conversion]
+  616 |     triang.subdivideTriangulation(dataStorage, 1E-5, numPoints);
+      |                                                ^~~~
+engine/application.cpp:645:48: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0000000000000001e-5’ to ‘9.99999975e-6f’ [-Wfloat-conversion]
+  645 |     triang.subdivideTriangulation(dataStorage, 1E-5, numPoints);
+      |                                                ^~~~
+engine/application.cpp:657:11: warning: declaration of ‘drawScale’ shadows a global declaration [-Wshadow]
+  657 |     float drawScale = 1 / (1.5 * r_sol);
+      |           ^~~~~~~~~
+   53 | extern const float drawScale;
+      |                    ^~~~~~~~~
+engine/application.cpp:657:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.585430146177809e-10’ to ‘9.58543023e-10f’ [-Wfloat-conversion]
+  657 |     float drawScale = 1 / (1.5 * r_sol);
+      |                       ~~^~~~~~~~~~~~~~~
+engine/application.cpp:672:37: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  672 |     testsphere.init(origin3D, r_sol * drawScale);
+      |                               ~~~~~~^~~~~~~~~~~
+
+check: 52 warning(s), 0 error(s) in the target files; 74 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

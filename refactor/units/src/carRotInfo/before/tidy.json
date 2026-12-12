@@ -1,0 +1,959 @@
+{
+  "command": "/usr/bin/clang-tidy src/carRotInfo.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/carRotInfo\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/carRotInfo.h",
+      "line": 11,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'crInfo' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/carRotInfo.h",
+      "line": 18,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/carRotInfo.h",
+      "line": 44,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'crInfoList' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/carRotInfo.h",
+      "line": 92,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'crListElement' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/carRotInfo.h",
+      "line": 114,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/carRotInfo.h",
+      "line": 116,
+      "col": 5,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/carRotInfo.h",
+      "line": 120,
+      "col": 5,
+      "kind": "warning",
+      "message": "'crListElement::clear' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/carRotInfo.h",
+      "line": 121,
+      "col": 5,
+      "kind": "warning",
+      "message": "'crListElement::initNULL' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 37,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::exportBinary' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 39,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::importBinary' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 41,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::initNULL' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 42,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::clear' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 45,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::dump' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 14,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 17,
+      "col": 43,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 18,
+      "col": 43,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 19,
+      "col": 43,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 20,
+      "col": 43,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 32,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: CRnum",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 38,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: CRnum",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 61,
+      "col": 14,
+      "kind": "warning",
+      "message": "method 'operator==' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 66,
+      "col": 14,
+      "kind": "warning",
+      "message": "method 'operator>' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 71,
+      "col": 14,
+      "kind": "warning",
+      "message": "method 'operator>=' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 76,
+      "col": 14,
+      "kind": "warning",
+      "message": "method 'operator<' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 81,
+      "col": 14,
+      "kind": "warning",
+      "message": "method 'operator<=' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 102,
+      "col": 40,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 103,
+      "col": 38,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 109,
+      "col": 29,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 112,
+      "col": 28,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 113,
+      "col": 28,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 114,
+      "col": 28,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 146,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: first, last",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 151,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: first, last",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 151,
+      "col": 42,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 176,
+      "col": 17,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 178,
+      "col": 9,
+      "kind": "warning",
+      "message": "pointee of variable 'element0' of type 'crListElement *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 179,
+      "col": 24,
+      "kind": "warning",
+      "message": "variable 'element1' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 181,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 184,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 193,
+      "col": 15,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 194,
+      "col": 15,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 202,
+      "col": 28,
+      "kind": "warning",
+      "message": "method 'getcrListElement' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 206,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 209,
+      "col": 19,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 209,
+      "col": 41,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 211,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 218,
+      "col": 19,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 221,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'crListElement *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 221,
+      "col": 33,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 224,
+      "col": 9,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 228,
+      "col": 17,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 248,
+      "col": 28,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 275,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 285,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 285,
+      "col": 20,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 285,
+      "col": 23,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 288,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 288,
+      "col": 15,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 293,
+      "col": 20,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 293,
+      "col": 26,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 299,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'int *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 300,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'long *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 301,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 302,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcDate *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 306,
+      "col": 107,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 308,
+      "col": 31,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 308,
+      "col": 36,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 310,
+      "col": 28,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 311,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 311,
+      "col": 22,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 318,
+      "col": 27,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 320,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 320,
+      "col": 26,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 320,
+      "col": 36,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 321,
+      "col": 39,
+      "kind": "warning",
+      "message": "'atol' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 321,
+      "col": 44,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 323,
+      "col": 9,
+      "kind": "warning",
+      "message": "Out of bound access to memory after the end of 'instrings'",
+      "check": "clang-analyzer-security.ArrayBound"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 323,
+      "col": 19,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 324,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 324,
+      "col": 26,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 324,
+      "col": 36,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 324,
+      "col": 44,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 325,
+      "col": 39,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 325,
+      "col": 44,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 337,
+      "col": 5,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 338,
+      "col": 5,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 339,
+      "col": 5,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 340,
+      "col": 5,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 355,
+      "col": 21,
+      "kind": "warning",
+      "message": "1000000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 361,
+      "col": 20,
+      "kind": "warning",
+      "message": "1000000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 390,
+      "col": 21,
+      "kind": "warning",
+      "message": "1000000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 396,
+      "col": 20,
+      "kind": "warning",
+      "message": "1000000000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 407,
+      "col": 41,
+      "kind": "warning",
+      "message": "25.38 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 407,
+      "col": 49,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 413,
+      "col": 12,
+      "kind": "warning",
+      "message": "avoid repeating the return type from the declaration; use a braced initializer list instead",
+      "check": "modernize-return-braced-init-list"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 438,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 457,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: prev, next, WSO_solution, KPVT_solution, MDI_solution, MDIDAILY_solution, GONG_solution, HMI_solution, OWN_solution, numWSO, numKPVT, numMDI, numMDIDAILY, numGONG, numHMI, numOWN",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 463,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: prev, next, WSO_solution, KPVT_solution, MDI_solution, MDIDAILY_solution, GONG_solution, HMI_solution, OWN_solution, numWSO, numKPVT, numMDI, numMDIDAILY, numGONG, numHMI, numOWN",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 463,
+      "col": 16,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 463,
+      "col": 51,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 500,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 501,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 502,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 503,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 504,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 505,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 506,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 507,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 508,
+      "col": 21,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 524,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'addElementToArray' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 526,
+      "col": 5,
+      "kind": "warning",
+      "message": "pointee of variable 'oldarray' of type 'int *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 527,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'int *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 530,
+      "col": 28,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 533,
+      "col": 9,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 559,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/carRotInfo.cpp",
+      "line": 561,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    }
+  ],
+  "by_check": {
+    "modernize-use-nullptr": 27,
+    "cppcoreguidelines-avoid-magic-numbers": 21,
+    "cppcoreguidelines-owning-memory": 13,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 8,
+    "bugprone-derived-method-shadowing-base-method": 7,
+    "cppcoreguidelines-pro-type-member-init": 6,
+    "readability-make-member-function-const": 6,
+    "cppcoreguidelines-narrowing-conversions": 5,
+    "cppcoreguidelines-special-member-functions": 3,
+    "misc-const-correctness": 3,
+    "modernize-avoid-c-arrays": 3,
+    "bugprone-unchecked-string-to-number-conversion": 3,
+    "google-explicit-constructor": 2,
+    "misc-unused-parameters": 2,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+    "google-build-using-namespace": 1,
+    "cppcoreguidelines-init-variables": 1,
+    "clang-analyzer-security.ArrayBound": 1,
+    "modernize-return-braced-init-list": 1,
+    "bugprone-copy-constructor-init": 1,
+    "readability-convert-member-functions-to-static": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

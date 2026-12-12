@@ -1,0 +1,87 @@
+{
+  "files": [
+    "engine/hcImageFITS.h",
+    "engine/hcImageFITS.cpp"
+  ],
+  "classes": [
+    "hcImageFITS",
+    "FileCloser"
+  ],
+  "score": 5,
+  "counts": {
+    "low": 5,
+    "info": 1
+  },
+  "documented": [
+    23,
+    23
+  ],
+  "tests": [
+    "tests/test_hcImageFITS.cpp:15",
+    "tests/support/globals.cpp:19"
+  ],
+  "by_id": {
+    "S09": 1,
+    "S10": 1,
+    "C05": 1,
+    "M08": 1,
+    "L01": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 41,
+      "subject": "hcImageFITS",
+      "message": "1 public data member(s) (filename) next to 17 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 203,
+      "subject": "hcImageFITS",
+      "message": "mutable static data (mutexFits): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 89,
+      "subject": "hcImageFITS",
+      "message": "9 function(s) whose result is the point of calling them lack `[[nodiscard]]` (load, save, dumpAllKeys, readKeyString, readKeyFloat, writeKeyFloat, writeKeyString, writeKeyComment \u2026) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 198,
+      "subject": "FileCloser",
+      "message": "1 raw pointer parameter(s) in the public API (operator()(fitsfile *file)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 17,
+      "subject": "hcImageFITS.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 27,
+      "subject": "hcImageFITS.cpp",
+      "message": "1 write(s) to std streams outside dump/print functions (L27): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    }
+  ]
+}

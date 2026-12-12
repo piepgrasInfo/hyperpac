@@ -1,0 +1,43 @@
+{
+  "files": [
+    "src/cuda_grids.cu"
+  ],
+  "classes": [
+    "DeviceBlocks"
+  ],
+  "score": 2,
+  "counts": {
+    "low": 2
+  },
+  "documented": [
+    3,
+    3
+  ],
+  "tests": [
+    "tests/test_grids.cpp:47"
+  ],
+  "by_id": {
+    "M09": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 44,
+      "subject": "cuda_grids.cu",
+      "message": "1 byte-reinterpreting cast(s) for binary I/O (L44): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 26,
+      "subject": "cuda_grids.cu",
+      "message": "1 write(s) to std streams outside dump/print functions (L26): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    }
+  ]
+}

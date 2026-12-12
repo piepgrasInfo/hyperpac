@@ -1,0 +1,289 @@
+# engine/hcDFragment3D
+$ /usr/bin/clang-tidy engine/hcDFragment3D.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDFragment3D\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 741 diagnostic(s) in 24 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (545)
+- `engine/hcDFragment3D.h:16` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:67` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:104` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:105` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:105` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:105` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:105` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:126` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:126` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:126` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:126` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:172` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:172` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:172` 230 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:172` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:178` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:178` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:178` 230 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:178` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.h:232` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:27` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:31` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:39` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:46` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:52` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:89` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:90` 36 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:109` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:109` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:143` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:143` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:143` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:143` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:203` 24 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:204` 36 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:219` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:219` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:219` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:219` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment3D.cpp:238` 0.5 is a magic number; consider replacing it with a named constant
+- … +505 more
+
+## cppcoreguidelines-narrowing-conversions (29)
+- `engine/hcDFragment3D.cpp:492` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:504` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcDFragment3D.cpp:505` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:508` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcDFragment3D.cpp:513` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:513` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:565` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:565` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcDFragment3D.cpp:566` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:572` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcDFragment3D.cpp:574` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:574` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:732` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:733` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:734` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:746` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:747` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:748` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:764` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:764` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:765` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:766` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:766` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:768` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:768` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:769` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:770` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:770` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment3D.cpp:847` narrowing conversion from 'double' to 'float'
+
+## misc-const-correctness (26)
+- `engine/hcDFragment3D.cpp:89` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:90` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:145` variable 'success' of type 'bool' can be declared 'const'
+- `engine/hcDFragment3D.cpp:203` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:204` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:441` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:442` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:492` variable 'degSpacingTheta' of type 'float' can be declared 'const'
+- `engine/hcDFragment3D.cpp:556` variable 'oh' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:557` variable 'numVertsPerHalf' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:708` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:709` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:759` variable 'deltaphi' of type 'double' can be declared 'const'
+- `engine/hcDFragment3D.cpp:797` variable 'middle' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:980` variable 'draw' of type 'hcDrawOptions' can be declared 'const'
+- `engine/hcDFragment3D.cpp:1018` variable 'vboEntry' of type 'VecVertexData4D &' can be declared 'const'
+- `engine/hcDFragment3D.cpp:1019` variable 'pos' of type 'Vec5D' can be declared 'const'
+- `engine/hcDFragment3D.cpp:1403` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:1404` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:1487` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:1488` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:1495` variable 'zero' of type 'Vec3D' can be declared 'const'
+- `engine/hcDFragment3D.cpp:1576` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:1577` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment3D.cpp:1584` variable 'zero' of type 'Vec3D' can be declared 'const'
+- `engine/hcDFragment3D.cpp:1589` variable 'color' of type 'uint' (aka 'unsigned int') can be declared 'const'
+
+## modernize-use-equals-default (20)
+- `engine/hcDFragment3D.h:23` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:43` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:63` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:84` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:108` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:129` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:155` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:176` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:194` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:216` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:236` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.h:258` use '= default' to define a trivial destructor
+- `engine/hcDFragment3D.cpp:30` use '= default' to define a trivial copy constructor
+- `engine/hcDFragment3D.cpp:853` use '= default' to define a trivial copy constructor
+- `engine/hcDFragment3D.cpp:921` use '= default' to define a trivial copy constructor
+- `engine/hcDFragment3D.cpp:1462` use '= default' to define a trivial default constructor
+- `engine/hcDFragment3D.cpp:1466` use '= default' to define a trivial copy constructor
+- `engine/hcDFragment3D.cpp:1547` use '= default' to define a trivial default constructor
+- `engine/hcDFragment3D.cpp:1549` use '= default' to define a trivial copy constructor
+- `engine/hcDFragment3D.cpp:1638` use '= default' to define a trivial copy constructor
+
+## cppcoreguidelines-owning-memory (20)
+- `engine/hcDFragment3D.cpp:96` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:97` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:99` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:147` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcDFragment3D.cpp:210` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:211` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:449` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:450` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:716` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:717` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:1006` assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData3D *'
+- `engine/hcDFragment3D.cpp:1007` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcDFragment3D.cpp:1150` assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData3D *'
+- `engine/hcDFragment3D.cpp:1151` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcDFragment3D.cpp:1412` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:1413` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:1492` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:1493` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:1581` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment3D.cpp:1582` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (13)
+- `engine/hcDFragment3D.h:23` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:43` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:63` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:84` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:108` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:129` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:155` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:176` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:194` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:216` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:236` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:242` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment3D.h:258` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## cppcoreguidelines-special-member-functions (12)
+- `engine/hcDFragment3D.h:16` class 'hcDFragment3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:35` class 'hcDCubeSimple3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:55` class 'hcDSphere3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:76` class 'hcDCube3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:97` class 'hcDCylinder3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:123` class 'hcDVector3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:143` class 'hcDLineSeg3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:167` class 'hcDLineStrip3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:187` class 'hcDPointCloud3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:205` class 'hcDOrthotope3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:228` class 'hcDPlane3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment3D.h:247` class 'hcDProjected4DObject' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## cppcoreguidelines-init-variables (12)
+- `engine/hcDFragment3D.cpp:942` variable 'numVert' is not initialized
+- `engine/hcDFragment3D.cpp:943` variable 'numInd' is not initialized
+- `engine/hcDFragment3D.cpp:945` variable 'vbo_temp_data' is not initialized
+- `engine/hcDFragment3D.cpp:946` variable 'ibo_temp_data' is not initialized
+- `engine/hcDFragment3D.cpp:982` variable 'numVert' is not initialized
+- `engine/hcDFragment3D.cpp:982` variable 'numInd' is not initialized
+- `engine/hcDFragment3D.cpp:983` variable 'vbo_temp_data' is not initialized
+- `engine/hcDFragment3D.cpp:984` variable 'ibo_temp_data' is not initialized
+- `engine/hcDFragment3D.cpp:1107` variable 'numVert' is not initialized
+- `engine/hcDFragment3D.cpp:1108` variable 'numInd' is not initialized
+- `engine/hcDFragment3D.cpp:1110` variable 'vbo_temp_data' is not initialized
+- `engine/hcDFragment3D.cpp:1111` variable 'ibo_temp_data' is not initialized
+
+## google-explicit-constructor (10)
+- `engine/hcDFragment3D.h:20` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:40` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:60` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:81` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:102` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:126` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:149` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:212` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:231` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment3D.h:254` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## modernize-use-auto (9)
+- `engine/hcDFragment3D.cpp:96` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment3D.cpp:99` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment3D.cpp:210` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment3D.cpp:449` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment3D.cpp:716` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment3D.cpp:1332` use auto when initializing with a cast to avoid duplicating the type name
+- `engine/hcDFragment3D.cpp:1412` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment3D.cpp:1492` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment3D.cpp:1581` use auto when initializing with new to avoid duplicating the type name
+
+## bugprone-implicit-widening-of-multiplication-result (8)
+- `engine/hcDFragment3D.cpp:123` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+- `engine/hcDFragment3D.cpp:124` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+- `engine/hcDFragment3D.cpp:125` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+- `engine/hcDFragment3D.cpp:133` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+- `engine/hcDFragment3D.cpp:1045` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+- `engine/hcDFragment3D.cpp:1046` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+- `engine/hcDFragment3D.cpp:1047` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+- `engine/hcDFragment3D.cpp:1055` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+
+## cppcoreguidelines-prefer-member-initializer (8)
+- `engine/hcDFragment3D.cpp:187` 'sideLength' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment3D.cpp:424` 'los' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment3D.cpp:690` 'los' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment3D.cpp:1086` 'width' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment3D.cpp:1087` 'height' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment3D.cpp:1088` 'depth' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment3D.cpp:1384` 'lambda_f' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment3D.cpp:1385` 'lambda_i' should be initialized in a member initializer of the constructor
+
+## bugprone-derived-method-shadowing-base-method (7)
+- `engine/hcDFragment3D.h:27` 'hcDFragment3D::init' shadows method with the same name in class 'hcDFragmentND<3, 9>'
+- `engine/hcDFragment3D.h:29` 'hcDFragment3D::dump' shadows method with the same name in class 'hcDFragmentND<3, 9>'
+- `engine/hcDFragment3D.h:137` 'hcDVector3D::dump' shadows method with the same name in class 'hcDCylinder3D'
+- `engine/hcDFragment3D.h:180` 'hcDLineStrip3D::setColor' shadows method with the same name in class 'hcDFragmentND<3, 9>'
+- `engine/hcDFragment3D.h:200` 'hcDPointCloud3D::dump' shadows method with the same name in class 'hcDFragment3D'
+- `engine/hcDFragment3D.h:223` 'hcDOrthotope3D::dump' shadows method with the same name in class 'hcDFragment3D'
+- `engine/hcDFragment3D.h:269` 'hcDProjected4DObject::dump' shadows method with the same name in class 'hcDFragment3D'
+
+## cppcoreguidelines-pro-type-member-init (7)
+- `engine/hcDFragment3D.cpp:65` constructor does not initialize these fields: sideLength
+- `engine/hcDFragment3D.cpp:179` constructor does not initialize these fields: sideLength
+- `engine/hcDFragment3D.cpp:415` constructor does not initialize these fields: los
+- `engine/hcDFragment3D.cpp:680` constructor does not initialize these fields: los
+- `engine/hcDFragment3D.cpp:1078` constructor does not initialize these fields: width, height, depth
+- `engine/hcDFragment3D.cpp:1370` constructor does not initialize these fields: lambda_i, lambda_f
+- `engine/hcDFragment3D.cpp:1375` constructor does not initialize these fields: lambda_i, lambda_f
+
+## readability-inconsistent-declaration-parameter-name (3)
+- `engine/hcDFragment3D.h:106` function 'hcDCylinder3D::hcDCylinder3D' has a definition with different parameter names
+- `engine/hcDFragment3D.h:149` function 'hcDLineSeg3D::hcDLineSeg3D' has a definition with different parameter names
+- `engine/hcDFragment3D.h:267` function 'hcDProjected4DObject::get3DprojArraysFrom4DFrag' has a definition with different parameter names
+
+## readability-convert-member-functions-to-static (3)
+- `engine/hcDFragment3D.cpp:399` method 'dump' can be made static
+- `engine/hcDFragment3D.cpp:1521` method 'setColor' can be made static
+- `engine/hcDFragment3D.cpp:1615` method 'dump' can be made static
+
+## cppcoreguidelines-slicing (2)
+- `engine/hcDFragment3D.cpp:880` slicing object from type 'hcDVector3D' to 'Vec3D' discards 168 bytes of state
+- `engine/hcDFragment3D.cpp:1022` slicing object from type 'hcPerspectiveProjection4D' to 'MatrixNxN<5, float>' discards 68 bytes of state
+
+## google-build-using-namespace (1)
+- `engine/hcDFragment3D.cpp:14` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-pro-type-cstyle-cast (1)
+- `engine/hcDFragment3D.cpp:51` do not use C-style cast to convert between unrelated types
+
+## readability-make-member-function-const (1)
+- `engine/hcDFragment3D.cpp:163` method 'dump' can be made const
+
+## clang-analyzer-security.ArrayBound (1)
+- `engine/hcDFragment3D.cpp:815` Out of bound access to memory after the end of the heap area
+
+## clang-analyzer-optin.cplusplus.VirtualCall (1)
+- `engine/hcDFragment3D.cpp:917` Call to virtual method 'hcDProjected4DObject::update' during construction bypasses virtual dispatch
+
+## cert-err33-c (1)
+- `engine/hcDFragment3D.cpp:918` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## misc-unused-parameters (1)
+- `engine/hcDFragment3D.cpp:1521` parameter 'color' is unused

@@ -1,0 +1,561 @@
+{
+  "files": [
+    "src/pfssSolution.h",
+    "src/pfssSolution.cpp"
+  ],
+  "classes": [
+    "PFSSsolution"
+  ],
+  "score": 61,
+  "counts": {
+    "low": 53,
+    "medium": 4,
+    "info": 1
+  },
+  "documented": [
+    43,
+    43
+  ],
+  "tests": [
+    "tests/test_euv.cpp:242",
+    "tests/test_laplaceSolver.cpp:13",
+    "tests/test_pfssSolution.cpp:9"
+  ],
+  "by_id": {
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "L05": 18,
+    "L10": 25,
+    "L11": 5,
+    "L01": 1,
+    "M02": 1,
+    "L04": 1,
+    "L09": 3
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 52,
+      "subject": "PFSSsolution",
+      "message": "4 public data member(s) (method, solver, info, photBoundary) next to 39 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/pfssSolution.h",
+      "line": 101,
+      "subject": "PFSSsolution",
+      "message": "6 member function(s) look const-correct but are not declared const (verify each): save (L101, body reads only), mapHeightLevel (L146, body reads only), compareAnaInter (L315, by name; no body found), compareSHCorders (L325, by name; no body found), compareRdist (L337, by name; no body found), createProjectedView (L455, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 434,
+      "subject": "PFSSsolution",
+      "message": "2 class-type parameter(s) passed by value (createWhitelightCorona(std::string fnLOS), createWhitelightCorona(std::string fnImgCor)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 96,
+      "subject": "PFSSsolution",
+      "message": "22 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadPhotBoundary, save, load, computeKielSHC, computeKielGrid, mapHeightLevel, multiMapSolution, computeAndMapKielSHC \u2026) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 438,
+      "subject": "pfssSolution.h",
+      "message": "commented-out code L438\u2013L439: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 133,
+      "subject": "PFSSsolution::computeKielGrid",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 146,
+      "subject": "PFSSsolution::mapHeightLevel",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 146,
+      "subject": "PFSSsolution::mapHeightLevel",
+      "message": "2 bool parameters (sinLatFormat, compCoords).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 169,
+      "subject": "PFSSsolution::multiMapSolution",
+      "message": "3 bool parameters (computeIntermediateHeightLevels, sinLatFormat, compCoords).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 182,
+      "subject": "PFSSsolution::loadAndMapCSSS",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 195,
+      "subject": "PFSSsolution::computeAndMapKielSHC",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 210,
+      "subject": "PFSSsolution::computeAndMapKielGrid",
+      "message": "9 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 236,
+      "subject": "PFSSsolution::loadAndMapStanfordSHC",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 252,
+      "subject": "PFSSsolution::batchKielSHC",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 282,
+      "subject": "PFSSsolution::paramStudyThresh",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 295,
+      "subject": "PFSSsolution::paramStudyRss",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 325,
+      "subject": "PFSSsolution::compareSHCorders",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 337,
+      "subject": "PFSSsolution::compareRdist",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 354,
+      "subject": "PFSSsolution::compare2Stanford",
+      "message": "10 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 354,
+      "subject": "PFSSsolution::compare2Stanford",
+      "message": "2 bool parameters (rDistribution, mapIntermediateHeights).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 376,
+      "subject": "PFSSsolution::batchFootpointAnalysis",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 407,
+      "subject": "PFSSsolution::EUVanalysis",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 421,
+      "subject": "PFSSsolution::batchCoronagraphAnalysis",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 434,
+      "subject": "PFSSsolution::createWhitelightCorona",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.h",
+      "line": 455,
+      "subject": "PFSSsolution::createProjectedView",
+      "message": "10 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/pfssSolution.cpp",
+      "line": 19,
+      "subject": "pfssSolution.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/pfssSolution.cpp",
+      "line": 423,
+      "subject": "pfssSolution.cpp",
+      "message": "13 `new` and 6 `delete` expression(s) (L423, L632, L633, L645, L646, L676 \u2026 (+13)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 719,
+      "subject": "pfssSolution.cpp",
+      "message": "27 write(s) to std streams outside dump/print functions (L719, L886, L887, L888, L889, L890 \u2026 (+21)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 175,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L175\u2013L177: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 431,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L431\u2013L432: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 438,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L438\u2013L439: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 671,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L671\u2013L672: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1094,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1094\u2013L1097: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1141,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1141\u2013L1142: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1157,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1157\u2013L1159: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1161,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1161\u2013L1162: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1194,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1194\u2013L1195: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1220,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1220\u2013L1221: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1242,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1242\u2013L1243: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1266,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1266\u2013L1267: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1388,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1388\u2013L1389: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1413,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1413\u2013L1414: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1429,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1429\u2013L1434: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1481,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1481\u2013L1482: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1703,
+      "subject": "pfssSolution.cpp",
+      "message": "commented-out code L1703\u2013L1704: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 248,
+      "subject": "PFSSsolution::computeKielGrid",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 293,
+      "subject": "PFSSsolution::loadAndMapCSSS",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 375,
+      "subject": "PFSSsolution::mapHeightLevel",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 375,
+      "subject": "PFSSsolution::mapHeightLevel",
+      "message": "2 bool parameters (sinLatFormat, compCoords): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 420,
+      "subject": "PFSSsolution::multiMapSolution",
+      "message": "3 bool parameters (computeIntermediateHeightLevels, sinLatFormat, compCoords): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 492,
+      "subject": "PFSSsolution::EUVanalysis",
+      "message": "135-line function.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 492,
+      "subject": "PFSSsolution::EUVanalysis",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/pfssSolution.cpp",
+      "line": 736,
+      "subject": "PFSSsolution::footpointAnalysis",
+      "message": "218-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 957,
+      "subject": "PFSSsolution::computeAndMapKielSHC",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 965,
+      "subject": "PFSSsolution::computeAndMapKielGrid",
+      "message": "9 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 984,
+      "subject": "PFSSsolution::loadAndMapStanfordSHC",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/pfssSolution.cpp",
+      "line": 1212,
+      "subject": "PFSSsolution::createProjectedView",
+      "message": "226-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution.cpp",
+      "line": 1212,
+      "subject": "PFSSsolution::createProjectedView",
+      "message": "10 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

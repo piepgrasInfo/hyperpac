@@ -1,0 +1,73 @@
+# doxygen warnings for src/carRotInfo.h, src/carRotInfo.cpp: 63 (config 2, incomplete 28, undocumented 33)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (33)
+- `src/carRotInfo.h:29` Member exportBinary(std::ofstream &stream) (function) of class crInfo is not documented.
+- `src/carRotInfo.h:30` Member importBinary(std::ifstream &stream) (function) of class crInfo is not documented.
+- `src/carRotInfo.h:32` Member initNULL() (function) of class crInfo is not documented.
+- `src/carRotInfo.h:33` Member clear() (function) of class crInfo is not documented.
+- `src/carRotInfo.h:34` Member init(uint CRnum) (function) of class crInfo is not documented.
+- `src/carRotInfo.h:56` Member crInfoList(const crInfoList &other) (function) of class crInfoList is not documented.
+- `src/carRotInfo.h:59` Member operator=(const crInfoList &other) (function) of class crInfoList is not documented.
+- `src/carRotInfo.h:61` Member clear() (function) of class crInfoList is not documented.
+- `src/carRotInfo.h:62` Member initNULL() (function) of class crInfoList is not documented.
+- `src/carRotInfo.h:63` Member init() (function) of class crInfoList is not documented.
+- `src/carRotInfo.h:68` Member appendObservation(uint carRotNum, originID origin, int pos) (function) of class crInfoList is not documented.
+- `src/carRotInfo.h:71` Member initStaticMembers() (function) of class crInfoList is not documented.
+- `src/carRotInfo.h:72` Member clearStaticMembers() (function) of class crInfoList is not documented.
+- `src/carRotInfo.h:95` Member prev (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:96` Member next (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:98` Member WSO_solution (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:99` Member KPVT_solution (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:100` Member MDI_solution (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:101` Member MDIDAILY_solution (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:102` Member GONG_solution (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:103` Member HMI_solution (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:104` Member OWN_solution (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:106` Member numWSO (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:107` Member numKPVT (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:108` Member numMDI (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:109` Member numMDIDAILY (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:110` Member numGONG (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:111` Member numHMI (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:112` Member numOWN (variable) of class crListElement is not documented.
+- `src/carRotInfo.h:118` Member operator=(const crListElement &other) (function) of class crListElement is not documented.
+- `src/carRotInfo.h:120` Member clear() (function) of class crListElement is not documented.
+- `src/carRotInfo.h:121` Member initNULL() (function) of class crListElement is not documented.
+- `src/carRotInfo.h:122` Member init(int carRotNum) (function) of class crListElement is not documented.
+
+## incomplete (28)
+- `src/carRotInfo.h:18` parameters of member crInfo::crInfo are not documented
+- `src/carRotInfo.h:19` parameters of member crInfo::crInfo are not documented
+- `src/carRotInfo.h:22` parameters of member crInfo::operator= are not documented
+- `src/carRotInfo.h:22` return type of member crInfo::operator= is not documented
+- `src/carRotInfo.h:23` parameters of member crInfo::operator== are not documented
+- `src/carRotInfo.h:23` return type of member crInfo::operator== is not documented
+- `src/carRotInfo.h:24` parameters of member crInfo::operator> are not documented
+- `src/carRotInfo.h:24` return type of member crInfo::operator> is not documented
+- `src/carRotInfo.h:25` parameters of member crInfo::operator< are not documented
+- `src/carRotInfo.h:25` return type of member crInfo::operator< is not documented
+- `src/carRotInfo.h:26` parameters of member crInfo::operator>= are not documented
+- `src/carRotInfo.h:26` return type of member crInfo::operator>= is not documented
+- `src/carRotInfo.h:27` parameters of member crInfo::operator<= are not documented
+- `src/carRotInfo.h:27` return type of member crInfo::operator<= is not documented
+- `src/carRotInfo.h:37` parameters of member crInfo::dump are not documented
+- `src/carRotInfo.h:66` parameters of member crInfoList::getcrListElement are not documented
+- `src/carRotInfo.h:66` return type of member crInfoList::getcrListElement is not documented
+- `src/carRotInfo.h:75` parameters of member crInfoList::getStartDate are not documented
+- `src/carRotInfo.h:75` return type of member crInfoList::getStartDate is not documented
+- `src/carRotInfo.h:78` parameters of member crInfoList::getStopDate are not documented
+- `src/carRotInfo.h:78` return type of member crInfoList::getStopDate is not documented
+- `src/carRotInfo.h:81` parameters of member crInfoList::getCRnumber are not documented
+- `src/carRotInfo.h:81` return type of member crInfoList::getCRnumber is not documented
+- `src/carRotInfo.h:114` parameters of member crListElement::crListElement are not documented
+- `src/carRotInfo.h:115` parameters of member crListElement::crListElement are not documented
+- `src/carRotInfo.h:125` parameters of member crListElement::addElementToArray are not documented
+- `src/carRotInfo.h:128` parameters of member crListElement::appendObservatory are not documented
+- `src/carRotInfo.h:128` return type of member crListElement::appendObservatory is not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

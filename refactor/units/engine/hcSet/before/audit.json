@@ -1,0 +1,370 @@
+{
+  "files": [
+    "engine/hcSet.h"
+  ],
+  "classes": [
+    "hcSet",
+    "hcSetStorage",
+    "hcDualSet"
+  ],
+  "score": 61,
+  "counts": {
+    "medium": 13,
+    "low": 20,
+    "high": 3
+  },
+  "documented": [
+    9,
+    39
+  ],
+  "tests": [
+    "tests/test_hcSet.cpp:13"
+  ],
+  "by_id": {
+    "S01": 3,
+    "S02": 3,
+    "S04": 3,
+    "S07": 2,
+    "S08": 2,
+    "S09": 2,
+    "C05": 2,
+    "M01": 2,
+    "D01": 6,
+    "S06": 1,
+    "L02": 1,
+    "D04": 1,
+    "L08": 1,
+    "L03": 1,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 1,
+    "L06": 2
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 22,
+      "subject": "hcSet",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 34,
+      "subject": "hcSet",
+      "message": "constructor `hcSet(uint numMaxSlots = 4)` is callable with one argument and not `explicit`: `hcSet x = numMaxSlots;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 38,
+      "subject": "hcSet",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 35,
+      "subject": "hcSet",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 41,
+      "subject": "hcSet",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 26,
+      "subject": "hcSet",
+      "message": "7 fundamental/pointer member(s) without default member initializer (numMaxSlots, numOccupiedSlots, numFreeSlots, firstFreeSlot, lastOccSlot, elements, occupied): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 26,
+      "subject": "hcSet",
+      "message": "7 public data member(s) (numMaxSlots, numOccupiedSlots, numFreeSlots, firstFreeSlot, lastOccSlot, elements \u2026) next to 12 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 47,
+      "subject": "hcSet",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasElement, isSlotOccupied, appendElementAtPos) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcSet.h",
+      "line": 31,
+      "subject": "hcSet",
+      "message": "owning raw pointer member(s): elements (T **), occupied (bool *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 22,
+      "subject": "hcSet",
+      "message": "class hcSet has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 26,
+      "subject": "hcSet",
+      "message": "19/24 public members undocumented: numMaxSlots (L26), numOccupiedSlots (L27), numFreeSlots (L28), firstFreeSlot (L29), lastOccSlot (L30), elements (L31), occupied (L32), hcSet (L34), hcSet (L35), ~hcSet (L36), operator= (L38), operator[] (L39) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 377,
+      "subject": "hcSetStorage",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 381,
+      "subject": "hcSetStorage",
+      "message": "constructor `hcSetStorage(uint numMaxSlots = 1)` is callable with one argument and not `explicit`: `hcSetStorage x = numMaxSlots;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 382,
+      "subject": "hcSetStorage",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 387,
+      "subject": "hcSetStorage",
+      "message": "1 virtual function(s) in a derived class without `override` (removeElement): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 388,
+      "subject": "hcSetStorage",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (extractElement) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 377,
+      "subject": "hcSetStorage",
+      "message": "class hcSetStorage has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 383,
+      "subject": "hcSetStorage",
+      "message": "2/6 public members undocumented: ~hcSetStorage (L383), operator= (L385).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/hcSet.h",
+      "line": 495,
+      "subject": "hcDualSet",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 501,
+      "subject": "hcDualSet",
+      "message": "constructor `hcDualSet(uint numMaxSlots = 1)` is callable with one argument and not `explicit`: `hcDualSet x = numMaxSlots;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 504,
+      "subject": "hcDualSet",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 499,
+      "subject": "hcDualSet",
+      "message": "1 fundamental/pointer member(s) without default member initializer (otherElements): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 499,
+      "subject": "hcDualSet",
+      "message": "1 public data member(s) (otherElements) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcSet.h",
+      "line": 499,
+      "subject": "hcDualSet",
+      "message": "owning raw pointer member(s): otherElements (T2 **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 495,
+      "subject": "hcDualSet",
+      "message": "class hcDualSet has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 499,
+      "subject": "hcDualSet",
+      "message": "9/9 public members undocumented: otherElements (L499), hcDualSet (L501), ~hcDualSet (L502), clear (L504), initNULL (L505), init (L506), getOtherObject (L508), appendElement (L509), removeElement (L510).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 1,
+      "subject": "hcSet.h",
+      "message": "include guard `CONTAINER_H` does not contain the file name `hcSet`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 1,
+      "subject": "hcSet.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 10,
+      "subject": "hcSet.h",
+      "message": "1 typedef(s): `using X = ...;` (L10).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 6,
+      "subject": "hcSet.h",
+      "message": "2 C / quoted standard header include(s) (L6, L7): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 157,
+      "subject": "hcSet.h",
+      "message": "6 `new` and 6 `delete` expression(s) (L157, L158, L182, L183, L421, L546 \u2026 (+6)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 128,
+      "subject": "hcSet.h",
+      "message": "14 use(s) of NULL: `nullptr` (L128, L149, L150, L162 \u2026 (+10)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 177,
+      "subject": "hcSet.h",
+      "message": "8 write(s) to std streams outside dump/print functions (L177, L178, L179, L243, L283, L289 \u2026 (+2)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 331,
+      "subject": "hcSet.h",
+      "message": "commented-out code L331\u2013L333: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 176,
+      "subject": "hcSet.h",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 263,
+      "subject": "hcSet.h",
+      "message": "marker: TODO: catch memory errors",
+      "verify": false
+    }
+  ]
+}

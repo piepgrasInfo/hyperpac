@@ -1,0 +1,85 @@
+{
+  "files": [
+    "engine/hcTrajectory.h",
+    "engine/hcTrajectory.cpp"
+  ],
+  "classes": [
+    "hcTrajectory",
+    "DataPoint",
+    "hcDTrajectory"
+  ],
+  "score": 5,
+  "counts": {
+    "low": 5,
+    "info": 1
+  },
+  "documented": [
+    34,
+    34
+  ],
+  "tests": [
+    "tests/test_hcTrajectory.cpp:16"
+  ],
+  "by_id": {
+    "C05": 2,
+    "L07": 1,
+    "L10": 2,
+    "L01": 1
+  },
+  "findings": [
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 167,
+      "subject": "hcTrajectory",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (save, changeCadance) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 311,
+      "subject": "hcDTrajectory",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (save, changeCadance) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 25,
+      "subject": "hcTrajectory.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 153,
+      "subject": "hcTrajectory::createFromSpice",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 21,
+      "subject": "hcTrajectory.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 504,
+      "subject": "hcTrajectory::createFromSpice",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

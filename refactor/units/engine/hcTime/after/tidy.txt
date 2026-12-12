@@ -1,0 +1,117 @@
+# engine/hcTime
+$ /usr/bin/clang-tidy engine/hcTime.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcTime\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 136 diagnostic(s) in 11 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (86)
+- `engine/hcTime.h:13` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.h:146` 2000 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.h:151` 12 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:50` 184000000 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:119` 70 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:120` 41 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:128` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:129` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:166` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:166` 400 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:182` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:196` 12 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:208` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:222` 12 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:234` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:288` 999 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:288` 999 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:288` 999 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:385` 23 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:385` 59 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:386` 60 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:387` 59 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:388` 59 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:396` 365 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:396` 365 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:437` 23 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:437` 59 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:438` 60 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:439` 59 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:440` 59 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:448` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:476` 60 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:490` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:600` 3600 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:601` 60 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:603` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:604` 1000000 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:605` 1000000000 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:627` 60 is a magic number; consider replacing it with a named constant
+- `engine/hcTime.cpp:652` 0.5L is a magic number; consider replacing it with a named constant
+- … +46 more
+
+## misc-const-correctness (20)
+- `engine/hcTime.cpp:168` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:178` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:184` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:210` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:236` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:290` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:350` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:357` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:367` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:390` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:398` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:413` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:420` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:442` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:450` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:457` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:479` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:855` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:1001` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTime.cpp:1036` variable 'mess' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+
+## cppcoreguidelines-narrowing-conversions (8)
+- `engine/hcTime.cpp:682` narrowing conversion from 'long double' to 'double'
+- `engine/hcTime.cpp:690` narrowing conversion from 'long double' to 'double'
+- `engine/hcTime.cpp:698` narrowing conversion from 'long double' to 'double'
+- `engine/hcTime.cpp:990` narrowing conversion from 'int128' (aka '__int128') to 'double'
+- `engine/hcTime.cpp:1012` narrowing conversion from 'long' to 'double'
+- `engine/hcTime.cpp:1012` narrowing conversion from 'long' to 'double'
+- `engine/hcTime.cpp:1041` narrowing conversion from 'long double' to 'double'
+- `engine/hcTime.cpp:1043` narrowing conversion from 'long double' to 'int128' (aka '__int128')
+
+## google-build-using-namespace (5)
+- `engine/hcTime.h:8` do not use namespace using-directives; use using-declarations instead
+- `engine/hcTime.cpp:16` do not use namespace using-directives; use using-declarations instead
+- `engine/hcTime.cpp:17` do not use namespace using-directives; use using-declarations instead
+- `engine/hcTime.cpp:18` do not use namespace using-directives; use using-declarations instead
+- `engine/hcTime.cpp:19` do not use namespace using-directives; use using-declarations instead
+
+## bugprone-implicit-widening-of-multiplication-result (4)
+- `engine/hcTime.cpp:490` performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'fractional_seconds_type' (aka 'long')
+- `engine/hcTime.cpp:600` performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcTime.cpp:601` performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcTime.cpp:625` performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## modernize-avoid-c-arrays (3)
+- `engine/hcTime.cpp:119` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcTime.cpp:120` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcTime.cpp:174` do not declare C-style arrays, use 'std::array' instead
+
+## readability-simplify-boolean-expr (3)
+- `engine/hcTime.cpp:122` redundant boolean literal in ternary expression result
+- `engine/hcTime.cpp:355` boolean expression can be simplified by DeMorgan's theorem
+- `engine/hcTime.cpp:418` boolean expression can be simplified by DeMorgan's theorem
+
+## cppcoreguidelines-init-variables (3)
+- `engine/hcTime.cpp:507` variable 'end' is not initialized
+- `engine/hcTime.cpp:522` variable 'end' is not initialized
+- `engine/hcTime.cpp:759` variable 'tempVal' is not initialized
+
+## performance-enum-size (2)
+- `engine/hcTime.h:31` enum 'hcCalendarIdentifier' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size
+- `engine/hcTime.h:44` enum 'hcTimeStandard' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (1)
+- `engine/hcTime.cpp:148` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## bugprone-integer-division (1)
+- `engine/hcTime.cpp:688` result of integer division used in a floating point context; possible loss of precision

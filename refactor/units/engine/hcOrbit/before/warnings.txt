@@ -1,0 +1,163 @@
+# engine/hcOrbit
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c engine/hcOrbit.cpp -o <tmp>/hcOrbit.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcOrbit.cpp:28:108: warning: declaration of ‘epoch’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   28 |                 double d_sma, double d_ecc, double d_inc, double d_mlong, double d_w, double d_asc, int128 epoch)
+      |                                                                                                     ~~~~~~~^~~~~
+In file included from engine/hcOrbit.cpp:1:
+   19 |         int128 epoch;           /*!< \brief TT seconds since J2000.0                                    */
+      |                ^~~~~
+engine/hcOrbit.cpp:28:94: warning: declaration of ‘d_asc’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   28 |                 double d_sma, double d_ecc, double d_inc, double d_mlong, double d_w, double d_asc, int128 epoch)
+      |                                                                                       ~~~~~~~^~~~~
+   33 |         double d_asc;
+      |                ^~~~~
+engine/hcOrbit.cpp:28:82: warning: declaration of ‘d_w’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   28 |                 double d_sma, double d_ecc, double d_inc, double d_mlong, double d_w, double d_asc, int128 epoch)
+      |                                                                           ~~~~~~~^~~
+   32 |         double d_w;
+      |                ^~~
+engine/hcOrbit.cpp:28:66: warning: declaration of ‘d_mlong’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   28 |                 double d_sma, double d_ecc, double d_inc, double d_mlong, double d_w, double d_asc, int128 epoch)
+      |                                                           ~~~~~~~^~~~~~~
+   31 |         double d_mlong;
+      |                ^~~~~~~
+engine/hcOrbit.cpp:28:52: warning: declaration of ‘d_inc’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   28 |                 double d_sma, double d_ecc, double d_inc, double d_mlong, double d_w, double d_asc, int128 epoch)
+      |                                             ~~~~~~~^~~~~
+   30 |         double d_inc;
+      |                ^~~~~
+engine/hcOrbit.cpp:28:38: warning: declaration of ‘d_ecc’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   28 |                 double d_sma, double d_ecc, double d_inc, double d_mlong, double d_w, double d_asc, int128 epoch)
+      |                               ~~~~~~~^~~~~
+   29 |         double d_ecc;
+      |                ^~~~~
+engine/hcOrbit.cpp:28:24: warning: declaration of ‘d_sma’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   28 |                 double d_sma, double d_ecc, double d_inc, double d_mlong, double d_w, double d_asc, int128 epoch)
+      |                 ~~~~~~~^~~~~
+   28 |         double d_sma;           /*!< \brief change of semi-major axis per century               */
+      |                ^~~~~
+engine/hcOrbit.cpp:27:90: warning: declaration of ‘asc0’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   27 | hcOrbit::hcOrbit(double sma0, double ecc0, double inc0, double mlong0, double w0, double asc0,
+      |                                                                                   ~~~~~~~^~~~
+   26 |     double asc0;                /*!< \brief longitude of ascending node                                 */
+      |            ^~~~
+engine/hcOrbit.cpp:27:79: warning: declaration of ‘w0’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   27 | hcOrbit::hcOrbit(double sma0, double ecc0, double inc0, double mlong0, double w0, double asc0,
+      |                                                                        ~~~~~~~^~
+   25 |         double w0;                      /*!< \brief longitude of perihelion                                     */
+      |                ^~
+engine/hcOrbit.cpp:27:64: warning: declaration of ‘mlong0’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   27 | hcOrbit::hcOrbit(double sma0, double ecc0, double inc0, double mlong0, double w0, double asc0,
+      |                                                         ~~~~~~~^~~~~~
+   24 |         double mlong0;          /*!< \brief mean longitude                                                              */
+      |                ^~~~~~
+engine/hcOrbit.cpp:27:51: warning: declaration of ‘inc0’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   27 | hcOrbit::hcOrbit(double sma0, double ecc0, double inc0, double mlong0, double w0, double asc0,
+      |                                            ~~~~~~~^~~~
+   23 |     double inc0;                /*!< \brief inclination of orbital plane to ecliptic    */
+      |            ^~~~
+engine/hcOrbit.cpp:27:38: warning: declaration of ‘ecc0’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   27 | hcOrbit::hcOrbit(double sma0, double ecc0, double inc0, double mlong0, double w0, double asc0,
+      |                               ~~~~~~~^~~~
+   22 |     double ecc0;                /*!< \brief eccentricity of orbit                                               */
+      |            ^~~~
+engine/hcOrbit.cpp:27:25: warning: declaration of ‘sma0’ shadows a member of ‘hcOrbit’ [-Wshadow]
+   27 | hcOrbit::hcOrbit(double sma0, double ecc0, double inc0, double mlong0, double w0, double asc0,
+      |                  ~~~~~~~^~~~
+   21 |     double sma0;                /*!< \brief semi-major axis                                                             */
+      |            ^~~~
+engine/hcOrbit.cpp:101:58: warning: conversion from ‘double’ to ‘int128’ {aka ‘__int128’} may change value [-Wfloat-conversion]
+  101 |     int128 retval =  2 * PI / d_mlong * 36525.24 * 86400 * hcDate::facSec;
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:131:28: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  131 |     eAnomaly    = mAnomaly + ecc * sinl(mAnomaly);
+      |                   ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:134:44: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  134 |         dM                      = mAnomaly - (eAnomaly - ecc * sinl(eAnomaly));
+      |                                   ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:135:46: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  135 |                 dE                      = dM / (1 - ecc * cosl(eAnomaly));
+      |                                           ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:140:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  140 |         double x_dash   = sma * (cosl(eAnomaly) - ecc);
+      |                           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:141:54: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  141 |         double y_dash   = sma * sqrtl(1 - ecc * ecc) * sinl(eAnomaly);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:144:92: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  144 |     double x_ecl        = (cosl(p) * cosl(asc) - sinl(p) * sinl(asc) * cosl(inc)) * x_dash + (-sinl(p) * cosl(asc) - cosl(p) * sinl(asc) * cosl(inc)) * y_dash;
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:145:92: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  145 |     double y_ecl        = (cosl(p) * sinl(asc) + sinl(p) * cosl(asc) * cosl(inc)) * x_dash + (-sinl(p) * sinl(asc) + cosl(p) * cosl(asc) * cosl(inc)) * y_dash;
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:146:92: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  146 |     double z_ecl        =                                  sinl(p)   * sinl(inc)  * x_dash +                                   cosl(p)   * sinl(inc)  * y_dash;
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:163:49: warning: use of old-style cast to ‘long long int’ [-Wold-style-cast]
+  163 |         printf("Epoch:\t%lli\n", (long long int)epoch);
+      |                                                 ^~~~~
+      |                                  -
+      |                                  static_cast<  -
+      |                                                > (   )
+engine/hcOrbit.cpp:194:73: warning: declaration of ‘phi0’ shadows a member of ‘hcObliquity’ [-Wshadow]
+  194 | hcObliquity::hcObliquity(double angle, double rasc, double decl, double phi0, double rotHours){
+      |                                                                  ~~~~~~~^~~~
+   68 |     double phi0;        /*!< \brief rotational state at J2000                                                   (rad)   */
+      |            ^~~~
+engine/hcOrbit.cpp:194:60: warning: declaration of ‘decl’ shadows a member of ‘hcObliquity’ [-Wshadow]
+  194 | hcObliquity::hcObliquity(double angle, double rasc, double decl, double phi0, double rotHours){
+      |                                                     ~~~~~~~^~~~
+   67 |     double decl;        /*!< \brief declination of north rotating pole (in equat. cel. system of the earth)     (rad)   */
+      |            ^~~~
+engine/hcOrbit.cpp:194:47: warning: declaration of ‘rasc’ shadows a member of ‘hcObliquity’ [-Wshadow]
+  194 | hcObliquity::hcObliquity(double angle, double rasc, double decl, double phi0, double rotHours){
+      |                                        ~~~~~~~^~~~
+   66 |     double rasc;        /*!< \brief right ascension of north rotating pole (in equat. cel. system of the earth) (rad)   */
+      |            ^~~~
+engine/hcOrbit.cpp:194:33: warning: declaration of ‘angle’ shadows a member of ‘hcObliquity’ [-Wshadow]
+  194 | hcObliquity::hcObliquity(double angle, double rasc, double decl, double phi0, double rotHours){
+      |                          ~~~~~~~^~~~~
+   65 |     double angle;       /*!< \brief tilt angle of the rotation axis                                                     (rad)   */
+      |            ^~~~~
+engine/hcOrbit.cpp:231:35: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  231 |     Vec3D retval = Vec3D((hcFloat)1.0, (hcFloat)(PI/2.0) - eclipCoords[1], eclipCoords[0]).convCoordSpher2Cart();
+      |                                   ^~~
+      |                          ------------
+      |                          static_cast<hcFloat> (1.0)
+engine/hcOrbit.cpp:231:26: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  231 |     Vec3D retval = Vec3D((hcFloat)1.0, (hcFloat)(PI/2.0) - eclipCoords[1], eclipCoords[0]).convCoordSpher2Cart();
+      |                          ^~~~~~~~~~~~
+engine/hcOrbit.cpp:231:56: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  231 |     Vec3D retval = Vec3D((hcFloat)1.0, (hcFloat)(PI/2.0) - eclipCoords[1], eclipCoords[0]).convCoordSpher2Cart();
+      |                                                        ^
+      |                                        -----------------
+      |                                        static_cast<hcFloat> ((PI/2.0))
+engine/hcOrbit.cpp:231:40: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  231 |     Vec3D retval = Vec3D((hcFloat)1.0, (hcFloat)(PI/2.0) - eclipCoords[1], eclipCoords[0]).convCoordSpher2Cart();
+      |                                        ^~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:238:46: warning: use of old-style cast to ‘long int’ [-Wold-style-cast]
+  238 |     long int tdiff  = (long int)(date - j2000);
+      |                                              ^
+      |                       ----------
+      |                       static_cast<long int> ( )
+engine/hcOrbit.cpp:239:55: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  239 |     double phi      = phi0 + (float)(tdiff % rotperiod) / rotperiod * 2 * PI;
+      |                                                       ^
+      |                              -------
+      |                              static_cast<float> (      )
+engine/hcOrbit.cpp:239:59: warning: conversion from ‘__int128’ to ‘float’ may change value [-Wconversion]
+  239 |     double phi      = phi0 + (float)(tdiff % rotperiod) / rotperiod * 2 * PI;
+      |                                                           ^~~~~~~~~
+engine/hcOrbit.cpp:257:65: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  257 |     cosx        = cosl(PI/2.0+alphaECL) * cosl(PI/2.0+alphaEQU) + sinl(PI/2.0+alphaECL) * sinl(PI/2.0+alphaEQU) * cosl(23.4 * deg2rad);
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcOrbit.cpp:261:33: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  261 |     gamma       = cyclicPhi(phi - acosl(cosx));
+      |                             ~~~~^~~~~~~~~~~~~
+engine/hcOrbit.cpp:255:13: warning: unused variable ‘deltaEQU’ [-Wunused-variable]
+  255 |     hcFloat deltaEQU    = decl;
+      |             ^~~~~~~~
+
+check: 37 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

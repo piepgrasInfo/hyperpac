@@ -1,0 +1,56 @@
+# doxygen warnings for engine/math/hcFunction.h, engine/math/hcFunction.cpp: 46 (config 2, incomplete 25, undocumented 19)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (19)
+- `engine/math/hcFunction.h:45` Member factor (variable) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:46` Member n (variable) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:50` Member Polynomial(double *factor, uint n) (function) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:55` Member initNULL() (function) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:56` Member clear() (function) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:57` Member init(uint n) (function) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:59` Member operator()(double x) (function) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:61` Member scale(double scale) (function) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:62` Member dump() (function) of class Polynomial is not documented.
+- `engine/math/hcFunction.h:65` Compound LegendrePoly is not documented.
+- `engine/math/hcFunction.h:74` Member initNULL() (function) of class LegendrePoly is not documented.
+- `engine/math/hcFunction.h:75` Member clear() (function) of class LegendrePoly is not documented.
+- `engine/math/hcFunction.h:76` Member init(uint n) (function) of class LegendrePoly is not documented.
+- `engine/math/hcFunction.h:85` Member l (variable) of class AssocLegendrePoly is not documented.
+- `engine/math/hcFunction.h:86` Member m (variable) of class AssocLegendrePoly is not documented.
+- `engine/math/hcFunction.h:97` Member initNULL() (function) of class AssocLegendrePoly is not documented.
+- `engine/math/hcFunction.h:98` Member clear() (function) of class AssocLegendrePoly is not documented.
+- `engine/math/hcFunction.h:99` Member init(uint l, uint m) (function) of class AssocLegendrePoly is not documented.
+- `engine/math/hcFunction.h:103` Member dump() (function) of class AssocLegendrePoly is not documented.
+
+## incomplete (25)
+- `engine/math/hcFunction.cpp:348` parameters of member Polynomial::derivative are not documented
+- `engine/math/hcFunction.h:48` parameters of member Polynomial::Polynomial are not documented
+- `engine/math/hcFunction.h:49` parameters of member Polynomial::Polynomial are not documented
+- `engine/math/hcFunction.h:53` parameters of member Polynomial::operator= are not documented
+- `engine/math/hcFunction.h:53` return type of member Polynomial::operator= is not documented
+- `engine/math/hcFunction.h:68` parameters of member LegendrePoly::LegendrePoly are not documented
+- `engine/math/hcFunction.h:69` parameters of member LegendrePoly::LegendrePoly are not documented
+- `engine/math/hcFunction.h:72` parameters of member LegendrePoly::operator= are not documented
+- `engine/math/hcFunction.h:72` return type of member LegendrePoly::operator= is not documented
+- `engine/math/hcFunction.h:90` parameters of member AssocLegendrePoly::AssocLegendrePoly are not documented
+- `engine/math/hcFunction.h:91` parameters of member AssocLegendrePoly::AssocLegendrePoly are not documented
+- `engine/math/hcFunction.h:94` parameters of member AssocLegendrePoly::operator= are not documented
+- `engine/math/hcFunction.h:94` return type of member AssocLegendrePoly::operator= is not documented
+- `engine/math/hcFunction.h:95` parameters of member AssocLegendrePoly::operator() are not documented
+- `engine/math/hcFunction.h:95` return type of member AssocLegendrePoly::operator() is not documented
+- `engine/math/hcFunction.h:95` parameters of member AssocLegendrePoly_sun::operator() are not documented
+- `engine/math/hcFunction.h:95` return type of member AssocLegendrePoly_sun::operator() is not documented
+- `engine/math/hcFunction.h:101` parameters of member AssocLegendrePoly::getDeriv are not documented
+- `engine/math/hcFunction.h:101` return type of member AssocLegendrePoly::getDeriv is not documented
+- `engine/math/hcFunction.h:101` parameters of member AssocLegendrePoly_sun::getDeriv are not documented
+- `engine/math/hcFunction.h:101` return type of member AssocLegendrePoly_sun::getDeriv is not documented
+- `engine/math/hcFunction.h:111` parameters of member AssocLegendrePoly_sun::AssocLegendrePoly_sun are not documented
+- `engine/math/hcFunction.h:112` parameters of member AssocLegendrePoly_sun::AssocLegendrePoly_sun are not documented
+- `engine/math/hcFunction.h:115` parameters of member AssocLegendrePoly_sun::operator= are not documented
+- `engine/math/hcFunction.h:115` return type of member AssocLegendrePoly_sun::operator= is not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

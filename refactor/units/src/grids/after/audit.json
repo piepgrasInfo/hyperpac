@@ -1,0 +1,189 @@
+{
+  "files": [
+    "src/grids.h",
+    "src/grids.cpp"
+  ],
+  "classes": [
+    "SphericalGrid"
+  ],
+  "score": 19,
+  "counts": {
+    "medium": 3,
+    "low": 13,
+    "info": 1
+  },
+  "documented": [
+    96,
+    96
+  ],
+  "tests": [
+    "tests/test_grids.cpp:18"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S09": 1,
+    "C01": 1,
+    "C05": 1,
+    "M08": 1,
+    "L04": 2,
+    "L10": 6,
+    "L01": 1,
+    "M09": 1,
+    "L09": 2
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/grids.h",
+      "line": 96,
+      "subject": "SphericalGrid",
+      "message": "two-phase initialisation (init(), release()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 63,
+      "subject": "SphericalGrid",
+      "message": "54 public data member(s) (sizeofFloat, numR, numTheta, numPhi, numGridPoints, sinLatGrid \u2026) next to 41 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/grids.h",
+      "line": 344,
+      "subject": "SphericalGrid",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): evaluateCSSS (L344, body reads only), bindViews (L409, body reads only), compDerivR (L432, body reads only), compDerivT (L438, body reads only), compDerivP (L444, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 126,
+      "subject": "SphericalGrid",
+      "message": "5 function(s) whose result is the point of calling them lack `[[nodiscard]]` (pushToGPU, pullFromGPU, getInterpolatedB, exportEntireGrid, evaluateCSSS) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 290,
+      "subject": "SphericalGrid",
+      "message": "1 raw pointer parameter(s) in the public API (computeLowerBoundaryPsi(float *image)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 475,
+      "subject": "grids.h",
+      "message": "6 write(s) to std streams outside dump/print functions (L475, L504, L513, L521, L529, L538): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 96,
+      "subject": "SphericalGrid::init",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 110,
+      "subject": "SphericalGrid::getOptimalGridParameters",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 423,
+      "subject": "SphericalGrid::initMembers",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/grids.cpp",
+      "line": 18,
+      "subject": "grids.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 609,
+      "subject": "grids.cpp",
+      "message": "5 byte-reinterpreting cast(s) for binary I/O (L609, L610, L631, L645 \u2026 (+1)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 1010,
+      "subject": "grids.cpp",
+      "message": "41 write(s) to std streams outside dump/print functions (L1010, L1011, L1012, L1013, L1014, L1015 \u2026 (+35)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 80,
+      "subject": "SphericalGrid::init",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 146,
+      "subject": "SphericalGrid::initMembers",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 901,
+      "subject": "SphericalGrid::getOptimalGridParameters",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 908,
+      "subject": "SphericalGrid::getNearestNeighbors",
+      "message": "118-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/grids.cpp",
+      "line": 1027,
+      "subject": "SphericalGrid::getInterpolatedB",
+      "message": "222-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    }
+  ]
+}

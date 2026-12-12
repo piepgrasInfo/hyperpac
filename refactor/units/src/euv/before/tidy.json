@@ -1,0 +1,1025 @@
+{
+  "command": "/usr/bin/clang-tidy src/euv.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/euv\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 1,
+  "diagnostics": [
+    {
+      "file": "src/euv.h",
+      "line": 22,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 27,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'EUVdata' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 37,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 53,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'EUVmapSolution' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 79,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'DEUVdata' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 87,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 89,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 93,
+      "col": 2,
+      "kind": "warning",
+      "message": "'DEUVdata::initNULL' shadows method with the same name in class 'hcSet<hcDFragmentND<3, 9>>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 94,
+      "col": 2,
+      "kind": "warning",
+      "message": "'DEUVdata::clear' shadows method with the same name in class 'hcDCompoundObject3D'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 95,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'DEUVdata::init' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 103,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 103,
+      "col": 77,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 105,
+      "col": 7,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 108,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'EITobservation' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 144,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'EITcontainer' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 152,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 153,
+      "col": 2,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 157,
+      "col": 2,
+      "kind": "warning",
+      "message": "'EITcontainer::initNULL' shadows method with the same name in class 'hcSortedList<EITobservation>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/euv.h",
+      "line": 158,
+      "col": 2,
+      "kind": "warning",
+      "message": "'EITcontainer::clear' shadows method with the same name in class 'hcSortedList<EITobservation>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 8,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 20,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: crNum, wavelength, height",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 25,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: crNum, wavelength, height",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 25,
+      "col": 33,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 32,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: crNum, wavelength, height",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 74,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 're' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 78,
+      "col": 66,
+      "kind": "error",
+      "message": "cannot pass non-trivial object of type 'const string' (aka 'const basic_string<char>') to variadic function; expected type from format string was 'char *'",
+      "check": "clang-diagnostic-non-pod-varargs"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 85,
+      "col": 17,
+      "kind": "warning",
+      "message": "1E-20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 92,
+      "col": 14,
+      "kind": "warning",
+      "message": "1300000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 115,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: solution, euv",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 121,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: solution, euv",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 121,
+      "col": 54,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 127,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: solution, euv",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 150,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 151,
+      "col": 10,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 165,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nTheta' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 165,
+      "col": 17,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 166,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nPhi' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 166,
+      "col": 15,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 169,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'MagMapping *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 169,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointee of variable 'tempMag' of type 'MagMapping *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 169,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 169,
+      "col": 66,
+      "kind": "warning",
+      "message": "14.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 169,
+      "col": 71,
+      "kind": "warning",
+      "message": "15.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 170,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 171,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 174,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'info' of type 'PFSSsolutionInfo' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 180,
+      "col": 48,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 180,
+      "col": 80,
+      "kind": "warning",
+      "message": "14.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 180,
+      "col": 85,
+      "kind": "warning",
+      "message": "15.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 204,
+      "col": 11,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 204,
+      "col": 36,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 217,
+      "col": 11,
+      "kind": "warning",
+      "message": "an exception may be thrown in function '~DEUVdata' which should not throw exceptions",
+      "check": "bugprone-exception-escape"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 253,
+      "col": 77,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 265,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'EUVmapSolution *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 265,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 274,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'orientation' of type 'Matrix4x4' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 301,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: starSystem, w171, w195, w284, w304",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 307,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: starSystem, w171, w195, w284, w304",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 307,
+      "col": 54,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 313,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: starSystem, w171, w195, w284, w304",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 334,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'operator==' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 339,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'operator>' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 344,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'operator<' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 349,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'operator>=' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 354,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'operator<=' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 361,
+      "col": 15,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 362,
+      "col": 10,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 363,
+      "col": 10,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 364,
+      "col": 10,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 365,
+      "col": 10,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 370,
+      "col": 13,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 372,
+      "col": 13,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 374,
+      "col": 13,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 376,
+      "col": 13,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 386,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 386,
+      "col": 17,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 386,
+      "col": 30,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 386,
+      "col": 43,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 386,
+      "col": 56,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 386,
+      "col": 69,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 387,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 387,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 388,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 388,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 388,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 389,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 389,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 389,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 390,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 390,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 390,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 391,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 391,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 391,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 394,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'DEUVdata *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 394,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 395,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'DEUVdata *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 395,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 396,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'DEUVdata *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 396,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 397,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'DEUVdata *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 397,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 401,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'setVisibility' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 405,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 410,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 415,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 420,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 425,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'footpointAnalysis' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 425,
+      "col": 69,
+      "kind": "warning",
+      "message": "parameter 'numTheta' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 425,
+      "col": 84,
+      "kind": "warning",
+      "message": "parameter 'numPhi' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 430,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'dump' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 446,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: starSystem",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 452,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: starSystem",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 452,
+      "col": 15,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 452,
+      "col": 48,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 458,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: starSystem",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 495,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'crNum' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 506,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'EITobservation *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 506,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 508,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 508,
+      "col": 15,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 512,
+      "col": 3,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 533,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/euv.cpp",
+      "line": 546,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    }
+  ],
+  "by_check": {
+    "modernize-use-nullptr": 18,
+    "cppcoreguidelines-avoid-magic-numbers": 14,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 13,
+    "cppcoreguidelines-pro-type-member-init": 12,
+    "misc-const-correctness": 9,
+    "cppcoreguidelines-owning-memory": 9,
+    "misc-unused-parameters": 7,
+    "readability-make-member-function-const": 7,
+    "cppcoreguidelines-special-member-functions": 5,
+    "cert-err33-c": 5,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 4,
+    "bugprone-derived-method-shadowing-base-method": 4,
+    "google-explicit-constructor": 3,
+    "modernize-use-auto": 3,
+    "cppcoreguidelines-narrowing-conversions": 2,
+    "bugprone-copy-constructor-init": 2,
+    "modernize-use-using": 1,
+    "readability-inconsistent-declaration-parameter-name": 1,
+    "google-build-using-namespace": 1,
+    "clang-diagnostic-non-pod-varargs": 1,
+    "bugprone-exception-escape": 1,
+    "modernize-avoid-c-arrays": 1,
+    "readability-convert-member-functions-to-static": 1
+  },
+  "skipped": "",
+  "stderr": "Error while processing src/euv.cpp."
+}

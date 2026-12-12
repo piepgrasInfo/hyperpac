@@ -1,0 +1,200 @@
+# engine/hcTools
+$ /usr/bin/clang-tidy engine/hcTools.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcTools\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 186 diagnostic(s) in 24 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (79)
+- `engine/hcTools.h:137` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:138` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:138` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:138` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:139` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:139` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:139` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:139` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:140` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:140` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:140` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:140` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:141` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:141` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:141` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:141` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:142` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:142` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.h:142` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:27` 41 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:48` 0x00000100 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:48` 0x00010000 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:48` 0x01000000 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:53` 0xF is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:54` 28 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:54` 24 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:54` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:54` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:54` 12 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:54` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:59` 0x000000FF is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:60` 0x0000FF00 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:60` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:61` 0x00FF0000 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:61` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:62` 0xFF000000 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:62` 24 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:107` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:108` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcTools.cpp:206` 1000 is a magic number; consider replacing it with a named constant
+- … +39 more
+
+## misc-const-correctness (40)
+- `engine/hcTools.cpp:24` variable 'now' of type 'hcDate' can be declared 'const'
+- `engine/hcTools.cpp:25` variable 'pre' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTools.cpp:53` variable 'mask' of type 'int' can be declared 'const'
+- `engine/hcTools.cpp:67` variable 'scalefactor' of type 'float' can be declared 'const'
+- `engine/hcTools.cpp:134` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTools.cpp:149` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTools.cpp:182` variable 'temp' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:217` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcTools.cpp:227` variable 'numDiv' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:228` variable 'len' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:287` variable 'numDiv' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:288` variable 'len' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:366` variable 'secondsWorked' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:367` variable 'secsPerSol' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:368` variable 'secondsLeft' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:369` variable 'secondsTotal' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:371` variable 'elapsedDays' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:372` variable 'elapsedHours' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:373` variable 'elapsedMinutes' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:374` variable 'elapsedSeconds' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:376` variable 'leftDays' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:377` variable 'leftHours' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:378` variable 'leftMinutes' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:379` variable 'leftSeconds' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:381` variable 'totalDays' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:382` variable 'totalHours' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:383` variable 'totalMinutes' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:384` variable 'totalSeconds' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcTools.cpp:401` variable 'dts' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:402` variable 'A' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:403` variable 'B' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:404` variable 'C' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:405` variable 'lat' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:431` variable 'posHGC_s' of type 'Vec3D' can be declared 'const'
+- `engine/hcTools.cpp:432` variable 'posHGC_BM_c' of type 'Vec3D' can be declared 'const'
+- `engine/hcTools.cpp:433` variable 'posHAE_BM_c' of type 'Vec3D' can be declared 'const'
+- `engine/hcTools.cpp:459` variable 'omega' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:460` variable 'dr' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:461` variable 'dPhi' of type 'double' can be declared 'const'
+- `engine/hcTools.cpp:462` variable 'posHGC_bm_s' of type 'Vec3D' can be declared 'const'
+
+## cppcoreguidelines-prefer-member-initializer (19)
+- `engine/hcTools.h:80` 'perc00' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:80` 'perc01' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:80` 'perc02' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:80` 'perc05' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:80` 'perc10' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:81` 'perc20' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:81` 'perc25' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:81` 'perc30' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:81` 'perc40' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:81` 'perc50' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:82` 'perc60' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:82` 'perc70' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:82` 'perc75' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:82` 'perc80' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:82` 'perc90' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:83` 'perc95' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:83` 'perc98' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:83` 'perc99' should be initialized in a member initializer of the constructor
+- `engine/hcTools.h:83` 'perc100' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (8)
+- `engine/hcTools.cpp:115` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcTools.cpp:119` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcTools.cpp:127` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcTools.cpp:127` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcTools.cpp:128` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcTools.cpp:133` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcTools.cpp:221` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcTools.cpp:222` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cppcoreguidelines-owning-memory (6)
+- `engine/hcTools.cpp:73` initializing non-owner 'FILE *' (aka 'struct _IO_FILE *') with a newly created 'gsl::owner<>'
+- `engine/hcTools.cpp:77` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcTools.cpp:86` initializing non-owner 'FILE *' (aka 'struct _IO_FILE *') with a newly created 'gsl::owner<>'
+- `engine/hcTools.cpp:90` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcTools.cpp:246` initializing non-owner 'char *' with a newly created 'gsl::owner<>'
+- `engine/hcTools.cpp:306` initializing non-owner 'char *' with a newly created 'gsl::owner<>'
+
+## cert-err33-c (5)
+- `engine/hcTools.cpp:77` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcTools.cpp:90` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcTools.cpp:115` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcTools.cpp:119` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcTools.cpp:392` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## modernize-avoid-c-arrays (3)
+- `engine/hcTools.cpp:107` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcTools.cpp:108` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcTools.cpp:206` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-narrowing-conversions (3)
+- `engine/hcTools.cpp:246` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'char' is implementation-defined
+- `engine/hcTools.cpp:306` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'char' is implementation-defined
+- `engine/hcTools.cpp:368` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+
+## cppcoreguidelines-macro-usage (2)
+- `engine/hcTools.h:20` function-like macro 'PRINTMSG' used; consider a 'constexpr' template function
+- `engine/hcTools.h:28` function-like macro 'PRINTERR' used; consider a 'constexpr' template function
+
+## modernize-use-using (2)
+- `engine/hcTools.h:34` use 'using' instead of 'typedef'
+- `engine/hcTools.h:152` use 'using' instead of 'typedef'
+
+## modernize-use-nullptr (2)
+- `engine/hcTools.cpp:75` use nullptr
+- `engine/hcTools.cpp:88` use nullptr
+
+## readability-redundant-string-init (2)
+- `engine/hcTools.cpp:232` redundant string initialization
+- `engine/hcTools.cpp:292` redundant string initialization
+
+## clang-analyzer-security.ArrayBound (2)
+- `engine/hcTools.cpp:248` Out of bound access to memory after the end of the heap area
+- `engine/hcTools.cpp:308` Out of bound access to memory after the end of the heap area
+
+## clang-analyzer-cplusplus.NewDeleteLeaks (2)
+- `engine/hcTools.cpp:276` Potential leak of memory pointed to by 'div'
+- `engine/hcTools.cpp:331` Potential leak of memory pointed to by 'div'
+
+## modernize-return-braced-init-list (2)
+- `engine/hcTools.cpp:450` avoid repeating the return type from the declaration; use a braced initializer list instead
+- `engine/hcTools.cpp:456` avoid repeating the return type from the declaration; use a braced initializer list instead
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/hcTools.h:43` class 'percentileDataStruct' defines a copy assignment operator but does not define a destructor, a copy constructor, a move constructor or a move assignment operator
+
+## cppcoreguidelines-init-variables (1)
+- `engine/hcTools.h:56` variable 'endC' is not initialized
+
+## modernize-use-nodiscard (1)
+- `engine/hcTools.h:133` function 'toString' should be marked [[nodiscard]]
+
+## readability-make-member-function-const (1)
+- `engine/hcTools.h:146` method 'dump' can be made const
+
+## modernize-deprecated-headers (1)
+- `engine/hcTools.cpp:4` inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead
+
+## google-build-using-namespace (1)
+- `engine/hcTools.cpp:11` do not use namespace using-directives; use using-declarations instead
+
+## readability-simplify-boolean-expr (1)
+- `engine/hcTools.cpp:100` redundant boolean literal in conditional return statement
+
+## readability-container-size-empty (1)
+- `engine/hcTools.cpp:147` the 'empty' method should be used to check for emptiness instead of 'length'
+
+## misc-unused-parameters (1)
+- `engine/hcTools.cpp:445` parameter 'date' is unused

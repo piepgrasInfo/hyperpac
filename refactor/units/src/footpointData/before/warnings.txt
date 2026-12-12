@@ -1,0 +1,126 @@
+# src/footpointData
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/footpointData.cpp -o <tmp>/footpointData.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/footpointData.cpp:30:37: warning: C++20 says that these are ambiguous, even though the second is reversed:
+   30 |                         if(*el2 == *el)
+      |                                     ^~
+In file included from src/footpointData.cpp:1:
+   47 |         bool operator==(const FootpointData &other);
+      |              ^~~~~~~~
+src/footpointData.cpp:51:38: warning: unused parameter ‘fn’ [-Wunused-parameter]
+   51 | void sortFootpointFile(const string &fn)
+      |                        ~~~~~~~~~~~~~~^~
+src/footpointData.cpp:101:152: warning: declaration of ‘ratioOC’ shadows a member of ‘FootpointData’ [-Wshadow]
+  101 |                                                                 uint euvNumTheta, uint euvNumPhi, uint euvNumInvalidPixels, hcFloat ratioRand, hcFloat ratioOC)
+   32 |         hcFloat ratioOC;
+      |                 ^~~~~~~
+src/footpointData.cpp:101:133: warning: declaration of ‘ratioRand’ shadows a member of ‘FootpointData’ [-Wshadow]
+  101 |                                                                 uint euvNumTheta, uint euvNumPhi, uint euvNumInvalidPixels, hcFloat ratioRand, hcFloat ratioOC)
+   31 |         hcFloat ratioRand;
+      |                 ^~~~~~~~~
+src/footpointData.cpp:101:104: warning: declaration of ‘euvNumInvalidPixels’ shadows a member of ‘FootpointData’ [-Wshadow]
+  101 |                                                                 uint euvNumTheta, uint euvNumPhi, uint euvNumInvalidPixels, hcFloat ratioRand, hcFloat ratioOC)
+      |                                                                                                   ~~~~~^~~~~~~~~~~~~~~~~~~
+   30 |         uint euvNumInvalidPixels;
+      |              ^~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:101:88: warning: declaration of ‘euvNumPhi’ shadows a member of ‘FootpointData’ [-Wshadow]
+  101 |                                                                 uint euvNumTheta, uint euvNumPhi, uint euvNumInvalidPixels, hcFloat ratioRand, hcFloat ratioOC)
+      |                                                                                   ~~~~~^~~~~~~~~
+   29 |         uint euvNumPhi;
+      |              ^~~~~~~~~
+src/footpointData.cpp:101:70: warning: declaration of ‘euvNumTheta’ shadows a member of ‘FootpointData’ [-Wshadow]
+  101 |                                                                 uint euvNumTheta, uint euvNumPhi, uint euvNumInvalidPixels, hcFloat ratioRand, hcFloat ratioOC)
+      |                                                                 ~~~~~^~~~~~~~~~~
+   28 |         uint euvNumTheta;
+      |              ^~~~~~~~~~~
+src/footpointData.cpp:100:146: warning: declaration of ‘wavelength’ shadows a member of ‘FootpointData’ [-Wshadow]
+  100 |                                                                 uint mapNumTheta, uint mapNumPhi, hcFloat mapMaxSinLat, hcFloat latThresh, euvID wavelength,
+      |                                                                                                                                            ~~~~~~^~~~~~~~~~
+   27 |         euvID wavelength;
+      |               ^~~~~~~~~~
+src/footpointData.cpp:100:129: warning: declaration of ‘latThresh’ shadows a member of ‘FootpointData’ [-Wshadow]
+  100 |                                                                 uint mapNumTheta, uint mapNumPhi, hcFloat mapMaxSinLat, hcFloat latThresh, euvID wavelength,
+   26 |         hcFloat latThresh;
+      |                 ^~~~~~~~~
+src/footpointData.cpp:100:107: warning: declaration of ‘mapMaxSinLat’ shadows a member of ‘FootpointData’ [-Wshadow]
+  100 |                                                                 uint mapNumTheta, uint mapNumPhi, hcFloat mapMaxSinLat, hcFloat latThresh, euvID wavelength,
+   25 |         hcFloat mapMaxSinLat;
+      |                 ^~~~~~~~~~~~
+src/footpointData.cpp:100:88: warning: declaration of ‘mapNumPhi’ shadows a member of ‘FootpointData’ [-Wshadow]
+  100 |                                                                 uint mapNumTheta, uint mapNumPhi, hcFloat mapMaxSinLat, hcFloat latThresh, euvID wavelength,
+      |                                                                                   ~~~~~^~~~~~~~~
+   24 |         uint mapNumPhi;
+      |              ^~~~~~~~~
+src/footpointData.cpp:100:70: warning: declaration of ‘mapNumTheta’ shadows a member of ‘FootpointData’ [-Wshadow]
+  100 |                                                                 uint mapNumTheta, uint mapNumPhi, hcFloat mapMaxSinLat, hcFloat latThresh, euvID wavelength,
+      |                                                                 ~~~~~^~~~~~~~~~~
+   23 |         uint mapNumTheta;
+      |              ^~~~~~~~~~~
+src/footpointData.cpp:99:137: warning: declaration of ‘statsRandMean’ shadows a member of ‘FootpointData’ [-Wshadow]
+   99 |                                                                 ImageStatistics statsOpen, ImageStatistics statsClosed, ImageStatistics statsRandMean,
+      |                                                                                                                         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+   22 |         ImageStatistics statsRandMean;
+      |                         ^~~~~~~~~~~~~
+src/footpointData.cpp:99:108: warning: declaration of ‘statsClosed’ shadows a member of ‘FootpointData’ [-Wshadow]
+   99 |                                                                 ImageStatistics statsOpen, ImageStatistics statsClosed, ImageStatistics statsRandMean,
+      |                                                                                            ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+   21 |         ImageStatistics statsClosed;
+      |                         ^~~~~~~~~~~
+src/footpointData.cpp:99:81: warning: declaration of ‘statsOpen’ shadows a member of ‘FootpointData’ [-Wshadow]
+   99 |                                                                 ImageStatistics statsOpen, ImageStatistics statsClosed, ImageStatistics statsRandMean,
+      |                                                                 ~~~~~~~~~~~~~~~~^~~~~~~~~
+   20 |         ImageStatistics statsOpen;
+      |                         ^~~~~~~~~
+src/footpointData.cpp:98:98: warning: declaration of ‘statsFoot’ shadows a member of ‘FootpointData’ [-Wshadow]
+   98 | FootpointData::FootpointData(   PFSSsolutionInfo info, ImageStatistics statsEUV, ImageStatistics statsFoot,
+      |                                                                                  ~~~~~~~~~~~~~~~~^~~~~~~~~
+   19 |         ImageStatistics statsFoot;
+      |                         ^~~~~~~~~
+src/footpointData.cpp:260:87: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  260 |                                                                                   atoi(strnumEUV.data()), atof(strmean.data()), atof(strstdev.data()));
+      |                                                                                   ~~~~^~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:265:87: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  265 |                                                                                   atoi(strnumFootpoints.data()), atof(straveBright.data()), atof(strstdevBackmapped.data()));
+      |                                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:270:87: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  270 |                                                                                   atoi(strnumOpen.data()), atof(straveBrightOpen.data()), atof(strstdevOpen.data()));
+      |                                                                                   ~~~~^~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:275:87: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  275 |                                                                                   atoi(strnumClosed.data()), atof(straveBrightClosed.data()), atof(strstdevClosed.data()));
+      |                                                                                   ~~~~^~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:280:87: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  280 |                                                                                   atoi(strnumRand.data()), atof(straveBrightRand.data()), atof(strstdevRand.data()));
+      |                                                                                   ~~~~^~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:282:150: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  282 |         solutionInfo            = PFSSsolutionInfo(     SynopticInfo(getOriginIDfromString(string(strinstrument)), atof(strsolMaxSinLat.data()), atoi(strcrNum.data())),
+      |                                                                                                                                                  ~~~~^~~~~~~~~~~~~~~~~
+src/footpointData.cpp:284:155: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  284 |                                                                                         atof(strsolRss.data())*r_sol, atof(strsolEllipticity.data()), atoi(strSolOrderSHC.data()),
+      |                                                                                                                                                       ~~~~^~~~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:285:93: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  285 |                                                                                         atoi(strsolNumR.data()), atoi(strsolNumTheta.data()), atoi(strsolNumPhi.data()));
+      |                                                                                         ~~~~^~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:285:118: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  285 |                                                                                         atoi(strsolNumR.data()), atoi(strsolNumTheta.data()), atoi(strsolNumPhi.data()));
+      |                                                                                                                  ~~~~^~~~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:285:147: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  285 |                                                                                         atoi(strsolNumR.data()), atoi(strsolNumTheta.data()), atoi(strsolNumPhi.data()));
+      |                                                                                                                                               ~~~~^~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:287:47: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  287 |         mapNumTheta                     = atoi(strmapNumTheta.data());
+      |                                           ~~~~^~~~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:288:47: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  288 |         mapNumPhi                       = atoi(strmapNumPhi.data());
+      |                                           ~~~~^~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:291:47: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  291 |         euvNumTheta                     = atoi(streuvNumTheta.data());
+      |                                           ~~~~^~~~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:292:47: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  292 |         euvNumPhi                       = atoi(streuvNumPhi.data());
+      |                                           ~~~~^~~~~~~~~~~~~~~~~~~~~
+src/footpointData.cpp:293:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  293 |         euvNumInvalidPixels     = atoi(streuvNumInvalidPixels.data());
+      |                                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+check: 31 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

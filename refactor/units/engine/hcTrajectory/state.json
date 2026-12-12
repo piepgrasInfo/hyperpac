@@ -1,0 +1,148 @@
+{
+  "unit": "engine/hcTrajectory",
+  "files": [
+    "engine/hcTrajectory.h",
+    "engine/hcTrajectory.cpp"
+  ],
+  "classes": [
+    "hcTrajectory",
+    "DataPoint",
+    "hcDTrajectory"
+  ],
+  "status": "done",
+  "created": "2026-10-01T23:55:28",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-01T23:55:01",
+      "label": "",
+      "head": "03fb62c",
+      "dirty_files": 0,
+      "audit": {
+        "score": 76,
+        "high": 3,
+        "medium": 13,
+        "low": 35,
+        "info": 1,
+        "documented": 19,
+        "public_total": 34,
+        "tests": []
+      },
+      "warnings": {
+        "target": 71,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wconversion": 23,
+          "-Wold-style-cast": 16,
+          "-Wunused-variable": 11,
+          "-Wshadow": 9,
+          "-Wunused-but-set-variable=": 6,
+          "-Wsign-conversion": 4,
+          "-Wunused-parameter": 1,
+          "-Wreturn-type": 1
+        }
+      },
+      "tidy": {
+        "total": 524,
+        "by_check": {
+          "misc-const-correctness": 183,
+          "cppcoreguidelines-avoid-magic-numbers": 145,
+          "cppcoreguidelines-owning-memory": 35,
+          "bugprone-unused-local-non-trivial-variable": 32,
+          "clang-analyzer-deadcode.DeadStores": 14,
+          "modernize-use-nullptr": 12,
+          "bugprone-unchecked-string-to-number-conversion": 12,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 12,
+          "modernize-use-auto": 8,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 7,
+          "cppcoreguidelines-init-variables": 7,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 6,
+          "cert-err33-c": 6,
+          "cppcoreguidelines-pro-type-member-init": 4,
+          "readability-delete-null-pointer": 4,
+          "clang-analyzer-security.ArrayBound": 4,
+          "google-explicit-constructor": 3,
+          "performance-unnecessary-value-param": 3,
+          "readability-static-accessed-through-instance": 3,
+          "cppcoreguidelines-narrowing-conversions": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "modernize-use-nodiscard": 2,
+          "readability-container-size-empty": 2,
+          "modernize-avoid-c-arrays": 2,
+          "readability-simplify-boolean-expr": 2,
+          "modernize-return-braced-init-list": 2,
+          "bugprone-integer-division": 2,
+          "performance-enum-size": 1,
+          "modernize-use-using": 1,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "google-build-using-namespace": 1,
+          "modernize-use-equals-default": 1,
+          "misc-unused-parameters": 1,
+          "clang-analyzer-core.NonNullParamChecker": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 28,
+        "by_category": {
+          "config": 2,
+          "stale-doc": 1,
+          "incomplete": 24,
+          "undocumented": 1
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-02T02:59:01",
+      "label": "",
+      "head": "8f94bfd",
+      "dirty_files": 21,
+      "audit": {
+        "score": 5,
+        "high": 0,
+        "medium": 0,
+        "low": 5,
+        "info": 1,
+        "documented": 34,
+        "public_total": 34,
+        "tests": [
+          "tests/test_hcTrajectory.cpp:16"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 65,
+        "by_check": {
+          "misc-const-correctness": 33,
+          "cppcoreguidelines-avoid-magic-numbers": 18,
+          "modernize-return-braced-init-list": 4,
+          "modernize-use-nodiscard": 2,
+          "bugprone-implicit-widening-of-multiplication-result": 2,
+          "readability-simplify-boolean-expr": 2,
+          "bugprone-integer-division": 2,
+          "performance-enum-size": 1,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "7baca2b",
+    "8f94bfd"
+  ],
+  "notes": "",
+  "updated": "2026-10-02T03:05:15"
+}

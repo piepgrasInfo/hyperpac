@@ -1,0 +1,125 @@
+{
+  "unit": "src/ellipticalGrid",
+  "files": [
+    "src/ellipticalGrid.h",
+    "src/ellipticalGrid.cpp"
+  ],
+  "classes": [
+    "EllipticalGrid"
+  ],
+  "status": "done",
+  "created": "2026-10-02T23:06:31",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-02T23:06:12",
+      "label": "",
+      "head": "3af6b4f",
+      "dirty_files": 2,
+      "audit": {
+        "score": 41,
+        "high": 2,
+        "medium": 6,
+        "low": 19,
+        "info": 1,
+        "documented": 16,
+        "public_total": 28,
+        "tests": []
+      },
+      "warnings": {
+        "target": 32,
+        "other": 164,
+        "errors": 0,
+        "by_flag": {
+          "-Wold-style-cast": 20,
+          "-Wshadow": 10,
+          "-Wunused-variable": 2
+        }
+      },
+      "tidy": {
+        "total": 255,
+        "by_check": {
+          "misc-const-correctness": 167,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 17,
+          "cppcoreguidelines-avoid-magic-numbers": 14,
+          "cppcoreguidelines-owning-memory": 13,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 9,
+          "modernize-use-nodiscard": 6,
+          "readability-inconsistent-declaration-parameter-name": 4,
+          "cppcoreguidelines-pro-type-cstyle-cast": 4,
+          "cppcoreguidelines-init-variables": 4,
+          "readability-make-member-function-const": 4,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "modernize-use-nullptr": 2,
+          "modernize-return-braced-init-list": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-build-using-namespace": 1,
+          "bugprone-copy-constructor-init": 1,
+          "cert-err33-c": 1,
+          "bugprone-inc-dec-in-conditions": 1,
+          "clang-analyzer-security.ArrayBound": 1,
+          "clang-analyzer-deadcode.DeadStores": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 42,
+        "by_category": {
+          "config": 2,
+          "stale-doc": 12,
+          "incomplete": 15,
+          "undocumented": 11,
+          "param-mismatch": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-03T00:49:06",
+      "label": "",
+      "head": "8a07ea4",
+      "dirty_files": 9,
+      "audit": {
+        "score": 7,
+        "high": 0,
+        "medium": 1,
+        "low": 5,
+        "info": 1,
+        "documented": 14,
+        "public_total": 14,
+        "tests": [
+          "tests/test_grids.cpp:19"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 18,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 27,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 11,
+          "misc-const-correctness": 7,
+          "cppcoreguidelines-init-variables": 4,
+          "modernize-return-braced-init-list": 2,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "google-build-using-namespace": 1,
+          "bugprone-inc-dec-in-conditions": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "5e51ddc"
+  ],
+  "notes": "",
+  "updated": "2026-10-03T00:52:36"
+}

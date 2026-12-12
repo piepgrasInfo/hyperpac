@@ -1,0 +1,73 @@
+# engine/hcDFragment2D
+$ /usr/bin/clang-tidy engine/hcDFragment2D.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDFragment2D\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 73 diagnostic(s) in 4 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (53)
+- `engine/hcDFragment2D.h:142` 0.01f is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.h:148` 0.01f is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.h:172` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.h:172` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:54` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:54` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:54` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:54` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:73` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:111` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:111` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:111` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:111` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:115` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:115` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:115` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:115` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:155` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:155` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:155` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:155` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:253` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:253` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:253` 180 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:253` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:292` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:292` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:292` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:292` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:293` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:293` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:293` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:293` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:293` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:293` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:294` 12 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:294` 13 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:294` 14 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:294` 14 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:294` 15 is a magic number; consider replacing it with a named constant
+- … +13 more
+
+## cppcoreguidelines-owning-memory (14)
+- `engine/hcDFragment2D.cpp:96` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:97` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:147` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:148` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:191` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:192` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:244` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:245` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:290` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:291` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:395` assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData2D *'
+- `engine/hcDFragment2D.cpp:396` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcDFragment2D.cpp:412` assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData2D *'
+- `engine/hcDFragment2D.cpp:413` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+
+## modernize-avoid-c-arrays (5)
+- `engine/hcDFragment2D.cpp:102` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcDFragment2D.cpp:103` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcDFragment2D.cpp:247` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcDFragment2D.cpp:298` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcDFragment2D.cpp:302` do not declare C-style arrays, use 'std::array' instead
+
+## bugprone-derived-method-shadowing-base-method (1)
+- `engine/hcDFragment2D.h:38` 'hcDFragment2D::dump' shadows method with the same name in class 'hcDFragmentND<2, 5>'

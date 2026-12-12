@@ -1,0 +1,33 @@
+# doxygen warnings for src/helioMagfield.h, src/helioMagfield.cpp: 21 (config 2, incomplete 9, stale-doc 1, undocumented 9)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (9)
+- `src/helioMagfield.h:13` Compound HelioMagfield is not documented.
+- `src/helioMagfield.h:17` Member workDir (variable) of class HelioMagfield is not documented.
+- `src/helioMagfield.h:26` Member HelioMagfield(const std::string &workDir) (function) of class HelioMagfield is not documented.
+- `src/helioMagfield.h:30` Member operator=(const HelioMagfield &other) (function) of class HelioMagfield is not documented.
+- `src/helioMagfield.h:32` Member initNULL() (function) of class HelioMagfield is not documented.
+- `src/helioMagfield.h:33` Member clear() (function) of class HelioMagfield is not documented.
+- `src/helioMagfield.h:34` Member init(const std::string &workDir) (function) of class HelioMagfield is not documented.
+- `src/helioMagfield.h:54` Member update(const hcDate &time, double scaler=1.0, hcCamera3D *cam=NULL) (function) of class HelioMagfield is not documented.
+- `src/helioMagfield.h:56` Member control(GLFWwindow *window) (function) of class HelioMagfield is not documented.
+
+## incomplete (9)
+- `src/helioMagfield.cpp:114` return type of member HelioMagfield::loadSolutionsFromSuperconfig is not documented
+- `src/helioMagfield.cpp:260` parameters of member HelioMagfield::batchRotationComputing are not documented
+- `src/helioMagfield.h:25` parameters of member HelioMagfield::HelioMagfield are not documented
+- `src/helioMagfield.h:40` parameters of member HelioMagfield::loadSolutionFromConfigFile are not documented
+- `src/helioMagfield.h:40` return type of member HelioMagfield::loadSolutionFromConfigFile is not documented
+- `src/helioMagfield.h:46` parameters of member HelioMagfield::getRandomSolutionFromListElement are not documented
+- `src/helioMagfield.h:46` return type of member HelioMagfield::getRandomSolutionFromListElement is not documented
+- `src/helioMagfield.h:49` parameters of member HelioMagfield::toggleSolutions are not documented
+- `src/helioMagfield.h:52` parameters of member HelioMagfield::determineActiveSolution are not documented
+
+## stale-doc (1)
+- `src/helioMagfield.cpp:37` no matching class member found for
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

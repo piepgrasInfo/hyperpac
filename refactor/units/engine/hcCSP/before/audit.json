@@ -1,0 +1,753 @@
+{
+  "files": [
+    "engine/hcCSP.h",
+    "engine/hcCSP.cpp"
+  ],
+  "classes": [
+    "hcCSP_node",
+    "hcCSP_variableNode",
+    "hcCSP_allowedCombination",
+    "hcCSP_constraintNode",
+    "hcCSP_graph",
+    "hcCSP_assignment"
+  ],
+  "score": 153,
+  "counts": {
+    "medium": 31,
+    "high": 11,
+    "low": 36
+  },
+  "documented": [
+    21,
+    97
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 6,
+    "S05": 3,
+    "S06": 3,
+    "S07": 6,
+    "D01": 10,
+    "S02": 3,
+    "S04": 3,
+    "S08": 5,
+    "S09": 5,
+    "C05": 4,
+    "M01": 5,
+    "C01": 4,
+    "M08": 2,
+    "L02": 1,
+    "D04": 1,
+    "M03": 4,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 2,
+    "L06": 7,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 7,
+      "subject": "hcCSP_node",
+      "message": "rule of five incomplete: user-defined copy_ctor/dtor; missing copy_assign/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 12,
+      "subject": "hcCSP_node",
+      "message": "public non-virtual destructor in a class with virtual functions and 2 derived class(es): deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 18,
+      "subject": "hcCSP_node",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 14,
+      "subject": "hcCSP_node",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 7,
+      "subject": "hcCSP_node",
+      "message": "class hcCSP_node has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 10,
+      "subject": "hcCSP_node",
+      "message": "7/7 public members undocumented: hcCSP_node (L10), hcCSP_node (L11), ~hcCSP_node (L12), clear (L14), initNULL (L15), init (L16), dump (L18).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 26,
+      "subject": "hcCSP_variableNode",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 38,
+      "subject": "hcCSP_variableNode",
+      "message": "constructor `hcCSP_variableNode(uint initialDomain)` is callable with one argument and not `explicit`: `hcCSP_variableNode x = initialDomain;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 41,
+      "subject": "hcCSP_variableNode",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 39,
+      "subject": "hcCSP_variableNode",
+      "message": "public non-virtual destructor in a class with virtual functions: deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 53,
+      "subject": "hcCSP_variableNode",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 43,
+      "subject": "hcCSP_variableNode",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 29,
+      "subject": "hcCSP_variableNode",
+      "message": "6 fundamental/pointer member(s) without default member initializer (initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 29,
+      "subject": "hcCSP_variableNode",
+      "message": "6 public data member(s) (initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue) next to 9 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 47,
+      "subject": "hcCSP_variableNode",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (enforceIncomingArcConsistency, isAssignmentAllowed, assign) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 33,
+      "subject": "hcCSP_variableNode",
+      "message": "owning raw pointer member(s): assigned (bool *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 33,
+      "subject": "hcCSP_variableNode",
+      "message": "14/20 public members undocumented: assigned (L33), assignedValue (L34), hcCSP_variableNode (L38), ~hcCSP_variableNode (L39), operator= (L41), clear (L43), initNULL (L44), init (L45), enforceIncomingArcConsistency (L47), isAssignmentAllowed (L48), getLeastConstrainingValue (L49), assign (L50) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 56,
+      "subject": "hcCSP_allowedCombination",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 67,
+      "subject": "hcCSP_allowedCombination",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 69,
+      "subject": "hcCSP_allowedCombination",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 59,
+      "subject": "hcCSP_allowedCombination",
+      "message": "2 fundamental/pointer member(s) without default member initializer (arity, values): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 59,
+      "subject": "hcCSP_allowedCombination",
+      "message": "2 public data member(s) (arity, values) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 73,
+      "subject": "hcCSP_allowedCombination",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L73, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 60,
+      "subject": "hcCSP_allowedCombination",
+      "message": "owning raw pointer member(s): values (uint *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 71,
+      "subject": "hcCSP_allowedCombination",
+      "message": "1 raw pointer parameter(s) in the public API (init(uint *values)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 56,
+      "subject": "hcCSP_allowedCombination",
+      "message": "class hcCSP_allowedCombination has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 59,
+      "subject": "hcCSP_allowedCombination",
+      "message": "9/11 public members undocumented: arity (L59), values (L60), hcCSP_allowedCombination (L64), ~hcCSP_allowedCombination (L65), operator= (L67), clear (L69), initNULL (L70), init (L71), dump (L73).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 80,
+      "subject": "hcCSP_constraintNode",
+      "message": "rule of five incomplete: user-defined copy_ctor/dtor; missing copy_assign/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 88,
+      "subject": "hcCSP_constraintNode",
+      "message": "constructor `hcCSP_constraintNode(uint arity)` is callable with one argument and not `explicit`: `hcCSP_constraintNode x = arity;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 90,
+      "subject": "hcCSP_constraintNode",
+      "message": "public non-virtual destructor in a class with virtual functions: deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 124,
+      "subject": "hcCSP_constraintNode",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 92,
+      "subject": "hcCSP_constraintNode",
+      "message": "two-phase initialisation (clear(), initNULL(), init(), initialize()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 83,
+      "subject": "hcCSP_constraintNode",
+      "message": "3 fundamental/pointer member(s) without default member initializer (arity, variables, initialized): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 83,
+      "subject": "hcCSP_constraintNode",
+      "message": "4 public data member(s) (arity, relation, variables, initialized) next to 14 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 98,
+      "subject": "hcCSP_constraintNode",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): setNeighbor (L98, body reads only), setNeighbor (L101, body reads only), binConsistencyCheck (L104, body reads only), consistencyCheck (L107, body reads only), consistencyCheck (L110, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 104,
+      "subject": "hcCSP_constraintNode",
+      "message": "6 function(s) whose result is the point of calling them lack `[[nodiscard]]` (binConsistencyCheck, consistencyCheck, consistencyCheck, enforceArcConsistencyFrom, enforceArcConsistencyTo, enforceArcConsistency) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 85,
+      "subject": "hcCSP_constraintNode",
+      "message": "owning raw pointer member(s): variables (hcCSP_variableNode **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 107,
+      "subject": "hcCSP_constraintNode",
+      "message": "3 raw pointer parameter(s) in the public API (consistencyCheck(const uint *values), enforceArcConsistencyFrom(hcCSP_variableNode *fromNode), enforceArcConsistencyTo(hcCSP_variableNode *toNode)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 86,
+      "subject": "hcCSP_constraintNode",
+      "message": "12/21 public members undocumented: initialized (L86), hcCSP_constraintNode (L88), hcCSP_constraintNode (L89), ~hcCSP_constraintNode (L90), clear (L92), initNULL (L93), init (L94), initialize (L96), setNeighbor (L98), setNeighbor (L101), consistencyCheck (L110), dump (L124).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 129,
+      "subject": "hcCSP_graph",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 141,
+      "subject": "hcCSP_graph",
+      "message": "two-phase initialisation (clear(), initNULL(), init(), initialize()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 135,
+      "subject": "hcCSP_graph",
+      "message": "2 fundamental/pointer member(s) without default member initializer (initialized, solution): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 132,
+      "subject": "hcCSP_graph",
+      "message": "5 public data member(s) (constraints, variables, assignments, initialized, solution) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 153,
+      "subject": "hcCSP_graph",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): enforceArcConsistency (L153, body reads only), dump (L165, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 153,
+      "subject": "hcCSP_graph",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (enforceArcConsistency, solutionReachable, solve, recursiveBacktracking) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 136,
+      "subject": "hcCSP_graph",
+      "message": "owning raw pointer member(s): solution (hcCSP_assignment *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 129,
+      "subject": "hcCSP_graph",
+      "message": "class hcCSP_graph has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 132,
+      "subject": "hcCSP_graph",
+      "message": "18/20 public members undocumented: constraints (L132), variables (L133), assignments (L134), initialized (L135), solution (L136), hcCSP_graph (L138), ~hcCSP_graph (L139), clear (L141), initNULL (L142), init (L143), appendConstraint (L145), removeConstraint (L147) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 168,
+      "subject": "hcCSP_assignment",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 181,
+      "subject": "hcCSP_assignment",
+      "message": "constructor `hcCSP_assignment(hcSet<hcCSP_variableNode> &variables)` is callable with one argument and not `explicit`: `hcCSP_assignment x = variables;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 184,
+      "subject": "hcCSP_assignment",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 186,
+      "subject": "hcCSP_assignment",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 171,
+      "subject": "hcCSP_assignment",
+      "message": "7 fundamental/pointer member(s) without default member initializer (numVariables, variables, offsets, assigned, assignedValues, numDomainBools, domains): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 171,
+      "subject": "hcCSP_assignment",
+      "message": "7 public data member(s) (numVariables, variables, offsets, assigned, assignedValues, numDomainBools \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 186,
+      "subject": "hcCSP_assignment",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): clear (L186, body reads only), isComplete (L190, body reads only), dump (L193, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 190,
+      "subject": "hcCSP_assignment",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isComplete) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 172,
+      "subject": "hcCSP_assignment",
+      "message": "owning raw pointer member(s): variables (hcCSP_variableNode **), offsets (uint *), assigned (bool *), assignedValues (uint *), domains (bool *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 168,
+      "subject": "hcCSP_assignment",
+      "message": "class hcCSP_assignment has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCSP.h",
+      "line": 171,
+      "subject": "hcCSP_assignment",
+      "message": "16/18 public members undocumented: numVariables (L171), variables (L172), offsets (L173), assigned (L174), assignedValues (L175), numDomainBools (L176), domains (L177), hcCSP_assignment (L181), ~hcCSP_assignment (L182), operator= (L184), clear (L186), initNULL (L187) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 1,
+      "subject": "hcCSP.h",
+      "message": "include guard `CSP_H` does not contain the file name `hcCSP`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 1,
+      "subject": "hcCSP.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcCSP.cpp",
+      "line": 215,
+      "subject": "hcCSP.cpp",
+      "message": "8 call(s) to malloc (L215, L260, L297, L329 \u2026 (+4)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcCSP.cpp",
+      "line": 848,
+      "subject": "hcCSP.cpp",
+      "message": "2 call(s) to calloc (L848, L849): std::vector (value-initialised).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcCSP.cpp",
+      "line": 246,
+      "subject": "hcCSP.cpp",
+      "message": "6 call(s) to free (L246, L310, L824, L825 \u2026 (+2)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 775,
+      "subject": "hcCSP.cpp",
+      "message": "5 call(s) to memcpy (L775, L776, L777, L778 \u2026 (+1)): std::copy / assignment (memcpy on non-trivial types is UB).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcCSP.cpp",
+      "line": 687,
+      "subject": "hcCSP.cpp",
+      "message": "3 `new` and 2 `delete` expression(s) (L687, L706, L725, L601, L684): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 106,
+      "subject": "hcCSP.cpp",
+      "message": "11 use(s) of NULL: `nullptr` (L106, L110, L111, L245 \u2026 (+7)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 66,
+      "subject": "hcCSP.cpp",
+      "message": "27 write(s) to std streams outside dump/print functions (L66, L71, L87, L119, L175, L209 \u2026 (+21)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 418,
+      "subject": "hcCSP.cpp",
+      "message": "commented-out code L418\u2013L419: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 865,
+      "subject": "hcCSP.cpp",
+      "message": "commented-out code L865\u2013L866: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 91,
+      "subject": "hcCSP.cpp",
+      "message": "marker: TODO: implements real assignment",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 237,
+      "subject": "hcCSP.cpp",
+      "message": "marker: TODO: implements real assignment",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 712,
+      "subject": "hcCSP.cpp",
+      "message": "marker: TODO: arc consistency here",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 716,
+      "subject": "hcCSP.cpp",
+      "message": "marker: TODO: here minimum remaining values",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 719,
+      "subject": "hcCSP.cpp",
+      "message": "marker: TODO: least constraining value",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 808,
+      "subject": "hcCSP.cpp",
+      "message": "marker: TODO: this has to be changed in order to",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCSP.cpp",
+      "line": 836,
+      "subject": "hcCSP.cpp",
+      "message": "marker: TODO: implements real assignment",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcCSP.h",
+      "line": 1,
+      "subject": "hcCSP_node, hcCSP_variableNode, hcCSP_allowedCombination, hcCSP_constraintNode, hcCSP_graph, hcCSP_assignment",
+      "message": "no test file references hcCSP_node, hcCSP_variableNode, hcCSP_allowedCombination, hcCSP_constraintNode, hcCSP_graph, hcCSP_assignment (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcSSObjects.cpp -o <tmp>/hcSSObjects.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 178,
+      "col": 18,
+      "kind": "warning",
+      "message": "\u2018void hcDObjectND<dim, vboDim>::update() [with unsigned int dim = 3; unsigned int vboDim = 9]\u2019 was hidden",
+      "flag": "-Woverloaded-virtual=",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 50,
+      "col": 18,
+      "kind": "note",
+      "message": "  by \u2018virtual void hcSSobject::update(const hcDate&, double, hcCamera3D*)\u2019",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 53,
+      "col": 47,
+      "kind": "warning",
+      "message": "unused parameter \u2018date\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 33,
+      "col": 86,
+      "kind": "warning",
+      "message": "declaration of \u2018name\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 33,
+      "col": 66,
+      "kind": "warning",
+      "message": "declaration of \u2018radius\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 29,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 33,
+      "col": 53,
+      "kind": "warning",
+      "message": "declaration of \u2018mass\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 28,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 33,
+      "col": 39,
+      "kind": "warning",
+      "message": "declaration of \u2018orbit\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 27,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 71,
+      "col": 85,
+      "kind": "warning",
+      "message": "declaration of \u2018name\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 71,
+      "col": 65,
+      "kind": "warning",
+      "message": "declaration of \u2018radius\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 29,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 71,
+      "col": 52,
+      "kind": "warning",
+      "message": "declaration of \u2018mass\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 28,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 71,
+      "col": 38,
+      "kind": "warning",
+      "message": "declaration of \u2018orbit\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 27,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 82,
+      "col": 40,
+      "kind": "warning",
+      "message": "unused parameter \u2018date\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 87,
+      "col": 52,
+      "kind": "warning",
+      "message": "unused parameter \u2018date\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 131,
+      "col": 46,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 149,
+      "col": 46,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 159,
+      "col": 54,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 173,
+      "col": 22,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.3e+0\u2019 to \u20181.29999995e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 174,
+      "col": 22,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.3e+0\u2019 to \u20181.29999995e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 175,
+      "col": 22,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.3e+0\u2019 to \u20181.29999995e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 209,
+      "col": 15,
+      "kind": "warning",
+      "message": "declaration of \u2018posHAE_c\u2019 shadows a previous local",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 194,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 210,
+      "col": 15,
+      "kind": "warning",
+      "message": "declaration of \u2018posHAE_s\u2019 shadows a previous local",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 195,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 238,
+      "col": 38,
+      "kind": "warning",
+      "message": "declaration of \u2018name\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 244,
+      "col": 42,
+      "kind": "warning",
+      "message": "declaration of \u2018orbit\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 27,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 249,
+      "col": 33,
+      "kind": "warning",
+      "message": "declaration of \u2018mass\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 28,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 254,
+      "col": 35,
+      "kind": "warning",
+      "message": "declaration of \u2018radius\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 29,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 264,
+      "col": 51,
+      "kind": "warning",
+      "message": "declaration of \u2018visible\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 138,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 273,
+      "col": 37,
+      "kind": "warning",
+      "message": "declaration of \u2018visible\u2019 shadows a member of \u2018hcSSobject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 138,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 310,
+      "col": 113,
+      "kind": "warning",
+      "message": "declaration of \u2018name\u2019 shadows a member of \u2018hcPlanet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 310,
+      "col": 62,
+      "kind": "warning",
+      "message": "declaration of \u2018radius\u2019 shadows a member of \u2018hcPlanet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 29,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 310,
+      "col": 49,
+      "kind": "warning",
+      "message": "declaration of \u2018mass\u2019 shadows a member of \u2018hcPlanet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 28,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 310,
+      "col": 35,
+      "kind": "warning",
+      "message": "declaration of \u2018orbit\u2019 shadows a member of \u2018hcPlanet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 27,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 340,
+      "col": 114,
+      "kind": "warning",
+      "message": "declaration of \u2018name\u2019 shadows a member of \u2018hcPlanet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 340,
+      "col": 63,
+      "kind": "warning",
+      "message": "declaration of \u2018radius\u2019 shadows a member of \u2018hcPlanet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 29,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 340,
+      "col": 50,
+      "kind": "warning",
+      "message": "declaration of \u2018mass\u2019 shadows a member of \u2018hcPlanet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 28,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 340,
+      "col": 36,
+      "kind": "warning",
+      "message": "declaration of \u2018orbit\u2019 shadows a member of \u2018hcPlanet\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.h",
+      "line": 27,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 363,
+      "col": 35,
+      "kind": "warning",
+      "message": "conversion to \u2018std::vector<bool>::size_type\u2019 {aka \u2018long unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 369,
+      "col": 69,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 388,
+      "col": 91,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcSSObjects.cpp",
+      "line": 471,
+      "col": 66,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 37,
+    "errors_target": 0,
+    "warnings_other": 1,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wshadow": 24,
+      "-Wfloat-conversion": 7,
+      "-Wunused-parameter": 3,
+      "-Wsign-conversion": 3
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

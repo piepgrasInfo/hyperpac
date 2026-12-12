@@ -1,0 +1,92 @@
+# src/sourceSurfShape
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/sourceSurfShape.cpp -o <tmp>/sourceSurfShape.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/sourceSurfShape.cpp:18:1: warning: base class ‘class hcDObject3D’ should be explicitly initialized in the copy constructor [-Wextra]
+   18 | PFSS_surfaceShape::PFSS_surfaceShape(const PFSS_surfaceShape &other){
+      | ^~~~~~~~~~~~~~~~~
+src/sourceSurfShape.cpp:32:53: warning: declaration of ‘grid’ shadows a member of ‘PFSS_surfaceShape’ [-Wshadow]
+   32 | PFSS_surfaceShape::PFSS_surfaceShape(SphericalGrid *grid){
+      |                                      ~~~~~~~~~~~~~~~^~~~
+In file included from src/sourceSurfShape.cpp:1:
+   14 |     SphericalGrid *grid;                /*!< \brief not owning pointer to grid where this shape is to be evaluated  */
+      |                    ^~~~
+src/sourceSurfShape.cpp:57:45: warning: declaration of ‘grid’ shadows a member of ‘PFSS_surfaceShape’ [-Wshadow]
+   57 | void PFSS_surfaceShape::init(SphericalGrid *grid){
+      |                              ~~~~~~~~~~~~~~~^~~~
+   14 |     SphericalGrid *grid;                /*!< \brief not owning pointer to grid where this shape is to be evaluated  */
+      |                    ^~~~
+src/sourceSurfShape.cpp:85:11: warning: declaration of ‘drawScale’ shadows a global declaration [-Wshadow]
+   85 |     float drawScale = 1 / (1.5 * r_sol);
+      |           ^~~~~~~~~
+In file included from ./engine/skeleton.h:29,
+                 from ./engine/hcDObject3D.h:5,
+                 from ./src/sourceSurfShape.h:4:
+   53 | extern const float drawScale;
+      |                    ^~~~~~~~~
+src/sourceSurfShape.cpp:85:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.585430146177809e-10’ to ‘9.58543023e-10f’ [-Wfloat-conversion]
+   85 |     float drawScale = 1 / (1.5 * r_sol);
+      |                       ~~^~~~~~~~~~~~~~~
+src/sourceSurfShape.cpp:101:74: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  101 |     surfaceShapeLookup = (uint*)malloc(sizeof(uint) * grid->numGridPoints);
+      |                                                                          ^
+      |                          -------
+      |                          static_cast<uint*> (                             )
+src/sourceSurfShape.cpp:420:79: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  420 |     uint *indexData = (uint*)malloc(sizeof(uint) * grid->numGridPoints * 5 * 3);        // at most 5 triangles per cube
+      |                                                                               ^
+      |                       -------
+      |                       static_cast<uint*> (                                     )
+src/sourceSurfShape.cpp:453:45: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  453 |                 cubeindex  = (lu[iv0] << 0) | (lu[iv1] << 1);
+      |                              ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+src/sourceSurfShape.cpp:454:27: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  454 |                 cubeindex |= (lu[iv2] << 2) | (lu[iv3] << 3);
+      |                 ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/sourceSurfShape.cpp:455:27: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  455 |                 cubeindex |= (lu[iv4] << 4) | (lu[iv5] << 5);
+      |                 ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/sourceSurfShape.cpp:456:27: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  456 |                 cubeindex |= (lu[iv6] << 6) | (lu[iv7] << 7);
+      |                 ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/sourceSurfShape.cpp:525:61: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  525 |                         vertexData[vert_ptr + l].setTex(0.1 * l, 0.1*l);
+      |                                                         ~~~~^~~
+src/sourceSurfShape.cpp:525:69: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  525 |                         vertexData[vert_ptr + l].setTex(0.1 * l, 0.1*l);
+      |                                                                  ~~~^~
+src/sourceSurfShape.cpp:558:78: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  558 |                         indexData[ind_ptr] = vert_ptr + triTable[cubeindex][l];
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~^
+src/sourceSurfShape.cpp:633:57: warning: declaration of ‘grid’ shadows a member of ‘PFSS_ellipsoidShape’ [-Wshadow]
+  633 | PFSS_ellipsoidShape::PFSS_ellipsoidShape(SphericalGrid *grid, double a, double b, double c){
+      |                                          ~~~~~~~~~~~~~~~^~~~
+   14 |     SphericalGrid *grid;                /*!< \brief not owning pointer to grid where this shape is to be evaluated  */
+      |                    ^~~~
+src/sourceSurfShape.cpp:657:47: warning: declaration of ‘grid’ shadows a member of ‘PFSS_ellipsoidShape’ [-Wshadow]
+  657 | void PFSS_ellipsoidShape::init(SphericalGrid *grid, double a, double b, double c){
+      |                                ~~~~~~~~~~~~~~~^~~~
+   14 |     SphericalGrid *grid;                /*!< \brief not owning pointer to grid where this shape is to be evaluated  */
+      |                    ^~~~
+src/sourceSurfShape.cpp:707:70: warning: declaration of ‘radius’ shadows a member of ‘PFSS_sphericalShape’ [-Wshadow]
+  707 | PFSS_sphericalShape::PFSS_sphericalShape(SphericalGrid *grid, double radius){
+      |                                                               ~~~~~~~^~~~~~
+   69 |     double radius;
+      |            ^~~~~~
+src/sourceSurfShape.cpp:707:57: warning: declaration of ‘grid’ shadows a member of ‘PFSS_sphericalShape’ [-Wshadow]
+  707 | PFSS_sphericalShape::PFSS_sphericalShape(SphericalGrid *grid, double radius){
+      |                                          ~~~~~~~~~~~~~~~^~~~
+   14 |     SphericalGrid *grid;                /*!< \brief not owning pointer to grid where this shape is to be evaluated  */
+      |                    ^~~~
+src/sourceSurfShape.cpp:729:60: warning: declaration of ‘radius’ shadows a member of ‘PFSS_sphericalShape’ [-Wshadow]
+  729 | void PFSS_sphericalShape::init(SphericalGrid *grid, double radius){
+      |                                                     ~~~~~~~^~~~~~
+   69 |     double radius;
+      |            ^~~~~~
+src/sourceSurfShape.cpp:729:47: warning: declaration of ‘grid’ shadows a member of ‘PFSS_sphericalShape’ [-Wshadow]
+  729 | void PFSS_sphericalShape::init(SphericalGrid *grid, double radius){
+      |                                ~~~~~~~~~~~~~~~^~~~
+   14 |     SphericalGrid *grid;                /*!< \brief not owning pointer to grid where this shape is to be evaluated  */
+      |                    ^~~~
+
+check: 20 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

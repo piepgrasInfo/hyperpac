@@ -1,0 +1,156 @@
+{
+  "unit": "engine/hcMenu",
+  "files": [
+    "engine/hcMenu.h",
+    "engine/hcMenu.cpp"
+  ],
+  "classes": [
+    "hcMenuSizeStruct",
+    "hcMenuPayload",
+    "hcSlider",
+    "hcMenuLabel",
+    "hcMenuImage",
+    "hcMenuScribbleImage",
+    "hcCheckbox",
+    "hcMenuEntry",
+    "hcMenuLooseCollection",
+    "hcTable",
+    "hcMenu",
+    "hcMenu2D"
+  ],
+  "status": "done",
+  "created": "2026-10-02T15:41:53",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-02T15:41:34",
+      "label": "",
+      "head": "97a344e",
+      "dirty_files": 0,
+      "audit": {
+        "score": 223,
+        "high": 4,
+        "medium": 61,
+        "low": 81,
+        "info": 1,
+        "documented": 86,
+        "public_total": 225,
+        "tests": [
+          "tests/test_drawfunc.cpp:12",
+          "tests/test_hcMenu.cpp:14",
+          "tests/support/globals.cpp:14"
+        ]
+      },
+      "warnings": {
+        "target": 189,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 62,
+          "-Wshadow": 41,
+          "-Wsign-conversion": 23,
+          "-Wconversion": 20,
+          "-Wold-style-cast": 19,
+          "-Wunused-parameter": 17,
+          "-Wextra": 6,
+          "-Wunused-but-set-variable=": 1
+        }
+      },
+      "tidy": {
+        "total": 456,
+        "by_check": {
+          "cppcoreguidelines-narrowing-conversions": 88,
+          "misc-const-correctness": 75,
+          "cppcoreguidelines-avoid-magic-numbers": 50,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 49,
+          "modernize-use-nullptr": 27,
+          "cppcoreguidelines-pro-type-member-init": 23,
+          "cppcoreguidelines-init-variables": 19,
+          "cppcoreguidelines-owning-memory": 18,
+          "misc-unused-parameters": 17,
+          "bugprone-derived-method-shadowing-base-method": 15,
+          "cppcoreguidelines-special-member-functions": 12,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 9,
+          "modernize-redundant-void-arg": 7,
+          "bugprone-copy-constructor-init": 7,
+          "google-explicit-constructor": 6,
+          "cert-err33-c": 6,
+          "readability-make-member-function-const": 5,
+          "readability-simplify-boolean-expr": 5,
+          "modernize-avoid-c-arrays": 3,
+          "readability-inconsistent-declaration-parameter-name": 2,
+          "clang-analyzer-core.DivideZero": 2,
+          "modernize-use-equals-default": 2,
+          "bugprone-integer-division": 2,
+          "google-build-using-namespace": 1,
+          "clang-analyzer-deadcode.DeadStores": 1,
+          "cppcoreguidelines-prefer-member-initializer": 1,
+          "bugprone-unhandled-self-assignment": 1,
+          "readability-convert-member-functions-to-static": 1,
+          "modernize-use-auto": 1,
+          "bugprone-branch-clone": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 193,
+        "by_category": {
+          "config": 2,
+          "undocumented": 130,
+          "stale-doc": 1,
+          "incomplete": 60
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-02T17:02:36",
+      "label": "",
+      "head": "e309f5c",
+      "dirty_files": 3,
+      "audit": {
+        "score": 35,
+        "high": 0,
+        "medium": 0,
+        "low": 35,
+        "info": 1,
+        "documented": 157,
+        "public_total": 157,
+        "tests": [
+          "tests/test_drawfunc.cpp:12",
+          "tests/test_hcMenu.cpp:18",
+          "tests/support/globals.cpp:14"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 59,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 36,
+          "misc-const-correctness": 17,
+          "bugprone-integer-division": 2,
+          "google-build-using-namespace": 1,
+          "clang-analyzer-core.DivideZero": 1,
+          "bugprone-unused-return-value": 1,
+          "bugprone-branch-clone": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "e309f5c"
+  ],
+  "notes": "",
+  "updated": "2026-10-02T17:03:58"
+}

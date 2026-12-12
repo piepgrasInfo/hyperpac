@@ -1,0 +1,155 @@
+{
+  "unit": "engine/hcDObject3D",
+  "files": [
+    "engine/hcDObject3D.h",
+    "engine/hcDObject3D.cpp"
+  ],
+  "classes": [
+    "hcDObject3D",
+    "hcDCompoundFragment3D",
+    "hcDCompoundObject3D"
+  ],
+  "status": "done",
+  "created": "2026-09-29T18:53:06",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-29T18:52:53",
+      "label": "",
+      "head": "b60cfd2",
+      "dirty_files": 0,
+      "audit": {
+        "score": 89,
+        "high": 2,
+        "medium": 20,
+        "low": 39,
+        "info": 0,
+        "documented": 24,
+        "public_total": 67,
+        "tests": [
+          "tests/test_flares.cpp:14"
+        ]
+      },
+      "warnings": {
+        "target": 43,
+        "other": 3,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 10,
+          "-Wfloat-conversion": 6,
+          "-Wold-style-cast": 5,
+          "-Wshadow": 5,
+          "-Wmismatched-new-delete": 4,
+          "-Wreorder": 3,
+          "-Wunused-variable": 3,
+          "-Wextra": 2,
+          "-Wunused-but-set-variable=": 2,
+          "(no flag)": 1,
+          "-Wsign-compare": 1,
+          "-Wformat=": 1
+        }
+      },
+      "tidy": {
+        "total": 233,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 41,
+          "cppcoreguidelines-owning-memory": 39,
+          "misc-const-correctness": 19,
+          "modernize-use-nullptr": 15,
+          "cert-err33-c": 14,
+          "bugprone-implicit-widening-of-multiplication-result": 11,
+          "cppcoreguidelines-init-variables": 8,
+          "cppcoreguidelines-narrowing-conversions": 8,
+          "bugprone-derived-method-shadowing-base-method": 7,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 7,
+          "cppcoreguidelines-pro-type-member-init": 6,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 5,
+          "cppcoreguidelines-no-malloc": 5,
+          "clang-analyzer-core.NullDereference": 5,
+          "clang-analyzer-cplusplus.NewDeleteLeaks": 5,
+          "modernize-use-auto": 4,
+          "bugprone-multi-level-implicit-pointer-conversion": 4,
+          "readability-make-member-function-const": 4,
+          "cppcoreguidelines-special-member-functions": 3,
+          "modernize-avoid-c-arrays": 3,
+          "clang-analyzer-security.insecureAPI.strcpy": 3,
+          "cppcoreguidelines-pro-type-cstyle-cast": 3,
+          "clang-analyzer-core.UndefinedBinaryOperatorResult": 3,
+          "bugprone-exception-escape": 2,
+          "google-explicit-constructor": 1,
+          "modernize-deprecated-headers": 1,
+          "clang-analyzer-security.ArrayBound": 1,
+          "clang-analyzer-core.uninitialized.Assign": 1,
+          "clang-analyzer-core.NonNullParamChecker": 1,
+          "clang-analyzer-unix.Stream": 1,
+          "clang-analyzer-unix.MismatchedDeallocator": 1,
+          "clang-analyzer-core.CallAndMessage": 1,
+          "bugprone-copy-constructor-init": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 61,
+        "by_category": {
+          "config": 2,
+          "undocumented": 39,
+          "incomplete": 20
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-01T10:07:04",
+      "label": "",
+      "head": "f474f2c",
+      "dirty_files": 3,
+      "audit": {
+        "score": 31,
+        "high": 1,
+        "medium": 7,
+        "low": 12,
+        "info": 0,
+        "documented": 55,
+        "public_total": 55,
+        "tests": [
+          "tests/test_flares.cpp:14",
+          "tests/test_hcDObject3D.cpp:17"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 3,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 74,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 26,
+          "cert-err33-c": 10,
+          "cppcoreguidelines-owning-memory": 9,
+          "misc-const-correctness": 8,
+          "bugprone-implicit-widening-of-multiplication-result": 7,
+          "cppcoreguidelines-special-member-functions": 3,
+          "bugprone-derived-method-shadowing-base-method": 3,
+          "modernize-use-nodiscard": 2,
+          "bugprone-exception-escape": 2,
+          "bugprone-unused-return-value": 2,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+          "modernize-use-auto": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "f474f2c"
+  ],
+  "notes": "",
+  "updated": "2026-10-01T10:08:22"
+}

@@ -1,0 +1,86 @@
+{
+  "files": [
+    "engine/physicsWrapper.h",
+    "engine/physicsWrapper.cpp"
+  ],
+  "classes": [
+    "ThreeUints",
+    "PhysicalObject",
+    "PhysicalWorld",
+    "Body"
+  ],
+  "score": 10,
+  "counts": {
+    "medium": 4,
+    "low": 2
+  },
+  "documented": [
+    24,
+    27
+  ],
+  "tests": [
+    "tests/test_physicsWrapper.cpp:15"
+  ],
+  "by_id": {
+    "S07": 2,
+    "S09": 1,
+    "D02": 1,
+    "D01": 2
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 88,
+      "subject": "PhysicalObject",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 53,
+      "subject": "PhysicalObject",
+      "message": "6 public data member(s) (collisionShapes, mass, restitution, friction, linDamping, angDamping) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 128,
+      "subject": "PhysicalWorld",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 181,
+      "subject": "PhysicalWorld",
+      "message": "6 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 175,
+      "subject": "Body",
+      "message": "class Body has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 176,
+      "subject": "Body",
+      "message": "3/3 public members undocumented: motionState (L176), rigidBody (L177), indices (L178).",
+      "verify": false
+    }
+  ]
+}

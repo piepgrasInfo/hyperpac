@@ -1,0 +1,138 @@
+# engine/math/hcVec
+$ /usr/bin/clang-tidy engine/math/hcVec.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcVec\.h$' --quiet -- -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -std=c++20
+
+clang-tidy: 104 diagnostic(s) in 15 check(s)
+
+## misc-const-correctness (36)
+- `engine/math/hcVec.cpp:17` variable 'posS' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcVec.cpp:27` variable 't' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:28` variable 'p' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:30` variable 'st' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:31` variable 'sp' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:32` variable 'ct' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:33` variable 'cp' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:111` variable 'temp' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:112` variable 'sine' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:113` variable 'cosine' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:279` variable 'r' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:280` variable 't' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:281` variable 'p' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:283` variable 'x' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:284` variable 'y' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:285` variable 'z' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:297` variable 'x' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:298` variable 'y' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:299` variable 'z' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:301` variable 'r' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:302` variable 't' of type 'long double' can be declared 'const'
+- `engine/math/hcVec.cpp:321` variable 'vecCart' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcVec.cpp:329` variable 'sol' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/math/hcVec.cpp:339` variable 'retval' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcVec.cpp:363` variable 'cos_11' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:364` variable 'cos_12' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:365` variable 'cos_13' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:367` variable 'cos_21' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:368` variable 'cos_22' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:369` variable 'cos_23' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:371` variable 'cos_31' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:372` variable 'cos_32' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:373` variable 'cos_33' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:407` variable 's' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:421` variable 'radius' of type 'double' can be declared 'const'
+- `engine/math/hcVec.cpp:450` variable 'radius' of type 'double' can be declared 'const'
+
+## modernize-use-nodiscard (19)
+- `engine/math/hcVec.h:115` function 'sp' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:120` function 'sp_double' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:130` function 'length' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:151` function 'isNullVector' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:156` function 'isValid' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:696` function 'convCoordSpher2Cart' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:701` function 'convCoordCart2Spher' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:706` function 'convCoordCart2Ell' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:711` function 'convCoordEll2Cart' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:726` function 'convVecSpher2Cart' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:736` function 'convCoordCart2Cart' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:742` function 'convVecSpher2Ell' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:747` function 'convVecEll2Spher' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:752` function 'convVecEll2Cart' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:757` function 'convVecCart2Ell' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:770` function 'convVecHAE2SW' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:801` function 'cp' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:807` function 'getAngle' should be marked [[nodiscard]]
+- `engine/math/hcVec.h:812` function 'getAngle2' should be marked [[nodiscard]]
+
+## modernize-use-equals-default (10)
+- `engine/math/hcVec.h:230` use '= default' to define a trivial destructor
+- `engine/math/hcVec.cpp:56` use '= default' to define a trivial default constructor
+- `engine/math/hcVec.cpp:65` use '= default' to define a trivial copy constructor
+- `engine/math/hcVec.cpp:70` use '= default' to define a trivial destructor
+- `engine/math/hcVec.cpp:139` use '= default' to define a trivial copy constructor
+- `engine/math/hcVec.cpp:152` use '= default' to define a trivial destructor
+- `engine/math/hcVec.cpp:521` use '= default' to define a trivial default constructor
+- `engine/math/hcVec.cpp:547` use '= default' to define a trivial copy constructor
+- `engine/math/hcVec.cpp:552` use '= default' to define a trivial destructor
+- `engine/math/hcVec.cpp:625` use '= default' to define a trivial destructor
+
+## cppcoreguidelines-narrowing-conversions (10)
+- `engine/math/hcVec.cpp:30` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:31` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:32` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:33` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:288` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:289` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:290` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:309` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:310` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcVec.cpp:311` narrowing conversion from 'long double' to 'double'
+
+## cppcoreguidelines-avoid-magic-numbers (6)
+- `engine/math/hcVec.h:94` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcVec.h:399` 1E-10 is a magic number; consider replacing it with a named constant
+- `engine/math/hcVec.h:913` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcVec.cpp:407` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcVec.cpp:613` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcVec.cpp:616` 5 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-special-member-functions (5)
+- `engine/math/hcVec.h:25` class 'Vec' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/math/hcVec.h:540` class 'Vec2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcVec.h:610` class 'Vec3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcVec.h:834` class 'Vec4D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcVec.h:913` class 'Vec5D' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## google-explicit-constructor (5)
+- `engine/math/hcVec.h:38` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcVec.h:563` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcVec.h:627` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcVec.h:850` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcVec.h:856` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## readability-inconsistent-declaration-parameter-name (3)
+- `engine/math/hcVec.h:48` function 'Vec::operator()' has a definition with different parameter names
+- `engine/math/hcVec.h:53` function 'Vec::operator[]' has a definition with different parameter names
+- `engine/math/hcVec.h:89` function 'Vec::operator==' has a definition with different parameter names
+
+## modernize-deprecated-headers (3)
+- `engine/math/hcVec.cpp:5` inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead
+- `engine/math/hcVec.cpp:6` inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead
+- `engine/math/hcVec.cpp:7` inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead
+
+## modernize-use-bool-literals (2)
+- `engine/math/hcVec.h:487` converting integer literal to bool, use bool literal instead
+- `engine/math/hcVec.h:488` converting integer literal to bool, use bool literal instead
+
+## modernize-use-using (1)
+- `engine/math/hcVec.h:14` use 'using' instead of 'typedef'
+
+## cppcoreguidelines-macro-usage (1)
+- `engine/math/hcVec.h:17` macro 'num_eps' used to declare a constant; consider using a 'constexpr' constant
+
+## modernize-avoid-c-arrays (1)
+- `engine/math/hcVec.h:28` do not declare C-style arrays, use 'std::array' instead
+
+## clang-analyzer-deadcode.DeadStores (1)
+- `engine/math/hcVec.cpp:329` Value stored to 'sol' during its initialization is never read
+
+## performance-unnecessary-value-param (1)
+- `engine/math/hcVec.cpp:396` the parameter 'tangent' of type 'Vec2D' is copied for each invocation but only used as a const reference; consider making it a const reference

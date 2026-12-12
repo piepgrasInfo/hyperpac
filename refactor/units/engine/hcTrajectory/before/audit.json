@@ -1,0 +1,522 @@
+{
+  "files": [
+    "engine/hcTrajectory.h",
+    "engine/hcTrajectory.cpp"
+  ],
+  "classes": [
+    "hcTrajectory",
+    "hcDTrajectory"
+  ],
+  "score": 76,
+  "counts": {
+    "medium": 13,
+    "low": 35,
+    "high": 3,
+    "info": 1
+  },
+  "documented": [
+    19,
+    34
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 3,
+    "S02": 3,
+    "S04": 2,
+    "S07": 2,
+    "S08": 2,
+    "C02": 2,
+    "C05": 2,
+    "M01": 1,
+    "M08": 1,
+    "D02": 1,
+    "S05": 1,
+    "S09": 1,
+    "D01": 2,
+    "L02": 1,
+    "D04": 1,
+    "L07": 2,
+    "L10": 2,
+    "L01": 1,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "M07": 1,
+    "L04": 1,
+    "L05": 9,
+    "L06": 3,
+    "L13": 1,
+    "L09": 3,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 16,
+      "subject": "hcTrajectory",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 37,
+      "subject": "hcTrajectory",
+      "message": "constructor `hcTrajectory(const std::string &filename=\"\", trajectoryFileID=TRAJ_UK)` is callable with one argument and not `explicit`: `hcTrajectory x = filename;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 41,
+      "subject": "hcTrajectory",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 38,
+      "subject": "hcTrajectory",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 26,
+      "subject": "hcTrajectory",
+      "message": "two-phase initialisation (initNULL(), init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 20,
+      "subject": "hcTrajectory",
+      "message": "5 fundamental/pointer member(s) without default member initializer (numDataPoints, date, hrange, heclat, heclon): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 61,
+      "subject": "hcTrajectory",
+      "message": "2 class-type parameter(s) passed by value (createFromSpice(std::string target), createFromSpice(std::string filename)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 46,
+      "subject": "hcTrajectory",
+      "message": "8 function(s) whose result is the point of calling them lack `[[nodiscard]]` (convertACE, convertSOHO, convertUlysses, convertStereo, createFromSpice, save, changeCadance, getNumDataPoints) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcTrajectory.h",
+      "line": 21,
+      "subject": "hcTrajectory",
+      "message": "owning raw pointer member(s): date (hcDate *), hrange (hcFloat *), heclat (hcFloat *), heclon (hcFloat *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 61,
+      "subject": "hcTrajectory",
+      "message": "1 raw pointer parameter(s) in the public API (createFromSpice(std::string *kernelFN)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 26,
+      "subject": "hcTrajectory",
+      "message": "2 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 90,
+      "subject": "hcDTrajectory",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 99,
+      "subject": "hcDTrajectory",
+      "message": "constructor `hcDTrajectory(std::string filename=\"\", trajectoryFileID fileID=TRAJ_UK)` is callable with one argument and not `explicit`: `hcDTrajectory x = filename;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 101,
+      "subject": "hcDTrajectory",
+      "message": "constructor `hcDTrajectory(hcTrajectory &other)` is callable with one argument and not `explicit`: `hcDTrajectory x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "engine/hcTrajectory.h",
+      "line": 102,
+      "subject": "hcDTrajectory",
+      "message": "public non-virtual destructor in a class with virtual functions: deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 102,
+      "subject": "hcDTrajectory",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 106,
+      "subject": "hcDTrajectory",
+      "message": "two-phase initialisation (clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 93,
+      "subject": "hcDTrajectory",
+      "message": "4 fundamental/pointer member(s) without default member initializer (wrapped, ownsData, posFirst, posLast): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 93,
+      "subject": "hcDTrajectory",
+      "message": "4 public data member(s) (wrapped, ownsData, posFirst, posLast) next to 10 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 99,
+      "subject": "hcDTrajectory",
+      "message": "1 class-type parameter(s) passed by value (hcDTrajectory(std::string filename)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 108,
+      "subject": "hcDTrajectory",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (update, save, changeCadance, getNumDataPoints) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 90,
+      "subject": "hcDTrajectory",
+      "message": "class hcDTrajectory has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 99,
+      "subject": "hcDTrajectory",
+      "message": "15/19 public members undocumented: hcDTrajectory (L99), hcDTrajectory (L100), hcDTrajectory (L101), ~hcDTrajectory (L102), operator= (L104), clear (L106), init (L107), update (L108), initDrawables (L109), save (L114), changeCadance (L116), evaluateAtIndex (L118) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 1,
+      "subject": "hcTrajectory.h",
+      "message": "include guard `TRAJECTORY_H` does not contain the file name `hcTrajectory`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.h",
+      "line": 1,
+      "subject": "hcTrajectory.h",
+      "message": "no `\\file` block although the header declares 2 free function(s) (createSTEREOtrajectoryFromHEEQ, reduceTrajectory): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 9,
+      "subject": "hcTrajectory.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 10,
+      "subject": "hcTrajectory.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcTrajectory.h",
+      "line": 61,
+      "subject": "hcTrajectory::createFromSpice",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 16,
+      "subject": "hcTrajectory.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 151,
+      "subject": "hcTrajectory.cpp",
+      "message": "19 `new` and 18 `delete` expression(s) (L151, L280, L281, L282, L283, L353 \u2026 (+31)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 269,
+      "subject": "hcTrajectory.cpp",
+      "message": "12 use(s) of NULL: `nullptr` (L269, L270, L271, L272 \u2026 (+8)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 97,
+      "subject": "hcTrajectory.cpp",
+      "message": "15 C-style cast(s) (L97, L98, L99, L100 \u2026 (+11)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 653,
+      "subject": "hcTrajectory.cpp",
+      "message": "2 fixed char buffer(s) (L653, L1290): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 498,
+      "subject": "hcTrajectory.cpp",
+      "message": "6 write(s) to std streams outside dump/print functions (L498, L601, L997, L1011, L1017, L1163): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 305,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L305\u2013L307: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 522,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L522\u2013L524: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 527,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L527\u2013L531: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 576,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L576\u2013L577: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 613,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L613\u2013L615: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 618,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L618\u2013L622: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 1102,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L1102\u2013L1103: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 1136,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L1136\u2013L1137: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 1309,
+      "subject": "hcTrajectory.cpp",
+      "message": "commented-out code L1309\u2013L1310: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 572,
+      "subject": "hcTrajectory.cpp",
+      "message": "marker: TODO inclomplete yet",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 687,
+      "subject": "hcTrajectory.cpp",
+      "message": "marker: TODO change cadance",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 1001,
+      "subject": "hcTrajectory.cpp",
+      "message": "marker: TODO make this safe",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 141,
+      "subject": "hcTrajectory.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (2, L141, L147).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 334,
+      "subject": "hcTrajectory::convertSOHO",
+      "message": "134-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 469,
+      "subject": "hcTrajectory::convertUlysses",
+      "message": "102-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 573,
+      "subject": "hcTrajectory::convertStereo",
+      "message": "108-line function.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcTrajectory.cpp",
+      "line": 985,
+      "subject": "hcTrajectory::createFromSpice",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcTrajectory.h",
+      "line": 1,
+      "subject": "hcTrajectory, hcDTrajectory",
+      "message": "no test file references hcTrajectory, hcDTrajectory (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

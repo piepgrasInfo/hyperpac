@@ -1,0 +1,33 @@
+# doxygen warnings for src/laplaceSolver.h, src/laplaceSolver.cpp: 21 (config 2, incomplete 5, stale-doc 1, undocumented 13)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (13)
+- `src/laplaceSolver.h:13` Compound threadParameterLaplace is not documented.
+- `src/laplaceSolver.h:15` Member threadID (variable) of struct threadParameterLaplace is not documented.
+- `src/laplaceSolver.h:16` Member runningMutex (variable) of struct threadParameterLaplace is not documented.
+- `src/laplaceSolver.h:17` Member grid (variable) of struct threadParameterLaplace is not documented.
+- `src/laplaceSolver.h:18` Member numRunningThreads (variable) of struct threadParameterLaplace is not documented.
+- `src/laplaceSolver.h:19` Member threadRunning (variable) of struct threadParameterLaplace is not documented.
+- `src/laplaceSolver.h:26` Member init(uint threadID=0, volatile _Atomic_word *numRunningThreads=NULL, pthread_mutex_t *runningMutex=NULL, volatile _Atomic_word *threadRunning=NULL, SphericalGrid *grid=NULL) (function) of struct threadParameterLaplace is not documented.
+- `src/laplaceSolver.h:38` Member set(const uint &idx, const uint &gppt) (function) of struct threadParameterLaplace is not documented.
+- `src/laplaceSolver.h:46` Compound LaplaceSolver is not documented.
+- `src/laplaceSolver.h:48` Member grid (variable) of class LaplaceSolver is not documented.
+- `src/laplaceSolver.h:55` Member operator=(const LaplaceSolver &other) (function) of class LaplaceSolver is not documented.
+- `src/laplaceSolver.h:57` Member init(bool sinLatGrid, hcFloat maxSinLat, hcFloat r_ss, uint numR, hcFloat ell) (function) of class LaplaceSolver is not documented.
+- `src/laplaceSolver.h:103` Member dump() const (function) of class LaplaceSolver is not documented.
+
+## incomplete (5)
+- `src/laplaceSolver.cpp:234` parameters of member LaplaceSolver::iterateElliptic_threadEntry are not documented
+- `src/laplaceSolver.cpp:234` return type of member LaplaceSolver::iterateElliptic_threadEntry is not documented
+- `src/laplaceSolver.h:52` parameters of member LaplaceSolver::LaplaceSolver are not documented
+- `src/laplaceSolver.h:78` parameters of member LaplaceSolver::computeSolution are not documented
+- `src/laplaceSolver.h:78` return type of member LaplaceSolver::computeSolution is not documented
+
+## stale-doc (1)
+- `src/laplaceSolver.cpp:102` documented symbol 'void SphericalGrid::iterateElliptic_gridPoint' was not declared or defined.
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

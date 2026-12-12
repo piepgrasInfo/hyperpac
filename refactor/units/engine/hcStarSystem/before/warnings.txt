@@ -1,0 +1,115 @@
+# engine/hcStarSystem
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcStarSystem.cpp -o <tmp>/hcStarSystem.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcStarSystem.cpp:23:40: warning: declaration of ‘path’ shadows a member of ‘hcStarSystem’ [-Wshadow]
+   23 | hcStarSystem::hcStarSystem(const char *path) :
+      |                            ~~~~~~~~~~~~^~~~
+In file included from engine/hcStarSystem.cpp:1:
+   31 |     std::string path;                                                   /*!< \brief path to textures and stuff                                                                          */
+      |                 ^~~~
+engine/hcStarSystem.cpp:44:1: warning: base class ‘class hcScene3D’ should be explicitly initialized in the copy constructor [-Wextra]
+   44 | hcStarSystem::hcStarSystem(const hcStarSystem &other){
+      | ^~~~~~~~~~~~
+engine/hcStarSystem.cpp:44:48: warning: unused parameter ‘other’ [-Wunused-parameter]
+   44 | hcStarSystem::hcStarSystem(const hcStarSystem &other){
+      |                            ~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcStarSystem.cpp:80:63: warning: declaration of ‘camera’ shadows a member of ‘hcStarSystem’ [-Wshadow]
+   80 | bool hcStarSystem::init(const string &path, const hcCamera3D &camera){
+      |                                             ~~~~~~~~~~~~~~~~~~^~~~~~
+In file included from ./engine/hcStarSystem.h:4:
+   35 |     hcCamera3D camera;                  /*!< \brief the camera it is drawn from; \c stdCamera3D after init()            */
+      |                ^~~~~~
+engine/hcStarSystem.cpp:80:39: warning: declaration of ‘path’ shadows a member of ‘hcStarSystem’ [-Wshadow]
+   80 | bool hcStarSystem::init(const string &path, const hcCamera3D &camera){
+      |                         ~~~~~~~~~~~~~~^~~~
+   31 |     std::string path;                                                   /*!< \brief path to textures and stuff                                                                          */
+      |                 ^~~~
+engine/hcStarSystem.cpp:103:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘5.0000000000000001e-3’ to ‘4.99999989e-3f’ [-Wfloat-conversion]
+  103 |     testlight.setColor(0.005, 0.005, 0.005);
+      |                        ^~~~~
+engine/hcStarSystem.cpp:103:31: warning: conversion from ‘double’ to ‘float’ changes value from ‘5.0000000000000001e-3’ to ‘4.99999989e-3f’ [-Wfloat-conversion]
+  103 |     testlight.setColor(0.005, 0.005, 0.005);
+      |                               ^~~~~
+engine/hcStarSystem.cpp:103:38: warning: conversion from ‘double’ to ‘float’ changes value from ‘5.0000000000000001e-3’ to ‘4.99999989e-3f’ [-Wfloat-conversion]
+  103 |     testlight.setColor(0.005, 0.005, 0.005);
+      |                                      ^~~~~
+engine/hcStarSystem.cpp:128:52: warning: unused parameter ‘element’ [-Wunused-parameter]
+  128 | int hcStarSystem::removeElement(hcDObjectND<3, 9> &element)
+      |                                 ~~~~~~~~~~~~~~~~~~~^~~~~~~
+engine/hcStarSystem.cpp:168:32: warning: unused parameter ‘programID’ [-Wunused-parameter]
+  168 | void hcStarSystem::draw(GLuint programID)
+      |                         ~~~~~~~^~~~~~~~~
+engine/hcStarSystem.cpp:173:31: warning: unused parameter ‘timediff’ [-Wunused-parameter]
+  173 | void hcStarSystem::draw(float timediff, GLuint programID)
+      |                         ~~~~~~^~~~~~~~
+engine/hcStarSystem.cpp:181:12: warning: declaration of ‘speedConstant’ shadows a global declaration [-Wshadow]
+  181 |     double speedConstant    = 10.0;
+      |            ^~~~~~~~~~~~~
+In file included from ./engine/hcDFragmentND.h:6,
+                 from ./engine/hcDObjectND.h:7,
+                 from ./engine/hcSceneND.h:4,
+                 from ./engine/hcScene3D.h:5:
+   50 | extern float speedConstant;
+      |              ^~~~~~~~~~~~~
+engine/hcStarSystem.cpp:187:39: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘double’ may change value [-Wconversion]
+  187 |     double delta    = speedConstant * dt / hcDate::facSec;
+      |                                       ^~
+engine/hcStarSystem.cpp:188:39: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘double’ may change value [-Wconversion]
+  188 |     double rollang  = rollConstant  * dt / hcDate::facSec;
+      |                                       ^~
+engine/hcStarSystem.cpp:190:40: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  190 |     if(updateCamera)    camera.control(delta, rollang, scrollX, scrollY, window);
+      |                                        ^~~~~
+engine/hcStarSystem.cpp:190:47: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  190 |     if(updateCamera)    camera.control(delta, rollang, scrollX, scrollY, window);
+      |                                               ^~~~~~~
+engine/hcStarSystem.cpp:194:27: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘double’ may change value [-Wconversion]
+  194 |         int128 incTime = (dt * animationSpeed);
+      |                           ^~
+engine/hcStarSystem.cpp:194:30: warning: conversion from ‘double’ to ‘int128’ {aka ‘__int128’} may change value [-Wfloat-conversion]
+  194 |         int128 incTime = (dt * animationSpeed);
+      |                          ~~~~^~~~~~~~~~~~~~~~~
+engine/hcStarSystem.cpp:236:1: warning: base class ‘class hcStarSystem’ should be explicitly initialized in the copy constructor [-Wextra]
+  236 | hcSolarSystem::hcSolarSystem(const hcSolarSystem &other)
+      | ^~~~~~~~~~~~~
+engine/hcStarSystem.cpp:236:51: warning: unused parameter ‘other’ [-Wunused-parameter]
+  236 | hcSolarSystem::hcSolarSystem(const hcSolarSystem &other)
+      |                              ~~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcStarSystem.cpp:243:42: warning: declaration of ‘path’ shadows a member of ‘hcSolarSystem’ [-Wshadow]
+  243 | hcSolarSystem::hcSolarSystem(const char *path) :
+      |                              ~~~~~~~~~~~~^~~~
+   31 |     std::string path;                                                   /*!< \brief path to textures and stuff                                                                          */
+      |                 ^~~~
+engine/hcStarSystem.cpp:388:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  388 |     sun         = static_cast<hcPlanet*>(&ssObjects[sun_pos]);
+      |                                                     ^~~~~~~
+engine/hcStarSystem.cpp:389:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  389 |     mercury     = static_cast<hcPlanet*>(&ssObjects[merc_pos]);
+      |                                                     ^~~~~~~~
+engine/hcStarSystem.cpp:390:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  390 |     venus       = static_cast<hcPlanet*>(&ssObjects[venus_pos]);
+      |                                                     ^~~~~~~~~
+engine/hcStarSystem.cpp:391:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  391 |     earth       = static_cast<hcPlanet*>(&ssObjects[earth_pos]);
+      |                                                     ^~~~~~~~~
+engine/hcStarSystem.cpp:392:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  392 |     mars        = static_cast<hcPlanet*>(&ssObjects[mars_pos]);
+      |                                                     ^~~~~~~~
+engine/hcStarSystem.cpp:393:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  393 |     jupiter     = static_cast<hcPlanet*>(&ssObjects[jupiter_pos]);
+      |                                                     ^~~~~~~~~~~
+engine/hcStarSystem.cpp:394:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  394 |     saturn      = static_cast<hcPlanet*>(&ssObjects[saturn_pos]);
+      |                                                     ^~~~~~~~~~
+engine/hcStarSystem.cpp:395:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  395 |     uranus      = static_cast<hcPlanet*>(&ssObjects[uranus_pos]);
+      |                                                     ^~~~~~~~~~
+engine/hcStarSystem.cpp:396:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  396 |     neptune     = static_cast<hcPlanet*>(&ssObjects[neptune_pos]);
+      |                                                     ^~~~~~~~~~~
+engine/hcStarSystem.cpp:397:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  397 |     pluto       = static_cast<hcPlanet*>(&ssObjects[pluto_pos]);
+      |                                                     ^~~~~~~~~
+
+check: 31 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

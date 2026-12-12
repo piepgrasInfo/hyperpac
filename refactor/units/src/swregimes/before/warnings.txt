@@ -1,0 +1,128 @@
+# src/swregimes
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/swregimes.cpp -o <tmp>/swregimes.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/swregimes.cpp:55:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   55 |                 uint yearS              = strtol(strParser(ymdStart, "/", 0).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:56:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   56 |                 uint monthS             = strtol(strParser(ymdStart, "/", 1).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:57:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   57 |                 uint dayS               = strtol(strParser(ymdStart, "/", 2).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:59:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   59 |                 uint yearE              = strtol(strParser(ymdEnd, "/", 0).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:60:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   60 |                 uint monthE             = strtol(strParser(ymdEnd, "/", 1).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:61:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   61 |                 uint dayE               = strtol(strParser(ymdEnd, "/", 2).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:70:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   70 |                         uint hourS      = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:71:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   71 |                         uint minS       = strtol(what[2].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:82:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   82 |                         uint hourE      = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:83:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   83 |                         uint minE       = strtol(what[2].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:91:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   91 |                 uint yearS              = strtol(strParser(line, " ", 1).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:92:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   92 |                 uint monthS             = strtol(strParser(line, " ", 2).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:93:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   93 |                 uint dayS               = strtol(strParser(line, " ", 3).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:95:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   95 |                 uint yearE              = strtol(strParser(line, " ", 6).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:96:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   96 |                 uint monthE             = strtol(strParser(line, " ", 7).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:97:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   97 |                 uint dayE               = strtol(strParser(line, " ", 8).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:99:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   99 |                 uint hourS              = strtol(strParser(line, " ", 4).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:100:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  100 |                 uint minS               = strtol(strParser(line, " ", 5).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:103:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  103 |                 uint hourE              = strtol(strParser(line, " ", 9).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:104:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  104 |                 uint minE               = strtol(strParser(line, " ", 10).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:125:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  125 |                 uint yearS              = strtol(strParser(strStart, " ", 0).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:126:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  126 |                 uint doyS               = strtol(strParser(strStart, " ", 1).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:128:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  128 |                 uint yearE              = strtol(strParser(strEnd, " ", 0).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:129:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  129 |                 uint doyE               = strtol(strParser(strEnd, " ", 1).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:138:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  138 |                         uint hourS      = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:139:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  139 |                         uint minS       = strtol(what[2].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:150:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  150 |                         uint hourE      = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:151:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  151 |                         uint minE       = strtol(what[2].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/swregimes.cpp:230:27: warning: declaration of ‘filename’ shadows a member of ‘SWregime’ [-Wshadow]
+  230 | SWregime::SWregime(string filename, spacecraftID id)
+      |                    ~~~~~~~^~~~~~~~
+In file included from src/swregimes.cpp:1:
+   37 |         std::string filename;
+      |                     ^~~~~~~~
+src/swregimes.cpp:254:32: warning: declaration of ‘filename’ shadows a member of ‘SWregime’ [-Wshadow]
+  254 | bool SWregime::loadFile(string filename)
+      |                         ~~~~~~~^~~~~~~~
+   37 |         std::string filename;
+      |                     ^~~~~~~~
+src/swregimes.cpp:287:28: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  287 |         int m = numElements/2;
+      |                 ~~~~~~~~~~~^~
+src/swregimes.cpp:288:28: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  288 |         int h = numElements-1;
+      |                 ~~~~~~~~~~~^~
+src/swregimes.cpp:293:36: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  293 |                 if(date <= streams[m].end && date >= streams[m].start)  break;
+      |                                    ^
+src/swregimes.cpp:293:62: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  293 |                 if(date <= streams[m].end && date >= streams[m].start)  break;
+      |                                                              ^
+src/swregimes.cpp:295:35: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  295 |                 if(date > streams[m].end)
+      |                                   ^
+src/swregimes.cpp:299:51: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  299 |                                 if(date > streams[h].end)       m=h+1;
+      |                                                   ^
+src/swregimes.cpp:314:28: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  314 |         if(date <= streams[m].end && date >= streams[m].start)
+      |                            ^
+src/swregimes.cpp:314:54: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  314 |         if(date <= streams[m].end && date >= streams[m].start)
+      |                                                      ^
+src/swregimes.cpp:315:33: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  315 |                 return &streams[m];
+      |                                 ^
+
+check: 39 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

@@ -1,0 +1,624 @@
+{
+  "files": [
+    "src/instrumentsACE.h",
+    "src/instrumentsACE.cpp"
+  ],
+  "classes": [
+    "ObsACE_SWEPAM_full",
+    "ObsACE_SWESWI",
+    "ObsACE_MAG_4min",
+    "InstACE_SWEPAM_full",
+    "InstACE_SWESWI",
+    "InstACE_MAG_4min"
+  ],
+  "score": 93,
+  "counts": {
+    "medium": 26,
+    "low": 36,
+    "info": 1,
+    "high": 1
+  },
+  "documented": [
+    29,
+    75
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 12,
+    "S02": 6,
+    "S04": 6,
+    "S06": 6,
+    "S08": 2,
+    "S09": 2,
+    "C02": 3,
+    "C05": 5,
+    "D01": 12,
+    "D04": 1,
+    "M04": 2,
+    "L01": 1,
+    "M02": 1,
+    "M05": 1,
+    "M09": 1,
+    "L04": 1,
+    "L06": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 17,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 29,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "constructor `ObsACE_SWEPAM_full(std::string line=\"\")` is callable with one argument and not `explicit`: `ObsACE_SWEPAM_full x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 30,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 31,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 37,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "2 virtual function(s) in a derived class without `override` (operator/=, importBinary): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 20,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "3 fundamental/pointer member(s) without default member initializer (speedProt, ACEepoch, ratioHE4toProt): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 20,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "8 public data member(s) (speedProt, ACEepoch, ratioHE4toProt, velProton_GSM, velProton_GSE, velProton_RTN \u2026) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 29,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "1 class-type parameter(s) passed by value (ObsACE_SWEPAM_full(std::string line)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 40,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (clone, exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 17,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "class ObsACE_SWEPAM_full has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 29,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "9/19 public members undocumented: ObsACE_SWEPAM_full (L29), ObsACE_SWEPAM_full (L30), ~ObsACE_SWEPAM_full (L31), operator= (L33), operator+= (L35), clone (L40), exportBinary (L45), importBinary (L47), dump (L49).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 52,
+      "subject": "ObsACE_SWESWI",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 68,
+      "subject": "ObsACE_SWESWI",
+      "message": "constructor `ObsACE_SWESWI(std::string line=\"\")` is callable with one argument and not `explicit`: `ObsACE_SWESWI x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 69,
+      "subject": "ObsACE_SWESWI",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 70,
+      "subject": "ObsACE_SWESWI",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 76,
+      "subject": "ObsACE_SWESWI",
+      "message": "2 virtual function(s) in a derived class without `override` (operator/=, importBinary): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 55,
+      "subject": "ObsACE_SWESWI",
+      "message": "6 fundamental/pointer member(s) without default member initializer (speedProt, ACEepoch, ratioHE4toProt, n64, swicsflag, qualflag): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 55,
+      "subject": "ObsACE_SWESWI",
+      "message": "11 public data member(s) (speedProt, ACEepoch, ratioHE4toProt, velProton_GSM, velProton_GSE, velProton_RTN \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 68,
+      "subject": "ObsACE_SWESWI",
+      "message": "1 class-type parameter(s) passed by value (ObsACE_SWESWI(std::string line)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 79,
+      "subject": "ObsACE_SWESWI",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (clone, exportBinary, importBinary, toString) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 52,
+      "subject": "ObsACE_SWESWI",
+      "message": "class ObsACE_SWESWI has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 68,
+      "subject": "ObsACE_SWESWI",
+      "message": "10/23 public members undocumented: ObsACE_SWESWI (L68), ObsACE_SWESWI (L69), ~ObsACE_SWESWI (L70), operator= (L72), operator+= (L74), clone (L79), exportBinary (L84), importBinary (L86), dump (L88), toString (L90).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 93,
+      "subject": "ObsACE_MAG_4min",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 96,
+      "subject": "ObsACE_MAG_4min",
+      "message": "constructor `ObsACE_MAG_4min(std::string line=\"\", Vec3D posSC_HAE=Vec3D(0.0,0.0,0.0))` is callable with one argument and not `explicit`: `ObsACE_MAG_4min x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 97,
+      "subject": "ObsACE_MAG_4min",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 98,
+      "subject": "ObsACE_MAG_4min",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 104,
+      "subject": "ObsACE_MAG_4min",
+      "message": "2 virtual function(s) in a derived class without `override` (operator/=, importBinary): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 96,
+      "subject": "ObsACE_MAG_4min",
+      "message": "2 class-type parameter(s) passed by value (ObsACE_MAG_4min(std::string line), ObsACE_MAG_4min(Vec3D posSC_HAE)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 107,
+      "subject": "ObsACE_MAG_4min",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (clone, exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 93,
+      "subject": "ObsACE_MAG_4min",
+      "message": "class ObsACE_MAG_4min has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 96,
+      "subject": "ObsACE_MAG_4min",
+      "message": "9/10 public members undocumented: ObsACE_MAG_4min (L96), ObsACE_MAG_4min (L97), ~ObsACE_MAG_4min (L98), operator= (L100), operator+= (L102), clone (L107), exportBinary (L109), importBinary (L111), dump (L113).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 126,
+      "subject": "InstACE_SWEPAM_full",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 129,
+      "subject": "InstACE_SWEPAM_full",
+      "message": "constructor `InstACE_SWEPAM_full(const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstACE_SWEPAM_full x = directory;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 130,
+      "subject": "InstACE_SWEPAM_full",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 131,
+      "subject": "InstACE_SWEPAM_full",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 138,
+      "subject": "InstACE_SWEPAM_full",
+      "message": "1 virtual function(s) in a derived class without `override` (loadObservationsVirtual): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 135,
+      "subject": "InstACE_SWEPAM_full",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getPos) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 126,
+      "subject": "InstACE_SWEPAM_full",
+      "message": "class InstACE_SWEPAM_full has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 129,
+      "subject": "InstACE_SWEPAM_full",
+      "message": "6/8 public members undocumented: InstACE_SWEPAM_full (L129), InstACE_SWEPAM_full (L130), ~InstACE_SWEPAM_full (L131), operator= (L133), loadObservationsVirtual (L138), dump (L143).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 146,
+      "subject": "InstACE_SWESWI",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 149,
+      "subject": "InstACE_SWESWI",
+      "message": "constructor `InstACE_SWESWI(const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstACE_SWESWI x = directory;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 150,
+      "subject": "InstACE_SWESWI",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 151,
+      "subject": "InstACE_SWESWI",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 158,
+      "subject": "InstACE_SWESWI",
+      "message": "1 virtual function(s) in a derived class without `override` (loadObservationsVirtual): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 155,
+      "subject": "InstACE_SWESWI",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getPos) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 146,
+      "subject": "InstACE_SWESWI",
+      "message": "class InstACE_SWESWI has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 149,
+      "subject": "InstACE_SWESWI",
+      "message": "6/8 public members undocumented: InstACE_SWESWI (L149), InstACE_SWESWI (L150), ~InstACE_SWESWI (L151), operator= (L153), loadObservationsVirtual (L158), dump (L163).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 166,
+      "subject": "InstACE_MAG_4min",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 169,
+      "subject": "InstACE_MAG_4min",
+      "message": "constructor `InstACE_MAG_4min(const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstACE_MAG_4min x = directory;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 170,
+      "subject": "InstACE_MAG_4min",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 171,
+      "subject": "InstACE_MAG_4min",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 175,
+      "subject": "InstACE_MAG_4min",
+      "message": "1 virtual function(s) in a derived class without `override` (loadObservationsVirtual): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 166,
+      "subject": "InstACE_MAG_4min",
+      "message": "class InstACE_MAG_4min has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsACE.h",
+      "line": 169,
+      "subject": "InstACE_MAG_4min",
+      "message": "6/7 public members undocumented: InstACE_MAG_4min (L169), InstACE_MAG_4min (L170), ~InstACE_MAG_4min (L171), operator= (L173), loadObservationsVirtual (L175), dump (L180).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 1,
+      "subject": "instrumentsACE.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 129,
+      "subject": "instrumentsACE.h",
+      "message": "3 use(s) of NULL: `nullptr` (L129, L149, L169).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/instrumentsACE.cpp",
+      "line": 11,
+      "subject": "instrumentsACE.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/instrumentsACE.cpp",
+      "line": 156,
+      "subject": "instrumentsACE.cpp",
+      "message": "6 `new` and 0 `delete` expression(s) (L156, L375, L526, L627, L739, L849): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 646,
+      "subject": "instrumentsACE.cpp",
+      "message": "2 use(s) of NULL: `nullptr` (L646, L757).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "src/instrumentsACE.cpp",
+      "line": 61,
+      "subject": "instrumentsACE.cpp",
+      "message": "19 C-style cast(s) (L61, L62, L63, L64 \u2026 (+15)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 170,
+      "subject": "instrumentsACE.cpp",
+      "message": "18 byte-reinterpreting cast(s) for binary I/O (L170, L171, L172, L192 \u2026 (+14)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 186,
+      "subject": "instrumentsACE.cpp",
+      "message": "6 write(s) to std streams outside dump/print functions (L186, L409, L578, L690, L796, L832): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 559,
+      "subject": "instrumentsACE.cpp",
+      "message": "marker: TODO samplePeriod",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/instrumentsACE.h",
+      "line": 1,
+      "subject": "ObsACE_SWEPAM_full, ObsACE_SWESWI, ObsACE_MAG_4min, InstACE_SWEPAM_full, InstACE_SWESWI, InstACE_MAG_4min",
+      "message": "no test file references ObsACE_SWEPAM_full, ObsACE_SWESWI, ObsACE_MAG_4min, InstACE_SWEPAM_full, InstACE_SWESWI, InstACE_MAG_4min (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

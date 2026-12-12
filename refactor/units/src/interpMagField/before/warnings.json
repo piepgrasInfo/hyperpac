@@ -1,0 +1,1002 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/interpMagField.cpp -o <tmp>/interpMagField.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 178,
+      "col": 18,
+      "kind": "warning",
+      "message": "\u2018void hcDObjectND<dim, vboDim>::update() [with unsigned int dim = 3; unsigned int vboDim = 9]\u2019 was hidden",
+      "flag": "-Woverloaded-virtual=",
+      "in_focus": false
+    },
+    {
+      "file": "src/helioMagfield.h",
+      "line": 98,
+      "col": 10,
+      "kind": "note",
+      "message": "  by \u2018virtual void HelioMagfield::update(const hcDate&, double, hcCamera3D*)\u2019",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 178,
+      "col": 18,
+      "kind": "warning",
+      "message": "\u2018void hcDObjectND<dim, vboDim>::update() [with unsigned int dim = 3; unsigned int vboDim = 9]\u2019 was hidden",
+      "flag": "-Woverloaded-virtual=",
+      "in_focus": false
+    },
+    {
+      "file": "src/euv.h",
+      "line": 155,
+      "col": 14,
+      "kind": "note",
+      "message": "  by \u2018virtual void DEUVdata::update(const hcDate&, double, hcCamera3D*)\u2019",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 178,
+      "col": 18,
+      "kind": "warning",
+      "message": "\u2018void hcDObjectND<dim, vboDim>::update() [with unsigned int dim = 3; unsigned int vboDim = 9]\u2019 was hidden",
+      "flag": "-Woverloaded-virtual=",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 129,
+      "col": 10,
+      "kind": "note",
+      "message": "  by \u2018virtual void hcDSpacecraft::update(const hcDate&, double, hcCamera3D*)\u2019",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcStarSystem.h",
+      "line": 86,
+      "col": 10,
+      "kind": "warning",
+      "message": "\u2018virtual void hcStarSystem::draw(GLuint)\u2019 was hidden",
+      "flag": "-Woverloaded-virtual=",
+      "in_focus": false
+    },
+    {
+      "file": "src/interpMagField.h",
+      "line": 98,
+      "col": 18,
+      "kind": "note",
+      "message": "  by \u2018virtual void InterplanetaryMagField::draw(float, GLuint)\u2019",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 47,
+      "col": 81,
+      "kind": "warning",
+      "message": "declaration of \u2018solution\u2019 shadows a member of \u2018TrackedMagline\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.h",
+      "line": 151,
+      "col": 24,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 47,
+      "col": 56,
+      "kind": "warning",
+      "message": "declaration of \u2018magfield\u2019 shadows a member of \u2018TrackedMagline\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.h",
+      "line": 150,
+      "col": 33,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 71,
+      "col": 76,
+      "kind": "warning",
+      "message": "declaration of \u2018solution\u2019 shadows a member of \u2018TrackedMagline\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.h",
+      "line": 151,
+      "col": 24,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 71,
+      "col": 51,
+      "kind": "warning",
+      "message": "declaration of \u2018magfield\u2019 shadows a member of \u2018TrackedMagline\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.h",
+      "line": 150,
+      "col": 33,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 87,
+      "col": 42,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20186.2831853071795862e+0\u2019 to \u20186.28318548e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 87,
+      "col": 63,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 87,
+      "col": 80,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 87,
+      "col": 90,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 87,
+      "col": 116,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 88,
+      "col": 42,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20186.2831853071795862e+0\u2019 to \u20186.28318548e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 88,
+      "col": 61,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 88,
+      "col": 80,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 88,
+      "col": 90,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 88,
+      "col": 114,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 89,
+      "col": 24,
+      "kind": "warning",
+      "message": "declaration of \u2018ssScribble\u2019 shadows a member of \u2018TrackedMagline\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.h",
+      "line": 155,
+      "col": 24,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 90,
+      "col": 24,
+      "kind": "warning",
+      "message": "declaration of \u2018photScribble\u2019 shadows a member of \u2018TrackedMagline\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.h",
+      "line": 154,
+      "col": 24,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 177,
+      "col": 134,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018long unsigned int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 177,
+      "col": 177,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018long unsigned int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 178,
+      "col": 126,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018long unsigned int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 178,
+      "col": 167,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018long unsigned int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 188,
+      "col": 68,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018long unsigned int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 189,
+      "col": 66,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018long unsigned int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 192,
+      "col": 74,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018long unsigned int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 193,
+      "col": 72,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018long unsigned int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 280,
+      "col": 72,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 647,
+      "col": 51,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 648,
+      "col": 67,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 649,
+      "col": 57,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 716,
+      "col": 111,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 716,
+      "col": 97,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 719,
+      "col": 84,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20186.2831853071795862e+0\u2019 to \u20186.28318548e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 719,
+      "col": 107,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 724,
+      "col": 127,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 724,
+      "col": 113,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 726,
+      "col": 72,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 726,
+      "col": 82,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 726,
+      "col": 104,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 727,
+      "col": 76,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20186.2831853071795862e+0\u2019 to \u20186.28318548e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 727,
+      "col": 99,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 735,
+      "col": 127,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 735,
+      "col": 113,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 737,
+      "col": 68,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 737,
+      "col": 78,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 737,
+      "col": 100,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 738,
+      "col": 72,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20186.2831853071795862e+0\u2019 to \u20186.28318548e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 738,
+      "col": 95,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 746,
+      "col": 127,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 746,
+      "col": 113,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 748,
+      "col": 72,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 748,
+      "col": 82,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 748,
+      "col": 104,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 749,
+      "col": 76,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20186.2831853071795862e+0\u2019 to \u20186.28318548e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 749,
+      "col": 99,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 757,
+      "col": 127,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 757,
+      "col": 113,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 759,
+      "col": 72,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 759,
+      "col": 82,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 759,
+      "col": 104,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 760,
+      "col": 76,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20186.2831853071795862e+0\u2019 to \u20186.28318548e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 760,
+      "col": 99,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 874,
+      "col": 35,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 875,
+      "col": 51,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 877,
+      "col": 67,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 881,
+      "col": 41,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 882,
+      "col": 71,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 897,
+      "col": 76,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 897,
+      "col": 48,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 899,
+      "col": 43,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 899,
+      "col": 24,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 899,
+      "col": 73,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 899,
+      "col": 45,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 901,
+      "col": 93,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 906,
+      "col": 130,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 907,
+      "col": 131,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 908,
+      "col": 130,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 909,
+      "col": 135,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 910,
+      "col": 131,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 911,
+      "col": 130,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 930,
+      "col": 76,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 930,
+      "col": 48,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 932,
+      "col": 43,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 932,
+      "col": 24,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 932,
+      "col": 73,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 932,
+      "col": 45,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 934,
+      "col": 93,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 939,
+      "col": 130,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 940,
+      "col": 131,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 941,
+      "col": 130,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 942,
+      "col": 135,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 943,
+      "col": 131,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 944,
+      "col": 130,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 968,
+      "col": 28,
+      "kind": "warning",
+      "message": "conversion to \u2018GLsizei\u2019 {aka \u2018int\u2019} from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 968,
+      "col": 35,
+      "kind": "warning",
+      "message": "conversion to \u2018GLsizei\u2019 {aka \u2018int\u2019} from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 994,
+      "col": 43,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.0e-3\u2019 to \u20181.00000005e-3f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/interpMagField.cpp",
+      "line": 1420,
+      "col": 43,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20182.3000000000000001e-1\u2019 to \u20182.30000004e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 95,
+    "errors_target": 0,
+    "warnings_other": 4,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wfloat-conversion": 34,
+      "-Wsign-conversion": 25,
+      "-Wold-style-cast": 19,
+      "-Wuseless-cast": 11,
+      "-Wshadow": 6
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

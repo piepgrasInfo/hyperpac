@@ -1,0 +1,164 @@
+{
+  "files": [
+    "engine/skeleton.h",
+    "engine/skeleton.cpp"
+  ],
+  "classes": [
+    "hcTransformationNode",
+    "hcVertexBoneData",
+    "hcBone",
+    "hcShaderBoneStructure",
+    "hcAnimNode",
+    "hcAnimation",
+    "hcSkeletalAnimator"
+  ],
+  "score": 18,
+  "counts": {
+    "medium": 5,
+    "low": 8,
+    "info": 1
+  },
+  "documented": [
+    74,
+    74
+  ],
+  "tests": [
+    "tests/test_skeleton.cpp:18"
+  ],
+  "by_id": {
+    "S01": 4,
+    "S09": 5,
+    "M08": 2,
+    "C01": 1,
+    "L01": 1,
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 54,
+      "subject": "hcTransformationNode",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 57,
+      "subject": "hcTransformationNode",
+      "message": "3 public data member(s) (transform, animationMap, bonePtr) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 93,
+      "subject": "hcTransformationNode",
+      "message": "1 raw pointer parameter(s) in the public API (initTreeFromAssimp(hcNode *parentNode)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 138,
+      "subject": "hcBone",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 141,
+      "subject": "hcBone",
+      "message": "6 public data member(s) (name, tfNode, vertexIDs, weights, boneOffset, finalAnimTF) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 206,
+      "subject": "hcShaderBoneStructure",
+      "message": "rule of zero possible: no owning resources, yet copy_assign/copy_ctor are user-defined \u2014 `= default` them or remove them (verify they do nothing beyond memberwise copy).",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 258,
+      "subject": "hcAnimNode",
+      "message": "10 public data member(s) (name, tfNode, timeTransKeys, valueTransKeys, timeRotKeys, valueRotKeys \u2026) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 316,
+      "subject": "hcAnimation",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 319,
+      "subject": "hcAnimation",
+      "message": "6 public data member(s) (name, rootNode, duration, ticksPerSecond, channels, numMeshChannels) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 366,
+      "subject": "hcAnimation",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): registerChannels (L366, body reads only), unregisterChannels (L369, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 382,
+      "subject": "hcSkeletalAnimator",
+      "message": "6 public data member(s) (active, rootNode, boneStructure, numVertices, vertexBoneID, vertexBoneWeight) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 435,
+      "subject": "hcSkeletalAnimator",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcTransformationNode *root)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/skeleton.cpp",
+      "line": 7,
+      "subject": "skeleton.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/skeleton.cpp",
+      "line": 61,
+      "subject": "skeleton.cpp",
+      "message": "5 `new` and 0 `delete` expression(s) (L61, L68, L72, L88, L92): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "files": [
+    "engine/hcNode.h",
+    "engine/hcNode.cpp"
+  ],
+  "classes": [
+    "hcNode",
+    "hcAstarNode",
+    "hcAstarNode_dirGraph",
+    "hcAstarNodeSet",
+    "hcAstarSearch",
+    "hcAstarGraphSearch"
+  ],
+  "score": 20,
+  "counts": {
+    "medium": 4,
+    "low": 12
+  },
+  "documented": [
+    45,
+    45
+  ],
+  "tests": [
+    "tests/test_hcNode.cpp:10",
+    "tests/test_skeleton.cpp:598"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S07": 2,
+    "S09": 5,
+    "C01": 1,
+    "M08": 2,
+    "S06": 2,
+    "C03": 1,
+    "C05": 1,
+    "D02": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 32,
+      "subject": "hcNode",
+      "message": "rule of five incomplete: user-defined copy_ctor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 56,
+      "subject": "hcNode",
+      "message": "two-phase initialisation (clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 35,
+      "subject": "hcNode",
+      "message": "3 public data member(s) (name, parent, children) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 73,
+      "subject": "hcNode",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): findNodeByName (L73, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 62,
+      "subject": "hcNode",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcNode *parentNode)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 123,
+      "subject": "hcAstarNode",
+      "message": "2 virtual function(s) in a derived class without `override` (expand, sameAs): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 98,
+      "subject": "hcAstarNode",
+      "message": "2 public data member(s) (forwardCost, backwardCost) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 145,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "1 public data member(s) (graphNode) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 239,
+      "subject": "hcAstarSearch",
+      "message": "two-phase initialisation (clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 224,
+      "subject": "hcAstarSearch",
+      "message": "4 public data member(s) (root, goalNode, pathToGoal, solutionCost) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 261,
+      "subject": "hcAstarSearch",
+      "message": "1 member function(s) use no instance state (graphSearch (L261)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 255,
+      "subject": "hcAstarSearch",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (treeSearch, graphSearch) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 266,
+      "subject": "hcAstarSearch",
+      "message": "1 raw pointer parameter(s) in the public API (saveSolution(hcAstarNode *goal)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 287,
+      "subject": "hcAstarSearch",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 308,
+      "subject": "hcAstarGraphSearch",
+      "message": "1 virtual function(s) in a derived class without `override` (search): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 298,
+      "subject": "hcAstarGraphSearch",
+      "message": "1 public data member(s) (closed) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    }
+  ]
+}

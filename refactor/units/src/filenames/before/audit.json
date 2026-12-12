@@ -1,0 +1,103 @@
+{
+  "files": [
+    "src/filenames.h",
+    "src/filenames.cpp"
+  ],
+  "classes": [],
+  "score": 13,
+  "counts": {
+    "medium": 2,
+    "info": 1,
+    "low": 4,
+    "high": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [],
+  "by_id": {
+    "D04": 1,
+    "L01": 1,
+    "L03": 1,
+    "L04": 1,
+    "L05": 1,
+    "L06": 1,
+    "L13": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "src/filenames.h",
+      "line": 1,
+      "subject": "filenames.h",
+      "message": "no `\\file` block although the header declares 40 free function(s) (setConfig, getFilename_crlist, getDir_EUVdata, getFilename_pfssSolutionInfo, getFilename_pfssSolutionConfig): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/filenames.cpp",
+      "line": 13,
+      "subject": "filenames.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "src/filenames.cpp",
+      "line": 8,
+      "subject": "filenames.cpp",
+      "message": "1 C / quoted standard header include(s) (L8): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/filenames.cpp",
+      "line": 33,
+      "subject": "filenames.cpp",
+      "message": "12 write(s) to std streams outside dump/print functions (L33, L89, L112, L113, L242, L249 \u2026 (+6)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/filenames.cpp",
+      "line": 143,
+      "subject": "filenames.cpp",
+      "message": "commented-out code L143\u2013L145: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/filenames.cpp",
+      "line": 443,
+      "subject": "filenames.cpp",
+      "message": "marker: TODO: this has to be done because only three digits are being stored in filename",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/filenames.cpp",
+      "line": 114,
+      "subject": "filenames.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (2, L114, L163).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/filenames.h",
+      "line": 1,
+      "subject": "src/filenames.h",
+      "message": "no test file references this file (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

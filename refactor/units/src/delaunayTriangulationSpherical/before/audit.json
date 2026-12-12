@@ -1,0 +1,528 @@
+{
+  "files": [
+    "src/delaunayTriangulationSpherical.h",
+    "src/delaunayTriangulationSpherical.cpp"
+  ],
+  "classes": [
+    "SphericalDelaunyTriangulation",
+    "MaglineTriangulation"
+  ],
+  "score": 83,
+  "counts": {
+    "high": 3,
+    "low": 32,
+    "medium": 18
+  },
+  "documented": [
+    18,
+    46
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 2,
+    "S05": 1,
+    "S07": 2,
+    "S08": 2,
+    "S09": 2,
+    "C01": 2,
+    "C03": 2,
+    "C05": 1,
+    "M01": 1,
+    "M08": 1,
+    "D01": 4,
+    "S02": 1,
+    "D04": 1,
+    "L07": 6,
+    "L10": 2,
+    "C04": 1,
+    "M03": 2,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "L04": 1,
+    "L05": 6,
+    "L06": 5,
+    "L13": 1,
+    "L09": 3,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 24,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 46,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "1 class(es) derive from SphericalDelaunyTriangulation but nothing is virtual: fine for value-type inheritance as long as nothing is deleted through a base pointer \u2014 say so in the class doc, or make the destructor protected.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 48,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 27,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "7 fundamental/pointer member(s) without default member initializer (classID, area, numBoundaryVertices, boundaryVertices, numBoundaryPoints, boundaryPoints, numTooFlat): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 27,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "15 public data member(s) (classID, area, numBoundaryVertices, boundaryVertices, numBoundaryPoints, boundaryPoints \u2026) next to 19 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 72,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): exportTriangulation (L72, body reads only), getLargestTriangleArea (L79, body reads only), getRadiusOfSphere (L81, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 52,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "1 member function(s) use no instance state (numOfVerticesContainingLine (L52)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 54,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "5 function(s) whose result is the point of calling them lack `[[nodiscard]]` (createNewConvexHullTriangle, insertDataPoint, createTriangulation_proj, createTriangulation, insertDataPointsFromStorage) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 30,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "owning raw pointer member(s): boundaryVertices (DelVert **), boundaryPoints (DelPoint **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 52,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "13 raw pointer parameter(s) in the public API (numOfVerticesContainingLine(DelVert **list), numOfVerticesContainingLine(DelPoint *p1), numOfVerticesContainingLine(DelPoint *p2), createNewConvexHullTriangle(DelVert *vertex), createNewConvexHullTriangle(DelVert *neighborVertex) \u2026): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 24,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "class SphericalDelaunyTriangulation has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 36,
+      "subject": "SphericalDelaunyTriangulation",
+      "message": "19/36 public members undocumented: numTooFlat (L36), centerOfPoints (L41), triangleStruct (L42), SphericalDelaunyTriangulation (L45), ~SphericalDelaunyTriangulation (L46), clear (L48), initNULL (L49), init (L50), numOfVerticesContainingLine (L52), createNewConvexHullTriangle (L54), insertDataPointsFromStorage (L67), computeArea (L75) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 97,
+      "subject": "MaglineTriangulation",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 102,
+      "subject": "MaglineTriangulation",
+      "message": "constructor `MaglineTriangulation(uint numMaxVerts)` is callable with one argument and not `explicit`: `MaglineTriangulation x = numMaxVerts;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 105,
+      "subject": "MaglineTriangulation",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 100,
+      "subject": "MaglineTriangulation",
+      "message": "1 fundamental/pointer member(s) without default member initializer (flux): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 100,
+      "subject": "MaglineTriangulation",
+      "message": "1 public data member(s) (flux) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 111,
+      "subject": "MaglineTriangulation",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): detPointCharacteristics (L111, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 106,
+      "subject": "MaglineTriangulation",
+      "message": "1 member function(s) use no instance state (initNULL (L106)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 97,
+      "subject": "MaglineTriangulation",
+      "message": "class MaglineTriangulation has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 102,
+      "subject": "MaglineTriangulation",
+      "message": "9/10 public members undocumented: MaglineTriangulation (L102), ~MaglineTriangulation (L103), clear (L105), initNULL (L106), init (L107), detVertexCharacteristics (L109), detPointCharacteristics (L111), determineCharacteristics (L113), exportTriangulation (L115).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 1,
+      "subject": "delaunayTriangulationSpherical.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 13,
+      "subject": "delaunayTriangulationSpherical.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 14,
+      "subject": "delaunayTriangulationSpherical.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 16,
+      "subject": "delaunayTriangulationSpherical.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 17,
+      "subject": "delaunayTriangulationSpherical.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 19,
+      "subject": "delaunayTriangulationSpherical.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 20,
+      "subject": "delaunayTriangulationSpherical.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 54,
+      "subject": "SphericalDelaunyTriangulation::createNewConvexHullTriangle",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 17,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "`#define numMaxPointsInStorage 1000`: an untyped macro \u2014 `inline constexpr <type> numMaxPointsInStorage = 1000;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 207,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "12 call(s) to malloc (L207, L208, L241, L242 \u2026 (+8)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 41,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "27 call(s) to free (L41, L47, L345, L346 \u2026 (+23)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 121,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "12 `new` and 10 `delete` expression(s) (L121, L321, L605, L606, L807, L869 \u2026 (+16)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 39,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "33 use(s) of NULL: `nullptr` (L39, L45, L57, L58 \u2026 (+29)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 264,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "7 C-style cast(s) (L264, L266, L268, L295 \u2026 (+3)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 75,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "78 write(s) to std streams outside dump/print functions (L75, L84, L89, L123, L129, L135 \u2026 (+72)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 651,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "commented-out code L651\u2013L652: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 656,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "commented-out code L656\u2013L657: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 675,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "commented-out code L675\u2013L676: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 690,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "commented-out code L690\u2013L691: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 703,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "commented-out code L703\u2013L704: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 1143,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "commented-out code L1143\u2013L1144: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 156,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "marker: TODO: here is the error",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 319,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "marker: TODO: keep this isLeftOf in mind",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 851,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "marker: TODO:check colinearity",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 882,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "marker: TODO: remove offending point from dataPointStorage and retry)",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 1172,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "marker: TODO: hcSetStorage<DelVert> is getting expanded automatically, partOfFluxtube not!",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 140,
+      "subject": "delaunayTriangulationSpherical.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (5, L140, L170, L422, L568 \u2026 (+1)).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 110,
+      "subject": "SphericalDelaunyTriangulation::createNewConvexHullTriangle",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 180,
+      "subject": "SphericalDelaunyTriangulation::insertDataPoint",
+      "message": "413-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 595,
+      "subject": "SphericalDelaunyTriangulation::exportTriangulation",
+      "message": "162-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/delaunayTriangulationSpherical.cpp",
+      "line": 1231,
+      "subject": "MaglineTriangulation::exportTriangulation",
+      "message": "273-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/delaunayTriangulationSpherical.h",
+      "line": 1,
+      "subject": "SphericalDelaunyTriangulation, MaglineTriangulation",
+      "message": "no test file references SphericalDelaunyTriangulation, MaglineTriangulation (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

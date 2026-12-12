@@ -1,0 +1,96 @@
+{
+  "files": [
+    "engine/hcTools.h",
+    "engine/hcTools.cpp"
+  ],
+  "classes": [
+    "percentileDataStruct",
+    "splitDuration"
+  ],
+  "score": 7,
+  "counts": {
+    "low": 5,
+    "medium": 1,
+    "info": 1
+  },
+  "documented": [
+    32,
+    32
+  ],
+  "tests": [
+    "tests/test_hcTools.cpp:16"
+  ],
+  "by_id": {
+    "M08": 1,
+    "C04": 1,
+    "L10": 2,
+    "L01": 1,
+    "M05": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 112,
+      "subject": "percentileDataStruct",
+      "message": "1 raw pointer parameter(s) in the public API (fromSortedSamples(const hcFloat *sorted)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/hcTools.h",
+      "line": 21,
+      "subject": "hcTools.h",
+      "message": "`#define VERBOSITY_LEVEL 0`: an untyped macro \u2014 `inline constexpr <type> VERBOSITY_LEVEL = 0;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 101,
+      "subject": "percentileDataStruct::percentileDataStruct",
+      "message": "19 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcTools.cpp",
+      "line": 19,
+      "subject": "hcTools.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 347,
+      "subject": "hcTools.cpp",
+      "message": "2 C-style cast(s) (L347, L408): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 146,
+      "subject": "hcTools.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L146, L395, L401): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 74,
+      "subject": "percentileDataStruct::percentileDataStruct",
+      "message": "19 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

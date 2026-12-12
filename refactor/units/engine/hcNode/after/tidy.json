@@ -1,0 +1,68 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcNode.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcNode\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcNode.h",
+      "line": 32,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcNode' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 95,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcAstarNode' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 142,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcAstarNode_dirGraph' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.h",
+      "line": 221,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcAstarSearch' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 187,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 291,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcNode.cpp",
+      "line": 365,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-special-member-functions": 4,
+    "misc-const-correctness": 3
+  },
+  "skipped": "",
+  "stderr": ""
+}

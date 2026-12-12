@@ -1,0 +1,134 @@
+{
+  "files": [
+    "engine/hcSortedList.h"
+  ],
+  "classes": [
+    "hcSortedList",
+    "hcSortedListStorage"
+  ],
+  "score": 14,
+  "counts": {
+    "medium": 3,
+    "low": 8
+  },
+  "documented": [
+    22,
+    22
+  ],
+  "tests": [
+    "tests/test_hcSortedList.cpp:19"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C05": 2,
+    "S01": 1,
+    "S04": 1,
+    "S05": 1,
+    "C03": 1,
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 101,
+      "subject": "hcSortedList",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 55,
+      "subject": "hcSortedList",
+      "message": "1 fundamental/pointer member(s) without default member initializer (elements): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 53,
+      "subject": "hcSortedList",
+      "message": "3 public data member(s) (numElements, numMaxSlots, elements) next to 10 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 144,
+      "subject": "hcSortedList",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): sort (L144, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 144,
+      "subject": "hcSortedList",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (sort) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 337,
+      "subject": "hcSortedListStorage",
+      "message": "rule of zero possible: no owning resources, yet copy_assign/copy_ctor/dtor are user-defined \u2014 `= default` them or remove them (verify they do nothing beyond memberwise copy).",
+      "verify": true
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 349,
+      "subject": "hcSortedListStorage",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 356,
+      "subject": "hcSortedListStorage",
+      "message": "1 class(es) derive from hcSortedListStorage but nothing is virtual: fine for value-type inheritance as long as nothing is deleted through a base pointer \u2014 say so in the class doc, or make the destructor protected.",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 375,
+      "subject": "hcSortedListStorage",
+      "message": "1 member function(s) use no instance state (removeElement (L375)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSortedList.h",
+      "line": 381,
+      "subject": "hcSortedListStorage",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (extractElement) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcSortedList.h",
+      "line": 410,
+      "subject": "hcSortedList.h",
+      "message": "1 `new` and 1 `delete` expression(s) (L410, L423): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    }
+  ]
+}

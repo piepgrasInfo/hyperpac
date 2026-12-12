@@ -1,0 +1,210 @@
+{
+  "files": [
+    "src/cuda_interface.h",
+    "src/cuda_interface.cu"
+  ],
+  "classes": [],
+  "score": 39,
+  "counts": {
+    "medium": 16,
+    "info": 1,
+    "low": 2,
+    "high": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [],
+  "by_id": {
+    "D04": 1,
+    "C04": 14,
+    "L01": 1,
+    "L03": 1,
+    "L04": 1,
+    "L13": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 1,
+      "subject": "cuda_interface.h",
+      "message": "no `\\file` block although the header declares 3 free function(s) (checkCUDAerror, checkCUDAerror, isInside_elliptic): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 16,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_TPB 1024`: an untyped macro \u2014 `inline constexpr <type> MAX_TPB = 1024;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 17,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_BPSM 16`: an untyped macro \u2014 `inline constexpr <type> MAX_BPSM = 16;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 18,
+      "subject": "cuda_interface.h",
+      "message": "`#define NUM_BLOCKS_WITH_MAX_THREADS 2`: an untyped macro \u2014 `inline constexpr <type> NUM_BLOCKS_WITH_MAX_THREADS = 2;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 20,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_TPB 1024`: an untyped macro \u2014 `inline constexpr <type> MAX_TPB = 1024;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 21,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_BPSM 8`: an untyped macro \u2014 `inline constexpr <type> MAX_BPSM = 8;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 22,
+      "subject": "cuda_interface.h",
+      "message": "`#define NUM_BLOCKS_WITH_MAX_THREADS 1`: an untyped macro \u2014 `inline constexpr <type> NUM_BLOCKS_WITH_MAX_THREADS = 1;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 24,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_TPB 512`: an untyped macro \u2014 `inline constexpr <type> MAX_TPB = 512;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 25,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_BPSM 8`: an untyped macro \u2014 `inline constexpr <type> MAX_BPSM = 8;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 26,
+      "subject": "cuda_interface.h",
+      "message": "`#define NUM_BLOCKS_WITH_MAX_THREADS 2`: an untyped macro \u2014 `inline constexpr <type> NUM_BLOCKS_WITH_MAX_THREADS = 2;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 29,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_TPB 256`: an untyped macro \u2014 `inline constexpr <type> MAX_TPB = 256;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 30,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_BPSM 1`: an untyped macro \u2014 `inline constexpr <type> MAX_BPSM = 1;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 31,
+      "subject": "cuda_interface.h",
+      "message": "`#define NUM_BLOCKS_WITH_MAX_THREADS 1`: an untyped macro \u2014 `inline constexpr <type> NUM_BLOCKS_WITH_MAX_THREADS = 1;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.h",
+      "line": 35,
+      "subject": "cuda_interface.h",
+      "message": "`#define MAX_NUM_BLOCK 10000;`: an untyped macro \u2014 `inline constexpr <type> MAX_NUM_BLOCK = 10000;;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/cuda_interface.cu",
+      "line": 8,
+      "subject": "cuda_interface.cu",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/cuda_interface.cu",
+      "line": 10,
+      "subject": "cuda_interface.cu",
+      "message": "`#define MAX_NUM_BLOCK 10000;`: an untyped macro \u2014 `inline constexpr <type> MAX_NUM_BLOCK = 10000;;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "src/cuda_interface.cu",
+      "line": 6,
+      "subject": "cuda_interface.cu",
+      "message": "1 C / quoted standard header include(s) (L6): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/cuda_interface.cu",
+      "line": 18,
+      "subject": "cuda_interface.cu",
+      "message": "2 write(s) to std streams outside dump/print functions (L18, L29): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/cuda_interface.cu",
+      "line": 20,
+      "subject": "cuda_interface.cu",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (2, L20, L30).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/cuda_interface.h",
+      "line": 1,
+      "subject": "src/cuda_interface.h",
+      "message": "no test file references this file (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+# engine/hcDFragment4D
+$ /usr/bin/clang-tidy engine/hcDFragment4D.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDFragment4D\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 82 diagnostic(s) in 13 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (59)
+- `engine/hcDFragment4D.h:7` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:19` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:26` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:35` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:43` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:52` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:106` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:106` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:107` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:107` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:107` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:108` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:108` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:108` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:109` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:109` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:109` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:109` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:110` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:111` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:111` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:111` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:112` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:112` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:112` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:113` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:113` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:113` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:113` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:115` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:115` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:115` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:115` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:116` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:116` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:116` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:117` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:117` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:117` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment4D.cpp:118` 11 is a magic number; consider replacing it with a named constant
+- … +19 more
+
+## cppcoreguidelines-init-variables (5)
+- `engine/hcDFragment4D.cpp:89` variable 'numVert' is not initialized
+- `engine/hcDFragment4D.cpp:89` variable 'numInd' is not initialized
+- `engine/hcDFragment4D.cpp:90` variable 'vbo_temp_data' is not initialized
+- `engine/hcDFragment4D.cpp:92` variable 'ibo_temp_data' is not initialized
+- `engine/hcDFragment4D.cpp:93` variable 'tmp_vbo_data' is not initialized
+
+## modernize-use-equals-default (3)
+- `engine/hcDFragment4D.h:16` use '= default' to define a trivial destructor
+- `engine/hcDFragment4D.h:35` use '= default' to define a trivial destructor
+- `engine/hcDFragment4D.cpp:25` use '= default' to define a trivial copy constructor
+
+## bugprone-derived-method-shadowing-base-method (3)
+- `engine/hcDFragment4D.h:20` 'hcDFragment4D::init' shadows method with the same name in class 'hcDFragmentND<4, 7>'
+- `engine/hcDFragment4D.h:22` 'hcDFragment4D::dump' shadows method with the same name in class 'hcDFragmentND<4, 7>'
+- `engine/hcDFragment4D.h:41` 'CubeSimple4D::dump' shadows method with the same name in class 'hcDFragment4D'
+
+## cppcoreguidelines-special-member-functions (2)
+- `engine/hcDFragment4D.h:7` class 'hcDFragment4D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment4D.h:28` class 'CubeSimple4D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (2)
+- `engine/hcDFragment4D.h:13` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment4D.h:32` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (2)
+- `engine/hcDFragment4D.h:16` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment4D.h:35` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## google-build-using-namespace (1)
+- `engine/hcDFragment4D.cpp:5` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-slicing (1)
+- `engine/hcDFragment4D.cpp:35` slicing object from type 'hcDFragment4D' to 'hcDFragmentND<4, 7>' discards 200 bytes of state
+
+## cppcoreguidelines-pro-type-member-init (1)
+- `engine/hcDFragment4D.cpp:65` constructor does not initialize these fields: sideLength
+
+## cppcoreguidelines-prefer-member-initializer (1)
+- `engine/hcDFragment4D.cpp:73` 'sideLength' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-narrowing-conversions (1)
+- `engine/hcDFragment4D.cpp:99` narrowing conversion from 'double' to 'float'
+
+## cppcoreguidelines-owning-memory (1)
+- `engine/hcDFragment4D.cpp:101` assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData4D *'

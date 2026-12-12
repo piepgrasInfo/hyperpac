@@ -1,0 +1,89 @@
+{
+  "unit": "src/cuda_laplaceSolver",
+  "files": [
+    "src/cuda_laplaceSolver.cu"
+  ],
+  "classes": [],
+  "status": "done",
+  "created": "2026-10-04T18:23:07",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-04T18:23:04",
+      "label": "",
+      "head": "7010063",
+      "dirty_files": 10,
+      "audit": {
+        "score": 5,
+        "high": 0,
+        "medium": 1,
+        "low": 3,
+        "info": 0,
+        "documented": 0,
+        "public_total": 0,
+        "tests": [
+          "tests/test_grids.cpp:1121"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 8,
+        "errors": 20,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 0,
+        "by_check": {},
+        "skipped": "CUDA source: not tidied (tidy the .cpp/.h pair)"
+      },
+      "doxygen": {
+        "total": 3,
+        "by_category": {
+          "config": 2,
+          "other": 1
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-05T00:04:44",
+      "label": "",
+      "head": "07e1891",
+      "dirty_files": 8,
+      "audit": {
+        "score": 3,
+        "high": 0,
+        "medium": 1,
+        "low": 1,
+        "info": 0,
+        "documented": 0,
+        "public_total": 0,
+        "tests": [
+          "tests/test_grids.cpp:1123",
+          "tests/test_laplaceSolver.cpp:87"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 1,
+        "errors": 20,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 0,
+        "by_check": {},
+        "skipped": "CUDA source: not tidied (tidy the .cpp/.h pair)"
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "07e1891"
+  ],
+  "notes": "",
+  "updated": "2026-10-05T00:06:41"
+}

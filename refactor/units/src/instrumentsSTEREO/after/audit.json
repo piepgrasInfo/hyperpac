@@ -1,0 +1,211 @@
+{
+  "files": [
+    "src/instrumentsSTEREO.h",
+    "src/instrumentsSTEREO.cpp"
+  ],
+  "classes": [
+    "ObsSTEREO_PLASTIC_1min",
+    "ObsSTEREO_MAG_1min",
+    "InstSTEREO_PLASTIC_1min",
+    "InstSTEREO_MAG_1min",
+    "CoutFormat"
+  ],
+  "score": 19,
+  "counts": {
+    "low": 17,
+    "info": 1,
+    "medium": 1
+  },
+  "documented": [
+    27,
+    27
+  ],
+  "tests": [
+    "tests/test_instrumentsSTEREO.cpp:10"
+  ],
+  "by_id": {
+    "S09": 2,
+    "C05": 2,
+    "S01": 1,
+    "C08": 2,
+    "L01": 1,
+    "M02": 1,
+    "M09": 1,
+    "L04": 1,
+    "L05": 1,
+    "L06": 7
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 34,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "1 public data member(s) (pos_HAE) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 56,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 110,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "2 public data member(s) (b_abs, pos_HAE) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 130,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 22,
+      "subject": "CoutFormat",
+      "message": "rule of zero possible: no owning resources, yet dtor are user-defined \u2014 `= default` them or remove them (verify they do nothing beyond memberwise copy).",
+      "verify": true
+    },
+    {
+      "id": "C08",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 24,
+      "subject": "CoutFormat",
+      "message": "flags returns `const std::ios::fmtflags flags = cout.` by const value: blocks move-from and gains nothing.",
+      "verify": false
+    },
+    {
+      "id": "C08",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 25,
+      "subject": "CoutFormat",
+      "message": "fill returns `const char fill = cout.` by const value: blocks move-from and gains nothing.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 13,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 153,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "2 `new` and 0 `delete` expression(s) (L153, L428): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 435,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "2 byte-reinterpreting cast(s) for binary I/O (L435, L452): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 24,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "4 write(s) to std streams outside dump/print functions (L24, L25, L36, L37): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 246,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "commented-out code L246\u2013L247: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 94,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "marker: TODO ST11 (deferred: short-lines-and-bad-times.pdf): the check cannot fail - strParser gives \"\\n\" pa",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 129,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "marker: TODO ST2 (deferred: averages-with-gaps.pdf): plain sums - a missing value counts as 0",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 179,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "marker: TODO ST13 (deferred: cut-records.pdf): the own values are read unchecked",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 373,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "marker: TODO ST11 (deferred: short-lines-and-bad-times.pdf): the check cannot fail, and it asks for field 14",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 408,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "marker: TODO ST5 (deferred: averages-with-gaps.pdf): plain sums - a missing value counts as 0",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 449,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "marker: TODO ST13 (deferred: cut-records.pdf): the own values are read unchecked",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 790,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "marker: TODO ST6 (deferred: short-lines-and-bad-times.pdf): one bad time ends the whole load",
+      "verify": false
+    }
+  ]
+}

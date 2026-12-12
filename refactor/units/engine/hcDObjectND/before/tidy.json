@@ -1,0 +1,409 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcDObjectND.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDObjectND\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 13,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 34,
+      "col": 35,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 46,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Vec<dim, double> *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 47,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 54,
+      "col": 28,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 91,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec<dim - (dim > 1 ? 1 : 0), double> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 91,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 109,
+      "col": 5,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 121,
+      "col": 8,
+      "kind": "warning",
+      "message": "class 'hcDObjectND' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 135,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'hcDObjectND::hcDObjectND<dim, vboDim>' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 136,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 137,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 165,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'isVisible' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 176,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: myIDInScene, actual, visible",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 188,
+      "col": 5,
+      "kind": "warning",
+      "message": "'containingScene' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 188,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 189,
+      "col": 5,
+      "kind": "warning",
+      "message": "'myIDInScene' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 190,
+      "col": 5,
+      "kind": "warning",
+      "message": "'actual' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 191,
+      "col": 5,
+      "kind": "warning",
+      "message": "'visible' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 194,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: myIDInScene, actual, visible",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 226,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 245,
+      "col": 53,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 246,
+      "col": 23,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 256,
+      "col": 53,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 257,
+      "col": 23,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 265,
+      "col": 23,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 271,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<2U, 5U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 271,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<3U, 9U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 271,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<4U, 7U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 271,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<dim, vboDim> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 271,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 285,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'newTexID' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 287,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<2U, 5U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 287,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<3U, 9U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 287,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<4U, 7U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 287,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<dim, vboDim> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 287,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 328,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<2U, 5U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 328,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<3U, 9U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 328,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<4U, 7U> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 328,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDFragmentND<dim, vboDim> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 328,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 353,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 356,
+      "col": 31,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 357,
+      "col": 31,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 358,
+      "col": 31,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDObjectND.cpp",
+      "line": 4,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/hcDObjectND.cpp",
+      "line": 10,
+      "col": 21,
+      "kind": "warning",
+      "message": "32 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-owning-memory": 16,
+    "cppcoreguidelines-avoid-magic-numbers": 11,
+    "modernize-use-auto": 4,
+    "cppcoreguidelines-prefer-member-initializer": 4,
+    "cppcoreguidelines-pro-type-member-init": 2,
+    "modernize-use-nullptr": 2,
+    "modernize-use-using": 1,
+    "cppcoreguidelines-special-member-functions": 1,
+    "readability-inconsistent-declaration-parameter-name": 1,
+    "google-explicit-constructor": 1,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+    "modernize-use-nodiscard": 1,
+    "misc-const-correctness": 1,
+    "cert-err33-c": 1,
+    "modernize-deprecated-headers": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

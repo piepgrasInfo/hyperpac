@@ -1,0 +1,238 @@
+{
+  "files": [
+    "engine/hcDFragment4D.h",
+    "engine/hcDFragment4D.cpp"
+  ],
+  "classes": [
+    "hcDFragment4D",
+    "CubeSimple4D"
+  ],
+  "score": 35,
+  "counts": {
+    "medium": 10,
+    "low": 10,
+    "info": 1,
+    "high": 1
+  },
+  "documented": [
+    4,
+    14
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 4,
+    "S02": 2,
+    "S09": 2,
+    "D01": 3,
+    "S07": 1,
+    "S08": 1,
+    "D04": 1,
+    "L01": 1,
+    "M02": 1,
+    "L04": 1,
+    "L05": 1,
+    "L06": 2,
+    "L13": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.h",
+      "line": 7,
+      "subject": "hcDFragment4D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.h",
+      "line": 13,
+      "subject": "hcDFragment4D",
+      "message": "constructor `hcDFragment4D(uint numVertices = 1, uint numIndices = 1)` is callable with one argument and not `explicit`: `hcDFragment4D x = numVertices;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.h",
+      "line": 16,
+      "subject": "hcDFragment4D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.h",
+      "line": 10,
+      "subject": "hcDFragment4D",
+      "message": "1 public data member(s) (TFfrag) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.h",
+      "line": 7,
+      "subject": "hcDFragment4D",
+      "message": "class hcDFragment4D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.h",
+      "line": 10,
+      "subject": "hcDFragment4D",
+      "message": "5/7 public members undocumented: TFfrag (L10), ~hcDFragment4D (L16), operator= (L18), init (L20), dump (L22).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.h",
+      "line": 28,
+      "subject": "CubeSimple4D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.h",
+      "line": 32,
+      "subject": "CubeSimple4D",
+      "message": "constructor `CubeSimple4D(hcFloat length = 1.0)` is callable with one argument and not `explicit`: `CubeSimple4D x = length;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.h",
+      "line": 35,
+      "subject": "CubeSimple4D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.h",
+      "line": 39,
+      "subject": "CubeSimple4D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.h",
+      "line": 30,
+      "subject": "CubeSimple4D",
+      "message": "1 fundamental/pointer member(s) without default member initializer (sideLength): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.h",
+      "line": 30,
+      "subject": "CubeSimple4D",
+      "message": "1 public data member(s) (sideLength) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.h",
+      "line": 30,
+      "subject": "CubeSimple4D",
+      "message": "5/7 public members undocumented: sideLength (L30), ~CubeSimple4D (L35), operator= (L37), init (L39), dump (L41).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.h",
+      "line": 1,
+      "subject": "hcDFragment4D.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcDFragment4D.cpp",
+      "line": 5,
+      "subject": "hcDFragment4D.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.cpp",
+      "line": 101,
+      "subject": "hcDFragment4D.cpp",
+      "message": "1 `new` and 0 `delete` expression(s) (L101): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.cpp",
+      "line": 22,
+      "subject": "hcDFragment4D.cpp",
+      "message": "4 write(s) to std streams outside dump/print functions (L22, L95, L130, L134): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.cpp",
+      "line": 45,
+      "subject": "hcDFragment4D.cpp",
+      "message": "commented-out code L45\u2013L46: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.cpp",
+      "line": 143,
+      "subject": "hcDFragment4D.cpp",
+      "message": "marker: TODO : these are the vertices for the original 4D-Cube. There is some error as some faces seem to be",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDFragment4D.cpp",
+      "line": 440,
+      "subject": "hcDFragment4D.cpp",
+      "message": "marker: TODO: this has to be adjusted if the cube is to be textured",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.cpp",
+      "line": 135,
+      "subject": "hcDFragment4D.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L135).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcDFragment4D.h",
+      "line": 1,
+      "subject": "hcDFragment4D, CubeSimple4D",
+      "message": "no test file references hcDFragment4D, CubeSimple4D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

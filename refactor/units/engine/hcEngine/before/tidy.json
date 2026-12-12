@@ -1,0 +1,255 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcEngine.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcEngine\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcEngine.h",
+      "line": 9,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcEngine' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcEngine.h",
+      "line": 12,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcEngine.h",
+      "line": 12,
+      "col": 12,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 5,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: path, window, windowWidth, windowHeight, aspectRatio",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 13,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: path, window, windowWidth, windowHeight, aspectRatio",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 13,
+      "col": 36,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 20,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: path, window, windowWidth, windowHeight, aspectRatio",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 23,
+      "col": 12,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 23,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 26,
+      "col": 11,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 42,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 64,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 64,
+      "col": 13,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 100,
+      "col": 24,
+      "kind": "warning",
+      "message": "Value stored to 'vidMode' during its initialization is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 102,
+      "col": 71,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 102,
+      "col": 77,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 109,
+      "col": 28,
+      "kind": "warning",
+      "message": "1080 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 109,
+      "col": 34,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 117,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 119,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 127,
+      "col": 12,
+      "kind": "warning",
+      "message": "variable 'error' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 156,
+      "col": 17,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 160,
+      "col": 18,
+      "kind": "warning",
+      "message": "0.2f is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 160,
+      "col": 24,
+      "kind": "warning",
+      "message": "0.2f is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 160,
+      "col": 30,
+      "kind": "warning",
+      "message": "0.2f is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 176,
+      "col": 16,
+      "kind": "warning",
+      "message": "method 'shutOff' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 178,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 184,
+      "col": 16,
+      "kind": "warning",
+      "message": "method 'dump' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcEngine.cpp",
+      "line": 187,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 7,
+    "modernize-use-nullptr": 6,
+    "cppcoreguidelines-pro-type-member-init": 3,
+    "cppcoreguidelines-narrowing-conversions": 3,
+    "readability-make-member-function-const": 2,
+    "cppcoreguidelines-special-member-functions": 1,
+    "modernize-avoid-c-arrays": 1,
+    "misc-unused-parameters": 1,
+    "modernize-use-equals-default": 1,
+    "cert-err33-c": 1,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+    "clang-analyzer-deadcode.DeadStores": 1,
+    "cppcoreguidelines-init-variables": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

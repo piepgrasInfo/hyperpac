@@ -1,0 +1,131 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/instrumentsACE · 2026-10-04}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} An epoch divided, and records read on trust}\\[2pt]
+{\large instrumentsACE, AC4 and AC17: what averaging and the compilations do to ACE's plasma records}
+
+\section{AC4: the ACE epoch, divided but never summed}
+
+An Instrument averages its records into longer samples (\cmd{resample}): it adds a bin's records with \cmd{+=} and
+divides by their number with \cmd{/=}. A bin is dated by its first record. SWEPAM's and SWESWI's records also keep
+the file's \textbf{ACE epoch} - seconds since 1996-01-01 00:00 UT, the mission's own clock.
+
+\begin{Verbatim}
+//ACE epoch ignored                          // operator+=, instrumentsACE.cpp:110 (SWESWI :323)
+this->ACEepoch      /= num;                   // operator/=, :142 (SWESWI :361)
+\end{Verbatim}
+
+The sum leaves the epoch at the first record's; the division then divides it. Measured:
+
+\begin{tabularx}{\linewidth}{@{}LP{4.2cm}@{}}
+\toprule
+\textbf{Bin} & \textbf{Its epoch after averaging}\\
+\midrule
+two records, epochs 100\,000 and 100\,060 s & 50\,000\\
+fifteen 64-second records from 100\,000 s (a 960-second sample) & 6\,666.67\\
+\bottomrule
+\end{tabularx}
+
+A bin's epoch is its first record's divided by the number of records: a date in early 1996 instead of the bin's.
+The bin's \cmd{hcDate} is right; only the epoch is wrong.
+
+\textbf{Who reads it:} the records' \cmd{dump}, SWESWI's \cmd{toString} and the binary record, so the resampled
+compilations keep the wrong epoch. Nothing computes with it.
+
+\section{AC17: a record cut short reads as whole}
+
+The plasma records read their own fields after their bases' (\cmd{importBinary}): three hcFloats and five vectors,
+SWESWI also a count and two flags. The bases' reads check the stream since IN5; these reads do not, and
+\cmd{Vec::importBinary} does not either. Every cut of a record, read back:
+
+\begin{tabularx}{\linewidth}{@{}LP{2.2cm}P{5.2cm}@{}}
+\toprule
+\textbf{Record} & \textbf{Size} & \textbf{Cuts that read as whole}\\
+\midrule
+SWESWI & 262 bytes & 150 of 262: every cut from 112 bytes on\\
+SWEPAM & 256 bytes & 144 of 256: every cut from 112 bytes on\\
+\bottomrule
+\end{tabularx}
+
+The first 112 bytes are the two base records - the density-and-temperature record and the velocity record, each
+beginning with the speed record's date, id and speed. Whatever follows is taken on trust.
+
+\begin{note}
+\textbf{A compilation cut in its last record loads as if whole}, that record's tail whatever the stream left in it
+- a write interrupted, a disk full. The fix makes \cmd{Instrument::importBinary} refuse such a compilation, and since
+UL2 \cmd{loadObservations} then makes it again from the data.
+\end{note}
+
+\newpage
+\section{Where it comes from}
+
+\begin{Verbatim}
+retval &= ObservationVelocity::importBinary(stream, sizeofFloat);    // :191 (SWESWI :414)
+stream.read(reinterpret_cast<char*>(&speedProt), sizeof(hcFloat));  // :192 - not checked
+...
+retval &= posGSE.importBinary(stream, sizeofFloat);                  // :199 - true, whatever was read
+return retval;                                                       // :200 - the stream is never asked
+\end{Verbatim}
+
+The same pattern was IN5 in src/instrument, where the velocity record's import returned \cmd{true} whatever it
+read; the Ulysses records written for UL2 check the stream from the start.
+
+\section{The proposed fixes}
+
+\begin{itemize}
+\item \textbf{AC4 - the epoch stays the first record's:} \cmd{/=} leaves \cmd{ACEepoch} alone, so a bin's epoch
+  matches its date, which is its first record's. (Summing and dividing - a mean epoch - would disagree with the
+  bin's date; not proposed.) A test: two records averaged keep the first epoch.
+\item \textbf{AC17 - the stream asked:} both \cmd{importBinary}s end with \cmd{return retval \&\& stream.good()}. A
+  test: a record cut anywhere after its bases is refused; a whole one is read.
+\item \textbf{Compilations:} AC17's fix makes existing compilations that end in a cut record unreadable, and they are
+  made again (UL2's fallback). AC4's wrong epochs stay in existing resampled compilations until they are made again;
+  none are in the repository.
+\end{itemize}
+
+\textbf{Cost:} one line out of each \cmd{/=}, one line changed in each \cmd{importBinary}, two tests. No API change, no
+layout change.
+
+\section{Status}
+
+Confirmed by a probe before instrumentsACE's gate (2026-10-03) and measured for this page (2026-10-04).
+\textbf{Deferred} at the gate, as asked; recorded in BUGS.md as AC4 and AC17.
+
+\end{document}

@@ -1,0 +1,54 @@
+{
+  "files": [
+    "engine/math/hcCircle.h",
+    "engine/math/hcCircle.cpp"
+  ],
+  "classes": [
+    "hcCircle",
+    "hcCircleFlat"
+  ],
+  "score": 3,
+  "counts": {
+    "low": 3
+  },
+  "documented": [
+    13,
+    13
+  ],
+  "tests": [
+    "tests/test_hcCircle.cpp:14"
+  ],
+  "by_id": {
+    "S09": 2,
+    "C05": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcCircle.h",
+      "line": 31,
+      "subject": "hcCircle",
+      "message": "2 public data member(s) (pos, radius) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcCircle.h",
+      "line": 88,
+      "subject": "hcCircleFlat",
+      "message": "2 public data member(s) (pos, radius) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/math/hcCircle.h",
+      "line": 116,
+      "subject": "hcCircleFlat",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (intersectsL2D, intersectsC2D, getTangentVecForced) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    }
+  ]
+}

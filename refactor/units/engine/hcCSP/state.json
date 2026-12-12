@@ -1,0 +1,137 @@
+{
+  "unit": "engine/hcCSP",
+  "files": [
+    "engine/hcCSP.h",
+    "engine/hcCSP.cpp"
+  ],
+  "classes": [
+    "hcCSP_node",
+    "hcCSP_variableNode",
+    "hcCSP_allowedCombination",
+    "hcCSP_constraintNode",
+    "hcCSP_graph",
+    "hcCSP_assignment"
+  ],
+  "status": "done",
+  "created": "2026-09-27T12:45:41",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-27T12:45:33",
+      "label": "",
+      "head": "9573537",
+      "dirty_files": 0,
+      "audit": {
+        "score": 153,
+        "high": 11,
+        "medium": 31,
+        "low": 36,
+        "info": 0,
+        "documented": 21,
+        "public_total": 97,
+        "tests": []
+      },
+      "warnings": {
+        "target": 24,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wold-style-cast": 10,
+          "-Wshadow": 8,
+          "-Wunused-parameter": 3,
+          "-Wreturn-type": 2,
+          "-Wextra": 1
+        }
+      },
+      "tidy": {
+        "total": 141,
+        "by_check": {
+          "cppcoreguidelines-owning-memory": 19,
+          "cppcoreguidelines-no-malloc": 16,
+          "bugprone-derived-method-shadowing-base-method": 11,
+          "modernize-use-nullptr": 11,
+          "cppcoreguidelines-pro-type-member-init": 10,
+          "cppcoreguidelines-pro-type-cstyle-cast": 10,
+          "cppcoreguidelines-prefer-member-initializer": 8,
+          "misc-const-correctness": 7,
+          "readability-make-member-function-const": 7,
+          "cppcoreguidelines-special-member-functions": 6,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 6,
+          "bugprone-multi-level-implicit-pointer-conversion": 4,
+          "cppcoreguidelines-avoid-magic-numbers": 4,
+          "google-explicit-constructor": 3,
+          "readability-inconsistent-declaration-parameter-name": 3,
+          "misc-unused-parameters": 3,
+          "cppcoreguidelines-init-variables": 3,
+          "readability-avoid-const-params-in-decls": 2,
+          "modernize-use-auto": 2,
+          "bugprone-copy-constructor-init": 1,
+          "readability-non-const-parameter": 1,
+          "readability-convert-member-functions-to-static": 1,
+          "bugprone-bitwise-pointer-cast": 1,
+          "clang-analyzer-optin.portability.UnixAPI": 1,
+          "clang-analyzer-unix.MallocSizeof": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 88,
+        "by_category": {
+          "config": 2,
+          "undocumented": 71,
+          "incomplete": 15
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-27T13:12:27",
+      "label": "",
+      "head": "241db0b",
+      "dirty_files": 4,
+      "audit": {
+        "score": 9,
+        "high": 0,
+        "medium": 0,
+        "low": 9,
+        "info": 0,
+        "documented": 68,
+        "public_total": 68,
+        "tests": [
+          "tests/test_hcCSP.cpp:16"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 33,
+        "by_check": {
+          "misc-const-correctness": 15,
+          "modernize-avoid-c-arrays": 6,
+          "cppcoreguidelines-avoid-magic-numbers": 4,
+          "bugprone-derived-method-shadowing-base-method": 3,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "cppcoreguidelines-special-member-functions": 1,
+          "readability-make-member-function-const": 1,
+          "readability-convert-member-functions-to-static": 1,
+          "cppcoreguidelines-init-variables": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "241db0b"
+  ],
+  "notes": "",
+  "updated": "2026-09-27T13:12:58"
+}

@@ -1,0 +1,318 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcSpacecraft.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcSpacecraft\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 18,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcSpacecraft' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 25,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 47,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcDSpacecraft' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 56,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 60,
+      "col": 2,
+      "kind": "warning",
+      "message": "'hcDSpacecraft::initNULL' shadows method with the same name in class 'hcSet<hcDFragmentND<3, 9>>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 61,
+      "col": 2,
+      "kind": "warning",
+      "message": "'hcDSpacecraft::clear' shadows method with the same name in class 'hcDCompoundObject3D'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 63,
+      "col": 16,
+      "kind": "warning",
+      "message": "function 'hcDSpacecraft::getPos' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 63,
+      "col": 16,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 64,
+      "col": 20,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 65,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 65,
+      "col": 80,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 66,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcSpacecraft.h",
+      "line": 67,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 7,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 11,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 13,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 25,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: id",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 30,
+      "col": 35,
+      "kind": "warning",
+      "message": "the parameter 'filename' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 33,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 37,
+      "col": 15,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 76,
+      "col": 9,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 93,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 101,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 106,
+      "col": 15,
+      "kind": "warning",
+      "message": "parameter 'filename' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 109,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 109,
+      "col": 43,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 111,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'j2000' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 111,
+      "col": 18,
+      "kind": "warning",
+      "message": "2000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 112,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'hcDSpacecraft::appendModel' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 113,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'hcDSpacecraft::plotTrajectory' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 118,
+      "col": 16,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 153,
+      "col": 39,
+      "kind": "warning",
+      "message": "0.4 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 158,
+      "col": 66,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 162,
+      "col": 50,
+      "kind": "warning",
+      "message": "parameter 'date' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 165,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDTrajectory *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcSpacecraft.cpp",
+      "line": 165,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 6,
+    "misc-const-correctness": 5,
+    "cppcoreguidelines-special-member-functions": 2,
+    "bugprone-derived-method-shadowing-base-method": 2,
+    "modernize-use-nullptr": 2,
+    "performance-unnecessary-value-param": 2,
+    "modernize-use-equals-default": 2,
+    "cppcoreguidelines-avoid-magic-numbers": 2,
+    "clang-analyzer-optin.cplusplus.VirtualCall": 2,
+    "google-explicit-constructor": 1,
+    "readability-inconsistent-declaration-parameter-name": 1,
+    "modernize-deprecated-headers": 1,
+    "google-build-using-namespace": 1,
+    "modernize-use-using": 1,
+    "cppcoreguidelines-pro-type-member-init": 1,
+    "cert-err33-c": 1,
+    "cppcoreguidelines-narrowing-conversions": 1,
+    "misc-unused-parameters": 1,
+    "cppcoreguidelines-owning-memory": 1,
+    "modernize-use-auto": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

@@ -1,0 +1,21 @@
+# LeakSanitizer suppressions for `make check SANITIZE=1`.
+#
+# Each entry is a known leak in project code, named by the refactoring finding
+# that will remove it. Delete the entry together with the fix; a suppression
+# without a finding is not allowed here.
+
+# (gone with their fixes: hcCSP_assignment's domains,
+# hcAnimNode's keys, hcImageFITS::getPercentiles' samples and rescaleImage's FreeImage bitmaps, EllipticalGrid's
+# parameter array)
+
+# TC2 (engine/textureContainer): sphericalPadding leaks a `new hcFloat` on every call - kept, as decided
+# (2026-09-28), with the 8-byte read past a 4-byte stack variable beside it, which AddressSanitizer stops at:
+# PaddingAColourTextureAddsBlackRowsAboveAndBelow skips itself under ASan (refactor/BUGS.md, open).
+leak:hcTextureStruct::sphericalPadding
+
+# XB4 (src/XuBorovskyCompare, refactor/BUGS.md): MagfieldInsituCompare has no destructor - its buffers, its bins and
+# their samples leak - kept, as decided (2026-10-04); the program never makes one, only its tests do.
+leak:MagfieldInsituCompare::
+# XB11 (src/XuBorovskyCompare): the analysis' moving average puts its records over the magnetometer's without freeing
+# them - kept, as decided (2026-10-04).
+leak:loadAndAverage

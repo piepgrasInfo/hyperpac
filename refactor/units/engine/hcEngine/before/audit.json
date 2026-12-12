@@ -1,0 +1,242 @@
+{
+  "files": [
+    "engine/hcEngine.h",
+    "engine/hcEngine.cpp"
+  ],
+  "classes": [
+    "hcEngine"
+  ],
+  "score": 33,
+  "counts": {
+    "medium": 7,
+    "low": 14,
+    "high": 1
+  },
+  "documented": [
+    0,
+    15
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 2,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C05": 1,
+    "M06": 1,
+    "D01": 2,
+    "L02": 1,
+    "D04": 1,
+    "L03": 1,
+    "M07": 1,
+    "M03": 1,
+    "M04": 1,
+    "M05": 1,
+    "L04": 1,
+    "L06": 1,
+    "L13": 1,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcEngine.h",
+      "line": 9,
+      "subject": "hcEngine",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 22,
+      "subject": "hcEngine",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcEngine.h",
+      "line": 24,
+      "subject": "hcEngine",
+      "message": "two-phase initialisation (initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 12,
+      "subject": "hcEngine",
+      "message": "5 fundamental/pointer member(s) without default member initializer (path, window, windowWidth, windowHeight, aspectRatio): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 12,
+      "subject": "hcEngine",
+      "message": "5 public data member(s) (path, window, windowWidth, windowHeight, aspectRatio) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcEngine.h",
+      "line": 27,
+      "subject": "hcEngine",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): shutOff (L27, body reads only), dump (L31, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 26,
+      "subject": "hcEngine",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (ignite) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 12,
+      "subject": "hcEngine",
+      "message": "raw fixed-size array member(s) (path[1000]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcEngine.h",
+      "line": 9,
+      "subject": "hcEngine",
+      "message": "class hcEngine has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcEngine.h",
+      "line": 12,
+      "subject": "hcEngine",
+      "message": "15/15 public members undocumented: path (L12), window (L13), windowWidth (L14), windowHeight (L15), aspectRatio (L16), hcEngine (L18), hcEngine (L19), hcEngine (L20), ~hcEngine (L22), initNULL (L24), clear (L25), ignite (L26) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 1,
+      "subject": "hcEngine.h",
+      "message": "include guard `ENGINE_H` does not contain the file name `hcEngine`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 1,
+      "subject": "hcEngine.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 4,
+      "subject": "hcEngine.h",
+      "message": "1 C / quoted standard header include(s) (L4): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 12,
+      "subject": "hcEngine.h",
+      "message": "1 fixed char buffer(s) (L12): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcEngine.cpp",
+      "line": 64,
+      "subject": "hcEngine.cpp",
+      "message": "1 call(s) to sprintf (L64): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcEngine.cpp",
+      "line": 42,
+      "subject": "hcEngine.cpp",
+      "message": "5 use(s) of NULL: `nullptr` (L42, L102, L119, L178 \u2026 (+1)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/hcEngine.cpp",
+      "line": 117,
+      "subject": "hcEngine.cpp",
+      "message": "1 C-style cast(s) (L117): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcEngine.cpp",
+      "line": 7,
+      "subject": "hcEngine.cpp",
+      "message": "15 write(s) to std streams outside dump/print functions (L7, L15, L33, L59, L68, L108 \u2026 (+9)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcEngine.cpp",
+      "line": 106,
+      "subject": "hcEngine.cpp",
+      "message": "marker: TODO this is an ugly hack",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcEngine.cpp",
+      "line": 9,
+      "subject": "hcEngine.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (4, L9, L17, L35, L170).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcEngine.cpp",
+      "line": 52,
+      "subject": "hcEngine::ignite",
+      "message": "123-line function.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcEngine.h",
+      "line": 1,
+      "subject": "hcEngine",
+      "message": "no test file references hcEngine (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

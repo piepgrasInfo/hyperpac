@@ -1,0 +1,122 @@
+{
+  "unit": "src/helioMagfield",
+  "files": [
+    "src/helioMagfield.h",
+    "src/helioMagfield.cpp"
+  ],
+  "classes": [
+    "HelioMagfield"
+  ],
+  "status": "done",
+  "created": "2026-10-10T20:54:55",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-10T20:54:46",
+      "label": "",
+      "head": "d6da312",
+      "dirty_files": 0,
+      "audit": {
+        "score": 33,
+        "high": 1,
+        "medium": 8,
+        "low": 12,
+        "info": 1,
+        "documented": 12,
+        "public_total": 21,
+        "tests": []
+      },
+      "warnings": {
+        "target": 21,
+        "other": 9,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 14,
+          "-Wunused-parameter": 2,
+          "-Wshadow": 2,
+          "-Wconversion": 2,
+          "-Wextra": 1
+        }
+      },
+      "tidy": {
+        "total": 72,
+        "by_check": {
+          "misc-const-correctness": 21,
+          "cppcoreguidelines-avoid-magic-numbers": 17,
+          "modernize-use-nullptr": 14,
+          "cppcoreguidelines-owning-memory": 4,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 2,
+          "bugprone-derived-method-shadowing-base-method": 2,
+          "cert-err33-c": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-explicit-constructor": 1,
+          "google-build-using-namespace": 1,
+          "bugprone-copy-constructor-init": 1,
+          "misc-unused-parameters": 1,
+          "modernize-use-auto": 1,
+          "readability-convert-member-functions-to-static": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 21,
+        "by_category": {
+          "config": 2,
+          "undocumented": 9,
+          "stale-doc": 1,
+          "incomplete": 9
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-10T21:27:33",
+      "label": "",
+      "head": "91141a2",
+      "dirty_files": 3,
+      "audit": {
+        "score": 6,
+        "high": 0,
+        "medium": 0,
+        "low": 6,
+        "info": 1,
+        "documented": 14,
+        "public_total": 14,
+        "tests": [
+          "tests/test_helioMagfield.cpp:10"
+        ]
+      },
+      "warnings": {
+        "target": 2,
+        "other": 9,
+        "errors": 0,
+        "by_flag": {
+          "-Wconversion": 2
+        }
+      },
+      "tidy": {
+        "total": 30,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 14,
+          "misc-const-correctness": 11,
+          "cert-err33-c": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-build-using-namespace": 1,
+          "modernize-pass-by-value": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "91141a2"
+  ],
+  "notes": "",
+  "updated": "2026-10-10T21:46:28"
+}

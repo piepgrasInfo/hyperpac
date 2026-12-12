@@ -1,0 +1,139 @@
+{
+  "files": [
+    "engine/hcCamera.h",
+    "engine/hcCamera.cpp"
+  ],
+  "classes": [
+    "hcCameraND",
+    "hcCamera3D",
+    "hcCamera4D"
+  ],
+  "score": 15,
+  "counts": {
+    "low": 9,
+    "medium": 3
+  },
+  "documented": [
+    30,
+    30
+  ],
+  "tests": [
+    "tests/test_hcCamera.cpp:13"
+  ],
+  "by_id": {
+    "S09": 3,
+    "C01": 3,
+    "M08": 1,
+    "L06": 5
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 35,
+      "subject": "hcCameraND",
+      "message": "3 public data member(s) (pos, orientation, inv_orientation) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 41,
+      "subject": "hcCameraND",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): update (L41, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 104,
+      "subject": "hcCamera3D",
+      "message": "1 public data member(s) (projection) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 133,
+      "subject": "hcCamera3D",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): yaw (L133, body reads only), pitch (L138, body reads only), roll (L143, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 164,
+      "subject": "hcCamera3D",
+      "message": "1 raw pointer parameter(s) in the public API (control(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 184,
+      "subject": "hcCamera4D",
+      "message": "1 public data member(s) (projection) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 213,
+      "subject": "hcCamera4D",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): lookat (L213, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 231,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: here something has to be thought of",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 236,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: are two normalizations necesary?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 264,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: here something has to be thought of",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 269,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: are two normalizations necesary?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 292,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    }
+  ]
+}

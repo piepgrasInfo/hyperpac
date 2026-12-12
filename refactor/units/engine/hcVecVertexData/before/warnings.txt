@@ -1,0 +1,69 @@
+# engine/hcVecVertexData
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcVecVertexData.cpp -o <tmp>/hcVecVertexData.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcVecVertexData.cpp:59:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   59 |         content[3] = vec.content[0];
+      |                      ~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:60:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   60 |         content[4] = vec.content[1];
+      |                      ~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:76:30: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+   76 |     uint retval = char2RGBA8(r, g, b, a);
+      |                              ^
+engine/hcVecVertexData.cpp:76:33: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+   76 |     uint retval = char2RGBA8(r, g, b, a);
+      |                                 ^
+engine/hcVecVertexData.cpp:76:36: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+   76 |     uint retval = char2RGBA8(r, g, b, a);
+      |                                    ^
+engine/hcVecVertexData.cpp:76:39: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+   76 |     uint retval = char2RGBA8(r, g, b, a);
+      |                                       ^
+engine/hcVecVertexData.cpp:137:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  137 |         content[3] = vec.content[0];
+      |                      ~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:138:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  138 |         content[4] = vec.content[1];
+      |                      ~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:156:36: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  156 |         content[5] = norm.content[0];
+      |                      ~~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:157:36: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  157 |         content[6] = norm.content[1];
+      |                      ~~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:158:36: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  158 |         content[7] = norm.content[2];
+      |                      ~~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:175:30: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  175 |     uint temp   = char2RGBA8(r, g, b, a);
+      |                              ^
+engine/hcVecVertexData.cpp:175:33: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  175 |     uint temp   = char2RGBA8(r, g, b, a);
+      |                                 ^
+engine/hcVecVertexData.cpp:175:36: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  175 |     uint temp   = char2RGBA8(r, g, b, a);
+      |                                    ^
+engine/hcVecVertexData.cpp:175:39: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  175 |     uint temp   = char2RGBA8(r, g, b, a);
+      |                                       ^
+engine/hcVecVertexData.cpp:238:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  238 |         content[3] = vec.content[0];
+      |                      ~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:239:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  239 |         content[4] = vec.content[1];
+      |                      ~~~~~~~~~~~~~^
+engine/hcVecVertexData.cpp:255:30: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  255 |     uint retval = char2RGBA8(r, g, b, a);
+      |                              ^
+engine/hcVecVertexData.cpp:255:33: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  255 |     uint retval = char2RGBA8(r, g, b, a);
+      |                                 ^
+engine/hcVecVertexData.cpp:255:36: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  255 |     uint retval = char2RGBA8(r, g, b, a);
+      |                                    ^
+engine/hcVecVertexData.cpp:255:39: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  255 |     uint retval = char2RGBA8(r, g, b, a);
+      |                                       ^
+
+check: 21 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

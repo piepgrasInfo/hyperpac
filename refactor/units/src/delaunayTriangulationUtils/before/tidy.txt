@@ -1,0 +1,128 @@
+# src/delaunayTriangulationUtils
+$ /usr/bin/clang-tidy src/delaunayTriangulationUtils.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/delaunayTriangulationUtils\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 84 diagnostic(s) in 20 check(s)
+
+## cppcoreguidelines-prefer-member-initializer (13)
+- `src/delaunayTriangulationUtils.cpp:22` 'id' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:28` 'id' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:35` 'id' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:50` 'id' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:58` 'id' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:262` 'parent' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:263` 'projection' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:298` 'parent' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:303` 'parent' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:310` 'magVec' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:311` 'magline' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:317` 'magVec' should be initialized in a member initializer of the constructor
+- `src/delaunayTriangulationUtils.cpp:318` 'magline' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-narrowing-conversions (12)
+- `src/delaunayTriangulationUtils.cpp:86` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:109` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:120` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:123` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:181` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:182` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:328` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:331` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:332` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:333` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:335` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationUtils.cpp:336` narrowing conversion from 'double' to 'float'
+
+## misc-const-correctness (11)
+- `src/delaunayTriangulationUtils.cpp:114` variable 'numEps' of type 'double' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:118` variable 'plane0' of type 'hcPlane3D' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:119` variable 'plane1' of type 'hcPlane3D' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:133` variable 'testMat' of type 'Matrix3x3' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:134` variable 'det' of type 'double' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:181` variable 'theta0' of type 'float' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:182` variable 'phi0' of type 'float' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:330` variable 'magLower' of type 'Vec3D' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:331` variable 'r' of type 'float' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:332` variable 'magStr' of type 'float' can be declared 'const'
+- `src/delaunayTriangulationUtils.cpp:333` variable 'magStr_sol' of type 'float' can be declared 'const'
+
+## cppcoreguidelines-pro-type-member-init (9)
+- `src/delaunayTriangulationUtils.cpp:19` constructor does not initialize these fields: radius, payload
+- `src/delaunayTriangulationUtils.cpp:25` constructor does not initialize these fields: radius, payload
+- `src/delaunayTriangulationUtils.cpp:32` constructor does not initialize these fields: radius, payload
+- `src/delaunayTriangulationUtils.cpp:47` constructor does not initialize these fields: radius, payload
+- `src/delaunayTriangulationUtils.cpp:55` constructor does not initialize these fields: radius, payload
+- `src/delaunayTriangulationUtils.cpp:250` constructor does not initialize these fields: parent, projection
+- `src/delaunayTriangulationUtils.cpp:255` constructor does not initialize these fields: parent, projection
+- `src/delaunayTriangulationUtils.cpp:306` constructor does not initialize these fields: fte, swspeed, magFieldStrength
+- `src/delaunayTriangulationUtils.cpp:314` constructor does not initialize these fields: fte, swspeed, magFieldStrength
+
+## modernize-use-nullptr (7)
+- `src/delaunayTriangulationUtils.cpp:59` use nullptr
+- `src/delaunayTriangulationUtils.cpp:69` use nullptr
+- `src/delaunayTriangulationUtils.cpp:77` use nullptr
+- `src/delaunayTriangulationUtils.cpp:96` use nullptr
+- `src/delaunayTriangulationUtils.cpp:99` use nullptr
+- `src/delaunayTriangulationUtils.cpp:311` use nullptr
+- `src/delaunayTriangulationUtils.cpp:323` use nullptr
+
+## cppcoreguidelines-avoid-magic-numbers (7)
+- `src/delaunayTriangulationUtils.cpp:114` 1E-8 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationUtils.cpp:332` 1E-4 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationUtils.cpp:333` 1E-4 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationUtils.cpp:336` 267.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationUtils.cpp:336` 410 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationUtils.cpp:336` 2.0 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationUtils.cpp:336` 5.0 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-owning-memory (5)
+- `src/delaunayTriangulationUtils.h:90` returning a newly created resource of type 'DelPointPayload *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/delaunayTriangulationUtils.h:107` returning a newly created resource of type 'DelPointPayload *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/delaunayTriangulationUtils.cpp:40` assigning newly created 'gsl::owner<>' to non-owner 'DelPointPayload *'
+- `src/delaunayTriangulationUtils.cpp:42` assigning newly created 'gsl::owner<>' to non-owner 'DelPointPayload *'
+- `src/delaunayTriangulationUtils.cpp:51` initializing non-owner 'DelPointPayloadMag *' with a newly created 'gsl::owner<>'
+
+## cppcoreguidelines-special-member-functions (4)
+- `src/delaunayTriangulationUtils.h:19` class 'DelPoint' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator
+- `src/delaunayTriangulationUtils.h:64` class 'DelPointPr' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+- `src/delaunayTriangulationUtils.h:82` class 'DelPointPayload' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator
+- `src/delaunayTriangulationUtils.h:95` class 'DelPointPayloadMag' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## google-explicit-constructor (2)
+- `src/delaunayTriangulationUtils.h:34` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/delaunayTriangulationUtils.h:87` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## modernize-use-nodiscard (2)
+- `src/delaunayTriangulationUtils.h:44` function 'dist' should be marked [[nodiscard]]
+- `src/delaunayTriangulationUtils.h:48` function 'isLeftOf' should be marked [[nodiscard]]
+
+## cppcoreguidelines-virtual-class-destructor (2)
+- `src/delaunayTriangulationUtils.h:82` destructor of 'DelPointPayload' is public and non-virtual
+- `src/delaunayTriangulationUtils.h:95` destructor of 'DelPointPayloadMag' is public and non-virtual
+
+## performance-type-promotion-in-math-fn (2)
+- `src/delaunayTriangulationUtils.cpp:123` call to 'fabs' promotes float to double
+- `src/delaunayTriangulationUtils.cpp:153` call to 'fabs' promotes float to double
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `src/delaunayTriangulationUtils.h:104` function 'DelPointPayloadMag::DelPointPayloadMag' has a definition with different parameter names
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (1)
+- `src/delaunayTriangulationUtils.h:107` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## cppcoreguidelines-init-variables (1)
+- `src/delaunayTriangulationUtils.cpp:38` variable 'payloadNew' is not initialized
+
+## clang-analyzer-core.CallAndMessage (1)
+- `src/delaunayTriangulationUtils.cpp:44` 2nd function call argument is an uninitialized value
+
+## modernize-use-auto (1)
+- `src/delaunayTriangulationUtils.cpp:51` use auto when initializing with new to avoid duplicating the type name
+
+## cert-err33-c (1)
+- `src/delaunayTriangulationUtils.cpp:237` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## misc-unused-parameters (1)
+- `src/delaunayTriangulationUtils.cpp:255` parameter 'other' is unused
+
+## clang-analyzer-optin.cplusplus.UninitializedObject (1)
+- `src/delaunayTriangulationUtils.cpp:311` 3 uninitialized fields at the end of the constructor call

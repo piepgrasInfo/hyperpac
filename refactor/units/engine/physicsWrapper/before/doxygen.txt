@@ -1,0 +1,52 @@
+# doxygen warnings for engine/physicsWrapper.h, engine/physicsWrapper.cpp: 42 (config 2, incomplete 2, undocumented 38)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (38)
+- `engine/physicsWrapper.h:14` Compound ThreeUints is not documented.
+- `engine/physicsWrapper.h:17` Member i (variable) of class ThreeUints is not documented.
+- `engine/physicsWrapper.h:17` Member j (variable) of class ThreeUints is not documented.
+- `engine/physicsWrapper.h:17` Member k (variable) of class ThreeUints is not documented.
+- `engine/physicsWrapper.h:18` Member ThreeUints(uint i, uint j, uint k) (function) of class ThreeUints is not documented.
+- `engine/physicsWrapper.h:21` Compound PhysicalObject is not documented.
+- `engine/physicsWrapper.h:24` Member numFrags (variable) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:25` Member collisionShapes (variable) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:27` Member mass (variable) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:28` Member restitution (variable) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:29` Member friction (variable) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:30` Member linDamping (variable) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:31` Member angDamping (variable) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:34` Member PhysicalObject(uint numFrags) (function) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:37` Member init(uint numFrags) (function) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:38` Member clear() (function) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:40` Member setBoxShape(float width, float height, float depth) (function) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:41` Member setSphereShape(float radius) (function) of class PhysicalObject is not documented.
+- `engine/physicsWrapper.h:45` Compound PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:48` Member broadphase (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:49` Member collisionConfiguration (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:50` Member dispatcher (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:51` Member solver (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:52` Member dynamicsWorld (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:54` Member collisionShapes (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:55` Member motionStates (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:56` Member rigidBodies (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:57` Member numRigidBodyInstances (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:59` Member objects (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:60` Member numSlots (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:61` Member occupied (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:62` Member numInstances (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:63` Member instanceOccupied (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:64` Member instanceTransformation (variable) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:69` Member init(uint *numSlots, hcDObject3D **objects, const std::vector< bool > *occupied, uint *numInstances, bool **instanceOccupied, Matrix4x4 **instanceTransformation) (function) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:71` Member clear() (function) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:74` Member appendRigidBodyInstance(uint slotNumber, uint instanceNumber) (function) of class PhysicalWorld is not documented.
+- `engine/physicsWrapper.h:76` Member getWorldTransformation(uint slotNumber, uint instanceNumber) (function) of class PhysicalWorld is not documented.
+
+## incomplete (2)
+- `engine/physicsWrapper.cpp:196` parameters of member PhysicalWorld::createNewRigidBodyInstanceSlots are not documented
+- `engine/physicsWrapper.cpp:288` parameters of member PhysicalWorld::appendCollisionShapes are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

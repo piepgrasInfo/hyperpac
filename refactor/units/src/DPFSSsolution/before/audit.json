@@ -1,0 +1,352 @@
+{
+  "files": [
+    "src/DPFSSsolution.h",
+    "src/DPFSSsolution.cpp"
+  ],
+  "classes": [
+    "DGrid",
+    "DPFSSsolution"
+  ],
+  "score": 53,
+  "counts": {
+    "medium": 16,
+    "low": 16,
+    "high": 1,
+    "info": 1
+  },
+  "documented": [
+    24,
+    37
+  ],
+  "tests": [
+    "tests/test_euv.cpp:200"
+  ],
+  "by_id": {
+    "S01": 3,
+    "S02": 2,
+    "S07": 2,
+    "S08": 2,
+    "S09": 2,
+    "C01": 2,
+    "C05": 2,
+    "D01": 4,
+    "D02": 1,
+    "M01": 1,
+    "D04": 1,
+    "L01": 1,
+    "C04": 3,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 2,
+    "L06": 3
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 12,
+      "subject": "DGrid",
+      "message": "rule of five incomplete: user-defined dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 23,
+      "subject": "DGrid",
+      "message": "constructor `DGrid(LaplaceSolver &solverIn)` is callable with one argument and not `explicit`: `DGrid x = solverIn;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 26,
+      "subject": "DGrid",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 32,
+      "subject": "DGrid",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 55,
+      "subject": "DGrid",
+      "message": "2 fundamental/pointer member(s) without default member initializer (radial, slice): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 15,
+      "subject": "DGrid",
+      "message": "1 public data member(s) (solver) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 40,
+      "subject": "DGrid",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): isVisible (L40, body reads only), getRadial (L43, body reads only), getSlice (L46, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 40,
+      "subject": "DGrid",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isVisible, getRadial) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 12,
+      "subject": "DGrid",
+      "message": "class DGrid has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 15,
+      "subject": "DGrid",
+      "message": "3/11 public members undocumented: solver (L15), initNULL (L32), clear (L33).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 58,
+      "subject": "DGrid",
+      "message": "3 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 66,
+      "subject": "DPFSSsolution",
+      "message": "rule of five incomplete: user-defined copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 86,
+      "subject": "DPFSSsolution",
+      "message": "constructor `DPFSSsolution(hcPlanet &sun_new_in)` is callable with one argument and not `explicit`: `DPFSSsolution x = sun_new_in;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 122,
+      "subject": "DPFSSsolution",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 72,
+      "subject": "DPFSSsolution",
+      "message": "4 fundamental/pointer member(s) without default member initializer (dGrid, sunTexPtr, invMap, forwMap): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 69,
+      "subject": "DPFSSsolution",
+      "message": "6 public data member(s) (sun, dGrid, dSurfaceShape, sunTexPtr, invMap, forwMap) next to 17 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 95,
+      "subject": "DPFSSsolution",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): solutionComputed (L95, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 95,
+      "subject": "DPFSSsolution",
+      "message": "5 function(s) whose result is the point of calling them lack `[[nodiscard]]` (solutionComputed, loadPhotBoundary, loadPrecomputed, createInvMapping, createForwMapping) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/DPFSSsolution.h",
+      "line": 72,
+      "subject": "DPFSSsolution",
+      "message": "owning raw pointer member(s): dGrid (DGrid *), invMap (DMagMapping *), forwMap (DMagMapping *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 66,
+      "subject": "DPFSSsolution",
+      "message": "class DPFSSsolution has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.h",
+      "line": 116,
+      "subject": "DPFSSsolution",
+      "message": "10/26 public members undocumented: appendObjectsToScene (L116), initDrawables (L118), dump (L120), initNULL (L122), clear (L123), init (L124), removeObjectsFromScene (L127), extractObjectsFromScene (L128), appendPhotosphereTexture (L129), removeTextureFromSun (L130).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/DPFSSsolution.h",
+      "line": 1,
+      "subject": "DPFSSsolution.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 6,
+      "subject": "DPFSSsolution.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 225,
+      "subject": "DPFSSsolution.cpp",
+      "message": "`#define visMagLinesNumTheta 15`: an untyped macro \u2014 `inline constexpr <type> visMagLinesNumTheta = 15;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 226,
+      "subject": "DPFSSsolution.cpp",
+      "message": "`#define visMagLinesNumPhi 30`: an untyped macro \u2014 `inline constexpr <type> visMagLinesNumPhi = 30;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 227,
+      "subject": "DPFSSsolution.cpp",
+      "message": "`#define visMagMaxSinLat 14.5/15.5`: an untyped macro \u2014 `inline constexpr <type> visMagMaxSinLat = 14.5/15.5;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 73,
+      "subject": "DPFSSsolution.cpp",
+      "message": "10 `new` and 5 `delete` expression(s) (L73, L85, L102, L117, L215, L216 \u2026 (+9)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 197,
+      "subject": "DPFSSsolution.cpp",
+      "message": "6 use(s) of NULL: `nullptr` (L197, L198, L199, L268 \u2026 (+2)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 68,
+      "subject": "DPFSSsolution.cpp",
+      "message": "8 write(s) to std streams outside dump/print functions (L68, L96, L299, L331, L351, L367 \u2026 (+2)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 160,
+      "subject": "DPFSSsolution.cpp",
+      "message": "commented-out code L160\u2013L161: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 401,
+      "subject": "DPFSSsolution.cpp",
+      "message": "commented-out code L401\u2013L402: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 238,
+      "subject": "DPFSSsolution.cpp",
+      "message": "marker: TODO: the following makes problems if maps have been stored using hcFloat=float and now it is double",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 317,
+      "subject": "DPFSSsolution.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/DPFSSsolution.cpp",
+      "line": 392,
+      "subject": "DPFSSsolution.cpp",
+      "message": "marker: TODO: for float image data, set this true",
+      "verify": false
+    }
+  ]
+}

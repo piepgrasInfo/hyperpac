@@ -1,0 +1,307 @@
+# engine/hcImage
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcImage.cpp -o <tmp>/hcImage.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from engine/hcImage.cpp:2:
+./engine/hcImage.h:306:38: warning: declaration of ‘height’ shadows a member of ‘hcImage<T>’ [-Wshadow]
+  306 | hcImage<T>::hcImage(uint width, uint height)
+      |                                 ~~~~~^~~~~~
+   38 |     uint height;
+      |          ^~~~~~
+./engine/hcImage.h:306:26: warning: declaration of ‘width’ shadows a member of ‘hcImage<T>’ [-Wshadow]
+  306 | hcImage<T>::hcImage(uint width, uint height)
+      |                     ~~~~~^~~~~
+   37 |     uint width;
+      |          ^~~~~
+./engine/hcImage.h:326:25: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  326 |     memcpy((void*)this->data, (void*)(other.data), sizeof(T) * width * height);
+      |                         ^~~~
+./engine/hcImage.h:326:49: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  326 |     memcpy((void*)this->data, (void*)(other.data), sizeof(T) * width * height);
+      |                                                 ^
+./engine/hcImage.h:373:40: warning: declaration of ‘height’ shadows a member of ‘hcImage<T>’ [-Wshadow]
+  373 | void hcImage<T>::init(uint width, uint height)
+      |                                   ~~~~~^~~~~~
+   38 |     uint height;
+      |          ^~~~~~
+./engine/hcImage.h:373:28: warning: declaration of ‘width’ shadows a member of ‘hcImage<T>’ [-Wshadow]
+  373 | void hcImage<T>::init(uint width, uint height)
+      |                       ~~~~~^~~~~
+   37 |     uint width;
+      |          ^~~~~
+./engine/hcImage.h:385:91: warning: declaration of ‘height’ shadows a member of ‘hcImage<T>’ [-Wshadow]
+  385 | hcImage<T> hcImage<T>::extractSubimage(int extractPosX, int extractPosY, uint width, uint height)
+      |                                                                                      ~~~~~^~~~~~
+   38 |     uint height;
+      |          ^~~~~~
+./engine/hcImage.h:385:79: warning: declaration of ‘width’ shadows a member of ‘hcImage<T>’ [-Wshadow]
+  385 | hcImage<T> hcImage<T>::extractSubimage(int extractPosX, int extractPosY, uint width, uint height)
+      |                                                                          ~~~~~^~~~~
+   37 |     uint width;
+      |          ^~~~~
+./engine/hcImage.h:423:41: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  423 |                         int oldX = (int)x - numPixels;
+      |                                         ^
+./engine/hcImage.h:425:46: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  425 |                         oldX -= (oldX > (int)width-1    ? width : 0);
+      |                                              ^~~~~
+./engine/hcImage.h:435:60: warning: declaration of ‘height’ shadows a member of ‘hcImage<T>’ [-Wshadow]
+  435 | void hcImage<T>::pushToArray(T **array, uint &width, uint &height)
+      |                                                      ~~~~~~^~~~~~
+   38 |     uint height;
+      |          ^~~~~~
+./engine/hcImage.h:435:47: warning: declaration of ‘width’ shadows a member of ‘hcImage<T>’ [-Wshadow]
+  435 | void hcImage<T>::pushToArray(T **array, uint &width, uint &height)
+      |                                         ~~~~~~^~~~~
+   37 |     uint width;
+      |          ^~~~~
+engine/hcImage.cpp:46:17: warning: ISO C++ forbids variable length array ‘dist1’ [-Wvla]
+   46 |         hcFloat dist1[numPixels];       // distances between pixel centers in rad (case 1)
+      |                 ^~~~~
+engine/hcImage.cpp:47:17: warning: ISO C++ forbids variable length array ‘dist2’ [-Wvla]
+   47 |         hcFloat dist2[numPixels];       // distances between pixel centers in rad (case 2)
+      |                 ^~~~~
+engine/hcImage.cpp:48:17: warning: ISO C++ forbids variable length array ‘pos1’ [-Wvla]
+   48 |         hcFloat pos1[numPixels];        // center positions of pixels in rad (case 1)
+      |                 ^~~~
+engine/hcImage.cpp:49:17: warning: ISO C++ forbids variable length array ‘pos2’ [-Wvla]
+   49 |         hcFloat pos2[numPixels];        // center positions of pixels in rad (case 2)
+      |                 ^~~~
+engine/hcImage.cpp:50:17: warning: ISO C++ forbids variable length array ‘size1’ [-Wvla]
+   50 |         hcFloat size1[numPixels];       // pixel size in rad (case 1)
+      |                 ^~~~~
+engine/hcImage.cpp:51:17: warning: ISO C++ forbids variable length array ‘size2’ [-Wvla]
+   51 |         hcFloat size2[numPixels];       // pixel size in rad (case 2)
+      |                 ^~~~~
+engine/hcImage.cpp:52:17: warning: ISO C++ forbids variable length array ‘res1’ [-Wvla]
+   52 |         hcFloat res1[numPixels];        // resolution in numPixels/rad (case 1)
+      |                 ^~~~
+engine/hcImage.cpp:53:17: warning: ISO C++ forbids variable length array ‘res2’ [-Wvla]
+   53 |         hcFloat res2[numPixels];        // resolution in numPixels/rad (case 2)
+      |                 ^~~~
+engine/hcImage.cpp:52:17: warning: unused variable ‘res1’ [-Wunused-variable]
+   52 |         hcFloat res1[numPixels];        // resolution in numPixels/rad (case 1)
+      |                 ^~~~
+engine/hcImage.cpp:53:17: warning: unused variable ‘res2’ [-Wunused-variable]
+   53 |         hcFloat res2[numPixels];        // resolution in numPixels/rad (case 2)
+      |                 ^~~~
+engine/hcImage.cpp:152:26: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  152 |             alpha = aSrc / 255.0;
+      |                     ~~~~~^~~~~~~
+engine/hcImage.cpp:156:52: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  156 |                     char2RGBA8( (1 - alpha) * rDst + alpha * rSrc,\
+      |                                 ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/hcImage.cpp:157:52: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  157 |                                 (1 - alpha) * gDst + alpha * gSrc,\
+      |                                 ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/hcImage.cpp:158:52: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  158 |                                 (1 - alpha) * bDst + alpha * bSrc,\
+      |                                 ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/hcImage.cpp:159:33: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  159 |                                 finalAlpha
+      |                                 ^~~~~~~~~~
+engine/hcImage.cpp:168:28: warning: use of old-style cast to ‘unsigned int’ [-Wold-style-cast]
+  168 |     while((unsigned)(1<<++i) < number);
+      |                            ^
+      |           ------------------
+      |           static_cast<unsigned> ((1<<++i))
+engine/hcImage.cpp:170:39: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  170 |     if(fabs((signed)((1<<i) - (signed)number)) <= fabs((signed)((1<<(i+1)) - (signed)number)))
+      |                                       ^~~~~~
+      |                               --------------
+      |                               static_cast<signed> (number)
+engine/hcImage.cpp:170:45: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  170 |     if(fabs((signed)((1<<i) - (signed)number)) <= fabs((signed)((1<<(i+1)) - (signed)number)))
+      |                                             ^
+      |             --------
+      |             static_cast<signed> (            )
+engine/hcImage.cpp:170:13: warning: useless cast to type ‘int’ [-Wuseless-cast]
+  170 |     if(fabs((signed)((1<<i) - (signed)number)) <= fabs((signed)((1<<(i+1)) - (signed)number)))
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcImage.cpp:170:86: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  170 |     if(fabs((signed)((1<<i) - (signed)number)) <= fabs((signed)((1<<(i+1)) - (signed)number)))
+      |                                                                                      ^~~~~~
+      |                                                                              --------------
+      |                                                                              static_cast<signed> (number)
+engine/hcImage.cpp:170:92: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  170 |     if(fabs((signed)((1<<i) - (signed)number)) <= fabs((signed)((1<<(i+1)) - (signed)number)))
+      |                                                                                            ^
+      |                                                        --------
+      |                                                        static_cast<signed> (                )
+engine/hcImage.cpp:170:56: warning: useless cast to type ‘int’ [-Wuseless-cast]
+  170 |     if(fabs((signed)((1<<i) - (signed)number)) <= fabs((signed)((1<<(i+1)) - (signed)number)))
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcImage.cpp:188:42: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  188 |     float scaleFactorWidth      = (float)width_in / width_out;
+      |                                          ^~~~~~~~
+      |                                   ---------------
+      |                                   static_cast<float> (width_in)
+engine/hcImage.cpp:188:53: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  188 |     float scaleFactorWidth      = (float)width_in / width_out;
+      |                                                     ^~~~~~~~~
+engine/hcImage.cpp:189:38: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  189 |     float scaleFactorHeight = (float)height_in / height_out;
+      |                                      ^~~~~~~~~
+      |                               ----------------
+      |                               static_cast<float> (height_in)
+engine/hcImage.cpp:189:50: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  189 |     float scaleFactorHeight = (float)height_in / height_out;
+      |                                                  ^~~~~~~~~~
+engine/hcImage.cpp:203:42: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  203 |         scaleFactorWidth        = (float)newWidthIn  / width_out;
+      |                                          ^~~~~~~~~~
+      |                                   -----------------
+      |                                   static_cast<float> (newWidthIn)
+engine/hcImage.cpp:203:56: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  203 |         scaleFactorWidth        = (float)newWidthIn  / width_out;
+      |                                                        ^~~~~~~~~
+engine/hcImage.cpp:204:42: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  204 |         scaleFactorHeight       = (float)newHeightIn / height_out;
+      |                                          ^~~~~~~~~~~
+      |                                   ------------------
+      |                                   static_cast<float> (newHeightIn)
+engine/hcImage.cpp:204:56: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  204 |         scaleFactorHeight       = (float)newHeightIn / height_out;
+      |                                                        ^~~~~~~~~~
+engine/hcImage.cpp:231:74: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  231 |                         tempImage2[j * newWidthIn/2 + i] = char2RGBA8(0.5*(r1+r2), 0.5*(g1+g2), 0.5*(b1+b2), a1);
+      |                                                                       ~~~^~~~~~~~
+engine/hcImage.cpp:231:87: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  231 |                         tempImage2[j * newWidthIn/2 + i] = char2RGBA8(0.5*(r1+r2), 0.5*(g1+g2), 0.5*(b1+b2), a1);
+      |                                                                                    ~~~^~~~~~~~
+engine/hcImage.cpp:231:100: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  231 |                         tempImage2[j * newWidthIn/2 + i] = char2RGBA8(0.5*(r1+r2), 0.5*(g1+g2), 0.5*(b1+b2), a1);
+      |                                                                                                 ~~~^~~~~~~~
+engine/hcImage.cpp:235:44: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  235 |                 scaleFactorWidth = (float) newWidthIn / width_out;
+      |                                            ^~~~~~~~~~
+      |                                    ------------------
+      |                                    static_cast<float> ( newWidthIn)
+engine/hcImage.cpp:235:57: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  235 |                 scaleFactorWidth = (float) newWidthIn / width_out;
+      |                                                         ^~~~~~~~~
+engine/hcImage.cpp:253:72: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  253 |                         tempImage2[j * newWidthIn + i] = char2RGBA8(0.5*(r1+r2), 0.5*(g1+g2), 0.5*(b1+b2), a1);
+      |                                                                     ~~~^~~~~~~~
+engine/hcImage.cpp:253:85: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  253 |                         tempImage2[j * newWidthIn + i] = char2RGBA8(0.5*(r1+r2), 0.5*(g1+g2), 0.5*(b1+b2), a1);
+      |                                                                                  ~~~^~~~~~~~
+engine/hcImage.cpp:253:98: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  253 |                         tempImage2[j * newWidthIn + i] = char2RGBA8(0.5*(r1+r2), 0.5*(g1+g2), 0.5*(b1+b2), a1);
+      |                                                                                               ~~~^~~~~~~~
+engine/hcImage.cpp:257:45: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  257 |                 scaleFactorHeight = (float) newHeightIn / height_out;
+      |                                             ^~~~~~~~~~~
+      |                                     -------------------
+      |                                     static_cast<float> ( newHeightIn)
+engine/hcImage.cpp:257:59: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  257 |                 scaleFactorHeight = (float) newHeightIn / height_out;
+      |                                                           ^~~~~~~~~~
+engine/hcImage.cpp:281:27: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+  281 |             int i  = floor((scaleFactorWidth   * (i_out + 0.5)) - 0.5);
+      |                      ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcImage.cpp:282:27: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+  282 |             int j  = floor((scaleFactorHeight  * (j_out + 0.5)) - 0.5);
+      |                      ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcImage.cpp:288:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  288 |             float xOut  = (i_out    + 0.5) / width_out;
+      |                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+engine/hcImage.cpp:289:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  289 |             float yOut  = (j_out    + 0.5) / height_out;
+      |                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+engine/hcImage.cpp:290:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  290 |             float xi    = (i        + 0.5) / width_in;
+      |                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~
+engine/hcImage.cpp:291:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  291 |             float xip   = (i + 1    + 0.5) / width_in;
+      |                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~
+engine/hcImage.cpp:292:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  292 |             float yi    = (j        + 0.5) / height_in;
+      |                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+engine/hcImage.cpp:293:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  293 |             float yip   = (j + 1    + 0.5) / height_in;
+      |                           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+engine/hcImage.cpp:316:33: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  316 |             RGBA82char(image_in[j   * width_in  + i],       r_ij, g_ij, b_ij, a_ij);
+      |                                 ^
+engine/hcImage.cpp:316:51: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  316 |             RGBA82char(image_in[j   * width_in  + i],       r_ij, g_ij, b_ij, a_ij);
+      |                                                   ^
+engine/hcImage.cpp:317:22: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  317 |         if(i<(signed)width_in-1)
+      |                      ^~~~~~~~
+      |              ----------------
+      |              static_cast<signed> (width_in)
+engine/hcImage.cpp:318:33: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  318 |             RGBA82char(image_in[j   * width_in  + i + 1],   r_ipj, g_ipj, b_ipj, a_ipj);
+      |                                 ^
+engine/hcImage.cpp:318:51: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  318 |             RGBA82char(image_in[j   * width_in  + i + 1],   r_ipj, g_ipj, b_ipj, a_ipj);
+      |                                                   ^
+engine/hcImage.cpp:319:22: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  319 |         if(j<(signed)height_in-1)
+      |                      ^~~~~~~~~
+      |              -----------------
+      |              static_cast<signed> (height_in)
+engine/hcImage.cpp:320:35: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  320 |             RGBA82char(image_in[(j+1)* width_in + i],       r_ijp, g_ijp, b_ijp, a_ijp);
+      |                                 ~~^~~
+engine/hcImage.cpp:320:51: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  320 |             RGBA82char(image_in[(j+1)* width_in + i],       r_ijp, g_ijp, b_ijp, a_ijp);
+      |                                                   ^
+engine/hcImage.cpp:321:22: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  321 |         if(i<(signed)width_in-1 && j<(signed)height_in-1)
+      |                      ^~~~~~~~
+      |              ----------------
+      |              static_cast<signed> (width_in)
+engine/hcImage.cpp:321:46: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  321 |         if(i<(signed)width_in-1 && j<(signed)height_in-1)
+      |                                              ^~~~~~~~~
+      |                                      -----------------
+      |                                      static_cast<signed> (height_in)
+engine/hcImage.cpp:322:35: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  322 |             RGBA82char(image_in[(j+1)* width_in + i + 1],   r_ipjp, g_ipjp, b_ipjp, a_ipjp);
+      |                                 ~~^~~
+engine/hcImage.cpp:322:51: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  322 |             RGBA82char(image_in[(j+1)* width_in + i + 1],   r_ipjp, g_ipjp, b_ipjp, a_ipjp);
+      |                                                   ^
+engine/hcImage.cpp:321:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  321 |         if(i<(signed)width_in-1 && j<(signed)height_in-1)
+      |         ^~
+  324 |             float a1 = (xip - xOut) / (xip - xi);
+      |             ^~~~~
+engine/hcImage.cpp:347:63: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  347 |             image_out[j_out * width_out + i_out] = char2RGBA8(red, green, blue, alpha);
+      |                                                               ^~~
+engine/hcImage.cpp:347:68: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  347 |             image_out[j_out * width_out + i_out] = char2RGBA8(red, green, blue, alpha);
+      |                                                                    ^~~~~
+engine/hcImage.cpp:347:75: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  347 |             image_out[j_out * width_out + i_out] = char2RGBA8(red, green, blue, alpha);
+      |                                                                           ^~~~
+engine/hcImage.cpp:347:81: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  347 |             image_out[j_out * width_out + i_out] = char2RGBA8(red, green, blue, alpha);
+      |                                                                                 ^~~~~
+engine/hcImage.cpp:367:79: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  367 |             value               = (log10((fabs(value)*pow(10,minValue) + 1))) / (maxValue+minValue);
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+engine/hcImage.cpp:374:33: warning: conversion from ‘float’ to ‘char’ may change value [-Wfloat-conversion]
+  374 |                 r = 192 * value + 64;
+      |                     ~~~~~~~~~~~~^~~~
+engine/hcImage.cpp:376:24: warning: conversion from ‘float’ to ‘char’ may change value [-Wfloat-conversion]
+  376 |                 r = 64 * (1-value);
+      |                     ~~~^~~~~~~~~~~
+engine/hcImage.cpp:379:33: warning: conversion from ‘float’ to ‘char’ may change value [-Wfloat-conversion]
+  379 |                 b = 192 * value + 64;
+      |                     ~~~~~~~~~~~~^~~~
+engine/hcImage.cpp:381:24: warning: conversion from ‘float’ to ‘char’ may change value [-Wfloat-conversion]
+  381 |                 b = 64 * (1-value);
+      |                     ~~~^~~~~~~~~~~
+engine/hcImage.cpp:383:20: warning: conversion from ‘float’ to ‘char’ may change value [-Wfloat-conversion]
+  383 |             g = 64 * (1-value);
+      |                 ~~~^~~~~~~~~~~
+engine/hcImage.cpp:385:41: warning: conversion to ‘unsigned char’ from ‘char’ may change the sign of the result [-Wsign-conversion]
+  385 |             image_out[ind] = char2RGBA8(r, g, b, 255);
+… 810 more lines
+
+check: 333 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

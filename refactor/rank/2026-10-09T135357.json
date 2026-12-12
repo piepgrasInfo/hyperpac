@@ -1,0 +1,2770 @@
+{
+  "time": "2026-10-09T13:53:57",
+  "head": "1c7ab6c",
+  "branch": "master",
+  "dirty_files": 18,
+  "pairs": 106,
+  "total": 1759,
+  "high": 29,
+  "medium": 297,
+  "low": 1020,
+  "documented": 2980,
+  "public_total": 3300,
+  "pairs_with_tests": 97,
+  "seconds": 436.5,
+  "rows": [
+    {
+      "files": [
+        "src/delaunayTriangulationSpherical.h",
+        "src/delaunayTriangulationSpherical.cpp"
+      ],
+      "unit": "src/delaunayTriangulationSpherical",
+      "score": 83,
+      "counts": {
+        "high": 3,
+        "low": 32,
+        "medium": 18
+      },
+      "classes": [
+        "SphericalDelaunyTriangulation",
+        "MaglineTriangulation"
+      ],
+      "documented": [
+        18,
+        46
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "src/magMapping.h",
+        "src/magMapping.cpp"
+      ],
+      "unit": "src/magMapping",
+      "score": 81,
+      "counts": {
+        "low": 50,
+        "medium": 13,
+        "high": 1,
+        "info": 1
+      },
+      "classes": [
+        "threadParameterMagMapping",
+        "MagMapping"
+      ],
+      "documented": [
+        35,
+        47
+      ],
+      "tests": [
+        "tests/test_pfssSolution.cpp:208"
+      ]
+    },
+    {
+      "files": [
+        "src/delaunayTriangulationUtils.h",
+        "src/delaunayTriangulationUtils.cpp"
+      ],
+      "unit": "src/delaunayTriangulationUtils",
+      "score": 64,
+      "counts": {
+        "high": 2,
+        "medium": 16,
+        "low": 22
+      },
+      "classes": [
+        "DelPoint",
+        "DelPointPr",
+        "DelPointPayload",
+        "DelPointPayloadMag"
+      ],
+      "documented": [
+        15,
+        45
+      ],
+      "tests": [
+        "tests/support/globals.cpp:49"
+      ]
+    },
+    {
+      "files": [
+        "src/fluxtube.h",
+        "src/fluxtube.cpp"
+      ],
+      "unit": "src/fluxtube",
+      "score": 64,
+      "counts": {
+        "low": 27,
+        "medium": 11,
+        "high": 3
+      },
+      "classes": [
+        "threadParameter",
+        "Fluxtube"
+      ],
+      "documented": [
+        17,
+        43
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "src/interpMagField.h",
+        "src/interpMagField.cpp"
+      ],
+      "unit": "src/interpMagField",
+      "score": 61,
+      "counts": {
+        "medium": 12,
+        "low": 27,
+        "high": 2,
+        "info": 3
+      },
+      "classes": [
+        "InterplanetaryMagField",
+        "TrackedMagline"
+      ],
+      "documented": [
+        29,
+        77
+      ],
+      "tests": [
+        "tests/test_hcStarSystem.cpp:14"
+      ]
+    },
+    {
+      "files": [
+        "src/pfssSolution.h",
+        "src/pfssSolution.cpp"
+      ],
+      "unit": "src/pfssSolution",
+      "score": 61,
+      "counts": {
+        "low": 53,
+        "medium": 4,
+        "info": 1
+      },
+      "classes": [
+        "PFSSsolution"
+      ],
+      "documented": [
+        43,
+        43
+      ],
+      "tests": [
+        "tests/test_euv.cpp:242",
+        "tests/test_laplaceSolver.cpp:13",
+        "tests/test_pfssSolution.cpp:9"
+      ]
+    },
+    {
+      "files": [
+        "src/visMagfield.h",
+        "src/visMagfield.cpp"
+      ],
+      "unit": "src/visMagfield",
+      "score": 59,
+      "counts": {
+        "medium": 11,
+        "low": 27,
+        "high": 2
+      },
+      "classes": [
+        "VisMagfield"
+      ],
+      "documented": [
+        11,
+        64
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "src/delaunayVertex.h",
+        "src/delaunayVertex.cpp"
+      ],
+      "unit": "src/delaunayVertex",
+      "score": 58,
+      "counts": {
+        "medium": 17,
+        "low": 19,
+        "high": 1
+      },
+      "classes": [
+        "DelVert",
+        "DelVertPayload",
+        "DelVertPayloadMag"
+      ],
+      "documented": [
+        29,
+        59
+      ],
+      "tests": [
+        "tests/support/globals.cpp:21"
+      ]
+    },
+    {
+      "files": [
+        "src/synPhotMagfield.h",
+        "src/synPhotMagfield.cpp"
+      ],
+      "unit": "src/synPhotMagfield",
+      "score": 58,
+      "counts": {
+        "medium": 13,
+        "low": 32,
+        "info": 1
+      },
+      "classes": [
+        "SynopticInfo",
+        "SynPhotMagfield"
+      ],
+      "documented": [
+        30,
+        45
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:460",
+        "tests/test_euv.cpp:203",
+        "tests/test_filenames.cpp:30",
+        "tests/test_footpointData.cpp:26",
+        "tests/test_pfss.cpp:111",
+        "tests/test_pfssSolution.cpp:378",
+        "tests/test_pfssSolutionInfo.cpp:39"
+      ]
+    },
+    {
+      "files": [
+        "src/DPFSSsolution.h",
+        "src/DPFSSsolution.cpp"
+      ],
+      "unit": "src/DPFSSsolution",
+      "score": 53,
+      "counts": {
+        "medium": 16,
+        "low": 16,
+        "high": 1,
+        "info": 1
+      },
+      "classes": [
+        "DGrid",
+        "DPFSSsolution"
+      ],
+      "documented": [
+        24,
+        37
+      ],
+      "tests": [
+        "tests/test_euv.cpp:200"
+      ]
+    },
+    {
+      "files": [
+        "src/instrument.h",
+        "src/instrument.cpp"
+      ],
+      "unit": "src/instrument",
+      "score": 46,
+      "counts": {
+        "low": 42,
+        "medium": 2,
+        "info": 1
+      },
+      "classes": [
+        "Observation",
+        "ObservationMagnetometer",
+        "ObservationSpeed",
+        "ObservationXuBorovsky",
+        "ObservationVelocity",
+        "ObservationImage",
+        "Instrument",
+        "InstrumentMagnetometer",
+        "InstrumentSpeed",
+        "InstrumentVelocity",
+        "InstrumentXuBorovsky",
+        "Imager",
+        "Download",
+        "CoutFormat",
+        "LOSview"
+      ],
+      "documented": [
+        117,
+        117
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:466",
+        "tests/test_hcSpacecraft.cpp:13",
+        "tests/test_instrument.cpp:9",
+        "tests/test_instrumentsACE.cpp:252",
+        "tests/test_instrumentsSTEREO.cpp:209",
+        "tests/test_instrumentsUlysses.cpp:256"
+      ]
+    },
+    {
+      "files": [
+        "src/magline.h",
+        "src/magline.cpp"
+      ],
+      "unit": "src/magline",
+      "score": 46,
+      "counts": {
+        "medium": 11,
+        "low": 19,
+        "high": 1,
+        "info": 1
+      },
+      "classes": [
+        "Magline"
+      ],
+      "documented": [
+        21,
+        28
+      ],
+      "tests": [
+        "tests/test_instrument.cpp:12",
+        "tests/support/globals.cpp:22"
+      ]
+    },
+    {
+      "files": [
+        "src/XuBorovskyCompare.h",
+        "src/XuBorovskyCompare.cpp"
+      ],
+      "unit": "src/XuBorovskyCompare",
+      "score": 36,
+      "counts": {
+        "low": 25,
+        "medium": 3,
+        "high": 1,
+        "info": 1
+      },
+      "classes": [
+        "MagfieldInsituCompareSample",
+        "XuBorovskySample",
+        "MagfieldInsituCompare",
+        "XuBorovskyCompare",
+        "CrossValidation"
+      ],
+      "documented": [
+        83,
+        83
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:11"
+      ]
+    },
+    {
+      "files": [
+        "src/wrTriangle.h",
+        "src/wrTriangle.cpp"
+      ],
+      "unit": "src/wrTriangle",
+      "score": 35,
+      "counts": {
+        "high": 3,
+        "medium": 7,
+        "low": 6
+      },
+      "classes": [
+        "hcWrapTriangle"
+      ],
+      "documented": [
+        0,
+        13
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "engine/hcMenu.h",
+        "engine/hcMenu.cpp"
+      ],
+      "unit": "engine/hcMenu",
+      "score": 34,
+      "counts": {
+        "low": 34,
+        "info": 1
+      },
+      "classes": [
+        "hcMenuSizeStruct",
+        "hcMenuPayload",
+        "hcSlider",
+        "hcMenuLabel",
+        "hcMenuImage",
+        "hcMenuScribbleImage",
+        "hcCheckbox",
+        "hcMenuEntry",
+        "hcMenuLooseCollection",
+        "hcTable",
+        "hcMenu",
+        "hcMenu2D"
+      ],
+      "documented": [
+        157,
+        157
+      ],
+      "tests": [
+        "tests/test_drawfunc.cpp:12",
+        "tests/test_flares.cpp:18",
+        "tests/test_hcMenu.cpp:18",
+        "tests/support/globals.cpp:14"
+      ]
+    },
+    {
+      "files": [
+        "src/euv.h",
+        "src/euv.cpp"
+      ],
+      "unit": "src/euv",
+      "score": 34,
+      "counts": {
+        "medium": 7,
+        "low": 20,
+        "info": 1
+      },
+      "classes": [
+        "EUVdata",
+        "EUVmapSolution",
+        "DEUVdata",
+        "EITobservation",
+        "EITcontainer"
+      ],
+      "documented": [
+        58,
+        58
+      ],
+      "tests": [
+        "tests/test_euv.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "src/helioMagfield.h",
+        "src/helioMagfield.cpp"
+      ],
+      "unit": "src/helioMagfield",
+      "score": 33,
+      "counts": {
+        "medium": 8,
+        "low": 12,
+        "info": 1,
+        "high": 1
+      },
+      "classes": [
+        "HelioMagfield"
+      ],
+      "documented": [
+        12,
+        21
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "src/DMagMapping.h",
+        "src/DMagMapping.cpp"
+      ],
+      "unit": "src/DMagMapping",
+      "score": 32,
+      "counts": {
+        "medium": 5,
+        "low": 17,
+        "high": 1
+      },
+      "classes": [
+        "DMagMapping"
+      ],
+      "documented": [
+        1,
+        11
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "engine/hcDObject3D.h",
+        "engine/hcDObject3D.cpp"
+      ],
+      "unit": "engine/hcDObject3D",
+      "score": 30,
+      "counts": {
+        "medium": 7,
+        "low": 11,
+        "high": 1
+      },
+      "classes": [
+        "hcDObject3D",
+        "hcDCompoundFragment3D",
+        "hcDCompoundObject3D"
+      ],
+      "documented": [
+        54,
+        54
+      ],
+      "tests": [
+        "tests/test_flares.cpp:17",
+        "tests/test_hcDObject3D.cpp:17",
+        "tests/test_hcSSObjects.cpp:66",
+        "tests/test_hcScene3D.cpp:15",
+        "tests/test_hcSpacecraft.cpp:76",
+        "tests/test_pfss.cpp:465",
+        "tests/test_physicsWrapper.cpp:17"
+      ]
+    },
+    {
+      "files": [
+        "engine/application.h",
+        "engine/application.cpp"
+      ],
+      "unit": "engine/application",
+      "score": 28,
+      "counts": {
+        "low": 28,
+        "info": 1
+      },
+      "classes": [
+        "Application",
+        "test2Dapp",
+        "test3Dapp",
+        "TurningCube3D",
+        "TurningCube4D",
+        "TurningCube5D",
+        "starSystemApp",
+        "Delaunay"
+      ],
+      "documented": [
+        103,
+        103
+      ],
+      "tests": [
+        "tests/test_application.cpp:11",
+        "tests/test_applicationManager.cpp:6",
+        "tests/test_drawfunc.cpp:37"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcImage.h",
+        "engine/hcImage.cpp"
+      ],
+      "unit": "engine/hcImage",
+      "score": 27,
+      "counts": {
+        "medium": 7,
+        "low": 13,
+        "info": 1
+      },
+      "classes": [
+        "hcImage",
+        "hcImageRGBA",
+        "hcImageFloat",
+        "hcImageVec3D",
+        "hcImageInt",
+        "hcImageBool",
+        "hcScribble",
+        "hcScribbleVertLine",
+        "hcScribbleDot"
+      ],
+      "documented": [
+        78,
+        78
+      ],
+      "tests": [
+        "tests/test_flares.cpp:467",
+        "tests/test_fonthandler.cpp:43",
+        "tests/test_hcImage.cpp:13",
+        "tests/test_hcMenu.cpp:174",
+        "tests/test_hcSSObjects.cpp:15",
+        "tests/test_instrument.cpp:741",
+        "tests/test_overlay.cpp:248",
+        "tests/test_pfss.cpp:112",
+        "tests/test_textureContainer.cpp:67",
+        "tests/support/globals.cpp:18"
+      ]
+    },
+    {
+      "files": [
+        "main.cpp"
+      ],
+      "unit": "main",
+      "score": 27,
+      "counts": {
+        "low": 7,
+        "medium": 5,
+        "info": 1,
+        "high": 2
+      },
+      "classes": [
+        "UlyssesTrajEl"
+      ],
+      "documented": [
+        0,
+        18
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "src/carRotInfo.h",
+        "src/carRotInfo.cpp"
+      ],
+      "unit": "src/carRotInfo",
+      "score": 22,
+      "counts": {
+        "low": 10,
+        "medium": 6,
+        "info": 1
+      },
+      "classes": [
+        "crInfo",
+        "crInfoList",
+        "crListElement"
+      ],
+      "documented": [
+        57,
+        57
+      ],
+      "tests": [
+        "tests/test_carRotInfo.cpp:11",
+        "tests/test_euv.cpp:235",
+        "tests/test_pfssSolution.cpp:11",
+        "tests/test_pfssSolutionInfo.cpp:11"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcMatrix.h",
+        "engine/math/hcMatrix.cpp"
+      ],
+      "unit": "engine/math/hcMatrix",
+      "score": 21,
+      "counts": {
+        "low": 13,
+        "medium": 4
+      },
+      "classes": [
+        "Matrix",
+        "MatrixNxN",
+        "Matrix2x2",
+        "Matrix3x3",
+        "Matrix4x4",
+        "Matrix5x5"
+      ],
+      "documented": [
+        81,
+        81
+      ],
+      "tests": [
+        "tests/test_application.cpp:70",
+        "tests/test_grids.cpp:205",
+        "tests/test_hcCamera.cpp:53",
+        "tests/test_hcDFragment2D.cpp:101",
+        "tests/test_hcDFragment4D.cpp:159",
+        "tests/test_hcDFragment5D.cpp:213",
+        "tests/test_hcDObject2D.cpp:41",
+        "tests/test_hcDObject3D.cpp:63",
+        "tests/test_hcDObject4D.cpp:21",
+        "tests/test_hcDObjectND.cpp:73",
+        "tests/test_hcLightSource.cpp:68",
+        "tests/test_hcMatrix.cpp:23",
+        "tests/test_hcOrbit.cpp:219",
+        "tests/test_hcProjection.cpp:28",
+        "tests/test_hcQuaternion.cpp:17",
+        "tests/test_hcSSObjects.cpp:55",
+        "tests/test_hcScene2D.cpp:126",
+        "tests/test_hcScene3D.cpp:114",
+        "tests/test_hcSceneND.cpp:37",
+        "tests/test_hcSpacecraft.cpp:120",
+        "tests/test_hcStarSystem.cpp:171",
+        "tests/test_physicsWrapper.cpp:119",
+        "tests/test_skeleton.cpp:209"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcNode.h",
+        "engine/hcNode.cpp"
+      ],
+      "unit": "engine/hcNode",
+      "score": 20,
+      "counts": {
+        "medium": 4,
+        "low": 12
+      },
+      "classes": [
+        "hcNode",
+        "hcAstarNode",
+        "hcAstarNode_dirGraph",
+        "hcAstarNodeSet",
+        "hcAstarSearch",
+        "hcAstarGraphSearch"
+      ],
+      "documented": [
+        45,
+        45
+      ],
+      "tests": [
+        "tests/test_hcNode.cpp:10",
+        "tests/test_skeleton.cpp:598"
+      ]
+    },
+    {
+      "files": [
+        "engine/textureContainer.h",
+        "engine/textureContainer.cpp"
+      ],
+      "unit": "engine/textureContainer",
+      "score": 19,
+      "counts": {
+        "low": 11,
+        "medium": 4
+      },
+      "classes": [
+        "hcTextureStruct",
+        "TextureContainer",
+        "SoilImageDeleter"
+      ],
+      "documented": [
+        39,
+        40
+      ],
+      "tests": [
+        "tests/test_hcDObject3D.cpp:58",
+        "tests/test_hcDObjectND.cpp:67",
+        "tests/test_hcSSObjects.cpp:399",
+        "tests/test_overlay.cpp:118",
+        "tests/test_textureContainer.cpp:15",
+        "tests/support/globals.cpp:17"
+      ]
+    },
+    {
+      "files": [
+        "src/grids.h",
+        "src/grids.cpp"
+      ],
+      "unit": "src/grids",
+      "score": 19,
+      "counts": {
+        "medium": 3,
+        "low": 13,
+        "info": 1
+      },
+      "classes": [
+        "SphericalGrid"
+      ],
+      "documented": [
+        96,
+        96
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:13",
+        "tests/test_euv.cpp:202",
+        "tests/test_grids.cpp:18",
+        "tests/test_instrument.cpp:791",
+        "tests/test_laplaceSolver.cpp:58",
+        "tests/test_pfssSolution.cpp:377",
+        "tests/test_sourceSurfShape.cpp:24"
+      ]
+    },
+    {
+      "files": [
+        "src/instrumentsSTEREO.h",
+        "src/instrumentsSTEREO.cpp"
+      ],
+      "unit": "src/instrumentsSTEREO",
+      "score": 19,
+      "counts": {
+        "low": 17,
+        "info": 1,
+        "medium": 1
+      },
+      "classes": [
+        "ObsSTEREO_PLASTIC_1min",
+        "ObsSTEREO_MAG_1min",
+        "InstSTEREO_PLASTIC_1min",
+        "InstSTEREO_MAG_1min",
+        "CoutFormat"
+      ],
+      "documented": [
+        27,
+        27
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:15",
+        "tests/test_instrumentsSTEREO.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcTime.h",
+        "engine/hcTime.cpp"
+      ],
+      "unit": "engine/hcTime",
+      "score": 18,
+      "counts": {
+        "low": 18,
+        "info": 4
+      },
+      "classes": [
+        "hcJulianDate",
+        "hcDate"
+      ],
+      "documented": [
+        60,
+        60
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:35",
+        "tests/test_carRotInfo.cpp:12",
+        "tests/test_flares.cpp:92",
+        "tests/test_hcCoordTransform.cpp:19",
+        "tests/test_hcOrbit.cpp:71",
+        "tests/test_hcSSObjects.cpp:33",
+        "tests/test_hcSpacecraft.cpp:29",
+        "tests/test_hcStarSystem.cpp:60",
+        "tests/test_hcTime.cpp:28",
+        "tests/test_hcTrajectory.cpp:39",
+        "tests/test_instrument.cpp:30",
+        "tests/test_instrumentsACE.cpp:51",
+        "tests/test_instrumentsSTEREO.cpp:98",
+        "tests/test_instrumentsUlysses.cpp:55",
+        "tests/test_negotiator.cpp:104",
+        "tests/test_pfssSolution.cpp:342",
+        "tests/test_pfssSolutionInfo.cpp:35",
+        "tests/test_solarRotation.cpp:11",
+        "tests/test_spice.cpp:11",
+        "tests/test_swregimes.cpp:9",
+        "tests/test_testEnv.cpp:11"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDFragmentND.h"
+      ],
+      "unit": "engine/hcDFragmentND",
+      "score": 17,
+      "counts": {
+        "medium": 3,
+        "low": 6,
+        "high": 1
+      },
+      "classes": [
+        "hcDFragmentND"
+      ],
+      "documented": [
+        28,
+        28
+      ],
+      "tests": [
+        "tests/test_flares.cpp:211",
+        "tests/test_hcDFragment3D.cpp:35",
+        "tests/test_hcDFragment4D.cpp:38",
+        "tests/test_hcDFragment5D.cpp:33",
+        "tests/test_hcDFragmentND.cpp:14",
+        "tests/test_hcDObject2D.cpp:33",
+        "tests/test_hcDObject3D.cpp:38",
+        "tests/test_hcDObject4D.cpp:97",
+        "tests/test_hcDObjectND.cpp:31",
+        "tests/test_hcOrbit.cpp:367",
+        "tests/test_hcSSObjects.cpp:70",
+        "tests/test_hcSpacecraft.cpp:78",
+        "tests/test_hcTrajectory.cpp:618"
+      ]
+    },
+    {
+      "files": [
+        "src/footpointData.h",
+        "src/footpointData.cpp"
+      ],
+      "unit": "src/footpointData",
+      "score": 17,
+      "counts": {
+        "medium": 6,
+        "low": 5,
+        "info": 1
+      },
+      "classes": [
+        "FootpointData",
+        "RecordFile"
+      ],
+      "documented": [
+        28,
+        28
+      ],
+      "tests": [
+        "tests/test_footpointData.cpp:8"
+      ]
+    },
+    {
+      "files": [
+        "src/instrumentsACE.h",
+        "src/instrumentsACE.cpp"
+      ],
+      "unit": "src/instrumentsACE",
+      "score": 17,
+      "counts": {
+        "low": 15,
+        "info": 1,
+        "medium": 1
+      },
+      "classes": [
+        "ObsACE_SWEPAM_full",
+        "ObsACE_SWESWI",
+        "ObsACE_MAG_4min",
+        "InstACE_SWEPAM_full",
+        "InstACE_SWESWI",
+        "InstACE_MAG_4min",
+        "CoutFormat"
+      ],
+      "documented": [
+        58,
+        58
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:14",
+        "tests/test_instrumentsACE.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcProjection.h",
+        "engine/hcProjection.cpp"
+      ],
+      "unit": "engine/hcProjection",
+      "score": 16,
+      "counts": {
+        "low": 14,
+        "medium": 1
+      },
+      "classes": [
+        "hcProjection",
+        "hcProjectionStereo",
+        "hcOrthographicProjection3D",
+        "hcPerspectiveProjection3D",
+        "hcPerspectiveProjection4D",
+        "hcPerspectiveProjection5D"
+      ],
+      "documented": [
+        56,
+        56
+      ],
+      "tests": [
+        "tests/test_hcCamera.cpp:102",
+        "tests/test_hcDFragment3D.cpp:161",
+        "tests/test_hcDFragment5D.cpp:45",
+        "tests/test_hcLightSource.cpp:46",
+        "tests/test_hcProjection.cpp:14",
+        "tests/test_hcSSObjects.cpp:256",
+        "tests/test_hcSpacecraft.cpp:193"
+      ]
+    },
+    {
+      "files": [
+        "engine/negotiator.h",
+        "engine/negotiator.cpp"
+      ],
+      "unit": "engine/negotiator",
+      "score": 16,
+      "counts": {
+        "medium": 4,
+        "low": 8,
+        "info": 1
+      },
+      "classes": [
+        "glsl_type_set"
+      ],
+      "documented": [
+        0,
+        2
+      ],
+      "tests": [
+        "tests/test_hcCamera.cpp:14",
+        "tests/test_hcDFragment2D.cpp:19",
+        "tests/test_hcDFragment5D.cpp:16",
+        "tests/test_hcMenu.cpp:19",
+        "tests/test_hcProjection.cpp:15",
+        "tests/test_negotiator.cpp:13",
+        "tests/test_overlay.cpp:16",
+        "tests/test_textureContainer.cpp:16",
+        "tests/support/globals.cpp:13"
+      ]
+    },
+    {
+      "files": [
+        "engine/skeleton.h",
+        "engine/skeleton.cpp"
+      ],
+      "unit": "engine/skeleton",
+      "score": 16,
+      "counts": {
+        "medium": 4,
+        "low": 8,
+        "info": 1
+      },
+      "classes": [
+        "hcTransformationNode",
+        "hcVertexBoneData",
+        "hcBone",
+        "hcShaderBoneStructure",
+        "hcAnimNode",
+        "hcAnimation",
+        "hcSkeletalAnimator"
+      ],
+      "documented": [
+        74,
+        74
+      ],
+      "tests": [
+        "tests/test_skeleton.cpp:18"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcVec.h",
+        "engine/math/hcVec.cpp"
+      ],
+      "unit": "engine/math/hcVec",
+      "score": 16,
+      "counts": {
+        "low": 8,
+        "medium": 4
+      },
+      "classes": [
+        "Vec",
+        "Vec2D",
+        "Vec3D",
+        "Vec4D",
+        "Vec5D"
+      ],
+      "documented": [
+        64,
+        64
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:41",
+        "tests/test_application.cpp:125",
+        "tests/test_euv.cpp:208",
+        "tests/test_flares.cpp:66",
+        "tests/test_grids.cpp:90",
+        "tests/test_hcCamera.cpp:66",
+        "tests/test_hcCircle.cpp:16",
+        "tests/test_hcConstants.cpp:102",
+        "tests/test_hcCoordTransform.cpp:21",
+        "tests/test_hcDFragment2D.cpp:98",
+        "tests/test_hcDFragment3D.cpp:37",
+        "tests/test_hcDFragment4D.cpp:101",
+        "tests/test_hcDFragment5D.cpp:87",
+        "tests/test_hcDFragmentND.cpp:39",
+        "tests/test_hcDObject2D.cpp:77",
+        "tests/test_hcDObject3D.cpp:45",
+        "tests/test_hcDObjectND.cpp:328",
+        "tests/test_hcFunction.cpp:23",
+        "tests/test_hcHline.cpp:21",
+        "tests/test_hcImage.cpp:773",
+        "tests/test_hcLightSource.cpp:25",
+        "tests/test_hcLine.cpp:16",
+        "tests/test_hcMatrix.cpp:24",
+        "tests/test_hcMenu.cpp:133",
+        "tests/test_hcOrbit.cpp:37",
+        "tests/test_hcPlane.cpp:14",
+        "tests/test_hcProjection.cpp:310",
+        "tests/test_hcQuaternion.cpp:18",
+        "tests/test_hcSSObjects.cpp:46",
+        "tests/test_hcScene2D.cpp:213",
+        "tests/test_hcScene3D.cpp:174",
+        "tests/test_hcSpacecraft.cpp:67",
+        "tests/test_hcSphere.cpp:10",
+        "tests/test_hcStarSystem.cpp:171",
+        "tests/test_hcTrajectory.cpp:106",
+        "tests/test_hcVec.cpp:24",
+        "tests/test_hcVecVertexData.cpp:47",
+        "tests/test_instrument.cpp:53",
+        "tests/test_instrumentsACE.cpp:47",
+        "tests/test_instrumentsSTEREO.cpp:67",
+        "tests/test_instrumentsUlysses.cpp:51",
+        "tests/test_negotiator.cpp:97",
+        "tests/test_overlay.cpp:186",
+        "tests/test_pfss.cpp:55",
+        "tests/test_skeleton.cpp:86",
+        "tests/test_solarRotation.cpp:45",
+        "tests/test_sourceSurfShape.cpp:50",
+        "tests/test_spice.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcCamera.h",
+        "engine/hcCamera.cpp"
+      ],
+      "unit": "engine/hcCamera",
+      "score": 15,
+      "counts": {
+        "low": 9,
+        "medium": 3
+      },
+      "classes": [
+        "hcCameraND",
+        "hcCamera3D",
+        "hcCamera4D"
+      ],
+      "documented": [
+        30,
+        30
+      ],
+      "tests": [
+        "tests/test_hcCamera.cpp:13",
+        "tests/test_hcDFragment3D.cpp:159",
+        "tests/test_hcSSObjects.cpp:256",
+        "tests/test_hcSpacecraft.cpp:193"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDFragment3D.h",
+        "engine/hcDFragment3D.cpp"
+      ],
+      "unit": "engine/hcDFragment3D",
+      "score": 15,
+      "counts": {
+        "low": 9,
+        "medium": 3
+      },
+      "classes": [
+        "hcDFragment3D",
+        "hcDCubeSimple3D",
+        "hcDSphere3D",
+        "hcDCube3D",
+        "hcDCylinder3D",
+        "hcDVector3D",
+        "hcDLineSeg3D",
+        "hcDLineStrip3D",
+        "hcDPointCloud3D",
+        "hcDOrthotope3D",
+        "hcDPlane3D",
+        "hcDProjected4DObject",
+        "CubeVertex"
+      ],
+      "documented": [
+        45,
+        45
+      ],
+      "tests": [
+        "tests/test_flares.cpp:206",
+        "tests/test_hcDFragment3D.cpp:14",
+        "tests/test_hcDFragment5D.cpp:13",
+        "tests/test_hcDObject3D.cpp:18",
+        "tests/test_hcOrbit.cpp:379",
+        "tests/test_hcScene3D.cpp:16",
+        "tests/test_physicsWrapper.cpp:18",
+        "tests/test_sourceSurfShape.cpp:56"
+      ]
+    },
+    {
+      "files": [
+        "src/laplaceSolver.h",
+        "src/laplaceSolver.cpp"
+      ],
+      "unit": "src/laplaceSolver",
+      "score": 15,
+      "counts": {
+        "medium": 3,
+        "low": 4,
+        "high": 1,
+        "info": 1
+      },
+      "classes": [
+        "LaplaceSolver"
+      ],
+      "documented": [
+        24,
+        24
+      ],
+      "tests": [
+        "tests/test_grids.cpp:20",
+        "tests/test_laplaceSolver.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "src/pfssSolutionInfo.h",
+        "src/pfssSolutionInfo.cpp"
+      ],
+      "unit": "src/pfssSolutionInfo",
+      "score": 15,
+      "counts": {
+        "low": 15,
+        "info": 1
+      },
+      "classes": [
+        "PFSSsolutionInfo",
+        "CoutFormat"
+      ],
+      "documented": [
+        22,
+        22
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:16",
+        "tests/test_euv.cpp:203",
+        "tests/test_filenames.cpp:11",
+        "tests/test_footpointData.cpp:9",
+        "tests/test_pfssSolutionInfo.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "src/DMagline.h",
+        "src/DMagline.cpp"
+      ],
+      "unit": "src/DMagline",
+      "score": 14,
+      "counts": {
+        "medium": 4,
+        "low": 6
+      },
+      "classes": [
+        "Magline3D"
+      ],
+      "documented": [
+        9,
+        11
+      ],
+      "tests": [
+        "tests/support/globals.cpp:20"
+      ]
+    },
+    {
+      "files": [
+        "src/instrumentsUlysses.h",
+        "src/instrumentsUlysses.cpp"
+      ],
+      "unit": "src/instrumentsUlysses",
+      "score": 14,
+      "counts": {
+        "low": 12,
+        "info": 1,
+        "medium": 1
+      },
+      "classes": [
+        "ObsULYSSES_SWICS",
+        "ObsULYSSES_SWOOPS",
+        "ObsULYSSES_VHMFGM",
+        "InstULYSSES_SWICS",
+        "InstULYSSES_SWOOPS",
+        "InstULYSSES_VHMFGM"
+      ],
+      "documented": [
+        70,
+        70
+      ],
+      "tests": [
+        "tests/test_instrument.cpp:10",
+        "tests/test_instrumentsUlysses.cpp:9"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcSet.h"
+      ],
+      "unit": "engine/hcSet",
+      "score": 12,
+      "counts": {
+        "medium": 3,
+        "low": 6
+      },
+      "classes": [
+        "hcSet",
+        "hcSetStorage",
+        "hcDualSet"
+      ],
+      "documented": [
+        36,
+        36
+      ],
+      "tests": [
+        "tests/test_hcCSP.cpp:362",
+        "tests/test_hcDObject2D.cpp:121",
+        "tests/test_hcSet.cpp:18"
+      ]
+    },
+    {
+      "files": [
+        "src/pfss.h",
+        "src/pfss.cpp"
+      ],
+      "unit": "src/pfss",
+      "score": 12,
+      "counts": {
+        "low": 10,
+        "medium": 1,
+        "info": 1
+      },
+      "classes": [
+        "PFSSsolution_SHC",
+        "PFSSsolution_SHC_sun",
+        "PFSSsolution_SHC_hoek",
+        "CSSS_magfield",
+        "PFSS_visualization"
+      ],
+      "documented": [
+        55,
+        55
+      ],
+      "tests": [
+        "tests/test_pfss.cpp:8",
+        "tests/test_pfssSolution.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "src/pfssSolution_batches.cpp"
+      ],
+      "unit": "src/pfssSolution_batches",
+      "score": 12,
+      "counts": {
+        "info": 1,
+        "low": 10,
+        "medium": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:20",
+        "tests/test_carRotInfo.cpp:16",
+        "tests/test_euv.cpp:14",
+        "tests/test_filenames.cpp:14",
+        "tests/test_flares.cpp:23",
+        "tests/test_fonthandler.cpp:14",
+        "tests/test_footpointData.cpp:13",
+        "tests/test_grids.cpp:29",
+        "tests/test_hcCoordTransform.cpp:16",
+        "tests/test_hcCraftingRecipe.cpp",
+        "tests/test_hcDObject3D.cpp:29",
+        "tests/test_hcEngine.cpp:21",
+        "tests/test_hcImage.cpp:19",
+        "tests/test_hcImageFITS.cpp:21",
+        "tests/test_hcItem.cpp",
+        "tests/test_hcOrbit.cpp:21",
+        "tests/test_hcSSObjects.cpp:19",
+        "tests/test_hcSpacecraft.cpp:16",
+        "tests/test_hcStarSystem.cpp:18",
+        "tests/test_hcTime.cpp:19",
+        "tests/test_hcTimetable.cpp",
+        "tests/test_hcTools.cpp:9",
+        "tests/test_hcTrajectory.cpp:23",
+        "tests/test_hcVec.cpp:16",
+        "tests/test_instrument.cpp:18",
+        "tests/test_instrumentsACE.cpp:17",
+        "tests/test_instrumentsSTEREO.cpp:15",
+        "tests/test_instrumentsUlysses.cpp:13",
+        "tests/test_laplaceSolver.cpp:300",
+        "tests/test_pfss.cpp:12",
+        "tests/test_pfssSolution.cpp:16",
+        "tests/test_pfssSolutionInfo.cpp:17",
+        "tests/test_shaders.cpp:16",
+        "tests/test_spice.cpp:15",
+        "tests/test_swregimes.cpp:12",
+        "tests/test_textureContainer.cpp:18"
+      ]
+    },
+    {
+      "files": [
+        "engine/fonthandler.h",
+        "engine/fonthandler.cpp"
+      ],
+      "unit": "engine/fonthandler",
+      "score": 11,
+      "counts": {
+        "medium": 1,
+        "low": 9,
+        "info": 1
+      },
+      "classes": [
+        "Fonthandler",
+        "LibraryDeleter",
+        "FaceDeleter"
+      ],
+      "documented": [
+        13,
+        13
+      ],
+      "tests": [
+        "tests/test_fonthandler.cpp:12",
+        "tests/test_hcMenu.cpp:95",
+        "tests/test_overlay.cpp:111",
+        "tests/support/globals.cpp:15"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDObjectND.h",
+        "engine/hcDObjectND.cpp"
+      ],
+      "unit": "engine/hcDObjectND",
+      "score": 11,
+      "counts": {
+        "medium": 4,
+        "low": 3
+      },
+      "classes": [
+        "hcDObjectND"
+      ],
+      "documented": [
+        22,
+        22
+      ],
+      "tests": [
+        "tests/test_hcDFragment3D.cpp:16",
+        "tests/test_hcDFragment4D.cpp:15",
+        "tests/test_hcDFragment5D.cpp:14",
+        "tests/test_hcDObject2D.cpp:138",
+        "tests/test_hcDObject3D.cpp:203",
+        "tests/test_hcDObject4D.cpp:101",
+        "tests/test_hcDObjectND.cpp:15",
+        "tests/test_hcSceneND.cpp:15",
+        "tests/test_hcStarSystem.cpp:200"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcSortedList.h"
+      ],
+      "unit": "engine/hcSortedList",
+      "score": 11,
+      "counts": {
+        "medium": 3,
+        "low": 5
+      },
+      "classes": [
+        "hcSortedList",
+        "hcSortedListStorage"
+      ],
+      "documented": [
+        25,
+        25
+      ],
+      "tests": [
+        "tests/test_hcCraftingRecipe.cpp",
+        "tests/test_hcItem.cpp",
+        "tests/test_hcSortedList.cpp:19"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcStarSystem.h",
+        "engine/hcStarSystem.cpp"
+      ],
+      "unit": "engine/hcStarSystem",
+      "score": 11,
+      "counts": {
+        "low": 9,
+        "medium": 1,
+        "info": 1
+      },
+      "classes": [
+        "hcStarSystem",
+        "hcSolarSystem",
+        "Body"
+      ],
+      "documented": [
+        34,
+        34
+      ],
+      "tests": [
+        "tests/test_euv.cpp:12",
+        "tests/test_hcStarSystem.cpp:13"
+      ]
+    },
+    {
+      "files": [
+        "engine/physicsWrapper.h",
+        "engine/physicsWrapper.cpp"
+      ],
+      "unit": "engine/physicsWrapper",
+      "score": 10,
+      "counts": {
+        "medium": 4,
+        "low": 2
+      },
+      "classes": [
+        "ThreeUints",
+        "PhysicalObject",
+        "PhysicalWorld",
+        "Body"
+      ],
+      "documented": [
+        24,
+        27
+      ],
+      "tests": [
+        "tests/test_physicsWrapper.cpp:15"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcCSP.h",
+        "engine/hcCSP.cpp"
+      ],
+      "unit": "engine/hcCSP",
+      "score": 9,
+      "counts": {
+        "low": 9
+      },
+      "classes": [
+        "hcCSP_node",
+        "hcCSP_variableNode",
+        "hcCSP_allowedCombination",
+        "hcCSP_constraintNode",
+        "hcCSP_graph",
+        "hcCSP_assignment"
+      ],
+      "documented": [
+        68,
+        68
+      ],
+      "tests": [
+        "tests/test_hcCSP.cpp:16"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcScene3D.h",
+        "engine/hcScene3D.cpp"
+      ],
+      "unit": "engine/hcScene3D",
+      "score": 9,
+      "counts": {
+        "medium": 2,
+        "low": 5
+      },
+      "classes": [
+        "hcScene3D"
+      ],
+      "documented": [
+        17,
+        17
+      ],
+      "tests": [
+        "tests/test_hcScene3D.cpp:14",
+        "tests/test_physicsWrapper.cpp:16"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcLine.h",
+        "engine/math/hcLine.cpp"
+      ],
+      "unit": "engine/math/hcLine",
+      "score": 8,
+      "counts": {
+        "low": 8
+      },
+      "classes": [
+        "hcLine",
+        "hcLine2D",
+        "hcLine3D"
+      ],
+      "documented": [
+        19,
+        19
+      ],
+      "tests": [
+        "tests/test_hcCircle.cpp:15",
+        "tests/test_hcDFragment2D.cpp:191",
+        "tests/test_hcDFragment3D.cpp:265",
+        "tests/test_hcLine.cpp:13"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcSSObjects.h",
+        "engine/hcSSObjects.cpp"
+      ],
+      "unit": "engine/hcSSObjects",
+      "score": 7,
+      "counts": {
+        "low": 5,
+        "medium": 1,
+        "info": 1
+      },
+      "classes": [
+        "hcSSobject",
+        "hcPlanet"
+      ],
+      "documented": [
+        40,
+        40
+      ],
+      "tests": [
+        "tests/test_euv.cpp:199",
+        "tests/test_hcSSObjects.cpp:13",
+        "tests/test_hcSpacecraft.cpp:160",
+        "tests/test_hcStarSystem.cpp:192"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcSceneND.h"
+      ],
+      "unit": "engine/hcSceneND",
+      "score": 7,
+      "counts": {
+        "low": 5,
+        "medium": 1
+      },
+      "classes": [
+        "hcSceneND",
+        "Instance"
+      ],
+      "documented": [
+        17,
+        17
+      ],
+      "tests": [
+        "tests/test_hcDObjectND.cpp:81",
+        "tests/test_hcSceneND.cpp:14"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcTools.h",
+        "engine/hcTools.cpp"
+      ],
+      "unit": "engine/hcTools",
+      "score": 7,
+      "counts": {
+        "low": 5,
+        "medium": 1,
+        "info": 1
+      },
+      "classes": [
+        "percentileDataStruct",
+        "splitDuration"
+      ],
+      "documented": [
+        32,
+        32
+      ],
+      "tests": [
+        "tests/test_flares.cpp:19",
+        "tests/test_hcDFragment2D.cpp:18",
+        "tests/test_hcDFragment3D.cpp:17",
+        "tests/test_hcDFragment4D.cpp:16",
+        "tests/test_hcDFragment5D.cpp:15",
+        "tests/test_hcDFragmentND.cpp:15",
+        "tests/test_hcDObject2D.cpp:14",
+        "tests/test_hcDObject3D.cpp:19",
+        "tests/test_hcDObjectND.cpp:17",
+        "tests/test_hcDrawOptions.cpp:9",
+        "tests/test_hcItem.cpp",
+        "tests/test_hcTools.cpp:16",
+        "tests/test_hcVecVertexData.cpp:11",
+        "tests/test_negotiator.cpp:15"
+      ]
+    },
+    {
+      "files": [
+        "src/ellipticalGrid.h",
+        "src/ellipticalGrid.cpp"
+      ],
+      "unit": "src/ellipticalGrid",
+      "score": 7,
+      "counts": {
+        "medium": 1,
+        "low": 5,
+        "info": 1
+      },
+      "classes": [
+        "EllipticalGrid"
+      ],
+      "documented": [
+        14,
+        14
+      ],
+      "tests": [
+        "tests/test_grids.cpp:19",
+        "tests/test_laplaceSolver.cpp:14"
+      ]
+    },
+    {
+      "files": [
+        "src/enum.h"
+      ],
+      "unit": "src/enum",
+      "score": 7,
+      "counts": {
+        "low": 7
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_enum.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "src/sourceSurfShape.h",
+        "src/sourceSurfShape.cpp"
+      ],
+      "unit": "src/sourceSurfShape",
+      "score": 7,
+      "counts": {
+        "low": 7,
+        "info": 1
+      },
+      "classes": [
+        "PFSS_surfaceShape",
+        "PFSS_ellipsoidShape",
+        "PFSS_sphericalShape"
+      ],
+      "documented": [
+        21,
+        21
+      ],
+      "tests": [
+        "tests/test_sourceSurfShape.cpp:9"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDrawOptions.h",
+        "engine/hcDrawOptions.cpp"
+      ],
+      "unit": "engine/hcDrawOptions",
+      "score": 6,
+      "counts": {
+        "low": 6
+      },
+      "classes": [
+        "hcDrawOptions"
+      ],
+      "documented": [
+        12,
+        12
+      ],
+      "tests": [
+        "tests/test_hcDFragment5D.cpp:160",
+        "tests/test_hcDFragmentND.cpp:80",
+        "tests/test_hcDObjectND.cpp:47",
+        "tests/test_hcDrawOptions.cpp:8"
+      ]
+    },
+    {
+      "files": [
+        "engine/input.h",
+        "engine/input.cpp"
+      ],
+      "unit": "engine/input",
+      "score": 6,
+      "counts": {
+        "low": 4,
+        "medium": 1
+      },
+      "classes": [
+        "InputEvent",
+        "InputQueue",
+        "KeyBindings",
+        "Binding"
+      ],
+      "documented": [
+        25,
+        25
+      ],
+      "tests": [
+        "tests/test_applicationManager.cpp:31",
+        "tests/test_drawfunc.cpp:63",
+        "tests/test_hcStarSystem.cpp:39",
+        "tests/test_input.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcFunction.h",
+        "engine/math/hcFunction.cpp"
+      ],
+      "unit": "engine/math/hcFunction",
+      "score": 6,
+      "counts": {
+        "low": 2,
+        "medium": 2
+      },
+      "classes": [
+        "Polynomial",
+        "LegendrePoly",
+        "AssocLegendrePoly",
+        "AssocLegendrePoly_sun"
+      ],
+      "documented": [
+        24,
+        24
+      ],
+      "tests": [
+        "tests/test_hcFunction.cpp:22"
+      ]
+    },
+    {
+      "files": [
+        "src/delaunayStereographic.h",
+        "src/delaunayStereographic.cpp"
+      ],
+      "unit": "src/delaunayStereographic",
+      "score": 6,
+      "counts": {
+        "low": 1,
+        "high": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "src/swregimes.h",
+        "src/swregimes.cpp"
+      ],
+      "unit": "src/swregimes",
+      "score": 6,
+      "counts": {
+        "low": 4,
+        "medium": 1,
+        "info": 1
+      },
+      "classes": [
+        "SWstream",
+        "SWregime"
+      ],
+      "documented": [
+        15,
+        15
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:539",
+        "tests/test_swregimes.cpp:8"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcHostDevice.h"
+      ],
+      "unit": "engine/hcHostDevice",
+      "score": 5,
+      "counts": {
+        "high": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": []
+    },
+    {
+      "files": [
+        "engine/hcImageFITS.h",
+        "engine/hcImageFITS.cpp"
+      ],
+      "unit": "engine/hcImageFITS",
+      "score": 5,
+      "counts": {
+        "low": 5,
+        "info": 1
+      },
+      "classes": [
+        "hcImageFITS",
+        "FileCloser"
+      ],
+      "documented": [
+        23,
+        23
+      ],
+      "tests": [
+        "tests/test_euv.cpp:11",
+        "tests/test_grids.cpp:22",
+        "tests/test_hcImageFITS.cpp:15",
+        "tests/test_instrument.cpp:649",
+        "tests/test_laplaceSolver.cpp:16",
+        "tests/test_pfss.cpp:569",
+        "tests/support/globals.cpp:19"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcScene2D.h",
+        "engine/hcScene2D.cpp"
+      ],
+      "unit": "engine/hcScene2D",
+      "score": 5,
+      "counts": {
+        "low": 5
+      },
+      "classes": [
+        "hcScene2D"
+      ],
+      "documented": [
+        9,
+        9
+      ],
+      "tests": [
+        "tests/test_hcScene2D.cpp:14"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcSpacecraft.h",
+        "engine/hcSpacecraft.cpp"
+      ],
+      "unit": "engine/hcSpacecraft",
+      "score": 5,
+      "counts": {
+        "low": 5,
+        "info": 1
+      },
+      "classes": [
+        "hcSpacecraft",
+        "hcDSpacecraft"
+      ],
+      "documented": [
+        16,
+        16
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:17",
+        "tests/test_hcSpacecraft.cpp:11",
+        "tests/test_instrument.cpp:11",
+        "tests/test_instrumentsACE.cpp:11",
+        "tests/test_instrumentsSTEREO.cpp:11",
+        "tests/test_instrumentsUlysses.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcTrajectory.h",
+        "engine/hcTrajectory.cpp"
+      ],
+      "unit": "engine/hcTrajectory",
+      "score": 5,
+      "counts": {
+        "low": 5,
+        "info": 1
+      },
+      "classes": [
+        "hcTrajectory",
+        "DataPoint",
+        "hcDTrajectory"
+      ],
+      "documented": [
+        34,
+        34
+      ],
+      "tests": [
+        "tests/test_hcTrajectory.cpp:16"
+      ]
+    },
+    {
+      "files": [
+        "engine/testEnv.h",
+        "engine/testEnv.cpp"
+      ],
+      "unit": "engine/testEnv",
+      "score": 5,
+      "counts": {
+        "low": 3,
+        "info": 1,
+        "medium": 1
+      },
+      "classes": [
+        "ComplexCudaView",
+        "ComplexCudaClass"
+      ],
+      "documented": [
+        44,
+        44
+      ],
+      "tests": [
+        "tests/test_testEnv.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "src/flares.h",
+        "src/flares.cpp"
+      ],
+      "unit": "src/flares",
+      "score": 5,
+      "counts": {
+        "low": 5
+      },
+      "classes": [
+        "Flare",
+        "FlareScribble",
+        "FlareContainer",
+        "Entry"
+      ],
+      "documented": [
+        26,
+        26
+      ],
+      "tests": [
+        "tests/test_flares.cpp:16"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcOrbit.h",
+        "engine/hcOrbit.cpp"
+      ],
+      "unit": "engine/hcOrbit",
+      "score": 4,
+      "counts": {
+        "low": 4
+      },
+      "classes": [
+        "hcOrbit",
+        "hcObliquity"
+      ],
+      "documented": [
+        31,
+        31
+      ],
+      "tests": [
+        "tests/test_hcOrbit.cpp:13",
+        "tests/test_hcSSObjects.cpp:36",
+        "tests/test_hcStarSystem.cpp:165"
+      ]
+    },
+    {
+      "files": [
+        "engine/overlay.h",
+        "engine/overlay.cpp"
+      ],
+      "unit": "engine/overlay",
+      "score": 4,
+      "counts": {
+        "low": 4
+      },
+      "classes": [
+        "Overlay"
+      ],
+      "documented": [
+        12,
+        12
+      ],
+      "tests": [
+        "tests/test_overlay.cpp:15",
+        "tests/support/globals.cpp:16"
+      ]
+    },
+    {
+      "files": [
+        "engine/spice.h",
+        "engine/spice.cpp"
+      ],
+      "unit": "engine/spice",
+      "score": 4,
+      "counts": {
+        "low": 4,
+        "info": 1
+      },
+      "classes": [
+        "Spicer"
+      ],
+      "documented": [
+        11,
+        11
+      ],
+      "tests": [
+        "tests/test_hcCoordTransform.cpp:22",
+        "tests/test_hcOrbit.cpp:15",
+        "tests/test_hcStarSystem.cpp:15",
+        "tests/test_hcTrajectory.cpp:19",
+        "tests/test_instrumentsACE.cpp:13",
+        "tests/test_instrumentsSTEREO.cpp:12",
+        "tests/test_spice.cpp:10",
+        "tests/support/globals.cpp:23"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcGraph.h",
+        "engine/math/hcGraph.cpp"
+      ],
+      "unit": "engine/math/hcGraph",
+      "score": 4,
+      "counts": {
+        "low": 4
+      },
+      "classes": [
+        "hcGraphNodeStruct_YdirYweight",
+        "hcGraphNode_YdirYweight",
+        "hcGraph_YdirYweight",
+        "hcGraphNode_NdirNweight",
+        "hcGraph_NdirNweight"
+      ],
+      "documented": [
+        24,
+        24
+      ],
+      "tests": [
+        "tests/test_hcCSP.cpp:251",
+        "tests/test_hcGraph.cpp:11",
+        "tests/test_hcNode.cpp:11"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcHline.h",
+        "engine/math/hcHline.cpp"
+      ],
+      "unit": "engine/math/hcHline",
+      "score": 4,
+      "counts": {
+        "medium": 1,
+        "low": 2
+      },
+      "classes": [
+        "hcHLineFlat"
+      ],
+      "documented": [
+        6,
+        6
+      ],
+      "tests": [
+        "tests/test_hcHline.cpp:20"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcPlane.h",
+        "engine/math/hcPlane.cpp"
+      ],
+      "unit": "engine/math/hcPlane",
+      "score": 4,
+      "counts": {
+        "medium": 1,
+        "low": 2
+      },
+      "classes": [
+        "hcPlaneND",
+        "hcPlane3D"
+      ],
+      "documented": [
+        8,
+        8
+      ],
+      "tests": [
+        "tests/test_hcLine.cpp:14",
+        "tests/test_hcPlane.cpp:13"
+      ]
+    },
+    {
+      "files": [
+        "engine/applicationManager.h",
+        "engine/applicationManager.cpp"
+      ],
+      "unit": "engine/applicationManager",
+      "score": 3,
+      "counts": {
+        "medium": 1,
+        "low": 1
+      },
+      "classes": [
+        "ApplicationManager",
+        "Entry"
+      ],
+      "documented": [
+        17,
+        17
+      ],
+      "tests": [
+        "tests/test_applicationManager.cpp:7",
+        "tests/test_drawfunc.cpp:48"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDFragment2D.h",
+        "engine/hcDFragment2D.cpp"
+      ],
+      "unit": "engine/hcDFragment2D",
+      "score": 3,
+      "counts": {
+        "low": 1,
+        "medium": 1
+      },
+      "classes": [
+        "hcDFragment2D",
+        "hcDPoint2D",
+        "hcDLineSeg2D",
+        "hcDCircle2D",
+        "hcDRectangle2D",
+        "hcDFrame2D",
+        "hcDHypLineSeg2D"
+      ],
+      "documented": [
+        13,
+        13
+      ],
+      "tests": [
+        "tests/test_hcDFragment2D.cpp:16",
+        "tests/test_hcDObject2D.cpp:13",
+        "tests/test_hcDObjectND.cpp:16",
+        "tests/test_hcScene2D.cpp:16"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDFragment5D.h",
+        "engine/hcDFragment5D.cpp"
+      ],
+      "unit": "engine/hcDFragment5D",
+      "score": 3,
+      "counts": {
+        "low": 1,
+        "medium": 1
+      },
+      "classes": [
+        "hcDFragment5D",
+        "CubeSimple5D",
+        "hcDProjected5DObject"
+      ],
+      "documented": [
+        8,
+        8
+      ],
+      "tests": [
+        "tests/test_hcDFragment5D.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcEngine.h",
+        "engine/hcEngine.cpp"
+      ],
+      "unit": "engine/hcEngine",
+      "score": 3,
+      "counts": {
+        "low": 3
+      },
+      "classes": [
+        "hcEngine"
+      ],
+      "documented": [
+        9,
+        9
+      ],
+      "tests": [
+        "tests/test_hcEngine.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcCircle.h",
+        "engine/math/hcCircle.cpp"
+      ],
+      "unit": "engine/math/hcCircle",
+      "score": 3,
+      "counts": {
+        "low": 3
+      },
+      "classes": [
+        "hcCircle",
+        "hcCircleFlat"
+      ],
+      "documented": [
+        13,
+        13
+      ],
+      "tests": [
+        "tests/test_hcCircle.cpp:14",
+        "tests/test_hcSphere.cpp:40"
+      ]
+    },
+    {
+      "files": [
+        "src/cuda_laplaceSolver.cu"
+      ],
+      "unit": "src/cuda_laplaceSolver",
+      "score": 3,
+      "counts": {
+        "medium": 1,
+        "low": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_grids.cpp:1123",
+        "tests/test_laplaceSolver.cpp:87"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDFragment4D.h",
+        "engine/hcDFragment4D.cpp"
+      ],
+      "unit": "engine/hcDFragment4D",
+      "score": 2,
+      "counts": {
+        "medium": 1
+      },
+      "classes": [
+        "hcDFragment4D",
+        "CubeSimple4D"
+      ],
+      "documented": [
+        3,
+        3
+      ],
+      "tests": [
+        "tests/test_hcDFragment3D.cpp:15",
+        "tests/test_hcDFragment4D.cpp:14",
+        "tests/test_hcDObject4D.cpp:13"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcLightSource.h",
+        "engine/hcLightSource.cpp"
+      ],
+      "unit": "engine/hcLightSource",
+      "score": 2,
+      "counts": {
+        "low": 2
+      },
+      "classes": [
+        "hcLS",
+        "hcDirectionalLS"
+      ],
+      "documented": [
+        9,
+        9
+      ],
+      "tests": [
+        "tests/test_hcLightSource.cpp:9",
+        "tests/test_hcScene3D.cpp:228"
+      ]
+    },
+    {
+      "files": [
+        "engine/cuda_testEnv.cu"
+      ],
+      "unit": "engine/cuda_testEnv",
+      "score": 2,
+      "counts": {
+        "low": 2
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_testEnv.cpp:137"
+      ]
+    },
+    {
+      "files": [
+        "src/cuda_grids.cu"
+      ],
+      "unit": "src/cuda_grids",
+      "score": 2,
+      "counts": {
+        "low": 2
+      },
+      "classes": [
+        "DeviceBlocks"
+      ],
+      "documented": [
+        3,
+        3
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:459",
+        "tests/test_euv.cpp:202",
+        "tests/test_grids.cpp:47",
+        "tests/test_instrument.cpp:791",
+        "tests/test_laplaceSolver.cpp:58",
+        "tests/test_pfssSolution.cpp:377",
+        "tests/test_sourceSurfShape.cpp:24"
+      ]
+    },
+    {
+      "files": [
+        "engine/imageStatistics.h",
+        "engine/imageStatistics.cpp"
+      ],
+      "unit": "engine/imageStatistics",
+      "score": 1,
+      "counts": {
+        "low": 1,
+        "info": 1
+      },
+      "classes": [
+        "ImageStatistics"
+      ],
+      "documented": [
+        9,
+        9
+      ],
+      "tests": [
+        "tests/test_footpointData.cpp:31",
+        "tests/test_hcImageFITS.cpp:517",
+        "tests/test_imageStatistics.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "engine/shaders.h",
+        "engine/shaders.cpp"
+      ],
+      "unit": "engine/shaders",
+      "score": 1,
+      "counts": {
+        "low": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_shaders.cpp:14"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcCylinder.h",
+        "engine/math/hcCylinder.cpp"
+      ],
+      "unit": "engine/math/hcCylinder",
+      "score": 1,
+      "counts": {
+        "low": 1
+      },
+      "classes": [
+        "hcCylinder"
+      ],
+      "documented": [
+        5,
+        5
+      ],
+      "tests": [
+        "tests/test_hcCylinder.cpp:11"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcRectangle.h",
+        "engine/math/hcRectangle.cpp"
+      ],
+      "unit": "engine/math/hcRectangle",
+      "score": 1,
+      "counts": {
+        "low": 1
+      },
+      "classes": [
+        "hcRectangleFlat"
+      ],
+      "documented": [
+        5,
+        5
+      ],
+      "tests": [
+        "tests/test_hcRectangle.cpp:11"
+      ]
+    },
+    {
+      "files": [
+        "engine/drawfunc.h",
+        "engine/drawfunc.cpp"
+      ],
+      "unit": "engine/drawfunc",
+      "score": 0,
+      "counts": {},
+      "classes": [
+        "LoopState",
+        "MenuState"
+      ],
+      "documented": [
+        4,
+        4
+      ],
+      "tests": [
+        "tests/test_drawfunc.cpp:11"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcConstants.h",
+        "engine/hcConstants.cpp"
+      ],
+      "unit": "engine/hcConstants",
+      "score": 0,
+      "counts": {},
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_filenames.cpp:12",
+        "tests/test_footpointData.cpp:10",
+        "tests/test_grids.cpp:21",
+        "tests/test_hcConstants.cpp:20",
+        "tests/test_hcCoordTransform.cpp:18",
+        "tests/test_hcDFragment2D.cpp:17",
+        "tests/test_hcFunction.cpp:21",
+        "tests/test_hcHline.cpp:19",
+        "tests/test_hcMath.cpp:9",
+        "tests/test_hcMatrix.cpp:21",
+        "tests/test_hcOrbit.cpp:14",
+        "tests/test_hcQuaternion.cpp:15",
+        "tests/test_hcSSObjects.cpp:14",
+        "tests/test_hcSpacecraft.cpp:12",
+        "tests/test_hcTools.cpp:15",
+        "tests/test_hcTrajectory.cpp:17",
+        "tests/test_hcVec.cpp:23",
+        "tests/test_laplaceSolver.cpp:15",
+        "tests/test_negotiator.cpp:14",
+        "tests/test_pfss.cpp:9",
+        "tests/test_pfssSolution.cpp:13",
+        "tests/test_pfssSolutionInfo.cpp:12",
+        "tests/test_solarRotation.cpp:10",
+        "tests/test_sourceSurfShape.cpp:10"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDObject2D.h",
+        "engine/hcDObject2D.cpp"
+      ],
+      "unit": "engine/hcDObject2D",
+      "score": 0,
+      "counts": {},
+      "classes": [
+        "hcDObject2D"
+      ],
+      "documented": [
+        1,
+        1
+      ],
+      "tests": [
+        "tests/test_hcDObject2D.cpp:12",
+        "tests/test_hcScene2D.cpp:15",
+        "tests/test_overlay.cpp:188"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcDObject4D.h",
+        "engine/hcDObject4D.cpp"
+      ],
+      "unit": "engine/hcDObject4D",
+      "score": 0,
+      "counts": {},
+      "classes": [
+        "hcDObject4D"
+      ],
+      "documented": [
+        1,
+        1
+      ],
+      "tests": [
+        "tests/test_hcDObject4D.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcQuaternion.h",
+        "engine/hcQuaternion.cpp"
+      ],
+      "unit": "engine/hcQuaternion",
+      "score": 0,
+      "counts": {},
+      "classes": [
+        "hcQuaternion"
+      ],
+      "documented": [
+        6,
+        6
+      ],
+      "tests": [
+        "tests/test_hcMatrix.cpp:22",
+        "tests/test_hcQuaternion.cpp:16",
+        "tests/test_skeleton.cpp:275"
+      ]
+    },
+    {
+      "files": [
+        "engine/hcVecVertexData.h",
+        "engine/hcVecVertexData.cpp"
+      ],
+      "unit": "engine/hcVecVertexData",
+      "score": 0,
+      "counts": {},
+      "classes": [
+        "VecVertexData",
+        "VecVertexData2D",
+        "VecVertexData3D",
+        "VecVertexData4D",
+        "VecVertexData5D"
+      ],
+      "documented": [
+        31,
+        31
+      ],
+      "tests": [
+        "tests/test_hcDFragment2D.cpp:40",
+        "tests/test_hcDFragment3D.cpp:450",
+        "tests/test_hcDFragment4D.cpp:40",
+        "tests/test_hcDFragment5D.cpp:137",
+        "tests/test_hcDFragmentND.cpp:56",
+        "tests/test_hcDObjectND.cpp:39",
+        "tests/test_hcVecVertexData.cpp:10",
+        "tests/test_sourceSurfShape.cpp:144"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcCoordTransform.h",
+        "engine/math/hcCoordTransform.cpp"
+      ],
+      "unit": "engine/math/hcCoordTransform",
+      "score": 0,
+      "counts": {
+        "info": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_hcCoordTransform.cpp:20",
+        "tests/test_hcTrajectory.cpp:18",
+        "tests/test_instrumentsACE.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcMath.h"
+      ],
+      "unit": "engine/math/hcMath",
+      "score": 0,
+      "counts": {},
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_flares.cpp:20",
+        "tests/test_hcMath.cpp:10",
+        "tests/test_negotiator.cpp:16",
+        "tests/test_solarRotation.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "engine/math/hcSphere.h",
+        "engine/math/hcSphere.cpp"
+      ],
+      "unit": "engine/math/hcSphere",
+      "score": 0,
+      "counts": {},
+      "classes": [
+        "hcSphere"
+      ],
+      "documented": [
+        3,
+        3
+      ],
+      "tests": [
+        "tests/test_hcLine.cpp:15",
+        "tests/test_hcSphere.cpp:9"
+      ]
+    },
+    {
+      "files": [
+        "src/cuda_interface.h",
+        "src/cuda_interface.cu"
+      ],
+      "unit": "src/cuda_interface",
+      "score": 0,
+      "counts": {
+        "info": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_cuda_interface.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "src/filenames.h",
+        "src/filenames.cpp"
+      ],
+      "unit": "src/filenames",
+      "score": 0,
+      "counts": {
+        "info": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_XuBorovskyCompare.cpp:12",
+        "tests/test_filenames.cpp:10",
+        "tests/test_pfssSolution.cpp:12"
+      ]
+    },
+    {
+      "files": [
+        "src/solarRotation.h",
+        "src/solarRotation.cpp"
+      ],
+      "unit": "src/solarRotation",
+      "score": 0,
+      "counts": {
+        "info": 1
+      },
+      "classes": [],
+      "documented": [
+        0,
+        0
+      ],
+      "tests": [
+        "tests/test_negotiator.cpp:17",
+        "tests/test_solarRotation.cpp:13"
+      ]
+    }
+  ],
+  "withheld": {
+    "rows": 3,
+    "score": 91,
+    "units": [
+      "engine/hcItem",
+      "engine/hcTimetable",
+      "engine/hcCraftingRecipe"
+    ],
+    "note": "closed projects, part of the totals above: refactor/README.md, \"Withheld\""
+  }
+}

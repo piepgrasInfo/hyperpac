@@ -1,0 +1,133 @@
+{
+  "unit": "src/delaunayTriangulationUtils",
+  "files": [
+    "src/delaunayTriangulationUtils.h",
+    "src/delaunayTriangulationUtils.cpp"
+  ],
+  "classes": [
+    "DelPoint",
+    "DelPointPr",
+    "DelPointPayload",
+    "DelPointPayloadMag"
+  ],
+  "status": "done",
+  "created": "2026-10-09T17:25:57",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-09T17:25:55",
+      "label": "",
+      "head": "06500d6",
+      "dirty_files": 0,
+      "audit": {
+        "score": 64,
+        "high": 2,
+        "medium": 16,
+        "low": 22,
+        "info": 0,
+        "documented": 15,
+        "public_total": 45,
+        "tests": [
+          "tests/support/globals.cpp:49"
+        ]
+      },
+      "warnings": {
+        "target": 26,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 13,
+          "-Wshadow": 6,
+          "-Wnon-virtual-dtor": 3,
+          "-Wdelete-non-virtual-dtor": 1,
+          "-Wold-style-cast": 1,
+          "-Wuseless-cast": 1,
+          "-Wunused-parameter": 1
+        }
+      },
+      "tidy": {
+        "total": 84,
+        "by_check": {
+          "cppcoreguidelines-prefer-member-initializer": 13,
+          "cppcoreguidelines-narrowing-conversions": 12,
+          "misc-const-correctness": 11,
+          "cppcoreguidelines-pro-type-member-init": 9,
+          "modernize-use-nullptr": 7,
+          "cppcoreguidelines-avoid-magic-numbers": 7,
+          "cppcoreguidelines-owning-memory": 5,
+          "cppcoreguidelines-special-member-functions": 4,
+          "google-explicit-constructor": 2,
+          "modernize-use-nodiscard": 2,
+          "cppcoreguidelines-virtual-class-destructor": 2,
+          "performance-type-promotion-in-math-fn": 2,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+          "cppcoreguidelines-init-variables": 1,
+          "clang-analyzer-core.CallAndMessage": 1,
+          "modernize-use-auto": 1,
+          "cert-err33-c": 1,
+          "misc-unused-parameters": 1,
+          "clang-analyzer-optin.cplusplus.UninitializedObject": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 37,
+        "by_category": {
+          "config": 2,
+          "other": 1,
+          "undocumented": 28,
+          "incomplete": 6
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-09T18:07:12",
+      "label": "",
+      "head": "f9ea238",
+      "dirty_files": 0,
+      "audit": {
+        "score": 12,
+        "high": 0,
+        "medium": 0,
+        "low": 12,
+        "info": 0,
+        "documented": 33,
+        "public_total": 33,
+        "tests": [
+          "tests/test_delaunayTriangulationUtils.cpp:7",
+          "tests/support/globals.cpp:49"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 17,
+        "by_check": {
+          "modernize-use-auto": 6,
+          "cppcoreguidelines-special-member-functions": 4,
+          "cppcoreguidelines-avoid-magic-numbers": 4,
+          "misc-const-correctness": 1,
+          "performance-type-promotion-in-math-fn": 1,
+          "cert-err33-c": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "f9ea238"
+  ],
+  "notes": "",
+  "updated": "2026-10-09T18:19:45"
+}

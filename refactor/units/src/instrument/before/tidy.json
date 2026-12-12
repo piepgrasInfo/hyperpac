@@ -1,0 +1,4206 @@
+{
+  "command": "/usr/bin/clang-tidy src/instrument.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrument\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/instrument.h",
+      "line": 23,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Observation' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 29,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 29,
+      "col": 33,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 29,
+      "col": 42,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 31,
+      "col": 10,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 57,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObservationMagnetometer' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 62,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 62,
+      "col": 45,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 62,
+      "col": 54,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 64,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 64,
+      "col": 10,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 68,
+      "col": 35,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 70,
+      "col": 35,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 72,
+      "col": 35,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 76,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 78,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 80,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 83,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObservationSpeed' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 88,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 88,
+      "col": 38,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 88,
+      "col": 47,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 90,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 90,
+      "col": 10,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 94,
+      "col": 28,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 96,
+      "col": 28,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 98,
+      "col": 28,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 102,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 104,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 106,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 109,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObservationXuBorovsky' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 115,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 115,
+      "col": 43,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 115,
+      "col": 52,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 117,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 117,
+      "col": 10,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 121,
+      "col": 33,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 123,
+      "col": 33,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 125,
+      "col": 33,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 131,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 133,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 135,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 138,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObservationVelocity' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 143,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 143,
+      "col": 41,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 143,
+      "col": 50,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 145,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 145,
+      "col": 10,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 149,
+      "col": 31,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 151,
+      "col": 31,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 153,
+      "col": 31,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 157,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 159,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 161,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 163,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 166,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObservationImage' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 171,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 171,
+      "col": 38,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 171,
+      "col": 47,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 172,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 174,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 174,
+      "col": 10,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 178,
+      "col": 28,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 180,
+      "col": 28,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 182,
+      "col": 28,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 184,
+      "col": 22,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 186,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 189,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Instrument' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 199,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 199,
+      "col": 124,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 217,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getObservation' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 236,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstrumentMagnetometer' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 239,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 239,
+      "col": 136,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 241,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 245,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getB' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 245,
+      "col": 16,
+      "kind": "warning",
+      "message": "function 'InstrumentMagnetometer::getB' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 248,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 251,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstrumentSpeed' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 254,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 254,
+      "col": 129,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 256,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 260,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getSpeed' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 260,
+      "col": 18,
+      "kind": "warning",
+      "message": "function 'InstrumentSpeed::getSpeed' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 262,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 265,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstrumentVelocity' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 268,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 268,
+      "col": 133,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 270,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 274,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getSpeed' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 274,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 276,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getVelocity' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 278,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 281,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstrumentXuBorovsky' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 284,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 284,
+      "col": 135,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 286,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 290,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getDensity' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 292,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getTemperature' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 294,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 298,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Imager' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 307,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 307,
+      "col": 21,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 307,
+      "col": 30,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 307,
+      "col": 94,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 311,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 317,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 323,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getObservation' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 323,
+      "col": 74,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 348,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointee of variable 'obs' of type 'ObservationImage *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 350,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 367,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cam' of type 'hcCamera3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 368,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 374,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'percentile' of type 'percentileDataStruct' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 375,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'maxV' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 376,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'minV' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 378,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'colorScale' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 378,
+      "col": 29,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 379,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'projImager' of type 'hcPerspectiveProjection3D &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 381,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'distCam' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 382,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'near' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 385,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'tfx' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 385,
+      "col": 43,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 386,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'tfy' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 386,
+      "col": 43,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 391,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posX' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 391,
+      "col": 33,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 392,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posY' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 392,
+      "col": 34,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 393,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posZ' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 394,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posPix' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 396,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posPixHom' of type 'Vec4D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 400,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'projX' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 401,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'projY' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 405,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pixX' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 405,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 406,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pixY' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 406,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 408,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'col' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 408,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 408,
+      "col": 31,
+      "kind": "warning",
+      "message": "255.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 409,
+      "col": 46,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 441,
+      "col": 37,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 15,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 21,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 22,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 46,
+      "col": 5,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: threadID, workID, numRunningThreads, runningMutex, grid, threadRunning, width, height, imager, canvas, occ, radiusAroundTarget, sizeHor, sizeVert",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 46,
+      "col": 5,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial default constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 77,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 104,
+      "col": 2,
+      "kind": "warning",
+      "message": "'date' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 105,
+      "col": 2,
+      "kind": "warning",
+      "message": "'instrument' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 108,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: instrument",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 124,
+      "col": 19,
+      "kind": "warning",
+      "message": "method 'operator==' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 129,
+      "col": 19,
+      "kind": "warning",
+      "message": "method 'operator>' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 134,
+      "col": 19,
+      "kind": "warning",
+      "message": "method 'operator>=' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 139,
+      "col": 19,
+      "kind": "warning",
+      "message": "method 'operator<' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 144,
+      "col": 19,
+      "kind": "warning",
+      "message": "method 'operator<=' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 151,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'Observation *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 151,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 157,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'stringstream' (aka 'basic_stringstream<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 158,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'instr' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 158,
+      "col": 9,
+      "kind": "warning",
+      "message": "unused local variable 'instr' of type 'string' (aka 'basic_string<char>')",
+      "check": "bugprone-unused-local-non-trivial-variable"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 170,
+      "col": 60,
+      "kind": "warning",
+      "message": "parameter 'sizeofFloat' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 180,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 181,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 182,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 221,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointee of variable 'oth' of type 'ObservationMagnetometer *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 221,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 222,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zero' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 237,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObservationMagnetometer *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 237,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 264,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 266,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 282,
+      "col": 2,
+      "kind": "warning",
+      "message": "'speed' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 285,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: speed",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 304,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointee of variable 'oth' of type 'ObservationSpeed *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 304,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 320,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObservationSpeed *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 320,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 353,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 355,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 372,
+      "col": 2,
+      "kind": "warning",
+      "message": "'densProton' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 373,
+      "col": 2,
+      "kind": "warning",
+      "message": "'tempProton' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 376,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: densProton, tempProton",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 397,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointee of variable 'oth' of type 'ObservationXuBorovsky *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 397,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 417,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObservationXuBorovsky *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 417,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 457,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 459,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 460,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 500,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointee of variable 'oth' of type 'ObservationVelocity *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 500,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 501,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zero' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 519,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObservationVelocity *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 519,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 530,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'vel' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 552,
+      "col": 2,
+      "kind": "warning",
+      "message": "Value stored to 'retval' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 558,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 560,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 577,
+      "col": 2,
+      "kind": "warning",
+      "message": "'filename' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 577,
+      "col": 19,
+      "kind": "warning",
+      "message": "parameter 'filename' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 584,
+      "col": 43,
+      "kind": "warning",
+      "message": "the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 586,
+      "col": 5,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 592,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dateStr' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 593,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 594,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'instr' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 614,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObservationImage *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 614,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 621,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'instr' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 644,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: id, samplePeriod, spacecraft",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 646,
+      "col": 2,
+      "kind": "warning",
+      "message": "Call to virtual method 'Instrument::init' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 649,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: id, samplePeriod, spacecraft",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 654,
+      "col": 13,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 661,
+      "col": 2,
+      "kind": "warning",
+      "message": "Call to virtual method 'Instrument::init' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 669,
+      "col": 19,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 680,
+      "col": 24,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 688,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 692,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 694,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern1' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 695,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern2' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 702,
+      "col": 3,
+      "kind": "warning",
+      "message": "initializing non-owner 'string *' (aka 'basic_string<char> *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 702,
+      "col": 3,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 715,
+      "col": 20,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 715,
+      "col": 25,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 723,
+      "col": 60,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 728,
+      "col": 68,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 739,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'within' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 739,
+      "col": 43,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 739,
+      "col": 43,
+      "kind": "warning",
+      "message": "result of integer division used in a floating point context; possible loss of precision",
+      "check": "bugprone-integer-division"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 740,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numElements' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 743,
+      "col": 10,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 778,
+      "col": 10,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 783,
+      "col": 9,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 827,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 827,
+      "col": 11,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 828,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 828,
+      "col": 34,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 834,
+      "col": 49,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 855,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'sizeofFloat' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 855,
+      "col": 20,
+      "kind": "warning",
+      "message": "variable 'len' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 855,
+      "col": 25,
+      "kind": "warning",
+      "message": "variable 'numEl' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 856,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 856,
+      "col": 11,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 868,
+      "col": 48,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 871,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 877,
+      "col": 66,
+      "kind": "warning",
+      "message": "redundant boolean literal in ternary expression result",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 914,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'start' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 915,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'end' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 925,
+      "col": 44,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 930,
+      "col": 51,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 932,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numObs' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 942,
+      "col": 38,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'int128' (aka '__int128')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 959,
+      "col": 20,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 959,
+      "col": 25,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 974,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 975,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 976,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 977,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1001,
+      "col": 25,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1016,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1016,
+      "col": 106,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1018,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1019,
+      "col": 16,
+      "kind": "warning",
+      "message": "avoid repeating the return type from the declaration; use a braced initializer list instead",
+      "check": "modernize-return-braced-init-list"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1024,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1048,
+      "col": 18,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1065,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1065,
+      "col": 92,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1067,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1073,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1099,
+      "col": 21,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1116,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1116,
+      "col": 98,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1118,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1128,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1128,
+      "col": 99,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1130,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1136,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1163,
+      "col": 23,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1180,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1180,
+      "col": 102,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1182,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1191,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1191,
+      "col": 102,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1193,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1199,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1213,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: fov",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1215,
+      "col": 2,
+      "kind": "warning",
+      "message": "Call to virtual method 'Imager::init' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1218,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: fov",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1224,
+      "col": 9,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1306,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'instr' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1307,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'id' of type 'instrumentID' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1324,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1328,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1329,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1334,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'end' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1335,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1335,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1336,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1336,
+      "col": 53,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1337,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1337,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1342,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'patternID' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1345,
+      "col": 12,
+      "kind": "warning",
+      "message": "redundant string initialization",
+      "check": "readability-redundant-string-init"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1352,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1352,
+      "col": 74,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1353,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1353,
+      "col": 76,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1354,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1356,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1358,
+      "col": 68,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1359,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'from' of type 'std::filesystem::path' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1360,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'to' of type 'std::filesystem::path' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1379,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1384,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1385,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1414,
+      "col": 29,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1421,
+      "col": 4,
+      "kind": "warning",
+      "message": "Value stored to 'minDist' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1421,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'typename __gnu_cxx::__enable_if<__is_integer<int>::__value, double>::__type' (aka 'double') to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1422,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1434,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'within' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1434,
+      "col": 18,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1436,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1437,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'distTarg' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1438,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1438,
+      "col": 58,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1439,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'near' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1440,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'far' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1447,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1451,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'obsImg' of type 'hcImageFITS' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1459,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'proj' of type 'hcPerspectiveProjection3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1459,
+      "col": 33,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1459,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1459,
+      "col": 44,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1459,
+      "col": 49,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1459,
+      "col": 53,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1459,
+      "col": 58,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1467,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cam' of type 'hcCamera3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1468,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1483,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'width' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1484,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'height' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1486,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cam' of type 'hcCamera3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1487,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1494,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'projImager' of type 'hcPerspectiveProjection3D &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1496,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'distCam' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1497,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'near' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1498,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'far' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1499,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'tfX' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1500,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'tfY' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1502,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nearPlane' of type 'hcPlane3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1502,
+      "col": 72,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1502,
+      "col": 109,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1503,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'farPlane' of type 'hcPlane3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1503,
+      "col": 72,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1503,
+      "col": 109,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1505,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numPoints' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1505,
+      "col": 25,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1511,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posX' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1511,
+      "col": 34,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1512,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posY' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1512,
+      "col": 34,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1513,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posZ' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1514,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'posPix' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1516,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'dir' of type 'hcLine3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1517,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'resN' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1518,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'nearIntersect' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1519,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'farIntersect' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1522,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'dist' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1524,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'connect' of type 'hcLine3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1527,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'step' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1532,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1533,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'target' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1534,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'helioDist' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1535,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'posHom' of type 'Vec4D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1547,
+      "col": 16,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1561,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'width' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1562,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'height' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1563,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cam' of type 'hcCamera3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1564,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1567,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1575,
+      "col": 36,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1579,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1580,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1581,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1590,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numPixels' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1592,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'bool *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1623,
+      "col": 8,
+      "kind": "warning",
+      "message": "variable 'rc' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1623,
+      "col": 45,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1656,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1660,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1673,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'param' of type 'threadParamLOS &' (aka 'struct threadParameterLOS &') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1673,
+      "col": 29,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1675,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'eGrid' of type 'EllipticalGrid &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1675,
+      "col": 28,
+      "kind": "warning",
+      "message": "do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1676,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'isElliptic' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1677,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ellipticity' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1679,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1680,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'x' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1681,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'y' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1682,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'width' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1683,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'height' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1688,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'radiusAroundTarget' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1689,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sizeHor' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1690,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sizeVert' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1691,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cam' of type 'hcCamera3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1692,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1698,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'distCam' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1699,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'near' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1700,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'far' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1701,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'tfX' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1702,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'tfY' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1704,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numPoints' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1704,
+      "col": 22,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1705,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posX' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1705,
+      "col": 35,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1706,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posY' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1706,
+      "col": 35,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1707,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posZ' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1708,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posPix' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1710,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dir' of type 'hcLine3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1711,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'resN' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1712,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nearPlane' of type 'hcPlane3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1712,
+      "col": 72,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1712,
+      "col": 109,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1713,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'farPlane' of type 'hcPlane3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1713,
+      "col": 72,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1713,
+      "col": 109,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1714,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nearIntersect' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1715,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'farIntersect' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1718,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dist' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1720,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'connect' of type 'hcLine3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1723,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'step' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1725,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'projImager' of type 'hcPerspectiveProjection3D &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1730,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1735,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1737,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'target' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1738,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'helioDist' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1739,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'posHom' of type 'Vec4D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1752,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'tf' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1752,
+      "col": 16,
+      "kind": "warning",
+      "message": "99.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1752,
+      "col": 21,
+      "kind": "warning",
+      "message": "6.955E8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1753,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'a' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1753,
+      "col": 15,
+      "kind": "warning",
+      "message": "5.410885e+03 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1754,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'b' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1754,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.254382e+00 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1758,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'err' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1760,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'Bc' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1763,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'theta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1768,
+      "col": 38,
+      "kind": "warning",
+      "message": "0.2 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1782,
+      "col": 15,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1800,
+      "col": 33,
+      "kind": "warning",
+      "message": "the parameter 'fn' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1802,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'in' of type 'std::ifstream' (aka 'basic_ifstream<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1807,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'regex' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1818,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'submatch' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1820,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'regexInner' of type 'std::regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1820,
+      "col": 25,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1838,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'regexInner' of type 'std::regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1838,
+      "col": 25,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1847,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'camera' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1847,
+      "col": 19,
+      "kind": "warning",
+      "message": "'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1847,
+      "col": 30,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1848,
+      "col": 28,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1850,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'end' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1851,
+      "col": 41,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1853,
+      "col": 24,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1853,
+      "col": 66,
+      "kind": "warning",
+      "message": "19 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1853,
+      "col": 118,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1853,
+      "col": 130,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1855,
+      "col": 4,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1855,
+      "col": 16,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1855,
+      "col": 31,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1856,
+      "col": 4,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1856,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1857,
+      "col": 4,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1857,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1857,
+      "col": 58,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1858,
+      "col": 28,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1859,
+      "col": 57,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1860,
+      "col": 4,
+      "kind": "warning",
+      "message": "calling 'system' uses a command processor",
+      "check": "bugprone-command-processor"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1860,
+      "col": 16,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1869,
+      "col": 31,
+      "kind": "warning",
+      "message": "the parameter 'fn' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1871,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'in' of type 'std::ifstream' (aka 'basic_ifstream<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1876,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'regex' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1887,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'submatch' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1888,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'regexInner' of type 'std::regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1888,
+      "col": 25,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1902,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'regexInner' of type 'std::regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1902,
+      "col": 25,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1910,
+      "col": 28,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1912,
+      "col": 4,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1912,
+      "col": 16,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1912,
+      "col": 31,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1913,
+      "col": 4,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1913,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1914,
+      "col": 4,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1914,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1914,
+      "col": 58,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1915,
+      "col": 28,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1916,
+      "col": 57,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1917,
+      "col": 4,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1918,
+      "col": 4,
+      "kind": "warning",
+      "message": "calling 'system' uses a command processor",
+      "check": "bugprone-command-processor"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1918,
+      "col": 16,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1921,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'img' of type 'hcImageFITS' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1921,
+      "col": 20,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1925,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'end' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1926,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1926,
+      "col": 72,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1927,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1927,
+      "col": 74,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1928,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1930,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'yr' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1930,
+      "col": 41,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1931,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mnth' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1931,
+      "col": 43,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1932,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'd' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1932,
+      "col": 39,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1942,
+      "col": 4,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1942,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1942,
+      "col": 33,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1943,
+      "col": 4,
+      "kind": "warning",
+      "message": "calling 'system' uses a command processor",
+      "check": "bugprone-command-processor"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1943,
+      "col": 16,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 165,
+    "cppcoreguidelines-avoid-magic-numbers": 102,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 46,
+    "modernize-use-nullptr": 22,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 18,
+    "modernize-use-auto": 17,
+    "cppcoreguidelines-narrowing-conversions": 14,
+    "google-explicit-constructor": 13,
+    "modernize-use-equals-default": 13,
+    "cert-err33-c": 13,
+    "cppcoreguidelines-special-member-functions": 12,
+    "cppcoreguidelines-owning-memory": 9,
+    "cppcoreguidelines-init-variables": 9,
+    "modernize-use-nodiscard": 8,
+    "cppcoreguidelines-pro-type-member-init": 8,
+    "modernize-avoid-c-arrays": 7,
+    "cppcoreguidelines-prefer-member-initializer": 6,
+    "readability-make-member-function-const": 5,
+    "performance-unnecessary-value-param": 4,
+    "modernize-raw-string-literal": 4,
+    "clang-analyzer-optin.cplusplus.VirtualCall": 3,
+    "bugprone-command-processor": 3,
+    "readability-inconsistent-declaration-parameter-name": 2,
+    "modernize-use-using": 2,
+    "clang-analyzer-deadcode.DeadStores": 2,
+    "readability-container-size-empty": 2,
+    "cppcoreguidelines-pro-type-cstyle-cast": 2,
+    "modernize-deprecated-headers": 1,
+    "google-build-using-namespace": 1,
+    "bugprone-unused-local-non-trivial-variable": 1,
+    "misc-unused-parameters": 1,
+    "bugprone-integer-division": 1,
+    "readability-simplify-boolean-expr": 1,
+    "modernize-return-braced-init-list": 1,
+    "readability-redundant-string-init": 1,
+    "bugprone-unchecked-string-to-number-conversion": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

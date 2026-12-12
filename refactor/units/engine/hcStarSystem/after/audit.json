@@ -1,0 +1,136 @@
+{
+  "files": [
+    "engine/hcStarSystem.h",
+    "engine/hcStarSystem.cpp"
+  ],
+  "classes": [
+    "hcStarSystem",
+    "hcSolarSystem",
+    "Body"
+  ],
+  "score": 11,
+  "counts": {
+    "low": 9,
+    "medium": 1,
+    "info": 1
+  },
+  "documented": [
+    34,
+    34
+  ],
+  "tests": [
+    "tests/test_hcStarSystem.cpp:13"
+  ],
+  "by_id": {
+    "S06": 1,
+    "S09": 2,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "M08": 1,
+    "D05": 2,
+    "L10": 1,
+    "L01": 1
+  },
+  "findings": [
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 81,
+      "subject": "hcStarSystem",
+      "message": "3 virtual function(s) in a derived class without `override` (update, draw, control): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 48,
+      "subject": "hcStarSystem",
+      "message": "3 public data member(s) (testlight, path, ssObjects) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcStarSystem.h",
+      "line": 79,
+      "subject": "hcStarSystem",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): removeElement (L79, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 86,
+      "subject": "hcStarSystem",
+      "message": "2 class-type parameter(s) passed by value (draw(GLuint programID), draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 108,
+      "subject": "hcStarSystem",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (handle) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 102,
+      "subject": "hcStarSystem",
+      "message": "1 raw pointer parameter(s) in the public API (control(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 33,
+      "subject": "hcStarSystem",
+      "message": "identical brief on several members ('one system, owning its bodies' \u00d74): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 133,
+      "subject": "hcSolarSystem",
+      "message": "10 public data member(s) (sun, mercury, venus, earth, mars, jupiter \u2026) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 130,
+      "subject": "hcSolarSystem",
+      "message": "identical brief on several members ('one system' \u00d74): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcStarSystem.h",
+      "line": 47,
+      "subject": "hcStarSystem::hcDate",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcStarSystem.cpp",
+      "line": 9,
+      "subject": "hcStarSystem.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    }
+  ]
+}

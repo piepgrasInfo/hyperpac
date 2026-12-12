@@ -1,0 +1,307 @@
+# src/XuBorovskyCompare
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/XuBorovskyCompare.cpp -o <tmp>/XuBorovskyCompare.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./src/pfssSolution.h:7,
+                 from src/XuBorovskyCompare.cpp:3:
+src/XuBorovskyCompare.cpp:37:111: warning: declaration of ‘speed’ shadows a member of ‘MagfieldInsituCompareSample’ [-Wshadow]
+   37 | MagfieldInsituCompareSample::MagfieldInsituCompareSample(hcDate date, Vec3D magfoot, Vec3D magInsitu, hcFloat speed)
+In file included from src/XuBorovskyCompare.cpp:1:
+   18 |         hcFloat speed;
+      |                 ^~~~~
+src/XuBorovskyCompare.cpp:37:92: warning: declaration of ‘magInsitu’ shadows a member of ‘MagfieldInsituCompareSample’ [-Wshadow]
+   37 | MagfieldInsituCompareSample::MagfieldInsituCompareSample(hcDate date, Vec3D magfoot, Vec3D magInsitu, hcFloat speed)
+      |                                                                                      ~~~~~~^~~~~~~~~
+   17 |         Vec3D magInsitu;
+      |               ^~~~~~~~~
+src/XuBorovskyCompare.cpp:37:65: warning: declaration of ‘date’ shadows a member of ‘MagfieldInsituCompareSample’ [-Wshadow]
+   37 | MagfieldInsituCompareSample::MagfieldInsituCompareSample(hcDate date, Vec3D magfoot, Vec3D magInsitu, hcFloat speed)
+      |                                                          ~~~~~~~^~~~
+   15 |         hcDate date;
+      |                ^~~~
+src/XuBorovskyCompare.cpp:116:132: warning: declaration of ‘CRnum’ shadows a member of ‘XuBorovskySample’ [-Wshadow]
+  116 | XuBorovskySample::XuBorovskySample(hcDate date, Vec3D magfoot, Vec3D magInsitu, hcFloat speed, hcFloat density, hcFloat temp, uint CRnum)
+      |                                                                                                                               ~~~~~^~~~~
+   41 |         uint CRnum;                             /*!< \brief Carrington rotation number at which this was sampled        (1)                                                                             */
+      |              ^~~~~
+src/XuBorovskyCompare.cpp:116:104: warning: declaration of ‘density’ shadows a member of ‘XuBorovskySample’ [-Wshadow]
+  116 | XuBorovskySample::XuBorovskySample(hcDate date, Vec3D magfoot, Vec3D magInsitu, hcFloat speed, hcFloat density, hcFloat temp, uint CRnum)
+   39 |         hcFloat density;                /*!< \brief proton density                                                                                      (kg/m^3)                                                                */
+      |                 ^~~~~~~
+src/XuBorovskyCompare.cpp:116:89: warning: declaration of ‘speed’ shadows a member of ‘XuBorovskySample’ [-Wshadow]
+  116 | XuBorovskySample::XuBorovskySample(hcDate date, Vec3D magfoot, Vec3D magInsitu, hcFloat speed, hcFloat density, hcFloat temp, uint CRnum)
+   18 |         hcFloat speed;
+      |                 ^~~~~
+src/XuBorovskyCompare.cpp:116:70: warning: declaration of ‘magInsitu’ shadows a member of ‘XuBorovskySample’ [-Wshadow]
+  116 | XuBorovskySample::XuBorovskySample(hcDate date, Vec3D magfoot, Vec3D magInsitu, hcFloat speed, hcFloat density, hcFloat temp, uint CRnum)
+      |                                                                ~~~~~~^~~~~~~~~
+   17 |         Vec3D magInsitu;
+      |               ^~~~~~~~~
+src/XuBorovskyCompare.cpp:116:43: warning: declaration of ‘date’ shadows a member of ‘XuBorovskySample’ [-Wshadow]
+  116 | XuBorovskySample::XuBorovskySample(hcDate date, Vec3D magfoot, Vec3D magInsitu, hcFloat speed, hcFloat density, hcFloat temp, uint CRnum)
+      |                                    ~~~~~~~^~~~
+   15 |         hcDate date;
+      |                ^~~~
+src/XuBorovskyCompare.cpp:201:100: warning: declaration of ‘compResPhi’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  201 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+      |                                                                                               ~~~~~^~~~~~~~~~
+   68 |         uint compResPhi;                                        /*!< \brief computational resolution in phi-directorn for spherical/ell. grid solution                  */
+      |              ^~~~~~~~~~
+src/XuBorovskyCompare.cpp:201:81: warning: declaration of ‘compResTheta’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  201 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+      |                                                                            ~~~~~^~~~~~~~~~~~
+   67 |         uint compResTheta;                                      /*!< \brief computational resolution in theta-directorn for spherical/ell. grid solution                */
+      |              ^~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:201:66: warning: declaration of ‘compResR’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  201 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+      |                                                             ~~~~~^~~~~~~~
+   66 |         uint compResR;                                          /*!< \brief computational resolution in r-directorn for spherical/ell. grid solution                    */
+      |              ^~~~~~~~
+src/XuBorovskyCompare.cpp:201:51: warning: declaration of ‘shcOrder’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  201 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+      |                                              ~~~~~^~~~~~~~
+   65 |         uint shcOrder;                                          /*!< \brief maximum order of SHC solution                                                                                                               */
+      |              ^~~~~~~~
+src/XuBorovskyCompare.cpp:201:25: warning: declaration of ‘sourceSurfaceRadius’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  201 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+   64 |         hcFloat sourceSurfaceRadius;            /*!< \brief radius of source surface in multiples of rsol                                                                               */
+      |                 ^~~~~~~~~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:200:104: warning: declaration of ‘ellipticity’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  200 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+   63 |         hcFloat ellipticity;                            /*!< \brief ellipticity parameter for ell. grid solution                                                                                */
+      |                 ^~~~~~~~~~~
+src/XuBorovskyCompare.cpp:200:88: warning: declaration of ‘method’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  200 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+      |                                                                               ~~~~~~~~~^~~~~~
+   62 |         methodID method;                                        /*!< \brief method for obtaining magnetic data (METH_SHC | METH_NUMERIC | METH_ELLIPTICAL)              */
+      |                  ^~~~~~
+src/XuBorovskyCompare.cpp:200:65: warning: declaration of ‘samplePeriod’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  200 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+   61 |         hcFloat samplePeriod;                           /*!< \brief time between two requested samples                                                                                                  */
+      |                 ^~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:200:52: warning: declaration of ‘end’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  200 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+      |                                      ~~~~~~~~~~~~~~^~~
+   60 |         hcDate end;                                                     /*!< \brief end time of analysis interval                                                                                                               */
+      |                ^~~
+src/XuBorovskyCompare.cpp:200:31: warning: declaration of ‘start’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  200 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+      |                 ~~~~~~~~~~~~~~^~~~~
+   59 |         hcDate start;                                           /*!< \brief start time of analysis interval                                                                                                             */
+      |                ^~~~~
+src/XuBorovskyCompare.cpp:199:130: warning: declaration of ‘binUpperBounds’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  199 | MagfieldInsituCompare::MagfieldInsituCompare(InstrumentMagnetometer *instMag, InstrumentSpeed *instSpeed, uint numBins, hcFloat *binUpperBounds,
+   75 |         hcFloat *binUpperBounds;                        /*!< \brief upper bounds of speed bins, lowes bin is below binUpperBounds[0], highes bin is above binUpperBounds[numBins-2]     */
+      |                  ^~~~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:199:112: warning: declaration of ‘numBins’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  199 | MagfieldInsituCompare::MagfieldInsituCompare(InstrumentMagnetometer *instMag, InstrumentSpeed *instSpeed, uint numBins, hcFloat *binUpperBounds,
+      |                                                                                                           ~~~~~^~~~~~~
+   74 |         uint numBins;                                           /*!< \brief number of bins                                                                                                                                              */
+      |              ^~~~~~~
+src/XuBorovskyCompare.cpp:199:96: warning: declaration of ‘instSpeed’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  199 | MagfieldInsituCompare::MagfieldInsituCompare(InstrumentMagnetometer *instMag, InstrumentSpeed *instSpeed, uint numBins, hcFloat *binUpperBounds,
+      |                                                                               ~~~~~~~~~~~~~~~~~^~~~~~~~~
+   58 |         InstrumentSpeed *instSpeed;                     /*!< \brief speed measuring device used for analysis                                                                                    */
+      |                          ^~~~~~~~~
+src/XuBorovskyCompare.cpp:199:70: warning: declaration of ‘instMag’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  199 | MagfieldInsituCompare::MagfieldInsituCompare(InstrumentMagnetometer *instMag, InstrumentSpeed *instSpeed, uint numBins, hcFloat *binUpperBounds,
+      |                                              ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+   57 |         InstrumentMagnetometer *instMag;        /*!< \brief magnetometer used for analysis                                                                                                              */
+      |                                 ^~~~~~~
+src/XuBorovskyCompare.cpp:272:100: warning: declaration of ‘compResPhi’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  272 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+      |                                                                                               ~~~~~^~~~~~~~~~
+   68 |         uint compResPhi;                                        /*!< \brief computational resolution in phi-directorn for spherical/ell. grid solution                  */
+      |              ^~~~~~~~~~
+src/XuBorovskyCompare.cpp:272:81: warning: declaration of ‘compResTheta’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  272 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+      |                                                                            ~~~~~^~~~~~~~~~~~
+   67 |         uint compResTheta;                                      /*!< \brief computational resolution in theta-directorn for spherical/ell. grid solution                */
+      |              ^~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:272:66: warning: declaration of ‘compResR’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  272 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+      |                                                             ~~~~~^~~~~~~~
+   66 |         uint compResR;                                          /*!< \brief computational resolution in r-directorn for spherical/ell. grid solution                    */
+      |              ^~~~~~~~
+src/XuBorovskyCompare.cpp:272:51: warning: declaration of ‘shcOrder’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  272 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+      |                                              ~~~~~^~~~~~~~
+   65 |         uint shcOrder;                                          /*!< \brief maximum order of SHC solution                                                                                                               */
+      |              ^~~~~~~~
+src/XuBorovskyCompare.cpp:272:25: warning: declaration of ‘sourceSurfaceRadius’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  272 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi)
+   64 |         hcFloat sourceSurfaceRadius;            /*!< \brief radius of source surface in multiples of rsol                                                                               */
+      |                 ^~~~~~~~~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:271:104: warning: declaration of ‘ellipticity’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  271 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+   63 |         hcFloat ellipticity;                            /*!< \brief ellipticity parameter for ell. grid solution                                                                                */
+      |                 ^~~~~~~~~~~
+src/XuBorovskyCompare.cpp:271:88: warning: declaration of ‘method’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  271 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+      |                                                                               ~~~~~~~~~^~~~~~
+   62 |         methodID method;                                        /*!< \brief method for obtaining magnetic data (METH_SHC | METH_NUMERIC | METH_ELLIPTICAL)              */
+      |                  ^~~~~~
+src/XuBorovskyCompare.cpp:271:65: warning: declaration of ‘samplePeriod’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  271 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+   61 |         hcFloat samplePeriod;                           /*!< \brief time between two requested samples                                                                                                  */
+      |                 ^~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:271:52: warning: declaration of ‘end’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  271 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+      |                                      ~~~~~~~~~~~~~~^~~
+   60 |         hcDate end;                                                     /*!< \brief end time of analysis interval                                                                                                               */
+      |                ^~~
+src/XuBorovskyCompare.cpp:271:31: warning: declaration of ‘start’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  271 |                 const hcDate &start, const hcDate &end, hcFloat samplePeriod, methodID method, hcFloat ellipticity,
+      |                 ~~~~~~~~~~~~~~^~~~~
+   59 |         hcDate start;                                           /*!< \brief start time of analysis interval                                                                                                             */
+      |                ^~~~~
+src/XuBorovskyCompare.cpp:270:118: warning: declaration of ‘binUpperBounds’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  270 | void MagfieldInsituCompare::init(InstrumentMagnetometer *instMag, InstrumentSpeed *instSpeed, uint numBins, hcFloat *binUpperBounds,
+   75 |         hcFloat *binUpperBounds;                        /*!< \brief upper bounds of speed bins, lowes bin is below binUpperBounds[0], highes bin is above binUpperBounds[numBins-2]     */
+      |                  ^~~~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:270:100: warning: declaration of ‘numBins’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  270 | void MagfieldInsituCompare::init(InstrumentMagnetometer *instMag, InstrumentSpeed *instSpeed, uint numBins, hcFloat *binUpperBounds,
+      |                                                                                               ~~~~~^~~~~~~
+   74 |         uint numBins;                                           /*!< \brief number of bins                                                                                                                                              */
+      |              ^~~~~~~
+src/XuBorovskyCompare.cpp:270:84: warning: declaration of ‘instSpeed’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  270 | void MagfieldInsituCompare::init(InstrumentMagnetometer *instMag, InstrumentSpeed *instSpeed, uint numBins, hcFloat *binUpperBounds,
+      |                                                                   ~~~~~~~~~~~~~~~~~^~~~~~~~~
+   58 |         InstrumentSpeed *instSpeed;                     /*!< \brief speed measuring device used for analysis                                                                                    */
+      |                          ^~~~~~~~~
+src/XuBorovskyCompare.cpp:270:58: warning: declaration of ‘instMag’ shadows a member of ‘MagfieldInsituCompare’ [-Wshadow]
+  270 | void MagfieldInsituCompare::init(InstrumentMagnetometer *instMag, InstrumentSpeed *instSpeed, uint numBins, hcFloat *binUpperBounds,
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+   57 |         InstrumentMagnetometer *instMag;        /*!< \brief magnetometer used for analysis                                                                                                              */
+      |                                 ^~~~~~~
+src/XuBorovskyCompare.cpp:376:58: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  376 |         retval << "fraction correct:       " << (hcFloat)numCorr / numComparedSamples                                                           << "\n\n";
+      |                                                          ^~~~~~~
+      |                                                 ----------------
+      |                                                 static_cast<hcFloat> (numCorr)
+src/XuBorovskyCompare.cpp:409:91: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  409 |                 retval << setw(15) << setfill(' ') << left << (hcFloat)(numCorrPolarity[i])/bins[i].numElements << " ";
+      |                                                                                           ^
+      |                                                               ---------
+      |                                                               static_cast<hcFloat> (       )
+src/XuBorovskyCompare.cpp:410:28: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  410 |         retval << (hcFloat)numCorr / numComparedSamples << "\n";
+      |                            ^~~~~~~
+      |                   ----------------
+      |                   static_cast<hcFloat> (numCorr)
+src/XuBorovskyCompare.cpp:432:51: warning: declaration of ‘numThreads’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  432 |                 uint numCR, uint *CRnumbers, uint numThreads)
+      |                                              ~~~~~^~~~~~~~~~
+  126 |         uint numThreads;                                        /*!< \brief number of threads used for computation                                                                                              */
+      |              ^~~~~~~~~~
+src/XuBorovskyCompare.cpp:432:35: warning: declaration of ‘CRnumbers’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  432 |                 uint numCR, uint *CRnumbers, uint numThreads)
+      |                             ~~~~~~^~~~~~~~~
+  121 |         uint *CRnumbers;                                        /*!< \brief Carrington Rotation numbers analyzed                                                                                                */
+      |               ^~~~~~~~~
+src/XuBorovskyCompare.cpp:432:22: warning: declaration of ‘numCR’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  432 |                 uint numCR, uint *CRnumbers, uint numThreads)
+      |                 ~~~~~^~~~~
+  117 |         uint numCR;                                                     /*!< \brief number of Carrington rotations to be observed                                                                               */
+      |              ^~~~~
+src/XuBorovskyCompare.cpp:431:119: warning: declaration of ‘icmeFN’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  431 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                                                                                                ~~~~~~~^~~~~~
+  115 |         std::string icmeFN;                                             /*!< \brief filename of ICME list to be excluded from analysis                                                                  */
+      |                     ^~~~~~
+src/XuBorovskyCompare.cpp:431:100: warning: declaration of ‘compResPhi’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  431 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                                                                               ~~~~~^~~~~~~~~~
+  114 |         uint compResPhi;                                        /*!< \brief computational resolution in phi-directorn for spherical/ell. grid solution                  */
+      |              ^~~~~~~~~~
+src/XuBorovskyCompare.cpp:431:81: warning: declaration of ‘compResTheta’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  431 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                                                            ~~~~~^~~~~~~~~~~~
+  113 |         uint compResTheta;                                      /*!< \brief computational resolution in theta-directorn for spherical/ell. grid solution                */
+      |              ^~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:431:66: warning: declaration of ‘compResR’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  431 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                                             ~~~~~^~~~~~~~
+  112 |         uint compResR;                                          /*!< \brief computational resolution in r-directorn for spherical/ell. grid solution                    */
+      |              ^~~~~~~~
+src/XuBorovskyCompare.cpp:431:51: warning: declaration of ‘shcOrder’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  431 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                              ~~~~~^~~~~~~~
+  111 |         uint shcOrder;                                          /*!< \brief maximum order of SHC solution                                                                                                               */
+      |              ^~~~~~~~
+src/XuBorovskyCompare.cpp:431:25: warning: declaration of ‘sourceSurfaceRadius’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  431 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+  110 |         hcFloat sourceSurfaceRadius;            /*!< \brief radius of source surface in multiples of rsol                                                                               */
+      |                 ^~~~~~~~~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:430:119: warning: declaration of ‘ellipticity’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  430 |                 const hcDate &start, const hcDate &end, uint numExcluded, uint *excludedRot, methodID method, hcFloat ellipticity,
+  109 |         hcFloat ellipticity;                            /*!< \brief ellipticity parameter for ell. grid solution                                                                                */
+      |                 ^~~~~~~~~~~
+src/XuBorovskyCompare.cpp:430:103: warning: declaration of ‘method’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  430 |                 const hcDate &start, const hcDate &end, uint numExcluded, uint *excludedRot, methodID method, hcFloat ellipticity,
+      |                                                                                              ~~~~~~~~~^~~~~~
+  108 |         methodID method;                                        /*!< \brief method for obtaining magnetic data (METH_SHC | METH_NUMERIC | METH_ELLIPTICAL)              */
+      |                  ^~~~~~
+src/XuBorovskyCompare.cpp:430:81: warning: declaration of ‘excludedRot’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  430 |                 const hcDate &start, const hcDate &end, uint numExcluded, uint *excludedRot, methodID method, hcFloat ellipticity,
+      |                                                                           ~~~~~~^~~~~~~~~~~
+  123 |         uint *excludedRot;                                      /*!< \brief excluded Carrington rotations                                                                                                               */
+      |               ^~~~~~~~~~~
+src/XuBorovskyCompare.cpp:430:52: warning: declaration of ‘end’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  430 |                 const hcDate &start, const hcDate &end, uint numExcluded, uint *excludedRot, methodID method, hcFloat ellipticity,
+      |                                      ~~~~~~~~~~~~~~^~~
+  106 |         hcDate end;                                                     /*!< \brief end time of analysis interval                                                                                                               */
+      |                ^~~
+src/XuBorovskyCompare.cpp:430:31: warning: declaration of ‘start’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  430 |                 const hcDate &start, const hcDate &end, uint numExcluded, uint *excludedRot, methodID method, hcFloat ellipticity,
+      |                 ~~~~~~~~~~~~~~^~~~~
+  105 |         hcDate start;                                           /*!< \brief start time of analysis interval                                                                                                             */
+      |                ^~~~~
+src/XuBorovskyCompare.cpp:429:93: warning: declaration of ‘instXB’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  429 | XuBorovskyCompare::XuBorovskyCompare(InstrumentMagnetometer *instMag, InstrumentXuBorovsky *instXB,
+      |                                                                       ~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+  104 |         InstrumentXuBorovsky *instXB;           /*!< \brief solar wind classification device used for analysis                                                                  */
+      |                               ^~~~~~
+src/XuBorovskyCompare.cpp:429:62: warning: declaration of ‘instMag’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  429 | XuBorovskyCompare::XuBorovskyCompare(InstrumentMagnetometer *instMag, InstrumentXuBorovsky *instXB,
+      |                                      ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+  103 |         InstrumentMagnetometer *instMag;        /*!< \brief magnetometer used for analysis                                                                                                              */
+      |                                 ^~~~~~~
+src/XuBorovskyCompare.cpp:506:51: warning: declaration of ‘numThreads’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  506 |                 uint numCR, uint *CRnumbers, uint numThreads)
+      |                                              ~~~~~^~~~~~~~~~
+  126 |         uint numThreads;                                        /*!< \brief number of threads used for computation                                                                                              */
+      |              ^~~~~~~~~~
+src/XuBorovskyCompare.cpp:506:35: warning: declaration of ‘CRnumbers’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  506 |                 uint numCR, uint *CRnumbers, uint numThreads)
+      |                             ~~~~~~^~~~~~~~~
+  121 |         uint *CRnumbers;                                        /*!< \brief Carrington Rotation numbers analyzed                                                                                                */
+      |               ^~~~~~~~~
+src/XuBorovskyCompare.cpp:506:22: warning: declaration of ‘numCR’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  506 |                 uint numCR, uint *CRnumbers, uint numThreads)
+      |                 ~~~~~^~~~~
+  117 |         uint numCR;                                                     /*!< \brief number of Carrington rotations to be observed                                                                               */
+      |              ^~~~~
+src/XuBorovskyCompare.cpp:505:119: warning: declaration of ‘icmeFN’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  505 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                                                                                                ~~~~~~~^~~~~~
+  115 |         std::string icmeFN;                                             /*!< \brief filename of ICME list to be excluded from analysis                                                                  */
+      |                     ^~~~~~
+src/XuBorovskyCompare.cpp:505:100: warning: declaration of ‘compResPhi’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  505 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                                                                               ~~~~~^~~~~~~~~~
+  114 |         uint compResPhi;                                        /*!< \brief computational resolution in phi-directorn for spherical/ell. grid solution                  */
+      |              ^~~~~~~~~~
+src/XuBorovskyCompare.cpp:505:81: warning: declaration of ‘compResTheta’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  505 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                                                            ~~~~~^~~~~~~~~~~~
+  113 |         uint compResTheta;                                      /*!< \brief computational resolution in theta-directorn for spherical/ell. grid solution                */
+      |              ^~~~~~~~~~~~
+src/XuBorovskyCompare.cpp:505:66: warning: declaration of ‘compResR’ shadows a member of ‘XuBorovskyCompare’ [-Wshadow]
+  505 |                 hcFloat sourceSurfaceRadius, uint shcOrder, uint compResR, uint compResTheta, uint compResPhi, string icmeFN,
+      |                                                             ~~~~~^~~~~~~~
+  112 |         uint compResR;                                          /*!< \brief computational resolution in r-directorn for spherical/ell. grid solution                    */
+      |              ^~~~~~~~
+… 266 more lines
+
+check: 133 warning(s), 0 error(s) in the target files; 15 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

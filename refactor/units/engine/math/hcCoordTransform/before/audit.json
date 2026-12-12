@@ -1,0 +1,64 @@
+{
+  "files": [
+    "engine/math/hcCoordTransform.h",
+    "engine/math/hcCoordTransform.cpp"
+  ],
+  "classes": [],
+  "score": 5,
+  "counts": {
+    "low": 1,
+    "medium": 2,
+    "info": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [
+    "tests/test_hcCoordTransform.cpp:20"
+  ],
+  "by_id": {
+    "L02": 1,
+    "D04": 1,
+    "L01": 1,
+    "M05": 1
+  },
+  "findings": [
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 1,
+      "subject": "hcCoordTransform.h",
+      "message": "include guard `COORDTRANSFORM_H` does not contain the file name `hcCoordTransform`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 1,
+      "subject": "hcCoordTransform.h",
+      "message": "no `\\file` block although the header declares 35 free function(s) (eclipticObliquityOfDate, hcTFcelCoords, convDeg2HMS, equ2Eclip_s, eclip2Equ_s): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 13,
+      "subject": "hcCoordTransform.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 76,
+      "subject": "hcCoordTransform.cpp",
+      "message": "10 C-style cast(s) (L76, L321, L323, L349 \u2026 (+6)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    }
+  ]
+}

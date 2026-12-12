@@ -1,0 +1,132 @@
+{
+  "files": [
+    "src/delaunayVertex.h",
+    "src/delaunayVertex.cpp"
+  ],
+  "classes": [
+    "DelVert",
+    "DelVertPayload",
+    "DelVertPayloadMag"
+  ],
+  "score": 11,
+  "counts": {
+    "low": 11
+  },
+  "documented": [
+    51,
+    51
+  ],
+  "tests": [
+    "tests/test_delaunayVertex.cpp:7",
+    "tests/support/globals.cpp:21"
+  ],
+  "by_id": {
+    "S09": 3,
+    "S10": 1,
+    "C05": 1,
+    "M08": 1,
+    "L04": 1,
+    "L05": 4
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/delaunayVertex.h",
+      "line": 36,
+      "subject": "DelVert",
+      "message": "16 public data member(s) (id, radius, circumRadius, flatness, area, point0 \u2026) next to 22 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "src/delaunayVertex.h",
+      "line": 35,
+      "subject": "DelVert",
+      "message": "mutable static data (idCounter): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/delaunayVertex.h",
+      "line": 98,
+      "subject": "DelVert",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (setNeighbor, getPointsToTriangulate, getMaxSideLength, getMinSideLength) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/delaunayVertex.h",
+      "line": 98,
+      "subject": "DelVert",
+      "message": "13 raw pointer parameter(s) in the public API (setNeighbor(DelVert *other), createDeletionList(DelVert **list), isOnList(DelVert **list), getPointsToTriangulate(DelPoint **list), getPointsToTriangulate(DelPoint *&first) \u2026): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/delaunayVertex.h",
+      "line": 209,
+      "subject": "DelVertPayload",
+      "message": "1 public data member(s) (parent) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/delaunayVertex.h",
+      "line": 237,
+      "subject": "DelVertPayloadMag",
+      "message": "3 public data member(s) (isPartOfFluxube, meanMagVec, flux) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/delaunayVertex.cpp",
+      "line": 64,
+      "subject": "delaunayVertex.cpp",
+      "message": "8 write(s) to std streams outside dump/print functions (L64, L65, L66, L128, L129, L130 \u2026 (+2)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayVertex.cpp",
+      "line": 44,
+      "subject": "delaunayVertex.cpp",
+      "message": "commented-out code L44\u2013L47: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayVertex.cpp",
+      "line": 541,
+      "subject": "delaunayVertex.cpp",
+      "message": "commented-out code L541\u2013L543: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayVertex.cpp",
+      "line": 596,
+      "subject": "delaunayVertex.cpp",
+      "message": "commented-out code L596\u2013L598: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/delaunayVertex.cpp",
+      "line": 607,
+      "subject": "delaunayVertex.cpp",
+      "message": "commented-out code L607\u2013L608: delete it (git remembers).",
+      "verify": false
+    }
+  ]
+}

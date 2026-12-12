@@ -1,0 +1,170 @@
+{
+  "files": [
+    "main.cpp"
+  ],
+  "classes": [
+    "UlyssesTrajEl"
+  ],
+  "score": 27,
+  "counts": {
+    "low": 7,
+    "medium": 5,
+    "info": 1,
+    "high": 2
+  },
+  "documented": [
+    0,
+    18
+  ],
+  "tests": [],
+  "by_id": {
+    "S09": 1,
+    "C01": 1,
+    "D01": 2,
+    "L01": 1,
+    "L03": 1,
+    "M02": 1,
+    "M05": 1,
+    "L04": 1,
+    "L05": 3,
+    "L13": 2,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 390,
+      "subject": "UlyssesTrajEl",
+      "message": "17 public data member(s) (year, doy, month, day, ESP, SPE \u2026) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "main.cpp",
+      "line": 407,
+      "subject": "UlyssesTrajEl",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L407, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "main.cpp",
+      "line": 387,
+      "subject": "UlyssesTrajEl",
+      "message": "class UlyssesTrajEl has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "main.cpp",
+      "line": 390,
+      "subject": "UlyssesTrajEl",
+      "message": "18/18 public members undocumented: year (L390), doy (L391), month (L392), day (L393), ESP (L395), SPE (L396), SEP (L397), r (L399), hclat (L400), hcLong (L400), hgLat (L401), hgLong (L401) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "main.cpp",
+      "line": 42,
+      "subject": "main.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 2,
+      "subject": "main.cpp",
+      "message": "2 C / quoted standard header include(s) (L2, L3): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "main.cpp",
+      "line": 268,
+      "subject": "main.cpp",
+      "message": "5 `new` and 4 `delete` expression(s) (L268, L269, L270, L273, L276, L378 \u2026 (+3)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 186,
+      "subject": "main.cpp",
+      "message": "1 C-style cast(s) (L186): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 85,
+      "subject": "main.cpp",
+      "message": "20 write(s) to std streams outside dump/print functions (L85, L176, L179, L230, L251, L311 \u2026 (+14)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 541,
+      "subject": "main.cpp",
+      "message": "commented-out code L541\u2013L543: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 569,
+      "subject": "main.cpp",
+      "message": "commented-out code L569\u2013L570: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "main.cpp",
+      "line": 572,
+      "subject": "main.cpp",
+      "message": "commented-out code L572\u2013L585: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "high",
+      "file": "main.cpp",
+      "line": 254,
+      "subject": "main.cpp",
+      "message": "system(): shell injection surface and untestable; use the library API or std::filesystem (1, L254).",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "main.cpp",
+      "line": 180,
+      "subject": "main.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (2, L180, L231).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "main.cpp",
+      "line": 1,
+      "subject": "UlyssesTrajEl",
+      "message": "no test file references UlyssesTrajEl (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

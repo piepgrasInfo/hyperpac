@@ -1,0 +1,299 @@
+{
+  "files": [
+    "src/magMapping.h",
+    "src/magMapping.cpp"
+  ],
+  "classes": [
+    "MagMapping",
+    "ProjectedCanvas"
+  ],
+  "score": 29,
+  "counts": {
+    "medium": 1,
+    "low": 27,
+    "info": 1
+  },
+  "documented": [
+    48,
+    48
+  ],
+  "tests": [
+    "tests/test_magMapping.cpp:8",
+    "tests/test_pfssSolution.cpp:208"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S09": 1,
+    "C05": 1,
+    "M08": 1,
+    "L10": 10,
+    "L11": 10,
+    "L01": 1,
+    "M05": 1,
+    "M09": 1,
+    "L05": 2
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 149,
+      "subject": "MagMapping",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 74,
+      "subject": "MagMapping",
+      "message": "7 public data member(s) (info, sinLatFormat, maxSinLat, compCoords, numTheta, numPhi \u2026) next to 23 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 175,
+      "subject": "MagMapping",
+      "message": "12 function(s) whose result is the point of calling them lack `[[nodiscard]]` (setCoords, exportBinary, importBinary, createAtHeight, createAtHeight_SP, createAtHeight_MP, exportImagePolarity, exportImageFootpoint \u2026) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 260,
+      "subject": "MagMapping",
+      "message": "2 raw pointer parameter(s) in the public API (createMappingHeader(const hcFloat *otherHeights), exportASCII(const hcFloat *heights)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 103,
+      "subject": "MagMapping::MagMapping",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 103,
+      "subject": "MagMapping::MagMapping",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 149,
+      "subject": "MagMapping::init",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 149,
+      "subject": "MagMapping::init",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 219,
+      "subject": "MagMapping::createAtHeight",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 219,
+      "subject": "MagMapping::createAtHeight",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 234,
+      "subject": "MagMapping::createAtHeight_SP",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 234,
+      "subject": "MagMapping::createAtHeight_SP",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 249,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 249,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/magMapping.cpp",
+      "line": 28,
+      "subject": "magMapping.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 565,
+      "subject": "magMapping.cpp",
+      "message": "1 C-style cast(s) (L565): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 280,
+      "subject": "magMapping.cpp",
+      "message": "17 byte-reinterpreting cast(s) for binary I/O (L280, L282, L283, L284 \u2026 (+13)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 623,
+      "subject": "magMapping.cpp",
+      "message": "commented-out code L623\u2013L624: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 917,
+      "subject": "magMapping.cpp",
+      "message": "commented-out code L917\u2013L928: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 135,
+      "subject": "MagMapping::MagMapping",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 135,
+      "subject": "MagMapping::MagMapping",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 172,
+      "subject": "MagMapping::init",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 172,
+      "subject": "MagMapping::init",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 470,
+      "subject": "MagMapping::createAtHeight",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 470,
+      "subject": "MagMapping::createAtHeight",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 508,
+      "subject": "MagMapping::createAtHeight_SP",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 508,
+      "subject": "MagMapping::createAtHeight_SP",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 535,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 535,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    }
+  ]
+}

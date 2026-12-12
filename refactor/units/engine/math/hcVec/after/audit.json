@@ -1,0 +1,148 @@
+{
+  "files": [
+    "engine/math/hcVec.h",
+    "engine/math/hcVec.cpp"
+  ],
+  "classes": [
+    "Vec",
+    "Vec2D",
+    "Vec3D",
+    "Vec4D",
+    "Vec5D"
+  ],
+  "score": 16,
+  "counts": {
+    "low": 8,
+    "medium": 4
+  },
+  "documented": [
+    72,
+    72
+  ],
+  "tests": [
+    "tests/test_hcConstants.cpp:102",
+    "tests/test_hcVec.cpp:24",
+    "tests/test_negotiator.cpp:97",
+    "tests/test_solarRotation.cpp:45"
+  ],
+  "by_id": {
+    "S02": 4,
+    "S09": 1,
+    "C01": 1,
+    "M06": 1,
+    "C02": 1,
+    "M09": 1,
+    "L04": 1,
+    "L10": 2
+  },
+  "findings": [
+    {
+      "id": "S02",
+      "severity": "low",
+      "file": "engine/math/hcVec.h",
+      "line": 73,
+      "subject": "Vec",
+      "message": "converting constructor from another `Vec<...>` specialisation is implicit: intended (element-type promotion) or should it be `explicit`?",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcVec.h",
+      "line": 64,
+      "subject": "Vec",
+      "message": "1 public data member(s) (content) next to 15 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/math/hcVec.h",
+      "line": 275,
+      "subject": "Vec",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): importBinary (L275, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/math/hcVec.h",
+      "line": 64,
+      "subject": "Vec",
+      "message": "raw fixed-size array member(s) (content[dim]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators; in device-visible classes std::array needs `--expt-relaxed-constexpr` \u2014 otherwise keep the raw array and document it.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcVec.h",
+      "line": 697,
+      "subject": "Vec2D",
+      "message": "constructor `Vec2D(const Vec<2, S> &other)` is callable with one argument and not `explicit`: `Vec2D x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcVec.h",
+      "line": 768,
+      "subject": "Vec3D",
+      "message": "constructor `Vec3D(const Vec<3, S> &other)` is callable with one argument and not `explicit`: `Vec3D x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/math/hcVec.h",
+      "line": 948,
+      "subject": "Vec3D",
+      "message": "6 class-type parameter(s) passed by value (convCoordCart2Cart(Vec3D e1x), convCoordCart2Cart(Vec3D e1y), convCoordCart2Cart(Vec3D e1z), convCoordCart2Cart(Vec3D e2x), convCoordCart2Cart(Vec3D e2y), convCoordCart2Cart(Vec3D e2z)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcVec.h",
+      "line": 1127,
+      "subject": "Vec4D",
+      "message": "constructor `Vec4D(const Vec<4, S> &other)` is callable with one argument and not `explicit`: `Vec4D x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "engine/math/hcVec.h",
+      "line": 634,
+      "subject": "hcVec.h",
+      "message": "2 byte-reinterpreting cast(s) for binary I/O (L634, L647): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/math/hcVec.h",
+      "line": 375,
+      "subject": "hcVec.h",
+      "message": "4 write(s) to std streams outside dump/print functions (L375, L387, L536, L651): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/math/hcVec.h",
+      "line": 948,
+      "subject": "Vec3D::convCoordCart2Cart",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/math/hcVec.cpp",
+      "line": 217,
+      "subject": "Vec3D::convCoordCart2Cart",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

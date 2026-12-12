@@ -1,0 +1,200 @@
+# engine/textureContainer
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/textureContainer.cpp -o <tmp>/textureContainer.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from engine/textureContainer.cpp:1:
+./engine/textureContainer.h:44:45: warning: declaration of ‘FITSfile’ shadows a global declaration [-Wshadow]
+   44 |         int load(const char *filename, bool FITSfile=false, bool convertFITS=false, bool mipmap=false);
+      |                                        ~~~~~^~~~~~~~~~~~~~
+In file included from ./engine/hcImageFITS.h:10,
+                 from ./engine/textureContainer.h:6:
+  453 | } FITSfile;
+      |   ^~~~~~~~
+./engine/textureContainer.h:83:14: warning: declaration of ‘width’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+   83 |         uint width      = img.width;
+      |              ^~~~~
+   24 |         uint width;                             /*!< \brief texel-width of texture                                                                                              */
+      |              ^~~~~
+./engine/textureContainer.h:84:14: warning: declaration of ‘height’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+   84 |         uint height = img.height;
+      |              ^~~~~~
+   25 |         uint height;                    /*!< \brief texel-height of texture                                                                                             */
+      |              ^~~~~~
+./engine/textureContainer.h:143:76: warning: use of old-style cast to ‘unsigned char’ [-Wold-style-cast]
+  143 |                         unsigned char converter = (unsigned char)floatImg[i];
+      |                                                                            ^
+engine/textureContainer.cpp:19:34: warning: conversion to ‘GLuint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   19 |     glBindTexture(GL_TEXTURE_2D, glID);
+      |                                  ^~~~
+engine/textureContainer.cpp:25:95: warning: use of old-style cast to ‘unsigned char*’ [-Wold-style-cast]
+   25 |     glGetTexImage(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, (unsigned char *) (*textureData));
+      |                                                                                               ^
+      |                                                                --------------------------------
+      |                                                                reinterpret_cast<unsigned char *> ( (*textureData))
+engine/textureContainer.cpp:114:93: warning: declaration of ‘scienceData’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  114 | bool hcTextureStruct::init(uint dim, uint width, uint height, uint depth, bool mipmap, bool scienceData)
+      |                                                                                        ~~~~~^~~~~~~~~~~
+   30 |         bool scienceData;       /*!< \brief texture contains RGBA8 (false) or R16 (true) data                                   */
+      |              ^~~~~~~~~~~
+engine/textureContainer.cpp:114:80: warning: declaration of ‘mipmap’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  114 | bool hcTextureStruct::init(uint dim, uint width, uint height, uint depth, bool mipmap, bool scienceData)
+      |                                                                           ~~~~~^~~~~~
+   29 |         bool mipmap;                    /*!< \brief texture shall be mipmapped ?                                                                                */
+      |              ^~~~~~
+engine/textureContainer.cpp:114:68: warning: declaration of ‘depth’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  114 | bool hcTextureStruct::init(uint dim, uint width, uint height, uint depth, bool mipmap, bool scienceData)
+      |                                                               ~~~~~^~~~~
+   26 |         uint depth;                             /*!< \brief texel-depth of texture (unused so far)                                                              */
+      |              ^~~~~
+engine/textureContainer.cpp:114:55: warning: declaration of ‘height’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  114 | bool hcTextureStruct::init(uint dim, uint width, uint height, uint depth, bool mipmap, bool scienceData)
+      |                                                  ~~~~~^~~~~~
+   25 |         uint height;                    /*!< \brief texel-height of texture                                                                                             */
+      |              ^~~~~~
+engine/textureContainer.cpp:114:43: warning: declaration of ‘width’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  114 | bool hcTextureStruct::init(uint dim, uint width, uint height, uint depth, bool mipmap, bool scienceData)
+      |                                      ~~~~~^~~~~
+   24 |         uint width;                             /*!< \brief texel-width of texture                                                                                              */
+      |              ^~~~~
+engine/textureContainer.cpp:128:43: warning: conversion to ‘int’ from ‘GLuint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  128 |         glID                            = id;
+      |                                           ^~
+engine/textureContainer.cpp:153:87: warning: declaration of ‘mipmap’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  153 | int hcTextureStruct::load(const char *filename, bool FITSfile, bool convertFITS, bool mipmap)
+      |                                                                                  ~~~~~^~~~~~
+   29 |         bool mipmap;                    /*!< \brief texture shall be mipmapped ?                                                                                */
+      |              ^~~~~~
+engine/textureContainer.cpp:153:54: warning: declaration of ‘FITSfile’ shadows a global declaration [-Wshadow]
+  153 | int hcTextureStruct::load(const char *filename, bool FITSfile, bool convertFITS, bool mipmap)
+      |                                                 ~~~~~^~~~~~~~
+  453 | } FITSfile;
+      |   ^~~~~~~~
+engine/textureContainer.cpp:165:21: warning: declaration of ‘width’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  165 |                 int width, height, channels;
+      |                     ^~~~~
+   24 |         uint width;                             /*!< \brief texel-width of texture                                                                                              */
+      |              ^~~~~
+engine/textureContainer.cpp:165:28: warning: declaration of ‘height’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  165 |                 int width, height, channels;
+      |                            ^~~~~~
+   25 |         uint height;                    /*!< \brief texel-height of texture                                                                                             */
+      |              ^~~~~~
+engine/textureContainer.cpp:169:34: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  169 |                 hcImageRGBA data(width, height);
+      |                                  ^~~~~
+engine/textureContainer.cpp:169:41: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  169 |                 hcImageRGBA data(width, height);
+      |                                         ^~~~~~
+engine/textureContainer.cpp:172:39: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+  172 |                         for(uint i=0;i<height;++i)
+      |                                      ~^~~~~~~
+engine/textureContainer.cpp:173:47: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+  173 |                                 for(uint j=0;j<width;++j)
+      |                                              ~^~~~~~
+engine/textureContainer.cpp:175:49: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  175 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*3 + 0], image[(i*width+j)*3 + 1], image[(i*width+j)*3 + 2], 255);
+      |                                                 ^~~~~~
+engine/textureContainer.cpp:175:87: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  175 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*3 + 0], image[(i*width+j)*3 + 1], image[(i*width+j)*3 + 2], 255);
+      |                                                                                       ^~~~~
+engine/textureContainer.cpp:175:113: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  175 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*3 + 0], image[(i*width+j)*3 + 1], image[(i*width+j)*3 + 2], 255);
+      |                                                                                                                 ^~~~~
+engine/textureContainer.cpp:175:139: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  175 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*3 + 0], image[(i*width+j)*3 + 1], image[(i*width+j)*3 + 2], 255);
+      |                                                                                                                                           ^~~~~
+engine/textureContainer.cpp:180:39: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+  180 |                         for(uint i=0;i<height;++i)
+      |                                      ~^~~~~~~
+engine/textureContainer.cpp:181:47: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+  181 |                                 for(uint j=0;j<width;++j)
+      |                                              ~^~~~~~
+engine/textureContainer.cpp:183:49: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  183 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*4 + 0], image[(i*width+j)*4 + 1], image[(i*width+j)*4 + 2], image[(i*width+j)*4 + 3]);
+      |                                                 ^~~~~~
+engine/textureContainer.cpp:183:87: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  183 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*4 + 0], image[(i*width+j)*4 + 1], image[(i*width+j)*4 + 2], image[(i*width+j)*4 + 3]);
+      |                                                                                       ^~~~~
+engine/textureContainer.cpp:183:113: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  183 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*4 + 0], image[(i*width+j)*4 + 1], image[(i*width+j)*4 + 2], image[(i*width+j)*4 + 3]);
+      |                                                                                                                 ^~~~~
+engine/textureContainer.cpp:183:139: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  183 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*4 + 0], image[(i*width+j)*4 + 1], image[(i*width+j)*4 + 2], image[(i*width+j)*4 + 3]);
+      |                                                                                                                                           ^~~~~
+engine/textureContainer.cpp:183:165: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  183 |                                         data(j, height - i - 1) = char2RGBA8(image[(i*width+j)*4 + 0], image[(i*width+j)*4 + 1], image[(i*width+j)*4 + 2], image[(i*width+j)*4 + 3]);
+      |                                                                                                                                                                     ^~~~~
+engine/textureContainer.cpp:232:60: warning: declaration of ‘mipmap’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  232 | int hcTextureStruct::initTexture2D(hcImageRGBA &data, bool mipmap)
+      |                                                       ~~~~~^~~~~~
+   29 |         bool mipmap;                    /*!< \brief texture shall be mipmapped ?                                                                                */
+      |              ^~~~~~
+engine/textureContainer.cpp:234:14: warning: declaration of ‘width’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  234 |         uint width      = data.width;
+      |              ^~~~~
+   24 |         uint width;                             /*!< \brief texel-width of texture                                                                                              */
+      |              ^~~~~
+engine/textureContainer.cpp:235:14: warning: declaration of ‘height’ shadows a member of ‘hcTextureStruct’ [-Wshadow]
+  235 |         uint height     = data.height;
+      |              ^~~~~~
+   25 |         uint height;                    /*!< \brief texel-height of texture                                                                                             */
+      |              ^~~~~~
+engine/textureContainer.cpp:279:50: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  279 |                 uint colorOut   = char2RGBA8(fac * rm, fac * gm, fac * bm, a);
+      |                                              ~~~~^~~~
+engine/textureContainer.cpp:279:60: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  279 |                 uint colorOut   = char2RGBA8(fac * rm, fac * gm, fac * bm, a);
+      |                                                        ~~~~^~~~
+engine/textureContainer.cpp:279:70: warning: conversion from ‘double’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+  279 |                 uint colorOut   = char2RGBA8(fac * rm, fac * gm, fac * bm, a);
+      |                                                                  ~~~~^~~~
+engine/textureContainer.cpp:344:14: warning: unused variable ‘newHeight’ [-Wunused-variable]
+  344 |         uint newHeight  = height + 2*num;
+      |              ^~~~~~~~~
+engine/textureContainer.cpp:362:78: warning: use of old-style cast to ‘unsigned int’ [-Wold-style-cast]
+  362 |         uint n                  = (unsigned int) ceil((PI / d - height) / 2.0)+1.0;
+      |                                                                              ^
+      |                                   -
+      |                                   static_cast< -
+      |                                                > (                            )
+engine/textureContainer.cpp:362:79: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  362 |         uint n                  = (unsigned int) ceil((PI / d - height) / 2.0)+1.0;
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+engine/textureContainer.cpp:406:38: warning: conversion to ‘GLuint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  406 |         glBindTexture(GL_TEXTURE_2D, glID);
+      |                                      ^~~~
+engine/textureContainer.cpp:418:66: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  418 |                         GL_RED, GL_FLOAT, (float *) (texture_data));
+      |                                                                  ^
+      |                                           ------------------------
+      |                                           reinterpret_cast<float *> ( (texture_data))
+engine/textureContainer.cpp:417:57: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  417 |                 glTexImage2D(GL_TEXTURE_2D, 0, GL_R32F, width, height, 0, \
+      |                                                         ^~~~~
+engine/textureContainer.cpp:417:64: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  417 |                 glTexImage2D(GL_TEXTURE_2D, 0, GL_R32F, width, height, 0, \
+      |                                                                ^~~~~~
+engine/textureContainer.cpp:423:83: warning: use of old-style cast to ‘unsigned char*’ [-Wold-style-cast]
+  423 |                         GL_RGBA, GL_UNSIGNED_BYTE, (unsigned char *) (texture_data));
+      |                                                                                   ^
+      |                                                    --------------------------------
+      |                                                    reinterpret_cast<unsigned char *> ( (texture_data))
+engine/textureContainer.cpp:422:58: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  422 |                 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, \
+      |                                                          ^~~~~
+engine/textureContainer.cpp:422:65: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  422 |                 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, \
+      |                                                                 ^~~~~~
+engine/textureContainer.cpp:466:47: warning: use of old-style cast to ‘GLuint*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  466 |                 glDeleteTextures(1, (GLuint*)&glID);
+      |                                               ^~~~
+      |                                     --------------
+      |                                     reinterpret_cast<GLuint*> (&glID)
+engine/textureContainer.cpp:583:65: warning: unused parameter ‘mipmap’ [-Wunused-parameter]
+  583 | int TextureContainer::addTexFromFile(const char *filename, bool mipmap)
+      |                                                            ~~~~~^~~~~~
+engine/textureContainer.cpp:669:9: warning: unused variable ‘retval’ [-Wunused-variable]
+  669 |     int retval = addTexture2D(data, false);
+      |         ^~~~~~
+
+check: 50 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

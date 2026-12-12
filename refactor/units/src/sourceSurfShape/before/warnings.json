@@ -1,0 +1,283 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/sourceSurfShape.cpp -o <tmp>/sourceSurfShape.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 18,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class hcDObject3D\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 32,
+      "col": 53,
+      "kind": "warning",
+      "message": "declaration of \u2018grid\u2019 shadows a member of \u2018PFSS_surfaceShape\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.h",
+      "line": 14,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 57,
+      "col": 45,
+      "kind": "warning",
+      "message": "declaration of \u2018grid\u2019 shadows a member of \u2018PFSS_surfaceShape\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.h",
+      "line": 14,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 85,
+      "col": 11,
+      "kind": "warning",
+      "message": "declaration of \u2018drawScale\u2019 shadows a global declaration",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/negotiator.h",
+      "line": 53,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 85,
+      "col": 25,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20189.585430146177809e-10\u2019 to \u20189.58543023e-10f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 101,
+      "col": 74,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018using uint = unsigned int*\u2019 {aka \u2018unsigned int*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 420,
+      "col": 79,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018using uint = unsigned int*\u2019 {aka \u2018unsigned int*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 453,
+      "col": 45,
+      "kind": "warning",
+      "message": "conversion from \u2018uint\u2019 {aka \u2018unsigned int\u2019} to \u2018unsigned char\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 454,
+      "col": 27,
+      "kind": "warning",
+      "message": "conversion from \u2018uint\u2019 {aka \u2018unsigned int\u2019} to \u2018unsigned char\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 455,
+      "col": 27,
+      "kind": "warning",
+      "message": "conversion from \u2018uint\u2019 {aka \u2018unsigned int\u2019} to \u2018unsigned char\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 456,
+      "col": 27,
+      "kind": "warning",
+      "message": "conversion from \u2018uint\u2019 {aka \u2018unsigned int\u2019} to \u2018unsigned char\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 525,
+      "col": 61,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 525,
+      "col": 69,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 558,
+      "col": 78,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 633,
+      "col": 57,
+      "kind": "warning",
+      "message": "declaration of \u2018grid\u2019 shadows a member of \u2018PFSS_ellipsoidShape\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.h",
+      "line": 14,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 657,
+      "col": 47,
+      "kind": "warning",
+      "message": "declaration of \u2018grid\u2019 shadows a member of \u2018PFSS_ellipsoidShape\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.h",
+      "line": 14,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 707,
+      "col": 70,
+      "kind": "warning",
+      "message": "declaration of \u2018radius\u2019 shadows a member of \u2018PFSS_sphericalShape\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.h",
+      "line": 69,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 707,
+      "col": 57,
+      "kind": "warning",
+      "message": "declaration of \u2018grid\u2019 shadows a member of \u2018PFSS_sphericalShape\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.h",
+      "line": 14,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 729,
+      "col": 60,
+      "kind": "warning",
+      "message": "declaration of \u2018radius\u2019 shadows a member of \u2018PFSS_sphericalShape\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.h",
+      "line": 69,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.cpp",
+      "line": 729,
+      "col": 47,
+      "kind": "warning",
+      "message": "declaration of \u2018grid\u2019 shadows a member of \u2018PFSS_sphericalShape\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/sourceSurfShape.h",
+      "line": 14,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 20,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wshadow": 9,
+      "-Wconversion": 4,
+      "-Wfloat-conversion": 3,
+      "-Wold-style-cast": 2,
+      "-Wextra": 1,
+      "-Wsign-conversion": 1
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

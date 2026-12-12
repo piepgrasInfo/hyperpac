@@ -1,0 +1,473 @@
+{
+  "files": [
+    "src/synPhotMagfield.h",
+    "src/synPhotMagfield.cpp"
+  ],
+  "classes": [
+    "SynopticInfo",
+    "SynPhotMagfield"
+  ],
+  "score": 58,
+  "counts": {
+    "medium": 13,
+    "low": 32,
+    "info": 1
+  },
+  "documented": [
+    30,
+    45
+  ],
+  "tests": [
+    "tests/test_DPFSSsolution.cpp:65",
+    "tests/test_XuBorovskyCompare.cpp:460",
+    "tests/test_euv.cpp:201",
+    "tests/test_filenames.cpp:30",
+    "tests/test_footpointData.cpp:26",
+    "tests/test_pfss.cpp:111",
+    "tests/test_pfssSolution.cpp:376",
+    "tests/test_pfssSolutionInfo.cpp:39"
+  ],
+  "by_id": {
+    "S01": 3,
+    "S03": 4,
+    "S04": 1,
+    "S07": 2,
+    "S08": 1,
+    "S09": 2,
+    "C01": 1,
+    "C05": 2,
+    "D01": 2,
+    "D05": 2,
+    "S06": 1,
+    "D04": 1,
+    "L08": 1,
+    "L01": 1,
+    "L03": 1,
+    "M03": 2,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "M09": 1,
+    "M07": 1,
+    "L04": 1,
+    "L06": 11,
+    "L13": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 16,
+      "subject": "SynopticInfo",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 31,
+      "subject": "SynopticInfo",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const SynopticInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 33,
+      "subject": "SynopticInfo",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const SynopticInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 35,
+      "subject": "SynopticInfo",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const SynopticInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 31,
+      "subject": "SynopticInfo",
+      "message": "3 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 25,
+      "subject": "SynopticInfo",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 41,
+      "subject": "SynopticInfo",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 20,
+      "subject": "SynopticInfo",
+      "message": "3 fundamental/pointer member(s) without default member initializer (dailyID, sinLatFormat, maxSinLat): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 19,
+      "subject": "SynopticInfo",
+      "message": "4 public data member(s) (instrument, dailyID, sinLatFormat, maxSinLat) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 31,
+      "subject": "SynopticInfo",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): operator== (L31, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 37,
+      "subject": "SynopticInfo",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 26,
+      "subject": "SynopticInfo",
+      "message": "4/18 public members undocumented: SynopticInfo (L26), initNULL (L41), clear (L42), init (L43).",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 16,
+      "subject": "SynopticInfo",
+      "message": "identical brief on several members ('comparison operator' \u00d73): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 19,
+      "subject": "SynopticInfo",
+      "message": "8 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (instrument, dailyID, sinLatFormat, maxSinLat, SynopticInfo, SynopticInfo).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 53,
+      "subject": "SynPhotMagfield",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 60,
+      "subject": "SynPhotMagfield",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 66,
+      "subject": "SynPhotMagfield",
+      "message": "5 virtual function(s) in a derived class without `override` (load, save, addHomWhiteNoise, addPixelNoise, addSignedFractionNoise): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 64,
+      "subject": "SynPhotMagfield",
+      "message": "two-phase initialisation (initNULL()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 56,
+      "subject": "SynPhotMagfield",
+      "message": "1 public data member(s) (synInfo) next to 22 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 66,
+      "subject": "SynPhotMagfield",
+      "message": "15 function(s) whose result is the point of calling them lack `[[nodiscard]]` (load, openKPVT, openWSO, openWSOconverted, openSOHOMDI, openSOHOMDI_DAILY, openNSOGONG, openSDOHMI \u2026) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.h",
+      "line": 64,
+      "subject": "SynPhotMagfield",
+      "message": "11/27 public members undocumented: initNULL (L64), load (L66), openKPVT (L67), openWSO (L68), openWSOconverted (L69), openSOHOMDI (L70), openSOHOMDI_DAILY (L71), openNSOGONG (L72), openSDOHMI (L73), openVerDAILY (L74), openOwnFormat (L75).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 1,
+      "subject": "synPhotMagfield.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "src/synPhotMagfield.h",
+      "line": 10,
+      "subject": "synPhotMagfield.h",
+      "message": "1 typedef(s): `using X = ...;` (L10).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 18,
+      "subject": "synPhotMagfield.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 6,
+      "subject": "synPhotMagfield.cpp",
+      "message": "1 C / quoted standard header include(s) (L6): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 226,
+      "subject": "synPhotMagfield.cpp",
+      "message": "3 call(s) to strncpy (L226, L821, L867): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 350,
+      "subject": "synPhotMagfield.cpp",
+      "message": "7 call(s) to sprintf (L350, L914, L918, L922 \u2026 (+3)): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 119,
+      "subject": "synPhotMagfield.cpp",
+      "message": "1 `new` and 1 `delete` expression(s) (L119, L125): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 720,
+      "subject": "synPhotMagfield.cpp",
+      "message": "1 use(s) of NULL: `nullptr` (L720).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 467,
+      "subject": "synPhotMagfield.cpp",
+      "message": "3 C-style cast(s) (L467, L597, L663): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 104,
+      "subject": "synPhotMagfield.cpp",
+      "message": "11 byte-reinterpreting cast(s) for binary I/O (L104, L106, L107, L108 \u2026 (+7)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 215,
+      "subject": "synPhotMagfield.cpp",
+      "message": "5 fixed char buffer(s) (L215, L348, L796, L820 \u2026 (+1)): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 186,
+      "subject": "synPhotMagfield.cpp",
+      "message": "29 write(s) to std streams outside dump/print functions (L186, L195, L239, L308, L315, L322 \u2026 (+23)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 330,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO maxSinLat",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 340,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO: see readme ftp://vso.nso.edu/kpvt/synoptic/README",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 511,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO: put regex in filenames.cpp",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 631,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 676,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 739,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO: maxSinLat not employed",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 740,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO: maxSinLat not employed",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 741,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO: maxSinLat not employed",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 742,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO: maxSinLat not employed",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 743,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO: maxSinLat not employed",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 744,
+      "subject": "synPhotMagfield.cpp",
+      "message": "marker: TODO: maxSinLat not employed",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 187,
+      "subject": "synPhotMagfield.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (3, L187, L196, L905).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/synPhotMagfield.cpp",
+      "line": 780,
+      "subject": "SynPhotMagfield::convertWSOtxtToWSOfits",
+      "message": "103-line function.",
+      "verify": false
+    }
+  ]
+}

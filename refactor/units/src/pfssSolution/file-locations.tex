@@ -1,0 +1,123 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/pfssSolution · 2026-10-09}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} Files beside a solution, in a folder nobody makes}\\[2pt]
+{\large pfssSolution, PS3: the coefficients, some mappings and the footpoint summary named in dirData/\{rotation\}/}
+
+\section{The solution's folder}
+
+A solution's files live in one folder: \cmd{dirData/PFSS/output/\{rotation\}/}, where \cmd{dirData} is a global,
+by default \cmd{../data/}.
+\cmd{getFilenameConfig}, \cmd{getFilenameGrid} and \cmd{getFilenamePhotMagfield} put the description's file names
+there, \cmd{loadPhotBoundary} creates the folder, \cmd{save} and \cmd{load} write and read the grid and the
+configuration in it, and \cmd{mapHeightLevel} writes its mappings there: \cmd{getFilename\_magMappingBin} returns a
+full path into it. The superconfig lists the configurations. That much works - the tests make, save and load
+solutions this way.
+
+\section{The other names}
+
+Five places name a file in \cmd{dirData + "/" + rotation + "/"} - a folder no code creates:
+
+\begin{tabularx}{\linewidth}{@{}P{4.9cm}L@{}}
+\toprule
+\textbf{Where} & \textbf{What becomes of the file}\\
+\midrule
+\cmd{computeKielSHC}, \cmd{loadAndMapStanfordSHC} & the coefficients: the stream to \cmd{../data//2066/...harm.coeff}
+does not open, nothing is written, nothing reported. computeKielSHC looks for that file to skip the work, so it
+computes every time. Pinned by \cmd{ASolutionBySphericalHarmonicsIsSavedBesideItsConfiguration} (no coefficient file)
+and \cmd{ASecondComputation...ComputesAgain}\\
+\cmd{getMagneticMappingFilename} & a mapping's name: the prefix in front of the full path -
+\cmd{../data//2066/}\-\cmd{../data/PFSS/output/2066/...map}. Linux resolves \cmd{..} only through folders that exist, so the file is never found (the EUV
+comparison reads it, \cmd{euv.cpp:119})\\
+\cmd{footpointAnalysis} & both mappings the same way, so they are computed again on every analysis and never saved;
+and the summary in \cmd{../data//\{rotation\}/}: \cmd{fopen} returns null, and the unchecked \cmd{fprintf}s that
+follow write through it (PS6, open)\\
+\cmd{createProjectedView} & its mapping, as \cmd{footpointAnalysis}'s\\
+\bottomrule
+\end{tabularx}
+
+\begin{note}
+\textbf{The older layout.} \cmd{dirData/\{rotation\}/} is where the mappings were before commit \cmd{bad66fc}
+(2025, ``loading a PFSS solution does work again''), which moved them to \cmd{dirData/PFSS/output/\{rotation\}/}.
+\cmd{getFilename\_magMappingBin} returned a full path before it too, so the mappings' prefixes doubled the folder
+either way; the coefficients' and the summary's are the older layout's folder, now made by nobody. The filenames unit
+found the mappings' part and recorded it open for this one (\cmd{refactor/BUGS.md}).
+\end{note}
+
+\newpage
+\section{The proposed fix: one folder, said once}
+
+\begin{Verbatim}
+// the folder of a solution's files: dirData/PFSS/output/{rotation}/
+std::string PFSSsolution::getFolder() const
+{
+    return dirData + "PFSS/output/" + to_string(info.CRnum) + "/";
+}
+
+std::string PFSSsolution::getFilenameConfig() const
+{
+    return getFolder() + getFilename_pfssSolutionConfig(info);
+}
+std::string PFSSsolution::getFilenameCoefficients() const     // new: computeKielSHC's, Stanford's
+{
+    return getFolder() + getFilename_harmonicCoeff(info);
+}
+
+std::string PFSSsolution::getMagneticMappingFilename(const MagMapping &magmap) const
+{
+    return getFilename_magMappingBin(info, magmap.getHeight(), magmap.sinLatFormat, magmap.compCoords,
+                                     magmap.numTheta, magmap.numPhi);         // a full path already
+}
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{The coefficients} in the solution's folder, created as the magnetogram's is
+  (\cmd{createFolderStructureTo}); \cmd{computeKielSHC} then finds them and skips the work, as it means to.
+\item \textbf{The mappings' names} taken as they are, full paths, in \cmd{getMagneticMappingFilename},
+  \cmd{footpointAnalysis} and \cmd{createProjectedView}: they then find what \cmd{mapHeightLevel} wrote.
+\item \textbf{The footpoint summary} in the solution's folder; its \cmd{fopen} checked is PS6's, recorded open.
+\end{itemize}
+
+\textbf{Tests:} the coefficient file exists after a solution by spherical harmonics, and a second computation skips
+(the two pins turned around); \cmd{getMagneticMappingFilename} names the file \cmd{mapHeightLevel} wrote; the
+filenames unit's open row closed. \textbf{Cost:} one small member and the five prefixes; the files of solutions stored
+so far are where they were - the coefficients and these mappings were never written, so nothing is orphaned.
+
+\end{document}

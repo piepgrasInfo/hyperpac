@@ -1,0 +1,105 @@
+{
+  "files": [
+    "engine/hcScene3D.h",
+    "engine/hcScene3D.cpp"
+  ],
+  "classes": [
+    "hcScene3D"
+  ],
+  "score": 11,
+  "counts": {
+    "medium": 3,
+    "low": 5
+  },
+  "documented": [
+    17,
+    17
+  ],
+  "tests": [
+    "tests/test_hcScene3D.cpp:14"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S07": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "D02": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 31,
+      "subject": "hcScene3D",
+      "message": "rule of five incomplete: user-defined dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 52,
+      "subject": "hcScene3D",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 34,
+      "subject": "hcScene3D",
+      "message": "1 public data member(s) (camera) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcScene3D.h",
+      "line": 76,
+      "subject": "hcScene3D",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): stepPhysicalWorld (L76, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 117,
+      "subject": "hcScene3D",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 84,
+      "subject": "hcScene3D",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isAppended, isOccupied, lastOccSlot) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcScene3D.h",
+      "line": 123,
+      "subject": "hcScene3D",
+      "message": "10 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcScene3D.cpp",
+      "line": 264,
+      "subject": "hcScene3D::draw",
+      "message": "122-line function.",
+      "verify": false
+    }
+  ]
+}

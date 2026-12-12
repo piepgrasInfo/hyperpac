@@ -1,0 +1,649 @@
+{
+  "files": [
+    "src/euv.h",
+    "src/euv.cpp"
+  ],
+  "classes": [
+    "EUVdata",
+    "EUVmapSolution",
+    "DEUVdata",
+    "EITobservation",
+    "EITcontainer"
+  ],
+  "score": 104,
+  "counts": {
+    "medium": 31,
+    "low": 32,
+    "high": 2,
+    "info": 1
+  },
+  "documented": [
+    56,
+    74
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 5,
+    "S02": 3,
+    "S07": 5,
+    "S08": 4,
+    "S09": 5,
+    "C01": 4,
+    "C05": 4,
+    "D01": 6,
+    "S06": 1,
+    "M08": 3,
+    "S03": 6,
+    "S04": 1,
+    "C03": 1,
+    "M01": 1,
+    "D05": 2,
+    "D04": 1,
+    "L08": 1,
+    "M04": 2,
+    "L01": 1,
+    "M03": 1,
+    "M02": 1,
+    "M07": 1,
+    "L04": 1,
+    "L06": 4,
+    "L13": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 27,
+      "subject": "EUVdata",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 37,
+      "subject": "EUVdata",
+      "message": "constructor `EUVdata(const std::string &filename)` is callable with one argument and not `explicit`: `EUVdata x = filename;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 42,
+      "subject": "EUVdata",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 30,
+      "subject": "EUVdata",
+      "message": "3 fundamental/pointer member(s) without default member initializer (crNum, wavelength, height): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 30,
+      "subject": "EUVdata",
+      "message": "4 public data member(s) (crNum, data, wavelength, height) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 46,
+      "subject": "EUVdata",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L46, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 44,
+      "subject": "EUVdata",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 53,
+      "subject": "EUVmapSolution",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 69,
+      "subject": "EUVmapSolution",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 57,
+      "subject": "EUVmapSolution",
+      "message": "2 fundamental/pointer member(s) without default member initializer (solution, euv): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 56,
+      "subject": "EUVmapSolution",
+      "message": "3 public data member(s) (magmap, solution, euv) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 69,
+      "subject": "EUVmapSolution",
+      "message": "3/11 public members undocumented: initNULL (L69), clear (L70), init (L71).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 79,
+      "subject": "DEUVdata",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 87,
+      "subject": "DEUVdata",
+      "message": "constructor `DEUVdata(const char *euvFN)` is callable with one argument and not `explicit`: `DEUVdata x = euvFN;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 103,
+      "subject": "DEUVdata",
+      "message": "1 virtual function(s) in a derived class without `override` (update): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 93,
+      "subject": "DEUVdata",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 82,
+      "subject": "DEUVdata",
+      "message": "2 public data member(s) (euv, solutions) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 93,
+      "subject": "DEUVdata",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): initNULL (L93, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 95,
+      "subject": "DEUVdata",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init, loadEUV) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 103,
+      "subject": "DEUVdata",
+      "message": "1 raw pointer parameter(s) in the public API (update(hcCamera3D *cam=NULL)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 93,
+      "subject": "DEUVdata",
+      "message": "5/14 public members undocumented: initNULL (L93), clear (L94), init (L95), update (L103), dump (L105).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 108,
+      "subject": "EITobservation",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 126,
+      "subject": "EITobservation",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const EITobservation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 127,
+      "subject": "EITobservation",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const EITobservation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 128,
+      "subject": "EITobservation",
+      "message": "operator>= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const EITobservation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 129,
+      "subject": "EITobservation",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const EITobservation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 130,
+      "subject": "EITobservation",
+      "message": "operator<= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const EITobservation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 126,
+      "subject": "EITobservation",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 124,
+      "subject": "EITobservation",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 132,
+      "subject": "EITobservation",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 112,
+      "subject": "EITobservation",
+      "message": "5 fundamental/pointer member(s) without default member initializer (starSystem, w171, w195, w284, w304): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 111,
+      "subject": "EITobservation",
+      "message": "6 public data member(s) (rotInfo, starSystem, w171, w195, w284, w304) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 126,
+      "subject": "EITobservation",
+      "message": "6 member function(s) look const-correct but are not declared const (verify each): operator== (L126, body reads only), operator> (L127, body reads only), operator>= (L128, body reads only), operator< (L129, body reads only), operator<= (L130, body reads only), dump (L141, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 139,
+      "subject": "EITobservation",
+      "message": "1 member function(s) use no instance state (footpointAnalysis (L139)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 139,
+      "subject": "EITobservation",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (footpointAnalysis) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/euv.h",
+      "line": 113,
+      "subject": "EITobservation",
+      "message": "owning raw pointer member(s): w171 (DEUVdata *), w195 (DEUVdata *), w284 (DEUVdata *), w304 (DEUVdata *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 134,
+      "subject": "EITobservation",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcStarSystem *starSystem)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 108,
+      "subject": "EITobservation",
+      "message": "class EITobservation has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 132,
+      "subject": "EITobservation",
+      "message": "5/22 public members undocumented: initNULL (L132), clear (L133), init (L134), footpointAnalysis (L139), dump (L141).",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 108,
+      "subject": "EITobservation",
+      "message": "identical brief on several members ('comparison operator' \u00d75): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 126,
+      "subject": "EITobservation",
+      "message": "5 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (operator==, operator>, operator>=, operator<, operator<=).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 144,
+      "subject": "EITcontainer",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 152,
+      "subject": "EITcontainer",
+      "message": "constructor `EITcontainer(hcStarSystem *starSystem)` is callable with one argument and not `explicit`: `EITcontainer x = starSystem;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 157,
+      "subject": "EITcontainer",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 148,
+      "subject": "EITcontainer",
+      "message": "1 fundamental/pointer member(s) without default member initializer (starSystem): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 148,
+      "subject": "EITcontainer",
+      "message": "1 public data member(s) (starSystem) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 157,
+      "subject": "EITcontainer",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): initNULL (L157, body reads only), clear (L158, body reads only), setVisibility (L163, body reads only), footpointAnalysis (L167, body reads only), dump (L169, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 162,
+      "subject": "EITcontainer",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendObservation, setVisibility, footpointAnalysis) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 159,
+      "subject": "EITcontainer",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcStarSystem *starSystem), appendObservedRotations(HelioMagfield *magfield)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 144,
+      "subject": "EITcontainer",
+      "message": "class EITcontainer has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 157,
+      "subject": "EITcontainer",
+      "message": "5/14 public members undocumented: initNULL (L157), clear (L158), init (L159), footpointAnalysis (L167), dump (L169).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 1,
+      "subject": "euv.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 22,
+      "subject": "euv.h",
+      "message": "1 typedef(s): `using X = ...;` (L22).",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 103,
+      "subject": "euv.h",
+      "message": "1 use(s) of NULL: `nullptr` (L103).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/euv.cpp",
+      "line": 8,
+      "subject": "euv.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/euv.cpp",
+      "line": 387,
+      "subject": "euv.cpp",
+      "message": "5 call(s) to sprintf (L387, L388, L389, L390 \u2026 (+1)): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/euv.cpp",
+      "line": 169,
+      "subject": "euv.cpp",
+      "message": "7 `new` and 2 `delete` expression(s) (L169, L265, L394, L395, L396, L397 \u2026 (+3)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 150,
+      "subject": "euv.cpp",
+      "message": "17 use(s) of NULL: `nullptr` (L150, L151, L361, L362 \u2026 (+13)).",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 386,
+      "subject": "euv.cpp",
+      "message": "1 fixed char buffer(s) (L386): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 27,
+      "subject": "euv.cpp",
+      "message": "18 write(s) to std streams outside dump/print functions (L27, L48, L78, L117, L123, L143 \u2026 (+12)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 92,
+      "subject": "euv.cpp",
+      "message": "marker: TODO adjust for different wavelengths",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 169,
+      "subject": "euv.cpp",
+      "message": "marker: TODO: maxsinlat richtig",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 174,
+      "subject": "euv.cpp",
+      "message": "marker: TODO: substitue",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 263,
+      "subject": "euv.cpp",
+      "message": "marker: TODO: magmap has to be added to euv sphere",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/euv.cpp",
+      "line": 29,
+      "subject": "euv.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (3, L29, L201, L208).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/euv.h",
+      "line": 1,
+      "subject": "EUVdata, EUVmapSolution, DEUVdata, EITobservation, EITcontainer",
+      "message": "no test file references EUVdata, EUVmapSolution, DEUVdata, EITobservation, EITcontainer (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

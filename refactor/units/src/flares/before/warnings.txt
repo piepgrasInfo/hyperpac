@@ -1,0 +1,233 @@
+# src/flares
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/flares.cpp -o <tmp>/flares.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/flares.cpp:40:92: warning: declaration of ‘mag’ shadows a member of ‘Flare’ [-Wshadow]
+   40 | Flare::Flare(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                                                                       ~~~~~^~~
+In file included from src/flares.cpp:1:
+   25 |         uint mag;                               /*!< \brief flare magnitude logarithmic (19 means 1.9)                                  */
+      |              ^~~
+src/flares.cpp:40:81: warning: declaration of ‘type’ shadows a member of ‘Flare’ [-Wshadow]
+   40 | Flare::Flare(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                                                            ~~~~~^~~~
+   24 |         char type;                              /*!< \brief flare class A, B, C, M, X                                                                   */
+      |              ^~~~
+src/flares.cpp:40:71: warning: declaration of ‘pos’ shadows a member of ‘Flare’ [-Wshadow]
+   40 | Flare::Flare(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                                                 ~~~~~~^~~
+   23 |         Vec2D pos;                              /*!< \brief Heliographic position of flare      (longitude, latitude)           */
+      |               ^~~
+src/flares.cpp:40:56: warning: declaration of ‘timeMax’ shadows a member of ‘Flare’ [-Wshadow]
+   40 | Flare::Flare(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                                 ~~~~~~~^~~~~~~
+   22 |         hcDate timeMax;                 /*!< \brief time of maximum brightness                                                                  */
+      |                ^~~~~~~
+src/flares.cpp:40:39: warning: declaration of ‘timeStop’ shadows a member of ‘Flare’ [-Wshadow]
+   40 | Flare::Flare(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                ~~~~~~~^~~~~~~~
+   21 |         hcDate timeStop;                /*!< \brief stop time of flare                                                                                  */
+      |                ^~~~~~~~
+src/flares.cpp:40:21: warning: declaration of ‘timeStart’ shadows a member of ‘Flare’ [-Wshadow]
+   40 | Flare::Flare(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |              ~~~~~~~^~~~~~~~~
+   20 |         hcDate timeStart;               /*!< \brief start time of flare                                                                                 */
+      |                ^~~~~~~~~
+src/flares.cpp:81:96: warning: declaration of ‘mag’ shadows a member of ‘Flare’ [-Wshadow]
+   81 | void Flare::init(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                                                                           ~~~~~^~~
+   25 |         uint mag;                               /*!< \brief flare magnitude logarithmic (19 means 1.9)                                  */
+      |              ^~~
+src/flares.cpp:81:85: warning: declaration of ‘type’ shadows a member of ‘Flare’ [-Wshadow]
+   81 | void Flare::init(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                                                                ~~~~~^~~~
+   24 |         char type;                              /*!< \brief flare class A, B, C, M, X                                                                   */
+      |              ^~~~
+src/flares.cpp:81:75: warning: declaration of ‘pos’ shadows a member of ‘Flare’ [-Wshadow]
+   81 | void Flare::init(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                                                     ~~~~~~^~~
+   23 |         Vec2D pos;                              /*!< \brief Heliographic position of flare      (longitude, latitude)           */
+      |               ^~~
+src/flares.cpp:81:60: warning: declaration of ‘timeMax’ shadows a member of ‘Flare’ [-Wshadow]
+   81 | void Flare::init(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                                     ~~~~~~~^~~~~~~
+   22 |         hcDate timeMax;                 /*!< \brief time of maximum brightness                                                                  */
+      |                ^~~~~~~
+src/flares.cpp:81:43: warning: declaration of ‘timeStop’ shadows a member of ‘Flare’ [-Wshadow]
+   81 | void Flare::init(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                                    ~~~~~~~^~~~~~~~
+   21 |         hcDate timeStop;                /*!< \brief stop time of flare                                                                                  */
+      |                ^~~~~~~~
+src/flares.cpp:81:25: warning: declaration of ‘timeStart’ shadows a member of ‘Flare’ [-Wshadow]
+   81 | void Flare::init(hcDate timeStart, hcDate timeStop, hcDate timeMax, Vec2D pos, char type, uint mag)
+      |                  ~~~~~~~^~~~~~~~~
+   20 |         hcDate timeStart;               /*!< \brief start time of flare                                                                                 */
+      |                ^~~~~~~~~
+src/flares.cpp:111:39: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.2831853071795862e+0’ to ‘6.28318548e+0f’ [-Wfloat-conversion]
+  111 |         Vec2D posIMG(posTransform(0, 2*PI, -1, 1, posHGC[0]), posTransform(minTheta, maxTheta, -1, 1, PI/2 - posHGC[1]));
+      |                                      ~^~~
+src/flares.cpp:111:59: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  111 |         Vec2D posIMG(posTransform(0, 2*PI, -1, 1, posHGC[0]), posTransform(minTheta, maxTheta, -1, 1, PI/2 - posHGC[1]));
+      |                                                   ~~~~~~~~^
+src/flares.cpp:111:76: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  111 |         Vec2D posIMG(posTransform(0, 2*PI, -1, 1, posHGC[0]), posTransform(minTheta, maxTheta, -1, 1, PI/2 - posHGC[1]));
+      |                                                                            ^~~~~~~~
+src/flares.cpp:111:86: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  111 |         Vec2D posIMG(posTransform(0, 2*PI, -1, 1, posHGC[0]), posTransform(minTheta, maxTheta, -1, 1, PI/2 - posHGC[1]));
+      |                                                                                      ^~~~~~~~
+src/flares.cpp:111:108: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  111 |         Vec2D posIMG(posTransform(0, 2*PI, -1, 1, posHGC[0]), posTransform(minTheta, maxTheta, -1, 1, PI/2 - posHGC[1]));
+      |                                                                                                       ~~~~~^~~~~~~~~~~
+src/flares.cpp:141:31: warning: format ‘%u’ expects argument of type ‘unsigned int’, but argument 2 has type ‘long int’ [-Wformat=]
+  141 |         printf("Start time:\t%u-%u-%u %u:%u:%u\n", timeStart.year, timeStart.month, timeStart.dom, timeStart.hour, timeStart.minute, timeStart.second);
+      |                              ~^                    ~~~~~~~~~~~~~~
+      |                               |                              |
+      |                               unsigned int                   long int
+      |                              %lu
+src/flares.cpp:142:30: warning: format ‘%u’ expects argument of type ‘unsigned int’, but argument 2 has type ‘long int’ [-Wformat=]
+  142 |         printf("Stop time:\t%u-%u-%u %u:%u:%u\n", timeStop.year, timeStop.month, timeStop.dom, timeStop.hour, timeStop.minute, timeStop.second);
+      |                             ~^                    ~~~~~~~~~~~~~
+      |                              |                             |
+      |                              unsigned int                  long int
+      |                             %lu
+src/flares.cpp:143:29: warning: format ‘%u’ expects argument of type ‘unsigned int’, but argument 2 has type ‘long int’ [-Wformat=]
+  143 |         printf("Max time:\t%u-%u-%u %u:%u:%u\n", timeMax.year, timeMax.month, timeMax.dom, timeMax.hour, timeMax.minute, timeMax.second);
+      |                            ~^                    ~~~~~~~~~~~~
+      |                             |                            |
+      |                             unsigned int                 long int
+      |                            %lu
+src/flares.cpp:165:1: warning: base class ‘class hcScribbleDot’ should be explicitly initialized in the copy constructor [-Wextra]
+  165 | FlareScribble::FlareScribble(const FlareScribble &other)
+      | ^~~~~~~~~~~~~
+src/flares.cpp:165:1: warning: base class ‘class Flare’ should be explicitly initialized in the copy constructor [-Wextra]
+src/flares.cpp:165:51: warning: unused parameter ‘other’ [-Wunused-parameter]
+  165 | FlareScribble::FlareScribble(const FlareScribble &other)
+      |                              ~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/flares.cpp:172:74: warning: base ‘Flare’ will be initialized after [-Wreorder]
+  172 |         hcScribbleDot(char2RGBA8(200, 50, 200, 255), 0.02, 0.0, 0.0, NULL)
+      |                                                                          ^
+src/flares.cpp:172:74: warning:   base ‘hcScribbleDot’ [-Wreorder]
+src/flares.cpp:170:1: warning:   when initialized here [-Wreorder]
+  170 | FlareScribble::FlareScribble(Flare &other)      :
+      | ^~~~~~~~~~~~~
+src/flares.cpp:189:75: warning: declaration of ‘compound’ shadows a member of ‘FlareContainer’ [-Wshadow]
+  189 | FlareContainer::FlareContainer(const char *filename, hcDCompoundObject3D &compound) :
+      |                                                      ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+In file included from ./src/flares.h:7:
+  154 |     hcDCompoundObject3D *compound = nullptr;  /*!< \brief the compound it is appended to, or was last; not owned                */
+      |                          ^~~~~~~~
+src/flares.cpp:213:70: warning: declaration of ‘compound’ shadows a member of ‘FlareContainer’ [-Wshadow]
+  213 | void FlareContainer::init(const char *filename, hcDCompoundObject3D &compound)
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+  154 |     hcDCompoundObject3D *compound = nullptr;  /*!< \brief the compound it is appended to, or was last; not owned                */
+      |                          ^~~~~~~~
+src/flares.cpp:234:22: warning: declaration of ‘object’ shadows a member of ‘FlareContainer’ [-Wshadow]
+  234 |         hcDObject3D *object = new hcDObject3D();
+      |                      ^~~~~~
+  153 |     hcDObject3D *object = nullptr;            /*!< \brief the part's object, owned                                                                      */
+      |                  ^~~~~~
+src/flares.cpp:321:42: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  321 |                 uint day        = atoi(d)-1;
+      |                                   ~~~~~~~^~
+src/flares.cpp:322:44: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  322 |                 uint month      = atoi(mon)-1;
+      |                                   ~~~~~~~~~^~
+src/flares.cpp:323:49: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  323 |                 uint year       = atoi(yr) > 70 ? 1900 + atoi(yr) : 2000 + atoi(yr);
+      |                                   ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/flares.cpp:330:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  330 |                 uint hour       = atoi(hr);
+      |                                   ~~~~^~~~
+src/flares.cpp:331:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  331 |                 uint minute     = atoi(mn);
+      |                                   ~~~~^~~~
+src/flares.cpp:339:31: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  339 |                 hour    = atoi(hr);
+      |                           ~~~~^~~~
+src/flares.cpp:340:31: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  340 |                 minute  = atoi(mn);
+      |                           ~~~~^~~~
+src/flares.cpp:350:31: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  350 |                 hour    = atoi(hr);
+      |                           ~~~~^~~~
+src/flares.cpp:351:31: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  351 |                 minute  = atoi(mn);
+      |                           ~~~~^~~~
+src/flares.cpp:371:65: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  371 |                 Vec2D pos((double)cyclicPhi(-merid+longi*deg2rad), lat*deg2rad);
+      |                                                                 ^
+      |                           --------
+      |                           static_cast<double> (                  )
+src/flares.cpp:371:27: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  371 |                 Vec2D pos((double)cyclicPhi(-merid+longi*deg2rad), lat*deg2rad);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/flares.cpp:373:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  373 |                 addFlare(timeStart, timeStop, timeMax, pos, type, atoi(mag));
+      |                                                                   ~~~~^~~~~
+src/flares.cpp:241:22: warning: variable ‘mStop’ set but not used [-Wunused-but-set-variable=]
+  241 |                 uint mStop      = 0;
+      |                      ^~~~~
+src/flares.cpp:402:40: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  402 |         Vec3D dir = Vec3D((hcFloat)(1.0), (hcFloat)(PI/2)-flare->pos[1], flare->pos[0]).convCoordSpher2Cart();
+      |                                        ^
+      |                           --------------
+      |                           static_cast<hcFloat> ((1.0))
+src/flares.cpp:402:27: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  402 |         Vec3D dir = Vec3D((hcFloat)(1.0), (hcFloat)(PI/2)-flare->pos[1], flare->pos[0]).convCoordSpher2Cart();
+      |                           ^~~~~~~~~~~~~~
+src/flares.cpp:402:57: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  402 |         Vec3D dir = Vec3D((hcFloat)(1.0), (hcFloat)(PI/2)-flare->pos[1], flare->pos[0]).convCoordSpher2Cart();
+      |                                                         ^
+      |                                           ---------------
+      |                                           static_cast<hcFloat> ((PI/2))
+src/flares.cpp:402:43: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  402 |         Vec3D dir = Vec3D((hcFloat)(1.0), (hcFloat)(PI/2)-flare->pos[1], flare->pos[0]).convCoordSpher2Cart();
+      |                                           ^~~~~~~~~~~~~~~
+src/flares.cpp:416:37: warning: use of old-style cast to ‘class hcSetStorage<Flare>*’ [-Wold-style-cast]
+  416 |         ((hcSetStorage<Flare>*)(this))->appendElement(*flare);
+      |                                     ^
+      |          -
+      |          static_cast<         -
+      |                               > (    )
+src/flares.cpp:421:54: warning: use of old-style cast to ‘class hcSetStorage<Flare>*’ [-Wold-style-cast]
+  421 |         for(uint i=0; i<=((hcSetStorage<Flare>*)(this))->lastOccSlot; ++i)
+      |                                                      ^
+      |                           -
+      |                           static_cast<         -
+      |                                                > (    )
+src/flares.cpp:423:48: warning: use of old-style cast to ‘class hcSetStorage<Flare>*’ [-Wold-style-cast]
+  423 |                 if(((hcSetStorage<Flare>*)(this))->isSlotOccupied(i))
+      |                                                ^
+      |                     -
+      |                     static_cast<         -
+      |                                          > (    )
+src/flares.cpp:425:79: warning: use of old-style cast to ‘class hcSetStorage<Flare>*’ [-Wold-style-cast]
+  425 |                         Flare &flare            = ((hcSetStorage<Flare>*)(this))->elementAt(i);
+      |                                                                               ^
+      |                                                    -
+      |                                                    static_cast<         -
+      |                                                                         > (    )
+src/flares.cpp:426:60: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  426 |                         uint ind1                       = 2*flare.posInObject;
+      |                                                           ~^~~~~~~~~~~~~~~~~~
+src/flares.cpp:427:78: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  427 |                         uint ind2                       = 2*flare.posInObject+1;
+      |                                                           ~~~~~~~~~~~~~~~~~~~^~
+src/flares.cpp:426:30: warning: unused variable ‘ind1’ [-Wunused-variable]
+  426 |                         uint ind1                       = 2*flare.posInObject;
+      |                              ^~~~
+src/flares.cpp:429:46: warning: unused variable ‘frag’ [-Wunused-variable]
+  429 |                         hcDFragmentND<3, 9> &frag = compound->fragmentAt(mappos);
+      |                                              ^~~~
+src/flares.cpp:419:56: warning: unused parameter ‘date’ [-Wunused-parameter]
+  419 | void FlareContainer::determineVisibility(const hcDate &date, hcMenuScribbleImage &photIMG, hcFloat minTheta, hcFloat maxTheta)
+      |                                          ~~~~~~~~~~~~~~^~~~
+src/flares.cpp:419:83: warning: unused parameter ‘photIMG’ [-Wunused-parameter]
+  419 | void FlareContainer::determineVisibility(const hcDate &date, hcMenuScribbleImage &photIMG, hcFloat minTheta, hcFloat maxTheta)
+      |                                                              ~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+src/flares.cpp:419:100: warning: unused parameter ‘minTheta’ [-Wunused-parameter]
+  419 | void FlareContainer::determineVisibility(const hcDate &date, hcMenuScribbleImage &photIMG, hcFloat minTheta, hcFloat maxTheta)
+src/flares.cpp:419:118: warning: unused parameter ‘maxTheta’ [-Wunused-parameter]
+  419 | void FlareContainer::determineVisibility(const hcDate &date, hcMenuScribbleImage &photIMG, hcFloat minTheta, hcFloat maxTheta)
+
+check: 58 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

@@ -1,0 +1,100 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/magline.cpp -o <tmp>/magline.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/magline.cpp",
+      "line": 148,
+      "col": 95,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class EllipticalGrid*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 309,
+      "col": 39,
+      "kind": "warning",
+      "message": "variable \u2018posC\u2019 set but not used",
+      "flag": "-Wunused-but-set-variable=",
+      "in_focus": true
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 354,
+      "col": 87,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class EllipticalGrid*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 373,
+      "col": 77,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 656,
+      "col": 17,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 656,
+      "col": 33,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 661,
+      "col": 22,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 661,
+      "col": 38,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 758,
+      "col": 21,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.0000000000000001e-5\u2019 to \u20189.99999975e-6f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 9,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wold-style-cast": 6,
+      "-Wfloat-conversion": 2,
+      "-Wunused-but-set-variable=": 1
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

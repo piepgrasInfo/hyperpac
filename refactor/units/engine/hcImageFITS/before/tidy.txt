@@ -1,0 +1,270 @@
+# engine/hcImageFITS
+$ /usr/bin/clang-tidy engine/hcImageFITS.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcImageFITS\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 251 diagnostic(s) in 33 check(s)
+
+## misc-const-correctness (91)
+- `engine/hcImageFITS.cpp:106` variable 'firstPixel' of type 'long' can be declared 'const'
+- `engine/hcImageFITS.cpp:165` variable 'numPixels' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImageFITS.cpp:285` variable 'val' of type 'float' can be declared 'const'
+- `engine/hcImageFITS.cpp:325` variable 'val' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImageFITS.cpp:371` variable 'numElements' of type 'long' can be declared 'const'
+- `engine/hcImageFITS.cpp:372` variable 'fpixel' of type 'long' can be declared 'const'
+- `engine/hcImageFITS.cpp:373` variable 'naxis' of type 'long' can be declared 'const'
+- `engine/hcImageFITS.cpp:376` variable 'bitpix' of type 'int' can be declared 'const'
+- `engine/hcImageFITS.cpp:430` variable 'perc' of type 'percentiles' (aka 'percentileDataStruct') can be declared 'const'
+- `engine/hcImageFITS.cpp:432` variable 'maxVal' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:433` variable 'dVal' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:442` variable 'val' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:445` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImageFITS.cpp:460` variable 'retval' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:523` variable 'val' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:530` variable 'nmax' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:531` variable 'nmin' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:532` variable 'tf' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:537` variable 'val' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:538` variable 'nval' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:570` variable 'thisVal' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:571` variable 'otherVal' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:598` variable 'denom' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:686` variable 'widthIn' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImageFITS.cpp:687` variable 'heightIn' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImageFITS.cpp:698` variable 'inRowBytes' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImageFITS.cpp:707` variable 'outRowBytes' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImageFITS.cpp:711` pointee of variable 'ptr2Line' of type 'BYTE *' (aka 'unsigned char *') can be declared 'const'
+- `engine/hcImageFITS.cpp:758` variable 'wIn' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImageFITS.cpp:759` variable 'hIn' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcImageFITS.cpp:763` variable 'minSLin' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:764` variable 'minSLout' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:766` variable 'dSinLatO' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:767` variable 'dSinLatI' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:768` variable 'northBorderO' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:769` variable 'southBorderO' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:777` variable 'maxCosThetaI' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:778` variable 'minCosThetaI' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:779` variable 'maxCosThetaO' of type 'double' can be declared 'const'
+- `engine/hcImageFITS.cpp:782` variable 'dCosThetaI' of type 'double' can be declared 'const'
+- … +51 more
+
+## cppcoreguidelines-avoid-magic-numbers (42)
+- `engine/hcImageFITS.cpp:107` 1E-20 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:116` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:119` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:140` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:142` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:229` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:230` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:257` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:304` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:307` 80 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:308` 80 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:443` 1E-20 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:443` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:460` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:488` 1E-20 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:488` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:498` 1E-20 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:498` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:768` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:769` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:804` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:805` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:807` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:830` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:831` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:852` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:853` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:947` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:948` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:959` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:974` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:975` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:1003` 3.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:1022` 3.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:1038` 1E-20 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:1038` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:1048` 1E-20 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:1048` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:1061` 1E-20 is a magic number; consider replacing it with a named constant
+- `engine/hcImageFITS.cpp:1061` 1E-6 is a magic number; consider replacing it with a named constant
+- … +2 more
+
+## cppcoreguidelines-owning-memory (23)
+- `engine/hcImageFITS.cpp:109` initializing non-owner 'long *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:166` initializing non-owner 'float *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:177` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:181` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:229` initializing non-owner 'char *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:230` initializing non-owner 'char *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:242` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:243` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:257` initializing non-owner 'char *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:276` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:399` initializing non-owner 'float *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:412` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:434` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:462` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:493` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:612` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:639` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:653` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:674` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:688` initializing non-owner 'float *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:689` initializing non-owner 'float *' with a newly created 'gsl::owner<>'
+- `engine/hcImageFITS.cpp:719` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcImageFITS.cpp:720` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## cppcoreguidelines-narrowing-conversions (12)
+- `engine/hcImageFITS.cpp:285` narrowing conversion from 'double' to 'float'
+- `engine/hcImageFITS.cpp:388` narrowing conversion from 'long' to signed type 'int' is implementation-defined
+- `engine/hcImageFITS.cpp:403` narrowing conversion from 'double' to 'float'
+- `engine/hcImageFITS.cpp:624` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcImageFITS.cpp:624` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcImageFITS.cpp:664` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcImageFITS.cpp:664` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcImageFITS.cpp:695` narrowing conversion from 'double' to 'float'
+- `engine/hcImageFITS.cpp:697` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcImageFITS.cpp:697` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcImageFITS.cpp:706` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcImageFITS.cpp:706` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+
+## modernize-use-nullptr (11)
+- `engine/hcImageFITS.cpp:68` use nullptr
+- `engine/hcImageFITS.cpp:85` use nullptr
+- `engine/hcImageFITS.cpp:193` use nullptr
+- `engine/hcImageFITS.cpp:202` use nullptr
+- `engine/hcImageFITS.cpp:221` use nullptr
+- `engine/hcImageFITS.cpp:249` use nullptr
+- `engine/hcImageFITS.cpp:287` use nullptr
+- `engine/hcImageFITS.cpp:327` use nullptr
+- `engine/hcImageFITS.cpp:350` use nullptr
+- `engine/hcImageFITS.cpp:379` use nullptr
+- `engine/hcImageFITS.cpp:420` use nullptr
+
+## modernize-use-auto (9)
+- `engine/hcImageFITS.cpp:166` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcImageFITS.cpp:399` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcImageFITS.cpp:493` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcImageFITS.cpp:612` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcImageFITS.cpp:613` use auto when initializing with a cast to avoid duplicating the type name
+- `engine/hcImageFITS.cpp:653` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcImageFITS.cpp:654` use auto when initializing with a cast to avoid duplicating the type name
+- `engine/hcImageFITS.cpp:688` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcImageFITS.cpp:689` use auto when initializing with new to avoid duplicating the type name
+
+## bugprone-implicit-widening-of-multiplication-result (7)
+- `engine/hcImageFITS.cpp:371` performing an implicit widening conversion to type 'long' of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImageFITS.cpp:612` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImageFITS.cpp:653` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImageFITS.cpp:688` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImageFITS.cpp:689` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImageFITS.cpp:703` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+- `engine/hcImageFITS.cpp:712` result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'
+
+## cert-err33-c (5)
+- `engine/hcImageFITS.cpp:20` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcImageFITS.cpp:20` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcImageFITS.cpp:185` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcImageFITS.cpp:308` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcImageFITS.cpp:381` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## readability-make-member-function-const (5)
+- `engine/hcImageFITS.cpp:191` method 'dumpAllKeys' can be made const
+- `engine/hcImageFITS.cpp:217` method 'readKeyString' can be made const
+- `engine/hcImageFITS.cpp:247` method 'readKeyFloat' can be made const
+- `engine/hcImageFITS.cpp:281` method 'writeKeyFloat' can be made const
+- `engine/hcImageFITS.cpp:345` method 'writeKeyComment' can be made const
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (5)
+- `engine/hcImageFITS.cpp:206` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcImageFITS.cpp:207` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcImageFITS.cpp:308` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcImageFITS.cpp:311` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcImageFITS.cpp:388` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cppcoreguidelines-pro-type-member-init (4)
+- `engine/hcImageFITS.cpp:35` constructor does not initialize these fields: filePtr
+- `engine/hcImageFITS.cpp:40` constructor does not initialize these fields: filePtr
+- `engine/hcImageFITS.cpp:47` constructor does not initialize these fields: filePtr
+- `engine/hcImageFITS.cpp:53` constructor does not initialize these fields: filePtr
+
+## misc-unused-parameters (4)
+- `engine/hcImageFITS.cpp:554` parameter 'i' is unused
+- `engine/hcImageFITS.cpp:554` parameter 'j' is unused
+- `engine/hcImageFITS.cpp:684` parameter 'debug' is unused
+- `engine/hcImageFITS.cpp:753` parameter 'debug' is unused
+
+## bugprone-inc-dec-in-conditions (4)
+- `engine/hcImageFITS.cpp:822` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcImageFITS.cpp:830` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcImageFITS.cpp:928` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `engine/hcImageFITS.cpp:974` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (3)
+- `engine/hcImageFITS.h:32` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImageFITS.h:39` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcImageFITS.h:42` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-avoid-c-arrays (3)
+- `engine/hcImageFITS.cpp:198` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcImageFITS.cpp:307` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcImageFITS.cpp:374` do not declare C-style arrays, use 'std::array' instead
+
+## modernize-use-nodiscard (2)
+- `engine/hcImageFITS.h:65` function 'getImageStatistics' should be marked [[nodiscard]]
+- `engine/hcImageFITS.h:67` function 'getPercentiles' should be marked [[nodiscard]]
+
+## cppcoreguidelines-init-variables (2)
+- `engine/hcImageFITS.cpp:199` variable 'nkeys' is not initialized
+- `engine/hcImageFITS.cpp:199` variable 'ii' is not initialized
+
+## bugprone-string-literal-with-embedded-nul (2)
+- `engine/hcImageFITS.cpp:304` truncated string literal with embedded NUL character
+- `engine/hcImageFITS.cpp:305` truncated string literal with embedded NUL character
+
+## cppcoreguidelines-pro-type-cstyle-cast (2)
+- `engine/hcImageFITS.cpp:613` do not use C-style cast to convert between unrelated types
+- `engine/hcImageFITS.cpp:654` do not use C-style cast to convert between unrelated types
+
+## cppcoreguidelines-macro-usage (2)
+- `engine/hcImageFITS.cpp:755` function-like macro 'MAX' used; consider a 'constexpr' template function
+- `engine/hcImageFITS.cpp:756` function-like macro 'MIN' used; consider a 'constexpr' template function
+
+## modernize-use-using (1)
+- `engine/hcImageFITS.h:15` use 'using' instead of 'typedef'
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/hcImageFITS.h:21` class 'hcImageFITS' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (1)
+- `engine/hcImageFITS.h:31` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## bugprone-derived-method-shadowing-base-method (1)
+- `engine/hcImageFITS.h:36` 'hcImageFITS::clear' shadows method with the same name in class 'hcImage<double>'
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/hcImageFITS.h:39` function 'hcImageFITS::load' has a definition with different parameter names
+
+## google-build-using-namespace (1)
+- `engine/hcImageFITS.cpp:12` do not use namespace using-directives; use using-declarations instead
+
+## bugprone-copy-constructor-init (1)
+- `engine/hcImageFITS.cpp:40` calling a base constructor other than the copy constructor
+
+## clang-analyzer-optin.cplusplus.VirtualCall (1)
+- `engine/hcImageFITS.cpp:56` Call to virtual method 'hcImageFITS::load' during construction bypasses virtual dispatch
+
+## clang-analyzer-deadcode.DeadStores (1)
+- `engine/hcImageFITS.cpp:133` Value stored to 'result' is never read
+
+## readability-container-size-empty (1)
+- `engine/hcImageFITS.cpp:305` the 'empty' method should be used to check for emptiness instead of 'length'
+
+## performance-unnecessary-copy-initialization (1)
+- `engine/hcImageFITS.cpp:325` local copy 'val' of the variable 'value' of type 'string' (aka 'basic_string<char>') is never modified; consider avoiding the copy
+
+## clang-analyzer-security.ArrayBound (1)
+- `engine/hcImageFITS.cpp:500` Out of bound access to memory after the end of the heap area
+
+## clang-analyzer-cplusplus.NewDeleteLeaks (1)
+- `engine/hcImageFITS.cpp:504` Potential leak of memory pointed to by 'arr'

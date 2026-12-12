@@ -1,0 +1,233 @@
+# engine/hcDFragment2D
+$ /usr/bin/clang-tidy engine/hcDFragment2D.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDFragment2D\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 457 diagnostic(s) in 17 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (265)
+- `engine/hcDFragment2D.h:12` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.h:114` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.h:140` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.h:141` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:18` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:22` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:30` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:37` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:43` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:87` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:87` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:88` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:88` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:101` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:101` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:101` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:101` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:108` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:108` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:108` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:108` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:115` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:115` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:115` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:115` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:126` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:126` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:126` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:126` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:200` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:200` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:200` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:200` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:203` 30 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:203` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:203` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:203` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:212` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:212` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment2D.cpp:212` 233 is a magic number; consider replacing it with a named constant
+- … +225 more
+
+## cppcoreguidelines-narrowing-conversions (79)
+- `engine/hcDFragment2D.cpp:93` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:93` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:99` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:99` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:106` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:106` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:113` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:113` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:198` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:198` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:201` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:201` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:266` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcDFragment2D.cpp:266` narrowing conversion from 'int' to 'float'
+- `engine/hcDFragment2D.cpp:280` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:284` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:284` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:285` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:285` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:289` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:292` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:292` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:293` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:293` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:456` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:456` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:460` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:460` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:464` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:464` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:468` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:468` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:473` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:473` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:477` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:477` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:481` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:481` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:485` narrowing conversion from 'double' to 'float'
+- `engine/hcDFragment2D.cpp:485` narrowing conversion from 'double' to 'float'
+- … +39 more
+
+## misc-const-correctness (25)
+- `engine/hcDFragment2D.cpp:80` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:81` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:87` variable 'adder1' of type 'Vec2D' can be declared 'const'
+- `engine/hcDFragment2D.cpp:88` variable 'adder2' of type 'Vec2D' can be declared 'const'
+- `engine/hcDFragment2D.cpp:186` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:187` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:266` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:267` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:273` variable 'numSegments' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:280` variable 'dphi' of type 'float' can be declared 'const'
+- `engine/hcDFragment2D.cpp:281` variable 'sine' of type 'float' can be declared 'const'
+- `engine/hcDFragment2D.cpp:282` variable 'cosine' of type 'float' can be declared 'const'
+- `engine/hcDFragment2D.cpp:355` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:356` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:446` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:447` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcDFragment2D.cpp:453` variable 'borderAdd' of type 'float' can be declared 'const'
+- `engine/hcDFragment2D.cpp:611` variable 'retval' of type 'int' can be declared 'const'
+- `engine/hcDFragment2D.cpp:620` variable 'straightline' of type 'hcLine2D' can be declared 'const'
+- `engine/hcDFragment2D.cpp:628` variable 'east' of type 'Vec2D' can be declared 'const'
+- `engine/hcDFragment2D.cpp:649` variable 'temp_tf_frag' of type 'Matrix3x3' can be declared 'const'
+- `engine/hcDFragment2D.cpp:683` variable 'templine' of type 'hcLine2D' can be declared 'const'
+- `engine/hcDFragment2D.cpp:684` variable 'templineseg' of type 'hcDLineSeg2D' can be declared 'const'
+- `engine/hcDFragment2D.cpp:732` variable 'sine' of type 'float' can be declared 'const'
+- `engine/hcDFragment2D.cpp:733` variable 'cosine' of type 'float' can be declared 'const'
+
+## cppcoreguidelines-owning-memory (14)
+- `engine/hcDFragment2D.cpp:82` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:83` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:188` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:189` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:268` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:269` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:357` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:358` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:448` initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:449` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `engine/hcDFragment2D.cpp:676` assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData2D *'
+- `engine/hcDFragment2D.cpp:677` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcDFragment2D.cpp:707` assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData2D *'
+- `engine/hcDFragment2D.cpp:708` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (13)
+- `engine/hcDFragment2D.h:19` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:36` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:42` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:60` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:66` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:78` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:84` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:96` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:102` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:117` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:123` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:144` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcDFragment2D.h:157` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-use-equals-default (10)
+- `engine/hcDFragment2D.h:19` use '= default' to define a trivial destructor
+- `engine/hcDFragment2D.h:36` use '= default' to define a trivial destructor
+- `engine/hcDFragment2D.h:60` use '= default' to define a trivial destructor
+- `engine/hcDFragment2D.h:78` use '= default' to define a trivial destructor
+- `engine/hcDFragment2D.h:96` use '= default' to define a trivial destructor
+- `engine/hcDFragment2D.h:117` use '= default' to define a trivial destructor
+- `engine/hcDFragment2D.h:144` use '= default' to define a trivial destructor
+- `engine/hcDFragment2D.cpp:21` use '= default' to define a trivial copy constructor
+- `engine/hcDFragment2D.cpp:246` use '= default' to define a trivial copy constructor
+- `engine/hcDFragment2D.cpp:335` use '= default' to define a trivial copy constructor
+
+## cppcoreguidelines-init-variables (8)
+- `engine/hcDFragment2D.cpp:278` variable 'temp' is not initialized
+- `engine/hcDFragment2D.cpp:613` variable 'numVert' is not initialized
+- `engine/hcDFragment2D.cpp:614` variable 'numInd' is not initialized
+- `engine/hcDFragment2D.cpp:615` variable 'vbo_temp_data' is not initialized
+- `engine/hcDFragment2D.cpp:616` variable 'ibo_temp_data' is not initialized
+- `engine/hcDFragment2D.cpp:726` variable 'dlambda' is not initialized
+- `engine/hcDFragment2D.cpp:735` variable 'temp' is not initialized
+- `engine/hcDFragment2D.cpp:759` variable 'temp' is not initialized
+
+## cppcoreguidelines-special-member-functions (7)
+- `engine/hcDFragment2D.h:12` class 'hcDFragment2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment2D.h:29` class 'hcDPoint2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment2D.h:49` class 'hcDLineSeg2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment2D.h:71` class 'hcDCircle2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment2D.h:89` class 'hcDRectangle2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment2D.h:107` class 'hcDFrame2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcDFragment2D.h:134` class 'hcDHypLineSeg2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (7)
+- `engine/hcDFragment2D.h:16` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment2D.h:34` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment2D.h:55` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment2D.h:74` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment2D.h:92` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment2D.h:112` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcDFragment2D.h:140` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## cppcoreguidelines-slicing (6)
+- `engine/hcDFragment2D.cpp:96` slicing object from type 'hcDPoint2D' to 'Vec2D' discards 112 bytes of state
+- `engine/hcDFragment2D.cpp:96` slicing object from type 'hcDPoint2D' to 'Vec2D' discards override 'dump'
+- `engine/hcDFragment2D.cpp:103` slicing object from type 'hcDPoint2D' to 'Vec2D' discards 112 bytes of state
+- `engine/hcDFragment2D.cpp:103` slicing object from type 'hcDPoint2D' to 'Vec2D' discards override 'dump'
+- `engine/hcDFragment2D.cpp:110` slicing object from type 'hcDPoint2D' to 'Vec2D' discards 112 bytes of state
+- `engine/hcDFragment2D.cpp:110` slicing object from type 'hcDPoint2D' to 'Vec2D' discards override 'dump'
+
+## bugprone-derived-method-shadowing-base-method (5)
+- `engine/hcDFragment2D.h:23` 'hcDFragment2D::init' shadows method with the same name in class 'hcDFragmentND<2, 5>'
+- `engine/hcDFragment2D.h:25` 'hcDFragment2D::dump' shadows method with the same name in class 'hcDFragmentND<2, 5>'
+- `engine/hcDFragment2D.h:82` 'hcDCircle2D::init' shadows method with the same name in class 'hcCircleFlat<2>'
+- `engine/hcDFragment2D.h:100` 'hcDRectangle2D::init' shadows method with the same name in class 'hcRectangleFlat'
+- `engine/hcDFragment2D.h:149` 'hcDHypLineSeg2D::init' shadows method with the same name in class 'hcHLineFlat'
+
+## modernize-use-auto (5)
+- `engine/hcDFragment2D.cpp:82` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment2D.cpp:188` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment2D.cpp:268` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment2D.cpp:357` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDFragment2D.cpp:448` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-prefer-member-initializer (5)
+- `engine/hcDFragment2D.cpp:161` 'lambda_i' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment2D.cpp:162` 'lambda_f' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment2D.cpp:427` 'borderWidth' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment2D.cpp:592` 'lambda_i' should be initialized in a member initializer of the constructor
+- `engine/hcDFragment2D.cpp:593` 'lambda_f' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `engine/hcDFragment2D.cpp:152` constructor does not initialize these fields: lambda_i, lambda_f
+- `engine/hcDFragment2D.cpp:418` constructor does not initialize these fields: borderWidth
+- `engine/hcDFragment2D.cpp:583` constructor does not initialize these fields: lambda_i, lambda_f
+
+## performance-type-promotion-in-math-fn (3)
+- `engine/hcDFragment2D.cpp:266` call to 'asin' promotes float to double
+- `engine/hcDFragment2D.cpp:772` call to 'asin' promotes float to double
+- `engine/hcDFragment2D.cpp:774` call to 'asin' promotes float to double
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/hcDFragment2D.h:76` function 'hcDCircle2D::hcDCircle2D' has a definition with different parameter names
+
+## readability-simplify-boolean-expr (1)
+- `engine/hcDFragment2D.cpp:761` boolean expression can be simplified by DeMorgan's theorem

@@ -1,0 +1,173 @@
+{
+  "files": [
+    "engine/textureContainer.h",
+    "engine/textureContainer.cpp"
+  ],
+  "classes": [
+    "hcTextureStruct",
+    "TextureContainer",
+    "SoilImageDeleter"
+  ],
+  "score": 19,
+  "counts": {
+    "low": 11,
+    "medium": 4
+  },
+  "documented": [
+    38,
+    39
+  ],
+  "tests": [
+    "tests/test_textureContainer.cpp:15",
+    "tests/support/globals.cpp:17"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S07": 1,
+    "S09": 1,
+    "C01": 1,
+    "C05": 1,
+    "D01": 2,
+    "M03": 1,
+    "L10": 2,
+    "L11": 4,
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 47,
+      "subject": "hcTextureStruct",
+      "message": "rule of zero possible: no owning resources, yet copy_assign/copy_ctor/dtor are user-defined \u2014 `= default` them or remove them (verify they do nothing beyond memberwise copy).",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 101,
+      "subject": "hcTextureStruct",
+      "message": "two-phase initialisation (clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 50,
+      "subject": "hcTextureStruct",
+      "message": "9 public data member(s) (glID, dimension, width, height, depth, numTexels \u2026) next to 14 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 182,
+      "subject": "hcTextureStruct",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): sphericalPadding (L182, body reads only), pushToGPU (L196, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 112,
+      "subject": "hcTextureStruct",
+      "message": "7 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init, transformGreyscale2color, sphericalPadding, sphericalPadding, setAlpha, pushToGPU, rmFromGPU) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/textureContainer.cpp",
+      "line": 15,
+      "subject": "SoilImageDeleter",
+      "message": "class SoilImageDeleter has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 17,
+      "subject": "SoilImageDeleter",
+      "message": "1/1 public members undocumented: operator() (L17).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 223,
+      "subject": "textureContainer.h",
+      "message": "1 call(s) to memcpy (L223): std::copy / assignment (memcpy on non-trivial types is UB).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 112,
+      "subject": "hcTextureStruct::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 112,
+      "subject": "hcTextureStruct::init",
+      "message": "2 bool parameters (mipmapped, science).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 123,
+      "subject": "hcTextureStruct::load",
+      "message": "3 bool parameters (isFITS, convertFITS, mipmapped).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/textureContainer.cpp",
+      "line": 266,
+      "subject": "textureContainer.cpp",
+      "message": "1 `new` and 0 `delete` expression(s) (L266): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 95,
+      "subject": "hcTextureStruct::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 95,
+      "subject": "hcTextureStruct::init",
+      "message": "2 bool parameters (mipmapped, science): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 125,
+      "subject": "hcTextureStruct::load",
+      "message": "3 bool parameters (isFITS, convertFITS, mipmapped): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    }
+  ]
+}

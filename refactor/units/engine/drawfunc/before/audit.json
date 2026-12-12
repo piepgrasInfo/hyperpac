@@ -1,0 +1,120 @@
+{
+  "files": [
+    "engine/drawfunc.h",
+    "engine/drawfunc.cpp"
+  ],
+  "classes": [],
+  "score": 16,
+  "counts": {
+    "medium": 2,
+    "low": 7,
+    "high": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [],
+  "by_id": {
+    "D04": 1,
+    "L03": 1,
+    "M02": 1,
+    "M04": 1,
+    "M07": 1,
+    "L04": 1,
+    "L06": 3,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/drawfunc.h",
+      "line": 1,
+      "subject": "drawfunc.h",
+      "message": "no `\\file` block although the header declares 3 free function(s) (doFunnyStuffWithScene, menuControl, drawFunc): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/drawfunc.cpp",
+      "line": 8,
+      "subject": "drawfunc.cpp",
+      "message": "1 C / quoted standard header include(s) (L8): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/drawfunc.cpp",
+      "line": 88,
+      "subject": "drawfunc.cpp",
+      "message": "1 `new` and 0 `delete` expression(s) (L88): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/drawfunc.cpp",
+      "line": 249,
+      "subject": "drawfunc.cpp",
+      "message": "1 use(s) of NULL: `nullptr` (L249).",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/drawfunc.cpp",
+      "line": 35,
+      "subject": "drawfunc.cpp",
+      "message": "1 fixed char buffer(s) (L35): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/drawfunc.cpp",
+      "line": 31,
+      "subject": "drawfunc.cpp",
+      "message": "7 write(s) to std streams outside dump/print functions (L31, L86, L90, L108, L129, L218 \u2026 (+1)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/drawfunc.cpp",
+      "line": 81,
+      "subject": "drawfunc.cpp",
+      "message": "marker: TODO this defines which application to draw",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/drawfunc.cpp",
+      "line": 219,
+      "subject": "drawfunc.cpp",
+      "message": "marker: TODO somehow this exits the program, but the documentation states that it definitely needs to be cal",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/drawfunc.cpp",
+      "line": 297,
+      "subject": "drawfunc.cpp",
+      "message": "marker: TODO: might be necessary to push down to else if",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/drawfunc.h",
+      "line": 1,
+      "subject": "engine/drawfunc.h",
+      "message": "no test file references this file (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

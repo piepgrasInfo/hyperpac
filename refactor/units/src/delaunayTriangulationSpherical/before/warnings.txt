@@ -1,0 +1,181 @@
+# src/delaunayTriangulationSpherical
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/delaunayTriangulationSpherical.cpp -o <tmp>/delaunayTriangulationSpherical.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/delaunayTriangulationSpherical.cpp:20:85: warning: declaration of ‘classID’ shadows a member of ‘SphericalDelaunyTriangulation’ [-Wshadow]
+   20 | SphericalDelaunyTriangulation::SphericalDelaunyTriangulation(uint numMaxSlots, uint classID){
+      |                                                                                ~~~~~^~~~~~~
+In file included from src/delaunayTriangulationSpherical.cpp:2:
+   27 |     uint    classID;                    /*!< \brief identifies the data structure to be triangulated (0 = plain positional data, 1 = maglines) */
+      |             ^~~~~~~
+src/delaunayTriangulationSpherical.cpp:112:81: warning: unused parameter ‘maxTriangleFlatness’ [-Wunused-parameter]
+  112 |         DelVert **newVertices, uint *numNewVertices, uint numMaxNewVerts, float maxTriangleFlatness, FILE *delTriLog){
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~
+src/delaunayTriangulationSpherical.cpp:207:86: warning: use of old-style cast to ‘class DelVert**’ [-Wold-style-cast]
+  207 |     DelVert **newVertices       = (DelVert**)malloc(sizeof(DelVert*) * numMaxNewVerts);
+      |                                                                                      ^
+      |                                   -----------
+      |                                   static_cast<DelVert**> (                            )
+src/delaunayTriangulationSpherical.cpp:208:83: warning: use of old-style cast to ‘class DelVert**’ [-Wold-style-cast]
+  208 |     DelVert **verticesToDelete  = (DelVert**)malloc(sizeof(DelVert*) * numMaxSlots);
+      |                                                                                   ^
+      |                                   -----------
+      |                                   static_cast<DelVert**> (                         )
+src/delaunayTriangulationSpherical.cpp:241:116: warning: use of old-style cast to ‘class DelPoint**’ [-Wold-style-cast]
+  241 |         DelPoint **pointsToTriangulate           = (DelPoint**)malloc(sizeof(DelPoint*) * numVertOnDeletionList * 3);
+      |                                                                                                                    ^
+      |                                                    ------------
+      |                                                    static_cast<DelPoint**> (                                        )
+src/delaunayTriangulationSpherical.cpp:242:116: warning: use of old-style cast to ‘class DelVert**’ [-Wold-style-cast]
+  242 |         DelVert  **verticesWithDeletedNeighbors  = (DelVert**) malloc(sizeof(DelVert*)  * numVertOnDeletionList * 3);;
+      |                                                                                                                    ^
+      |                                                    -----------
+      |                                                    static_cast<DelVert**> (                                         )
+src/delaunayTriangulationSpherical.cpp:264:54: warning: use of old-style cast to ‘class DelPoint**’ [-Wold-style-cast]
+  264 |             if(!vertex->point0->isOnList((DelPoint**)pointsToTriangulate, numPointsOnTriangulationList))
+      |                                                      ^~~~~~~~~~~~~~~~~~~
+      |                                          -
+      |                                          const_cast<-
+      |                                                     > (                 )
+src/delaunayTriangulationSpherical.cpp:266:54: warning: use of old-style cast to ‘class DelPoint**’ [-Wold-style-cast]
+  266 |             if(!vertex->point1->isOnList((DelPoint**)pointsToTriangulate, numPointsOnTriangulationList))
+      |                                                      ^~~~~~~~~~~~~~~~~~~
+      |                                          -
+      |                                          const_cast<-
+      |                                                     > (                 )
+src/delaunayTriangulationSpherical.cpp:268:54: warning: use of old-style cast to ‘class DelPoint**’ [-Wold-style-cast]
+  268 |             if(!vertex->point2->isOnList((DelPoint**)pointsToTriangulate, numPointsOnTriangulationList))
+      |                                                      ^~~~~~~~~~~~~~~~~~~
+      |                                          -
+      |                                          const_cast<-
+      |                                                     > (                 )
+src/delaunayTriangulationSpherical.cpp:295:45: warning: use of old-style cast to ‘class DelPoint**’ [-Wold-style-cast]
+  295 |         point->sortPointsAround((DelPoint**)pointsToTriangulate, numPointsOnTriangulationList);
+      |                                             ^~~~~~~~~~~~~~~~~~~
+      |                                 -
+      |                                 const_cast<-
+      |                                            > (                 )
+src/delaunayTriangulationSpherical.cpp:418:59: warning: value computed is not used [-Wunused-value]
+  418 |                             verticesWithDeletedNeighbors[j];
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+src/delaunayTriangulationSpherical.cpp:418:59: warning: statement has no effect [-Wunused-value]
+src/delaunayTriangulationSpherical.cpp:425:34: warning: declaration of ‘j’ shadows a previous local [-Wshadow]
+  425 |                         for(uint j=0;j<numNewVertices;++j)
+      |                                  ^
+  404 |             for(uint j=0;j<numVertDeletedNeighborList;++j)
+      |                      ^
+src/delaunayTriangulationSpherical.cpp:548:24: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  548 |     for(int i=0;i<(int)numNewVertices-1;++i)
+      |                        ^~~~~~~~~~~~~~
+      |                   -----
+      |                   static_cast<int> ( )
+src/delaunayTriangulationSpherical.cpp:552:25: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  552 |             for(uint j=i+1;j<numNewVertices;++j)
+      |                        ~^~
+src/delaunayTriangulationSpherical.cpp:214:10: warning: variable ‘numVertOnDeletionListAbs’ set but not used [-Wunused-but-set-variable=]
+  214 |     uint numVertOnDeletionListAbs   = 0;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+src/delaunayTriangulationSpherical.cpp:595:141: warning: declaration of ‘drawScale’ shadows a global declaration [-Wshadow]
+  595 | void SphericalDelaunyTriangulation::exportTriangulation(hcDObject3D &visObjSurf, hcDObject3D &visObjWire, hcDObject3D &visObjVoronoi, float drawScale){
+      |                                                                                                                                       ~~~~~~^~~~~~~~~
+In file included from ./src/delaunayTriangulationSpherical.h:10:
+   53 | extern const float drawScale;
+      |                    ^~~~~~~~~
+src/delaunayTriangulationSpherical.cpp:607:80: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  607 |     uint *indexData         = (uint*)malloc(sizeof(uint) * numOccupiedSlots * 3);
+      |                                                                                ^
+      |                               -------
+      |                               static_cast<uint*> (                              )
+src/delaunayTriangulationSpherical.cpp:608:80: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  608 |     uint *indexDataWire     = (uint*)malloc(sizeof(uint) * numOccupiedSlots * 6);
+      |                                                                                ^
+      |                               -------
+      |                               static_cast<uint*> (                              )
+src/delaunayTriangulationSpherical.cpp:609:76: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  609 |     uint *indexDataVoronoi  = (uint*)malloc(sizeof(uint) * numOccupiedSlots);
+      |                                                                            ^
+      |                               -------
+      |                               static_cast<uint*> (                          )
+src/delaunayTriangulationSpherical.cpp:632:33: warning: use of old-style cast to ‘class Vec3D*’ [-Wold-style-cast]
+  632 |             vertPos = (*(Vec3D*)vertex).convCoordCart2Spher();
+      |                                 ^~~~~~
+      |                         --------------
+      |                         static_cast<Vec3D*> (vertex)
+src/delaunayTriangulationSpherical.cpp:824:1: warning: no return statement in function returning non-void [-Wreturn-type]
+  824 | }
+      | ^
+src/delaunayTriangulationSpherical.cpp:990:38: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  990 |                     areaNormed = 0.5 * maxTriangleArea;
+      |                                  ~~~~^~~~~~~~~~~~~~~~~
+src/delaunayTriangulationSpherical.cpp:968:14: warning: unused variable ‘numTry’ [-Wunused-variable]
+  968 |         uint numTry = 0;
+      |              ^~~~~~
+src/delaunayTriangulationSpherical.cpp:1013:135: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                                                                                                                       ^~~~~~~~~~
+      |                                                                                                                                -----------------
+      |                                                                                                                                static_cast<float> (numTooFlat)
+src/delaunayTriangulationSpherical.cpp:1013:155: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+      |                                                                                                                                                  ~~~~~~~~~^~~~~~~~~~~~~~~~
+src/delaunayTriangulationSpherical.cpp:929:10: warning: unused variable ‘numLoop’ [-Wunused-variable]
+  929 |     uint numLoop = 0;
+      |          ^~~~~~~
+src/delaunayTriangulationSpherical.cpp:1028:11: warning: declaration of ‘area’ shadows a member of ‘SphericalDelaunyTriangulation’ [-Wshadow]
+      |           ^~~~
+   28 |     float   area;                       /*!< \brief absolute value of triangulated area                                                                                                 */
+      |             ^~~~
+src/delaunayTriangulationSpherical.cpp:1064:55: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+src/delaunayTriangulationSpherical.cpp:1082:86: warning: use of old-style cast to ‘class DelVert**’ [-Wold-style-cast]
+      |                                                                                      ^
+      |                        -----------
+      |                        static_cast<DelVert**> (                                       )
+src/delaunayTriangulationSpherical.cpp:1075:10: warning: unused variable ‘numMaxSlots’ [-Wunused-variable]
+      |          ^~~~~~~~~~~
+src/delaunayTriangulationSpherical.cpp:1076:11: warning: unused variable ‘occupied’ [-Wunused-variable]
+      |           ^~~~~~~~
+src/delaunayTriangulationSpherical.cpp:1077:11: warning: unused variable ‘elements’ [-Wunused-variable]
+      |           ^~~~~~~~
+src/delaunayTriangulationSpherical.cpp:1098:84: warning: use of old-style cast to ‘class DelPoint**’ [-Wold-style-cast]
+      |                                                                                    ^
+      |                      ------------
+      |                      static_cast<DelPoint**> (                                      )
+src/delaunayTriangulationSpherical.cpp:1147:49: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~^
+src/delaunayTriangulationSpherical.cpp:1195:38: warning: unused parameter ‘numMaxVerts’ [-Wunused-parameter]
+      |                                 ~~~~~^~~~~~~~~~~
+src/delaunayTriangulationSpherical.cpp:1232:93: warning: declaration of ‘drawScale’ shadows a global declaration [-Wshadow]
+      |                                                                                       ~~~~~~^~~~~~~~~
+   53 | extern const float drawScale;
+      |                    ^~~~~~~~~
+src/delaunayTriangulationSpherical.cpp:1241:92: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+      |                                                                                            ^
+      |                                           -------
+      |                                           static_cast<uint*> (                              )
+src/delaunayTriangulationSpherical.cpp:1242:92: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+      |                                                                                            ^
+      |                                           -------
+      |                                           static_cast<uint*> (                              )
+src/delaunayTriangulationSpherical.cpp:1243:92: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+      |                                                                                            ^
+      |                                           -------
+      |                                           static_cast<uint*> (                              )
+src/delaunayTriangulationSpherical.cpp:1252:31: warning: conversion from ‘double’ to ‘float’ changes value from ‘-1.0e+36’ to ‘-9.99999962e+35f’ [-Wfloat-conversion]
+      |                               ^~~~~
+src/delaunayTriangulationSpherical.cpp:1253:31: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e+36’ to ‘9.99999962e+35f’ [-Wfloat-conversion]
+      |                               ^~~~
+src/delaunayTriangulationSpherical.cpp:1307:33: warning: use of old-style cast to ‘class Vec3D*’ [-Wold-style-cast]
+      |                                 ^~~~~~
+      |                         --------------
+      |                         static_cast<Vec3D*> (vertex)
+src/delaunayTriangulationSpherical.cpp:1355:41: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+      |                                ~~~~~~~~~^~~~~
+src/delaunayTriangulationSpherical.cpp:1388:41: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+      |                                ~~~~~~~~~^~~~~
+src/delaunayTriangulationSpherical.cpp:1421:41: warning: conversion from ‘float’ to ‘unsigned char’ may change value [-Wfloat-conversion]
+      |                                ~~~~~~~~~^~~~~
+src/delaunayTriangulationSpherical.cpp:1235:11: warning: unused variable ‘occupied’ [-Wunused-variable]
+      |           ^~~~~~~~
+src/delaunayTriangulationSpherical.cpp:1236:11: warning: unused variable ‘elements’ [-Wunused-variable]
+      |           ^~~~~~~~
+
+check: 48 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

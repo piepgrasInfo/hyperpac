@@ -1,0 +1,484 @@
+{
+  "files": [
+    "src/carRotInfo.h",
+    "src/carRotInfo.cpp"
+  ],
+  "classes": [
+    "crInfo",
+    "crInfoList",
+    "crListElement"
+  ],
+  "score": 80,
+  "counts": {
+    "medium": 21,
+    "low": 23,
+    "high": 3,
+    "info": 1
+  },
+  "documented": [
+    31,
+    66
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 3,
+    "S02": 2,
+    "S03": 6,
+    "S04": 3,
+    "S07": 3,
+    "S08": 3,
+    "S09": 3,
+    "C01": 3,
+    "C05": 3,
+    "D01": 3,
+    "D05": 1,
+    "S10": 1,
+    "M01": 2,
+    "C03": 1,
+    "M08": 1,
+    "D04": 1,
+    "L01": 1,
+    "M03": 1,
+    "M02": 1,
+    "M04": 1,
+    "M09": 1,
+    "M07": 1,
+    "L04": 1,
+    "L13": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 11,
+      "subject": "crInfo",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 18,
+      "subject": "crInfo",
+      "message": "constructor `crInfo(uint crNum = 0)` is callable with one argument and not `explicit`: `crInfo x = crNum;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 23,
+      "subject": "crInfo",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const crInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 24,
+      "subject": "crInfo",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const crInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 25,
+      "subject": "crInfo",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const crInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 26,
+      "subject": "crInfo",
+      "message": "operator>= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const crInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 27,
+      "subject": "crInfo",
+      "message": "operator<= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const crInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 23,
+      "subject": "crInfo",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 19,
+      "subject": "crInfo",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 32,
+      "subject": "crInfo",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 14,
+      "subject": "crInfo",
+      "message": "1 fundamental/pointer member(s) without default member initializer (CRnum): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 14,
+      "subject": "crInfo",
+      "message": "3 public data member(s) (CRnum, timeStart, timeStop) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 23,
+      "subject": "crInfo",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): operator== (L23, body reads only), operator> (L24, body reads only), operator< (L25, body reads only), operator>= (L26, body reads only), operator<= (L27, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 29,
+      "subject": "crInfo",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 29,
+      "subject": "crInfo",
+      "message": "5/18 public members undocumented: exportBinary (L29), importBinary (L30), initNULL (L32), clear (L33), init (L34).",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 11,
+      "subject": "crInfo",
+      "message": "identical brief on several members ('comparison operator' \u00d75): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 44,
+      "subject": "crInfoList",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 59,
+      "subject": "crInfoList",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 61,
+      "subject": "crInfoList",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 51,
+      "subject": "crInfoList",
+      "message": "2 fundamental/pointer member(s) without default member initializer (first, last): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 51,
+      "subject": "crInfoList",
+      "message": "2 public data member(s) (first, last) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 46,
+      "subject": "crInfoList",
+      "message": "mutable static data (numCRinList, listCRNum, listJulianDayNum, listJulianDayFrac, dateStart): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 65,
+      "subject": "crInfoList",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): getcrListElement (L65, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 68,
+      "subject": "crInfoList",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendObservation, initStaticMembers) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/carRotInfo.h",
+      "line": 47,
+      "subject": "crInfoList",
+      "message": "owning raw pointer member(s): listCRNum (int *), listJulianDayNum (long int *), listJulianDayFrac (double *), dateStart (hcDate *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 55,
+      "subject": "crInfoList",
+      "message": "10/22 public members undocumented: crInfoList (L55), crInfoList (L56), ~crInfoList (L57), operator= (L59), clear (L61), initNULL (L62), init (L63), appendObservation (L68), initStaticMembers (L71), clearStaticMembers (L72).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 92,
+      "subject": "crListElement",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 114,
+      "subject": "crListElement",
+      "message": "constructor `crListElement(int carRotNum=0)` is callable with one argument and not `explicit`: `crListElement x = carRotNum;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 118,
+      "subject": "crListElement",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 120,
+      "subject": "crListElement",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 95,
+      "subject": "crListElement",
+      "message": "16 fundamental/pointer member(s) without default member initializer (prev, next, WSO_solution, KPVT_solution, MDI_solution, MDIDAILY_solution, GONG_solution, HMI_solution \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 95,
+      "subject": "crListElement",
+      "message": "16 public data member(s) (prev, next, WSO_solution, KPVT_solution, MDI_solution, MDIDAILY_solution \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 130,
+      "subject": "crListElement",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L130, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 124,
+      "subject": "crListElement",
+      "message": "1 member function(s) use no instance state (addElementToArray (L124)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 127,
+      "subject": "crListElement",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendObservatory) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/carRotInfo.h",
+      "line": 98,
+      "subject": "crListElement",
+      "message": "owning raw pointer member(s): WSO_solution (int *), KPVT_solution (int *), MDI_solution (int *), MDIDAILY_solution (int *), GONG_solution (int *), HMI_solution (int *), OWN_solution (int *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 124,
+      "subject": "crListElement",
+      "message": "1 raw pointer parameter(s) in the public API (addElementToArray(int **array)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 95,
+      "subject": "crListElement",
+      "message": "20/26 public members undocumented: prev (L95), next (L96), WSO_solution (L98), KPVT_solution (L99), MDI_solution (L100), MDIDAILY_solution (L101), GONG_solution (L102), HMI_solution (L103), OWN_solution (L104), numWSO (L106), numKPVT (L107), numMDI (L108) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 1,
+      "subject": "carRotInfo.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/carRotInfo.cpp",
+      "line": 14,
+      "subject": "carRotInfo.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/carRotInfo.cpp",
+      "line": 320,
+      "subject": "carRotInfo.cpp",
+      "message": "2 call(s) to strncpy (L320, L324): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/carRotInfo.cpp",
+      "line": 221,
+      "subject": "carRotInfo.cpp",
+      "message": "6 `new` and 14 `delete` expression(s) (L221, L299, L300, L301, L302, L527 \u2026 (+14)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/carRotInfo.cpp",
+      "line": 17,
+      "subject": "carRotInfo.cpp",
+      "message": "26 use(s) of NULL: `nullptr` (L17, L18, L19, L20 \u2026 (+22)).",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/carRotInfo.cpp",
+      "line": 120,
+      "subject": "carRotInfo.cpp",
+      "message": "2 byte-reinterpreting cast(s) for binary I/O (L120, L129): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/carRotInfo.cpp",
+      "line": 285,
+      "subject": "carRotInfo.cpp",
+      "message": "3 fixed char buffer(s) (L285, L288, L311): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/carRotInfo.cpp",
+      "line": 154,
+      "subject": "carRotInfo.cpp",
+      "message": "11 write(s) to std streams outside dump/print functions (L154, L168, L279, L349, L374, L384 \u2026 (+5)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/carRotInfo.cpp",
+      "line": 155,
+      "subject": "carRotInfo.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (4, L155, L169, L467, L481).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/carRotInfo.h",
+      "line": 1,
+      "subject": "crInfo, crInfoList, crListElement",
+      "message": "no test file references crInfo, crInfoList, crListElement (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

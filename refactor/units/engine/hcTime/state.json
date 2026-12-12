@@ -1,0 +1,138 @@
+{
+  "unit": "engine/hcTime",
+  "files": [
+    "engine/hcTime.h",
+    "engine/hcTime.cpp"
+  ],
+  "classes": [
+    "hcJulianDate",
+    "hcDate"
+  ],
+  "status": "done",
+  "created": "2026-09-24T17:32:52",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-24T22:51:16",
+      "label": "pre-refactor @f5569fe (corrected heuristics)",
+      "head": "f5569fe",
+      "dirty_files": 2,
+      "audit": {
+        "score": 56,
+        "high": 1,
+        "medium": 9,
+        "low": 33,
+        "info": 4,
+        "documented": 45,
+        "public_total": 68,
+        "tests": [
+          "tests/test_hcTime.cpp:19"
+        ]
+      },
+      "warnings": {
+        "target": 110,
+        "other": 34,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 42,
+          "-Wconversion": 29,
+          "-Wfloat-conversion": 16,
+          "-Wsign-conversion": 12,
+          "-Wold-style-cast": 9,
+          "-Wuseless-cast": 2
+        }
+      },
+      "tidy": {
+        "total": 383,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 198,
+          "misc-const-correctness": 92,
+          "cppcoreguidelines-narrowing-conversions": 20,
+          "cppcoreguidelines-init-variables": 17,
+          "modernize-use-nodiscard": 10,
+          "readability-simplify-boolean-expr": 7,
+          "cppcoreguidelines-pro-type-member-init": 6,
+          "google-build-using-namespace": 5,
+          "modernize-use-using": 5,
+          "modernize-avoid-c-arrays": 4,
+          "bugprone-implicit-widening-of-multiplication-result": 4,
+          "performance-enum-size": 3,
+          "readability-make-member-function-const": 3,
+          "google-explicit-constructor": 2,
+          "modernize-deprecated-headers": 2,
+          "bugprone-integer-division": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+          "performance-unnecessary-value-param": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 69,
+        "by_category": {
+          "config": 2,
+          "undocumented": 24,
+          "stale-doc": 4,
+          "incomplete": 39
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-25T01:54:58",
+      "label": "after hcTime passes A-F",
+      "head": "6dd4469",
+      "dirty_files": 1,
+      "audit": {
+        "score": 23,
+        "high": 1,
+        "medium": 0,
+        "low": 18,
+        "info": 4,
+        "documented": 60,
+        "public_total": 60,
+        "tests": [
+          "tests/test_hcTime.cpp:28"
+        ]
+      },
+      "warnings": {
+        "target": 24,
+        "other": 34,
+        "errors": 0,
+        "by_flag": {
+          "-Wconversion": 11,
+          "-Wfloat-conversion": 9,
+          "-Wold-style-cast": 2,
+          "-Wuseless-cast": 2
+        }
+      },
+      "tidy": {
+        "total": 136,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 86,
+          "misc-const-correctness": 20,
+          "cppcoreguidelines-narrowing-conversions": 8,
+          "google-build-using-namespace": 5,
+          "bugprone-implicit-widening-of-multiplication-result": 4,
+          "modernize-avoid-c-arrays": 3,
+          "readability-simplify-boolean-expr": 3,
+          "cppcoreguidelines-init-variables": 3,
+          "performance-enum-size": 2,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+          "bugprone-integer-division": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "6dd4469"
+  ],
+  "notes": "",
+  "updated": "2026-09-25T01:58:25"
+}

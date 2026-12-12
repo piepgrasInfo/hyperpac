@@ -1,0 +1,168 @@
+# engine/hcSSObjects
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcSSObjects.cpp -o <tmp>/hcSSObjects.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./engine/hcDObject3D.h:6,
+                 from ./engine/hcSSObjects.h:6,
+                 from engine/hcSSObjects.cpp:1:
+./engine/hcSSObjects.h:53:47: warning: unused parameter ‘date’ [-Wunused-parameter]
+   53 |     virtual void plotTrajectory(const hcDate &date){}
+      |                                 ~~~~~~~~~~~~~~^~~~
+engine/hcSSObjects.cpp:33:86: warning: declaration of ‘name’ shadows a member of ‘hcSSobject’ [-Wshadow]
+   33 | hcSSobject::hcSSobject(const hcOrbit &orbit, double mass, double radius, const char *name)
+      |                                                                          ~~~~~~~~~~~~^~~~
+   26 |     char name[1000];        /*!< \brief name of the object                                                  */
+      |          ^~~~
+engine/hcSSObjects.cpp:33:66: warning: declaration of ‘radius’ shadows a member of ‘hcSSobject’ [-Wshadow]
+   33 | hcSSobject::hcSSobject(const hcOrbit &orbit, double mass, double radius, const char *name)
+      |                                                           ~~~~~~~^~~~~~
+   29 |     double radius;          /*!< \brief radius of bounding sphere                                                                                       */
+      |            ^~~~~~
+engine/hcSSObjects.cpp:33:53: warning: declaration of ‘mass’ shadows a member of ‘hcSSobject’ [-Wshadow]
+   33 | hcSSobject::hcSSobject(const hcOrbit &orbit, double mass, double radius, const char *name)
+      |                                              ~~~~~~~^~~~
+   28 |     double mass;            /*!< \brief mass of object                                                                                                          */
+      |            ^~~~
+engine/hcSSObjects.cpp:33:39: warning: declaration of ‘orbit’ shadows a member of ‘hcSSobject’ [-Wshadow]
+   33 | hcSSobject::hcSSobject(const hcOrbit &orbit, double mass, double radius, const char *name)
+      |                        ~~~~~~~~~~~~~~~^~~~~
+   27 |     hcOrbit orbit;          /*!< \brief orbit around some barycenter (mostly the sun)                       */
+      |             ^~~~~
+engine/hcSSObjects.cpp:71:85: warning: declaration of ‘name’ shadows a member of ‘hcSSobject’ [-Wshadow]
+   71 | void hcSSobject::init(const hcOrbit &orbit, double mass, double radius, const char *name)
+      |                                                                         ~~~~~~~~~~~~^~~~
+   26 |     char name[1000];        /*!< \brief name of the object                                                  */
+      |          ^~~~
+engine/hcSSObjects.cpp:71:65: warning: declaration of ‘radius’ shadows a member of ‘hcSSobject’ [-Wshadow]
+   71 | void hcSSobject::init(const hcOrbit &orbit, double mass, double radius, const char *name)
+      |                                                          ~~~~~~~^~~~~~
+   29 |     double radius;          /*!< \brief radius of bounding sphere                                                                                       */
+      |            ^~~~~~
+engine/hcSSObjects.cpp:71:52: warning: declaration of ‘mass’ shadows a member of ‘hcSSobject’ [-Wshadow]
+   71 | void hcSSobject::init(const hcOrbit &orbit, double mass, double radius, const char *name)
+      |                                             ~~~~~~~^~~~
+   28 |     double mass;            /*!< \brief mass of object                                                                                                          */
+      |            ^~~~
+engine/hcSSObjects.cpp:71:38: warning: declaration of ‘orbit’ shadows a member of ‘hcSSobject’ [-Wshadow]
+   71 | void hcSSobject::init(const hcOrbit &orbit, double mass, double radius, const char *name)
+      |                       ~~~~~~~~~~~~~~~^~~~~
+   27 |     hcOrbit orbit;          /*!< \brief orbit around some barycenter (mostly the sun)                       */
+      |             ^~~~~
+engine/hcSSObjects.cpp:82:40: warning: unused parameter ‘date’ [-Wunused-parameter]
+   82 | Vec3D hcSSobject::getPos(const hcDate &date)
+      |                          ~~~~~~~~~~~~~~^~~~
+engine/hcSSObjects.cpp:87:52: warning: unused parameter ‘date’ [-Wunused-parameter]
+   87 | Matrix4x4 hcSSobject::getOrientation(const hcDate &date)
+      |                                      ~~~~~~~~~~~~~~^~~~
+engine/hcSSObjects.cpp:131:46: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  131 |         fragment.object->TFmodel.scaleAllDim(scale);
+      |                                              ^~~~~
+engine/hcSSObjects.cpp:149:46: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  149 |         fragment.object->TFmodel.scaleAllDim(scale);
+      |                                              ^~~~~
+engine/hcSSObjects.cpp:159:54: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  159 |                 fragment.object->TFmodel.scaleAllDim(scale);
+      |                                                      ^~~~~
+engine/hcSSObjects.cpp:173:22: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.3e+0’ to ‘1.29999995e+0f’ [-Wfloat-conversion]
+  173 |         axisX->scale(1.3);
+      |                      ^~~
+engine/hcSSObjects.cpp:174:22: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.3e+0’ to ‘1.29999995e+0f’ [-Wfloat-conversion]
+  174 |         axisY->scale(1.3);
+      |                      ^~~
+engine/hcSSObjects.cpp:175:22: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.3e+0’ to ‘1.29999995e+0f’ [-Wfloat-conversion]
+  175 |         axisZ->scale(1.3);
+      |                      ^~~
+engine/hcSSObjects.cpp:209:15: warning: declaration of ‘posHAE_c’ shadows a previous local [-Wshadow]
+  209 |         Vec3D posHAE_c          = positions[i-1];
+      |               ^~~~~~~~
+  194 |     Vec3D posHAE_c          = getPos(date);                                     // position in Heliocentric Aries Ecliptic coordinates
+      |           ^~~~~~~~
+engine/hcSSObjects.cpp:210:15: warning: declaration of ‘posHAE_s’ shadows a previous local [-Wshadow]
+  210 |         Vec3D posHAE_s          = posHAE_c.convCoordCart2Spher();
+      |               ^~~~~~~~
+  195 |     Vec3D posHAE_s              = posHAE_c.convCoordCart2Spher();
+      |           ^~~~~~~~
+engine/hcSSObjects.cpp:238:38: warning: declaration of ‘name’ shadows a member of ‘hcSSobject’ [-Wshadow]
+  238 | void hcSSobject::setName(const char *name)
+      |                          ~~~~~~~~~~~~^~~~
+   26 |     char name[1000];        /*!< \brief name of the object                                                  */
+      |          ^~~~
+engine/hcSSObjects.cpp:244:42: warning: declaration of ‘orbit’ shadows a member of ‘hcSSobject’ [-Wshadow]
+  244 | void hcSSobject::setOrbit(const hcOrbit &orbit)
+      |                           ~~~~~~~~~~~~~~~^~~~~
+   27 |     hcOrbit orbit;          /*!< \brief orbit around some barycenter (mostly the sun)                       */
+      |             ^~~~~
+engine/hcSSObjects.cpp:249:33: warning: declaration of ‘mass’ shadows a member of ‘hcSSobject’ [-Wshadow]
+  249 | void hcSSobject::setMass(double mass)
+      |                          ~~~~~~~^~~~
+   28 |     double mass;            /*!< \brief mass of object                                                                                                          */
+      |            ^~~~
+engine/hcSSObjects.cpp:254:35: warning: declaration of ‘radius’ shadows a member of ‘hcSSobject’ [-Wshadow]
+  254 | void hcSSobject::setRadius(double radius)
+      |                            ~~~~~~~^~~~~~
+   29 |     double radius;          /*!< \brief radius of bounding sphere                                                                                       */
+      |            ^~~~~~
+engine/hcSSObjects.cpp:264:51: warning: declaration of ‘visible’ shadows a member of ‘hcSSobject’ [-Wshadow]
+  264 | void hcSSobject::setVisible_coordinateSystem(bool visible)
+      |                                              ~~~~~^~~~~~~
+  138 |     bool visible = true;                /*!< \brief whether its scene draws it                                                                  */
+      |          ^~~~~~~
+engine/hcSSObjects.cpp:273:37: warning: declaration of ‘visible’ shadows a member of ‘hcSSobject’ [-Wshadow]
+  273 | void hcSSobject::setVisibility(bool visible)
+      |                                ~~~~~^~~~~~~
+  138 |     bool visible = true;                /*!< \brief whether its scene draws it                                                                  */
+      |          ^~~~~~~
+engine/hcSSObjects.cpp:310:113: warning: declaration of ‘name’ shadows a member of ‘hcPlanet’ [-Wshadow]
+  310 | hcPlanet::hcPlanet(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name) :
+      |                                                                                                     ~~~~~~~~~~~~^~~~
+   26 |     char name[1000];        /*!< \brief name of the object                                                  */
+      |          ^~~~
+engine/hcSSObjects.cpp:310:62: warning: declaration of ‘radius’ shadows a member of ‘hcPlanet’ [-Wshadow]
+  310 | hcPlanet::hcPlanet(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name) :
+      |                                                       ~~~~~~~^~~~~~
+   29 |     double radius;          /*!< \brief radius of bounding sphere                                                                                       */
+      |            ^~~~~~
+engine/hcSSObjects.cpp:310:49: warning: declaration of ‘mass’ shadows a member of ‘hcPlanet’ [-Wshadow]
+  310 | hcPlanet::hcPlanet(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name) :
+      |                                          ~~~~~~~^~~~
+   28 |     double mass;            /*!< \brief mass of object                                                                                                          */
+      |            ^~~~
+engine/hcSSObjects.cpp:310:35: warning: declaration of ‘orbit’ shadows a member of ‘hcPlanet’ [-Wshadow]
+  310 | hcPlanet::hcPlanet(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name) :
+      |                    ~~~~~~~~~~~~~~~^~~~~
+   27 |     hcOrbit orbit;          /*!< \brief orbit around some barycenter (mostly the sun)                       */
+      |             ^~~~~
+engine/hcSSObjects.cpp:340:114: warning: declaration of ‘name’ shadows a member of ‘hcPlanet’ [-Wshadow]
+  340 | void hcPlanet::init(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name)
+      |                                                                                                      ~~~~~~~~~~~~^~~~
+   26 |     char name[1000];        /*!< \brief name of the object                                                  */
+      |          ^~~~
+engine/hcSSObjects.cpp:340:63: warning: declaration of ‘radius’ shadows a member of ‘hcPlanet’ [-Wshadow]
+  340 | void hcPlanet::init(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name)
+      |                                                        ~~~~~~~^~~~~~
+   29 |     double radius;          /*!< \brief radius of bounding sphere                                                                                       */
+      |            ^~~~~~
+engine/hcSSObjects.cpp:340:50: warning: declaration of ‘mass’ shadows a member of ‘hcPlanet’ [-Wshadow]
+  340 | void hcPlanet::init(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name)
+      |                                           ~~~~~~~^~~~
+   28 |     double mass;            /*!< \brief mass of object                                                                                                          */
+      |            ^~~~
+engine/hcSSObjects.cpp:340:36: warning: declaration of ‘orbit’ shadows a member of ‘hcPlanet’ [-Wshadow]
+  340 | void hcPlanet::init(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name)
+      |                     ~~~~~~~~~~~~~~~^~~~~
+   27 |     hcOrbit orbit;          /*!< \brief orbit around some barycenter (mostly the sun)                       */
+      |             ^~~~~
+engine/hcSSObjects.cpp:363:35: warning: conversion to ‘std::vector<bool>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  363 |         if(!texContainer.occupied[id])
+      |                                   ^~
+engine/hcSSObjects.cpp:369:69: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  369 |         compoundFragments[0].object->fragmentAt(0).texturePointer = id;
+      |                                                                     ^~
+engine/hcSSObjects.cpp:388:91: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  388 |         compoundFragments[0].object->fragmentAt(0).texturePointer                       = retval;
+      |                                                                                           ^~~~~~
+engine/hcSSObjects.cpp:471:66: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  471 |     hcDFragment3D *model = new hcDSphere3D(Vec3D(0.0, 0.0, 0.0), radius);
+      |                                                                  ^~~~~~
+
+check: 37 warning(s), 0 error(s) in the target files; 1 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

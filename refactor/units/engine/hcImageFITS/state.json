@@ -1,0 +1,150 @@
+{
+  "unit": "engine/hcImageFITS",
+  "files": [
+    "engine/hcImageFITS.h",
+    "engine/hcImageFITS.cpp"
+  ],
+  "classes": [
+    "hcImageFITS",
+    "FileCloser"
+  ],
+  "status": "done",
+  "created": "2026-09-27T21:01:24",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-27T21:01:12",
+      "label": "",
+      "head": "2d2817c",
+      "dirty_files": 0,
+      "audit": {
+        "score": 32,
+        "high": 0,
+        "medium": 7,
+        "low": 18,
+        "info": 1,
+        "documented": 15,
+        "public_total": 28,
+        "tests": [
+          "tests/support/globals.cpp:19"
+        ]
+      },
+      "warnings": {
+        "target": 46,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 18,
+          "-Wold-style-cast": 9,
+          "-Wfloat-conversion": 5,
+          "-Wshadow": 4,
+          "-Wunused-parameter": 4,
+          "-Wconversion": 3,
+          "-Wextra": 1,
+          "-Wunused-variable": 1,
+          "-Wuseless-cast": 1
+        }
+      },
+      "tidy": {
+        "total": 251,
+        "by_check": {
+          "misc-const-correctness": 91,
+          "cppcoreguidelines-avoid-magic-numbers": 42,
+          "cppcoreguidelines-owning-memory": 23,
+          "cppcoreguidelines-narrowing-conversions": 12,
+          "modernize-use-nullptr": 11,
+          "modernize-use-auto": 9,
+          "bugprone-implicit-widening-of-multiplication-result": 7,
+          "cert-err33-c": 5,
+          "readability-make-member-function-const": 5,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 5,
+          "cppcoreguidelines-pro-type-member-init": 4,
+          "misc-unused-parameters": 4,
+          "bugprone-inc-dec-in-conditions": 4,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 3,
+          "modernize-avoid-c-arrays": 3,
+          "modernize-use-nodiscard": 2,
+          "cppcoreguidelines-init-variables": 2,
+          "bugprone-string-literal-with-embedded-nul": 2,
+          "cppcoreguidelines-pro-type-cstyle-cast": 2,
+          "cppcoreguidelines-macro-usage": 2,
+          "modernize-use-using": 1,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-explicit-constructor": 1,
+          "bugprone-derived-method-shadowing-base-method": 1,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "google-build-using-namespace": 1,
+          "bugprone-copy-constructor-init": 1,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 1,
+          "clang-analyzer-deadcode.DeadStores": 1,
+          "readability-container-size-empty": 1,
+          "performance-unnecessary-copy-initialization": 1,
+          "clang-analyzer-security.ArrayBound": 1,
+          "clang-analyzer-cplusplus.NewDeleteLeaks": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 36,
+        "by_category": {
+          "config": 2,
+          "other": 1,
+          "stale-doc": 1,
+          "undocumented": 15,
+          "incomplete": 17
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-27T22:44:32",
+      "label": "",
+      "head": "22452f7",
+      "dirty_files": 6,
+      "audit": {
+        "score": 5,
+        "high": 0,
+        "medium": 0,
+        "low": 5,
+        "info": 1,
+        "documented": 23,
+        "public_total": 23,
+        "tests": [
+          "tests/test_hcImageFITS.cpp:15",
+          "tests/support/globals.cpp:19"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 45,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 14,
+          "misc-const-correctness": 14,
+          "bugprone-implicit-widening-of-multiplication-result": 7,
+          "bugprone-inc-dec-in-conditions": 4,
+          "modernize-avoid-c-arrays": 2,
+          "bugprone-derived-method-shadowing-base-method": 1,
+          "modernize-use-nodiscard": 1,
+          "google-build-using-namespace": 1,
+          "bugprone-unused-return-value": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "22452f7"
+  ],
+  "notes": "",
+  "updated": "2026-09-27T22:47:13"
+}

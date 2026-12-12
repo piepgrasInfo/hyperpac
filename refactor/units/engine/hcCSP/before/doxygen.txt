@@ -1,0 +1,98 @@
+# doxygen warnings for engine/hcCSP.h, engine/hcCSP.cpp: 88 (config 2, incomplete 15, undocumented 71)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (71)
+- `engine/hcCSP.h:7` Compound hcCSP_node is not documented.
+- `engine/hcCSP.h:11` Member hcCSP_node(const hcCSP_node &other) (function) of class hcCSP_node is not documented.
+- `engine/hcCSP.h:14` Member clear() (function) of class hcCSP_node is not documented.
+- `engine/hcCSP.h:15` Member initNULL() (function) of class hcCSP_node is not documented.
+- `engine/hcCSP.h:16` Member init() (function) of class hcCSP_node is not documented.
+- `engine/hcCSP.h:18` Member dump() (function) of class hcCSP_node is not documented.
+- `engine/hcCSP.h:33` Member assigned (variable) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:34` Member assignedValue (variable) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:38` Member hcCSP_variableNode(uint initialDomain) (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:41` Member operator=(const hcCSP_variableNode &other) (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:43` Member clear() (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:44` Member initNULL() (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:45` Member init(uint initialDomain) (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:47` Member enforceIncomingArcConsistency() (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:48` Member isAssignmentAllowed(uint value) (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:49` Member getLeastConstrainingValue() (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:50` Member assign(uint value) (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:51` Member unassign() (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:53` Member dump() (function) of class hcCSP_variableNode is not documented.
+- `engine/hcCSP.h:56` Compound hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:59` Member arity (variable) of class hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:60` Member values (variable) of class hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:64` Member hcCSP_allowedCombination(uint arity, uint *values) (function) of class hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:67` Member operator=(const hcCSP_allowedCombination &other) (function) of class hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:69` Member clear() (function) of class hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:70` Member initNULL() (function) of class hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:71` Member init(uint arity, uint *values) (function) of class hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:73` Member dump() (function) of class hcCSP_allowedCombination is not documented.
+- `engine/hcCSP.h:86` Member initialized (variable) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:88` Member hcCSP_constraintNode(uint arity) (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:89` Member hcCSP_constraintNode(const hcCSP_constraintNode &other) (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:92` Member clear() (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:93` Member initNULL() (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:94` Member init(uint arity) (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:96` Member initialize() (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:98` Member setNeighbor(hcGraphNode_NdirNweight &other, bool setOtherNeighbor=true) (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:101` Member setNeighbor(hcCSP_variableNode &other, bool setOtherNeighbor=true) (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:110` Member consistencyCheck() (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:124` Member dump() (function) of class hcCSP_constraintNode is not documented.
+- `engine/hcCSP.h:129` Compound hcCSP_graph is not documented.
+- `engine/hcCSP.h:132` Member constraints (variable) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:133` Member variables (variable) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:134` Member assignments (variable) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:135` Member initialized (variable) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:136` Member solution (variable) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:141` Member clear() (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:142` Member initNULL() (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:143` Member init() (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:145` Member appendConstraint(hcCSP_constraintNode &constraint) (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:147` Member removeConstraint(hcCSP_constraintNode &variable) (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:149` Member appendVariable(hcCSP_variableNode &variable) (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:151` Member removeVariable(hcCSP_variableNode &variabel) (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:159` Member initialize() (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:161` Member solve() (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:163` Member recursiveBacktracking(uint assPtr) (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:165` Member dump() (function) of class hcCSP_graph is not documented.
+- `engine/hcCSP.h:168` Compound hcCSP_assignment is not documented.
+- `engine/hcCSP.h:171` Member numVariables (variable) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:172` Member variables (variable) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:173` Member offsets (variable) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:174` Member assigned (variable) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:175` Member assignedValues (variable) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:176` Member numDomainBools (variable) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:177` Member domains (variable) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:184` Member operator=(const hcCSP_assignment &other) (function) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:186` Member clear() (function) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:187` Member initNULL() (function) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:188` Member init(uint numVariables) (function) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:190` Member isComplete() (function) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:191` Member linkNodes() (function) of class hcCSP_assignment is not documented.
+- `engine/hcCSP.h:193` Member dump() (function) of class hcCSP_assignment is not documented.
+
+## incomplete (15)
+- `engine/hcCSP.cpp:782` parameters of member hcCSP_assignment::hcCSP_assignment are not documented
+- `engine/hcCSP.h:37` parameters of member hcCSP_variableNode::hcCSP_variableNode are not documented
+- `engine/hcCSP.h:63` parameters of member hcCSP_allowedCombination::hcCSP_allowedCombination are not documented
+- `engine/hcCSP.h:105` parameters of member hcCSP_constraintNode::binConsistencyCheck are not documented
+- `engine/hcCSP.h:105` return type of member hcCSP_constraintNode::binConsistencyCheck is not documented
+- `engine/hcCSP.h:108` parameters of member hcCSP_constraintNode::consistencyCheck are not documented
+- `engine/hcCSP.h:108` return type of member hcCSP_constraintNode::consistencyCheck is not documented
+- `engine/hcCSP.h:113` parameters of member hcCSP_constraintNode::enforceArcConsistencyFrom are not documented
+- `engine/hcCSP.h:113` return type of member hcCSP_constraintNode::enforceArcConsistencyFrom is not documented
+- `engine/hcCSP.h:116` parameters of member hcCSP_constraintNode::enforceArcConsistencyTo are not documented
+- `engine/hcCSP.h:116` return type of member hcCSP_constraintNode::enforceArcConsistencyTo is not documented
+- `engine/hcCSP.h:119` return type of member hcCSP_constraintNode::enforceArcConsistency is not documented
+- `engine/hcCSP.h:154` return type of member hcCSP_graph::enforceArcConsistency is not documented
+- `engine/hcCSP.h:157` return type of member hcCSP_graph::solutionReachable is not documented
+- `engine/hcCSP.h:180` parameters of member hcCSP_assignment::hcCSP_assignment are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

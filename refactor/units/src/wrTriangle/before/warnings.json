@@ -1,0 +1,109 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/wrTriangle.cpp -o <tmp>/wrTriangle.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 110,
+      "col": 48,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 111,
+      "col": 67,
+      "kind": "warning",
+      "message": "conversion to \u2018long unsigned int\u2019 from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 111,
+      "col": 85,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 113,
+      "col": 77,
+      "kind": "warning",
+      "message": "conversion to \u2018long unsigned int\u2019 from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 113,
+      "col": 91,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class DelPoint**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 143,
+      "col": 26,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 145,
+      "col": 68,
+      "kind": "warning",
+      "message": "conversion to \u2018long unsigned int\u2019 from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 145,
+      "col": 85,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class DelVert**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 148,
+      "col": 19,
+      "kind": "warning",
+      "message": "comparison of integer expressions of different signedness: \u2018uint\u2019 {aka \u2018unsigned int\u2019} and \u2018int\u2019",
+      "flag": "-Wsign-compare",
+      "in_focus": true
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 166,
+      "col": 19,
+      "kind": "warning",
+      "message": "comparison of integer expressions of different signedness: \u2018uint\u2019 {aka \u2018unsigned int\u2019} and \u2018int\u2019",
+      "flag": "-Wsign-compare",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 10,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wsign-conversion": 5,
+      "-Wold-style-cast": 3,
+      "-Wsign-compare": 2
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

@@ -1,0 +1,74 @@
+{
+  "files": [
+    "src/flares.h",
+    "src/flares.cpp"
+  ],
+  "classes": [
+    "Flare",
+    "FlareScribble",
+    "FlareContainer",
+    "Entry"
+  ],
+  "score": 5,
+  "counts": {
+    "low": 5
+  },
+  "documented": [
+    26,
+    26
+  ],
+  "tests": [
+    "tests/test_flares.cpp:16"
+  ],
+  "by_id": {
+    "S09": 1,
+    "L10": 4
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 42,
+      "subject": "Flare",
+      "message": "6 public data member(s) (timeStart, timeStop, timeMax, pos, type, mag) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 58,
+      "subject": "Flare::Flare",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 163,
+      "subject": "FlareContainer::addFlare",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 123,
+      "subject": "Flare::Flare",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 251,
+      "subject": "FlareContainer::addFlare",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

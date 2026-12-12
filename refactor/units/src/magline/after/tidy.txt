@@ -1,0 +1,110 @@
+# src/magline
+$ /usr/bin/clang-tidy src/magline.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/magline\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 112 diagnostic(s) in 4 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (55)
+- `src/magline.h:126` 1E1 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:132` 240 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:143` 1E-9 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:146` 0.99999 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:146` 1.0000001 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:208` 4.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:216` 3.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:216` 32.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:216` 9.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:216` 32.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:224` 1932.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:224` 2197.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:224` 7200.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:224` 2197.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:224` 7296.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:224` 2197.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:232` 439.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:232` 216 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:232` 8.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:232` 3680.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:232` 513.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:232` 845.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:232` 4104.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 8.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 27.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 3544.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 2565.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 1859.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 4104.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 11.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:240` 40.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:263` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:268` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:273` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:334` 240 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:342` 240 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:552` 7 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:563` 7 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:573` 7 is a magic number; consider replacing it with a named constant
+- … +15 more
+
+## bugprone-signed-bitwise (34)
+- `src/magline.cpp:132` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:138` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:140` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:140` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:156` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:289` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:306` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:312` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:334` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:335` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:335` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:342` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:348` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:354` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:354` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:552` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:563` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:573` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:595` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:595` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:595` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:596` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:596` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:596` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:605` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:605` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:605` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:606` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:606` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:606` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:614` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:623` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:623` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:667` use of a signed integer operand with a binary bitwise operator
+
+## misc-const-correctness (22)
+- `src/magline.cpp:134` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:155` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:305` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:311` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:344` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:363` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:373` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:396` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:469` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:550` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:551` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:562` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:572` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:613` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:622` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:679` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:687` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:697` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:703` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:710` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:761` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:791` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## google-build-using-namespace (1)
+- `src/magline.cpp:16` do not use namespace using-directives; use using-declarations instead

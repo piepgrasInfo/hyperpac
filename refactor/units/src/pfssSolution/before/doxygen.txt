@@ -1,0 +1,80 @@
+# doxygen warnings for src/pfssSolution.h, src/pfssSolution.cpp: 66 (config 2, incomplete 38, other 3, param-mismatch 12, undocumented 11)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (11)
+- `src/pfssSolution.cpp:1007` The following parameter of PFSSsolution::computeAndMapKielGrid(const std::string &filename, const char *optionalID, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights, hcFloat ellipticity, uint scaleMethod=7) is not documented:
+- `src/pfssSolution.h:23` Compound PFSSsolution is not documented.
+- `src/pfssSolution.h:36` Member initNULL() (function) of class PFSSsolution is not documented.
+- `src/pfssSolution.h:37` Member clear() (function) of class PFSSsolution is not documented.
+- `src/pfssSolution.h:38` Member init() (function) of class PFSSsolution is not documented.
+- `src/pfssSolution.h:138` Member paramStudyRadialRes(const char *filename) (function) of class PFSSsolution is not documented.
+- `src/pfssSolution.h:140` Member compareAnaInter(const char *inDir) (function) of class PFSSsolution is not documented.
+- `src/pfssSolution.h:142` Member compareSHCorders(const std::string &inDir, hcFloat r_ss, uint compRadialRes, uint imgThetaRes, uint imgPhiRes, bool mapIntermediateHeights=false) (function) of class PFSSsolution is not documented.
+- `src/pfssSolution.h:145` Member compareRdist(const char *inDir, uint compRadialRes, uint compThetaRes, uint compPhiRes, uint imgThetaRes, uint imgPhiRes) (function) of class PFSSsolution is not documented.
+- `src/pfssSolution.h:154` Member footpointAnalysis(hcFloat latThresh=INFINITY) (function) of class PFSSsolution is not documented.
+- `src/pfssSolution.h:190` Member dump() const (function) of class PFSSsolution is not documented.
+
+## incomplete (38)
+- `src/pfssSolution.cpp:95` return type of member PFSSsolution::save is not documented
+- `src/pfssSolution.cpp:158` parameters of member PFSSsolution::load are not documented
+- `src/pfssSolution.cpp:158` return type of member PFSSsolution::load is not documented
+- `src/pfssSolution.cpp:390` return type of member PFSSsolution::mapHeightLevel is not documented
+- `src/pfssSolution.cpp:443` parameters of member PFSSsolution::multiMapSolution are not documented
+- `src/pfssSolution.cpp:443` return type of member PFSSsolution::multiMapSolution is not documented
+- `src/pfssSolution.cpp:1007` return type of member PFSSsolution::computeAndMapKielGrid is not documented
+- `src/pfssSolution.cpp:1032` return type of member PFSSsolution::loadAndMapKielGrid is not documented
+- `src/pfssSolution.cpp:1045` parameters of member PFSSsolution::loadAndMapStanfordSHC are not documented
+- `src/pfssSolution.cpp:1045` return type of member PFSSsolution::loadAndMapStanfordSHC is not documented
+- `src/pfssSolution.h:41` return type of member PFSSsolution::isDirSet is not documented
+- `src/pfssSolution.h:44` return type of member PFSSsolution::getFilenamePhotMagfield is not documented
+- `src/pfssSolution.h:47` return type of member PFSSsolution::getFilenameGrid is not documented
+- `src/pfssSolution.h:50` return type of member PFSSsolution::getFilenameConfig is not documented
+- `src/pfssSolution.h:56` return type of member PFSSsolution::getSolver is not documented
+- `src/pfssSolution.h:59` parameters of member PFSSsolution::loadPhotBoundary are not documented
+- `src/pfssSolution.h:59` return type of member PFSSsolution::loadPhotBoundary is not documented
+- `src/pfssSolution.h:68` parameters of member PFSSsolution::computeKielSHC are not documented
+- `src/pfssSolution.h:68` return type of member PFSSsolution::computeKielSHC is not documented
+- `src/pfssSolution.h:72` parameters of member PFSSsolution::computeKielGrid are not documented
+- `src/pfssSolution.h:72` return type of member PFSSsolution::computeKielGrid is not documented
+- `src/pfssSolution.h:79` parameters of member PFSSsolution::getMagneticMappingFilename are not documented
+- `src/pfssSolution.h:79` return type of member PFSSsolution::getMagneticMappingFilename is not documented
+- `src/pfssSolution.h:90` parameters of member PFSSsolution::loadAndMapCSSS are not documented
+- `src/pfssSolution.h:114` parameters of member PFSSsolution::batchKielSHC are not documented
+- `src/pfssSolution.h:114` return type of member PFSSsolution::batchKielSHC is not documented
+- `src/pfssSolution.h:117` parameters of member PFSSsolution::batchKielGrid are not documented
+- `src/pfssSolution.h:117` return type of member PFSSsolution::batchKielGrid is not documented
+- `src/pfssSolution.h:120` parameters of member PFSSsolution::batchMap are not documented
+- `src/pfssSolution.h:120` return type of member PFSSsolution::batchMap is not documented
+- `src/pfssSolution.h:125` parameters of member PFSSsolution::paramStudyThresh are not documented
+- `src/pfssSolution.h:130` parameters of member PFSSsolution::paramStudyRss are not documented
+- `src/pfssSolution.h:136` parameters of member PFSSsolution::paramStudyScaleMethod are not documented
+- `src/pfssSolution.h:152` parameters of member PFSSsolution::compare2Stanford are not documented
+- `src/pfssSolution.h:158` parameters of member PFSSsolution::batchFootpointAnalysis are not documented
+- `src/pfssSolution.h:158` return type of member PFSSsolution::batchFootpointAnalysis is not documented
+- `src/pfssSolution.h:161` parameters of member PFSSsolution::batchFootpointAnalysisAllComputed are not documented
+- `src/pfssSolution.h:161` return type of member PFSSsolution::batchFootpointAnalysisAllComputed is not documented
+
+## param-mismatch (12)
+- `src/pfssSolution.cpp:390` The following parameters of PFSSsolution::mapHeightLevel(hcFloat height, hcFloat maxSinLat, uint numTheta, uint numPhi, bool sinLatFormat=true, bool compCoords=true) are not documented:
+- `src/pfssSolution.cpp:978` argument 'compResTheta' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielSHC(const std::string &filename, uint order, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights)
+- `src/pfssSolution.cpp:978` argument 'compResPhi' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielSHC(const std::string &filename, uint order, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights)
+- `src/pfssSolution.cpp:978` argument 'rDist' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielSHC(const std::string &filename, uint order, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights)
+- `src/pfssSolution.cpp:978` argument 'geomIncFactor' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielSHC(const std::string &filename, uint order, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights)
+- `src/pfssSolution.cpp:1007` argument 'compResTheta' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielGrid(const std::string &filename, const char *optionalID, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights, hcFloat ellipticity, uint scaleMethod=7)
+- `src/pfssSolution.cpp:1007` argument 'compResPhi' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielGrid(const std::string &filename, const char *optionalID, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights, hcFloat ellipticity, uint scaleMethod=7)
+- `src/pfssSolution.cpp:1007` argument 'rDist' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielGrid(const std::string &filename, const char *optionalID, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights, hcFloat ellipticity, uint scaleMethod=7)
+- `src/pfssSolution.cpp:1007` argument 'geomIncFactor' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielGrid(const std::string &filename, const char *optionalID, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights, hcFloat ellipticity, uint scaleMethod=7)
+- `src/pfssSolution.cpp:1007` argument 'surfaceShape' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielGrid(const std::string &filename, const char *optionalID, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights, hcFloat ellipticity, uint scaleMethod=7)
+- `src/pfssSolution.cpp:1007` argument 'surfShapeA' of command @param is not found in the argument list of PFSSsolution::computeAndMapKielGrid(const std::string &filename, const char *optionalID, hcFloat r_ss, uint compResR, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights, hcFloat ellipticity, uint scaleMethod=7)
+- `src/pfssSolution.cpp:1032` argument 'height' of command @param is not found in the argument list of PFSSsolution::loadAndMapKielGrid(const std::string &filename, uint mapResTheta, uint mapResPhi, bool mapIntermediateHeights=false)
+
+## other (3)
+- `src/pfssSolution.cpp:978` too many @param commands for function PFSSsolution::computeAndMapKielSHC. Found 11 while function has 7 parameters
+- `src/pfssSolution.cpp:1007` too many @param commands for function PFSSsolution::computeAndMapKielGrid. Found 14 while function has 9 parameters
+- `src/pfssSolution.cpp:1032` too many @param commands for function PFSSsolution::loadAndMapKielGrid. Found 5 while function has 4 parameters
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

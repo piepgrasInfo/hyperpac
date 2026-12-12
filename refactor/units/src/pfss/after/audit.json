@@ -1,0 +1,146 @@
+{
+  "files": [
+    "src/pfss.h",
+    "src/pfss.cpp"
+  ],
+  "classes": [
+    "PFSSsolution_SHC",
+    "PFSSsolution_SHC_sun",
+    "PFSSsolution_SHC_hoek",
+    "CSSS_magfield",
+    "PFSS_visualization"
+  ],
+  "score": 12,
+  "counts": {
+    "low": 10,
+    "medium": 1,
+    "info": 1
+  },
+  "documented": [
+    55,
+    55
+  ],
+  "tests": [
+    "tests/test_pfss.cpp:8"
+  ],
+  "by_id": {
+    "S09": 3,
+    "C05": 1,
+    "S07": 1,
+    "C02": 1,
+    "L01": 1,
+    "L04": 1,
+    "L05": 3,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 66,
+      "subject": "PFSSsolution_SHC",
+      "message": "5 public data member(s) (assLegPoly, coeffOrder, g, h, sourceSurfaceFactor) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 102,
+      "subject": "PFSSsolution_SHC",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (importCoefficients) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 175,
+      "subject": "CSSS_magfield",
+      "message": "5 public data member(s) (assLegPoly, order, g, h, sourceSurfaceFactor) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 260,
+      "subject": "PFSS_visualization",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 233,
+      "subject": "PFSS_visualization",
+      "message": "18 public data member(s) (sun, sources, overlay, magfield, magLines, drawScale \u2026) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 326,
+      "subject": "PFSS_visualization",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/pfss.cpp",
+      "line": 22,
+      "subject": "pfss.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 57,
+      "subject": "pfss.cpp",
+      "message": "2 write(s) to std streams outside dump/print functions (L57, L84): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 147,
+      "subject": "pfss.cpp",
+      "message": "commented-out code L147\u2013L148: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 486,
+      "subject": "pfss.cpp",
+      "message": "commented-out code L486\u2013L487: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 854,
+      "subject": "pfss.cpp",
+      "message": "commented-out code L854\u2013L855: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 871,
+      "subject": "PFSS_visualization::loadAnimation",
+      "message": "106-line function.",
+      "verify": false
+    }
+  ]
+}

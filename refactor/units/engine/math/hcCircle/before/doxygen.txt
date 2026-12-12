@@ -1,0 +1,34 @@
+# doxygen warnings for engine/math/hcCircle.h, engine/math/hcCircle.cpp: 22 (config 2, incomplete 9, other 1, undocumented 10)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (10)
+- `engine/math/hcCircle.h:17` Member pos (variable) of class hcCircle is not documented.
+- `engine/math/hcCircle.h:18` Member radius (variable) of class hcCircle is not documented.
+- `engine/math/hcCircle.h:30` Member init(const Vec< dim, hcFloat > &pos, hcFloat radius) (function) of class hcCircle is not documented.
+- `engine/math/hcCircle.h:32` Member dump() const (function) of class hcCircle is not documented.
+- `engine/math/hcCircle.h:97` Member pos (variable) of class hcCircleFlat is not documented.
+- `engine/math/hcCircle.h:98` Member radius (variable) of class hcCircleFlat is not documented.
+- `engine/math/hcCircle.h:100` Member hcCircleFlat(const Vec2D &pos=Vec2D(0.0, 0.0), float radius=1.0) (function) of class hcCircleFlat is not documented.
+- `engine/math/hcCircle.h:106` Member operator=(const hcCircleFlat &other) (function) of class hcCircleFlat is not documented.
+- `engine/math/hcCircle.h:108` Member init(const Vec2D &pos, float radius) (function) of class hcCircleFlat is not documented.
+- `engine/math/hcCircle.h:109` Member set(const Vec2D &pos, float radius) (function) of class hcCircleFlat is not documented.
+
+## incomplete (9)
+- `engine/math/hcCircle.h:22` parameters of member hcCircle::hcCircle are not documented
+- `engine/math/hcCircle.h:24` parameters of member hcCircle::hcCircle are not documented
+- `engine/math/hcCircle.h:28` parameters of member hcCircle::operator= are not documented
+- `engine/math/hcCircle.h:28` return type of member hcCircle::operator= is not documented
+- `engine/math/hcCircle.h:103` parameters of member hcCircleFlat::hcCircleFlat are not documented
+- `engine/math/hcCircle.h:160` parameters of member hcCircleFlat::intersectsL2D are not documented
+- `engine/math/hcCircle.h:197` parameters of member hcCircleFlat::intersectsC2D are not documented
+- `engine/math/hcCircle.h:245` parameters of member hcCircleFlat::getTangentVecForced are not documented
+- `engine/math/hcCircle.h:245` return type of member hcCircleFlat::getTangentVecForced is not documented
+
+## other (1)
+- `engine/math/hcCircle.h:100` Ignoring \brief command inside argument documentation
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

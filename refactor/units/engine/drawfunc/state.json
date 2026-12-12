@@ -1,0 +1,109 @@
+{
+  "unit": "engine/drawfunc",
+  "files": [
+    "engine/drawfunc.h",
+    "engine/drawfunc.cpp"
+  ],
+  "classes": [
+    "KeyLatch",
+    "MenuKeys"
+  ],
+  "status": "done",
+  "created": "2026-09-27T14:23:22",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-27T14:23:14",
+      "label": "",
+      "head": "d8bc6ec",
+      "dirty_files": 0,
+      "audit": {
+        "score": 16,
+        "high": 1,
+        "medium": 2,
+        "low": 7,
+        "info": 0,
+        "documented": 0,
+        "public_total": 0,
+        "tests": []
+      },
+      "warnings": {
+        "target": 5,
+        "other": 165,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 3,
+          "-Wunused-variable": 2
+        }
+      },
+      "tidy": {
+        "total": 42,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 14,
+          "cppcoreguidelines-avoid-non-const-global-variables": 9,
+          "misc-const-correctness": 9,
+          "cppcoreguidelines-narrowing-conversions": 3,
+          "modernize-deprecated-headers": 1,
+          "modernize-avoid-c-arrays": 1,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+          "cppcoreguidelines-owning-memory": 1,
+          "modernize-use-auto": 1,
+          "cert-err33-c": 1,
+          "modernize-use-nullptr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-27T14:32:54",
+      "label": "",
+      "head": "683ce89",
+      "dirty_files": 4,
+      "audit": {
+        "score": 3,
+        "high": 0,
+        "medium": 1,
+        "low": 1,
+        "info": 0,
+        "documented": 10,
+        "public_total": 10,
+        "tests": [
+          "tests/test_drawfunc.cpp:11"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 165,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 20,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 8,
+          "misc-const-correctness": 6,
+          "cppcoreguidelines-avoid-non-const-global-variables": 5,
+          "cppcoreguidelines-owning-memory": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "683ce89"
+  ],
+  "notes": "",
+  "updated": "2026-09-27T14:33:26"
+}

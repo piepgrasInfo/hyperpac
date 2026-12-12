@@ -1,0 +1,50 @@
+# engine/math/hcHline
+$ /usr/bin/clang-tidy engine/math/hcHline.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcHline\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 26 diagnostic(s) in 10 check(s)
+
+## cppcoreguidelines-narrowing-conversions (7)
+- `engine/math/hcHline.cpp:110` narrowing conversion from 'double' to 'float'
+- `engine/math/hcHline.cpp:119` narrowing conversion from 'double' to 'float'
+- `engine/math/hcHline.cpp:132` narrowing conversion from 'double' to 'float'
+- `engine/math/hcHline.cpp:143` narrowing conversion from 'double' to 'float'
+- `engine/math/hcHline.cpp:145` narrowing conversion from 'double' to 'float'
+- `engine/math/hcHline.cpp:151` narrowing conversion from 'double' to 'float'
+- `engine/math/hcHline.cpp:153` narrowing conversion from 'double' to 'float'
+
+## misc-const-correctness (6)
+- `engine/math/hcHline.cpp:47` variable 'origin' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcHline.cpp:48` variable 'hyperplane' of type 'hcCircleFlat<2>' can be declared 'const'
+- `engine/math/hcHline.cpp:85` variable 'startline' of type 'hcLine2D' can be declared 'const'
+- `engine/math/hcHline.cpp:89` variable 'perpline' of type 'hcLine2D' can be declared 'const'
+- `engine/math/hcHline.cpp:100` variable 'tangentline' of type 'hcLine2D' can be declared 'const'
+- `engine/math/hcHline.cpp:135` variable 'east' of type 'Vec2D' can be declared 'const'
+
+## cppcoreguidelines-avoid-magic-numbers (4)
+- `engine/math/hcHline.h:14` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcHline.h:14` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcHline.cpp:109` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcHline.cpp:118` 0.5 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-prefer-member-initializer (2)
+- `engine/math/hcHline.cpp:14` 'phi_i' should be initialized in a member initializer of the constructor
+- `engine/math/hcHline.cpp:15` 'phi_f' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-init-variables (2)
+- `engine/math/hcHline.cpp:105` variable 'temp' is not initialized
+- `engine/math/hcHline.cpp:162` variable 'temp' is not initialized
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/math/hcHline.h:8` class 'hcHLineFlat' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+
+## google-explicit-constructor (1)
+- `engine/math/hcHline.h:14` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## modernize-deprecated-headers (1)
+- `engine/math/hcHline.cpp:3` inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead
+
+## cppcoreguidelines-pro-type-member-init (1)
+- `engine/math/hcHline.cpp:6` constructor does not initialize these fields: phi_i, phi_f
+
+## readability-simplify-boolean-expr (1)
+- `engine/math/hcHline.cpp:164` boolean expression can be simplified by DeMorgan's theorem

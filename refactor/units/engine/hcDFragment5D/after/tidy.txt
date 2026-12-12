@@ -1,0 +1,39 @@
+# engine/hcDFragment5D
+$ /usr/bin/clang-tidy engine/hcDFragment5D.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDFragment5D\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 27 diagnostic(s) in 4 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (18)
+- `engine/hcDFragment5D.h:22` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:12` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:14` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:21` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:41` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:41` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:71` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:87` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:87` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:87` 233 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:87` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:136` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:137` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:139` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:141` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:146` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:146` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcDFragment5D.cpp:147` 7 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-owning-memory (4)
+- `engine/hcDFragment5D.cpp:75` initializing non-owner 'VecVertexData5D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment5D.cpp:81` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcDFragment5D.cpp:160` initializing non-owner 'VecVertexData4D *' with a newly created 'gsl::owner<>'
+- `engine/hcDFragment5D.cpp:161` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+
+## bugprone-derived-method-shadowing-base-method (3)
+- `engine/hcDFragment5D.h:33` 'hcDFragment5D::dump' shadows method with the same name in class 'hcDFragmentND<5, 8>'
+- `engine/hcDFragment5D.h:53` 'CubeSimple5D::dump' shadows method with the same name in class 'hcDFragment5D'
+- `engine/hcDFragment5D.h:88` 'hcDProjected5DObject::dump' shadows method with the same name in class 'hcDFragment4D'
+
+## misc-const-correctness (2)
+- `engine/hcDFragment5D.cpp:16` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcDFragment5D.cpp:155` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'

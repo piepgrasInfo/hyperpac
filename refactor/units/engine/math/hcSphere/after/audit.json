@@ -1,0 +1,35 @@
+{
+  "files": [
+    "engine/math/hcSphere.h",
+    "engine/math/hcSphere.cpp"
+  ],
+  "classes": [
+    "hcSphere"
+  ],
+  "score": 2,
+  "counts": {
+    "medium": 1
+  },
+  "documented": [
+    3,
+    3
+  ],
+  "tests": [
+    "tests/test_hcLine.cpp:15",
+    "tests/test_hcSphere.cpp:9"
+  ],
+  "by_id": {
+    "C01": 1
+  },
+  "findings": [
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/math/hcSphere.h",
+      "line": 37,
+      "subject": "hcSphere",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): init (L37, body reads only).",
+      "verify": true
+    }
+  ]
+}

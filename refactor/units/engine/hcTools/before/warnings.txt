@@ -1,0 +1,180 @@
+# engine/hcTools
+# from: Makefile dry run
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcTools.cpp -o <tmp>/hcTools.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./engine/hcTools.h:6,
+                 from engine/hcTools.cpp:1:
+./engine/hcTools.h:54:122: warning: declaration of ‘perc100’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   54 |                                                 const std::string &perc98, const std::string &perc99, const std::string &perc100)
+      |                                                                                                       ~~~~~~~~~~~~~~~~~~~^~~~~~~
+   48 |     hcFloat perc95, perc98, perc99, perc100;
+      |                                     ^~~~~~~
+./engine/hcTools.h:54:95: warning: declaration of ‘perc99’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   54 |                                                 const std::string &perc98, const std::string &perc99, const std::string &perc100)
+      |                                                                            ~~~~~~~~~~~~~~~~~~~^~~~~~
+   48 |     hcFloat perc95, perc98, perc99, perc100;
+      |                             ^~~~~~
+./engine/hcTools.h:54:68: warning: declaration of ‘perc98’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   54 |                                                 const std::string &perc98, const std::string &perc99, const std::string &perc100)
+      |                                                 ~~~~~~~~~~~~~~~~~~~^~~~~~
+   48 |     hcFloat perc95, perc98, perc99, perc100;
+      |                     ^~~~~~
+./engine/hcTools.h:53:149: warning: declaration of ‘perc95’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   53 |                                                 const std::string &perc75, const std::string &perc80, const std::string &perc90, const std::string &perc95,
+      |                                                                                                                                  ~~~~~~~~~~~~~~~~~~~^~~~~~
+   48 |     hcFloat perc95, perc98, perc99, perc100;
+      |             ^~~~~~
+./engine/hcTools.h:53:122: warning: declaration of ‘perc90’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   53 |                                                 const std::string &perc75, const std::string &perc80, const std::string &perc90, const std::string &perc95,
+      |                                                                                                       ~~~~~~~~~~~~~~~~~~~^~~~~~
+   47 |     hcFloat perc60, perc70, perc75, perc80, perc90;
+      |                                             ^~~~~~
+./engine/hcTools.h:53:95: warning: declaration of ‘perc80’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   53 |                                                 const std::string &perc75, const std::string &perc80, const std::string &perc90, const std::string &perc95,
+      |                                                                            ~~~~~~~~~~~~~~~~~~~^~~~~~
+   47 |     hcFloat perc60, perc70, perc75, perc80, perc90;
+      |                                     ^~~~~~
+./engine/hcTools.h:53:68: warning: declaration of ‘perc75’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   53 |                                                 const std::string &perc75, const std::string &perc80, const std::string &perc90, const std::string &perc95,
+      |                                                 ~~~~~~~~~~~~~~~~~~~^~~~~~
+   47 |     hcFloat perc60, perc70, perc75, perc80, perc90;
+      |                             ^~~~~~
+./engine/hcTools.h:52:149: warning: declaration of ‘perc70’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   52 |                                                 const std::string &perc40, const std::string &perc50, const std::string &perc60, const std::string &perc70,
+      |                                                                                                                                  ~~~~~~~~~~~~~~~~~~~^~~~~~
+   47 |     hcFloat perc60, perc70, perc75, perc80, perc90;
+      |                     ^~~~~~
+./engine/hcTools.h:52:122: warning: declaration of ‘perc60’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   52 |                                                 const std::string &perc40, const std::string &perc50, const std::string &perc60, const std::string &perc70,
+      |                                                                                                       ~~~~~~~~~~~~~~~~~~~^~~~~~
+   47 |     hcFloat perc60, perc70, perc75, perc80, perc90;
+      |             ^~~~~~
+./engine/hcTools.h:52:95: warning: declaration of ‘perc50’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   52 |                                                 const std::string &perc40, const std::string &perc50, const std::string &perc60, const std::string &perc70,
+      |                                                                            ~~~~~~~~~~~~~~~~~~~^~~~~~
+   46 |     hcFloat perc20, perc25, perc30, perc40, perc50;
+      |                                             ^~~~~~
+./engine/hcTools.h:52:68: warning: declaration of ‘perc40’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   52 |                                                 const std::string &perc40, const std::string &perc50, const std::string &perc60, const std::string &perc70,
+      |                                                 ~~~~~~~~~~~~~~~~~~~^~~~~~
+   46 |     hcFloat perc20, perc25, perc30, perc40, perc50;
+      |                                     ^~~~~~
+./engine/hcTools.h:51:149: warning: declaration of ‘perc30’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   51 |                                                 const std::string &perc10, const std::string &perc20, const std::string &perc25, const std::string &perc30,
+      |                                                                                                                                  ~~~~~~~~~~~~~~~~~~~^~~~~~
+   46 |     hcFloat perc20, perc25, perc30, perc40, perc50;
+      |                             ^~~~~~
+./engine/hcTools.h:51:122: warning: declaration of ‘perc25’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   51 |                                                 const std::string &perc10, const std::string &perc20, const std::string &perc25, const std::string &perc30,
+      |                                                                                                       ~~~~~~~~~~~~~~~~~~~^~~~~~
+   46 |     hcFloat perc20, perc25, perc30, perc40, perc50;
+      |                     ^~~~~~
+./engine/hcTools.h:51:95: warning: declaration of ‘perc20’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   51 |                                                 const std::string &perc10, const std::string &perc20, const std::string &perc25, const std::string &perc30,
+      |                                                                            ~~~~~~~~~~~~~~~~~~~^~~~~~
+   46 |     hcFloat perc20, perc25, perc30, perc40, perc50;
+      |             ^~~~~~
+./engine/hcTools.h:51:68: warning: declaration of ‘perc10’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   51 |                                                 const std::string &perc10, const std::string &perc20, const std::string &perc25, const std::string &perc30,
+      |                                                 ~~~~~~~~~~~~~~~~~~~^~~~~~
+   45 |         hcFloat perc00, perc01, perc02, perc05, perc10;
+      |                                                 ^~~~~~
+./engine/hcTools.h:50:133: warning: declaration of ‘perc05’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   50 |     percentileDataStruct(       const std::string &perc00, const std::string &perc01, const std::string &perc02, const std::string &perc05,
+      |                                                                                                                  ~~~~~~~~~~~~~~~~~~~^~~~~~
+   45 |         hcFloat perc00, perc01, perc02, perc05, perc10;
+      |                                         ^~~~~~
+./engine/hcTools.h:50:106: warning: declaration of ‘perc02’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   50 |     percentileDataStruct(       const std::string &perc00, const std::string &perc01, const std::string &perc02, const std::string &perc05,
+      |                                                                                       ~~~~~~~~~~~~~~~~~~~^~~~~~
+   45 |         hcFloat perc00, perc01, perc02, perc05, perc10;
+      |                                 ^~~~~~
+./engine/hcTools.h:50:79: warning: declaration of ‘perc01’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   50 |     percentileDataStruct(       const std::string &perc00, const std::string &perc01, const std::string &perc02, const std::string &perc05,
+      |                                                            ~~~~~~~~~~~~~~~~~~~^~~~~~
+   45 |         hcFloat perc00, perc01, perc02, perc05, perc10;
+      |                         ^~~~~~
+./engine/hcTools.h:50:52: warning: declaration of ‘perc00’ shadows a member of ‘percentileDataStruct’ [-Wshadow]
+   50 |     percentileDataStruct(       const std::string &perc00, const std::string &perc01, const std::string &perc02, const std::string &perc05,
+      |                                 ~~~~~~~~~~~~~~~~~~~^~~~~~
+   45 |         hcFloat perc00, perc01, perc02, perc05, perc10;
+      |                 ^~~~~~
+engine/hcTools.cpp:48:59: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   48 |     return(red  + green * 0x00000100  + blue * 0x00010000 + alpha * 0x01000000);
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+engine/hcTools.cpp:54:43: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   54 |     printf("%x%x%x%x%x%x%x%x\n", (in>>28)&mask, (in>>24)&mask, (in>>20)&mask, (in>>16)&mask, (in>>12)&mask, (in>>8)&mask, (in>>4)&mask, (in>>0)&mask);
+      |                                           ^~~~
+engine/hcTools.cpp:54:58: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   54 |     printf("%x%x%x%x%x%x%x%x\n", (in>>28)&mask, (in>>24)&mask, (in>>20)&mask, (in>>16)&mask, (in>>12)&mask, (in>>8)&mask, (in>>4)&mask, (in>>0)&mask);
+      |                                                          ^~~~
+engine/hcTools.cpp:54:73: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   54 |     printf("%x%x%x%x%x%x%x%x\n", (in>>28)&mask, (in>>24)&mask, (in>>20)&mask, (in>>16)&mask, (in>>12)&mask, (in>>8)&mask, (in>>4)&mask, (in>>0)&mask);
+      |                                                                         ^~~~
+engine/hcTools.cpp:54:88: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   54 |     printf("%x%x%x%x%x%x%x%x\n", (in>>28)&mask, (in>>24)&mask, (in>>20)&mask, (in>>16)&mask, (in>>12)&mask, (in>>8)&mask, (in>>4)&mask, (in>>0)&mask);
+      |                                                                                        ^~~~
+engine/hcTools.cpp:54:103: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   54 |     printf("%x%x%x%x%x%x%x%x\n", (in>>28)&mask, (in>>24)&mask, (in>>20)&mask, (in>>16)&mask, (in>>12)&mask, (in>>8)&mask, (in>>4)&mask, (in>>0)&mask);
+      |                                                                                                       ^~~~
+engine/hcTools.cpp:54:117: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   54 |     printf("%x%x%x%x%x%x%x%x\n", (in>>28)&mask, (in>>24)&mask, (in>>20)&mask, (in>>16)&mask, (in>>12)&mask, (in>>8)&mask, (in>>4)&mask, (in>>0)&mask);
+      |                                                                                                                     ^~~~
+engine/hcTools.cpp:54:131: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   54 |     printf("%x%x%x%x%x%x%x%x\n", (in>>28)&mask, (in>>24)&mask, (in>>20)&mask, (in>>16)&mask, (in>>12)&mask, (in>>8)&mask, (in>>4)&mask, (in>>0)&mask);
+      |                                                                                                                                   ^~~~
+engine/hcTools.cpp:54:145: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   54 |     printf("%x%x%x%x%x%x%x%x\n", (in>>28)&mask, (in>>24)&mask, (in>>20)&mask, (in>>16)&mask, (in>>12)&mask, (in>>8)&mask, (in>>4)&mask, (in>>0)&mask);
+      |                                                                                                                                                 ^~~~
+engine/hcTools.cpp:62:34: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+   62 |     alpha = (color & 0xFF000000) >> 24;
+      |             ~~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcTools.cpp:227:49: warning: conversion from ‘std::__cxx11::basic_string<char>::size_type’ {aka ‘long unsigned int’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  227 |         uint numDiv             = divider.length();
+      |                                   ~~~~~~~~~~~~~~^~
+engine/hcTools.cpp:228:47: warning: conversion from ‘std::__cxx11::basic_string<char>::size_type’ {aka ‘long unsigned int’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  228 |         uint len                = input.length();
+      |                                   ~~~~~~~~~~~~^~
+engine/hcTools.cpp:246:30: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘char’ may change value [-Wconversion]
+  246 |         char *div = new char(numDiv);
+      |                              ^~~~~~
+engine/hcTools.cpp:287:49: warning: conversion from ‘std::__cxx11::basic_string<char>::size_type’ {aka ‘long unsigned int’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  287 |         uint numDiv             = divider.length();
+      |                                   ~~~~~~~~~~~~~~^~
+engine/hcTools.cpp:288:47: warning: conversion from ‘std::__cxx11::basic_string<char>::size_type’ {aka ‘long unsigned int’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  288 |         uint len                = input.length();
+      |                                   ~~~~~~~~~~~~^~
+engine/hcTools.cpp:306:30: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘char’ may change value [-Wconversion]
+  306 |         char *div = new char(numDiv);
+      |                              ^~~~~~
+engine/hcTools.cpp:366:54: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  366 |         uint secondsWorked      = (nowTime-startTime)/hcDate::facSec;
+      |                                   ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+engine/hcTools.cpp:367:58: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  367 |         hcFloat secsPerSol      = secondsWorked/(hcFloat)numberComputationsDone;
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~
+      |                                                 ---------
+      |                                                 static_cast<hcFloat> (         )
+engine/hcTools.cpp:368:46: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  368 |         uint secondsLeft        = secsPerSol * (numberOfComputations-numberComputationsDone);
+      |                                   ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTools.cpp:462:58: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  462 |         Vec3D posHGC_bm_s               = Vec3D((hcFloat)radiusSphere, posHGC_s[1], (hcFloat)cyclicPhi(posHGC_s[2]+dPhi));
+      |                                                          ^~~~~~~~~~~~
+      |                                                 ---------------------
+      |                                                 static_cast<hcFloat> (radiusSphere)
+engine/hcTools.cpp:462:120: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  462 |         Vec3D posHGC_bm_s               = Vec3D((hcFloat)radiusSphere, posHGC_s[1], (hcFloat)cyclicPhi(posHGC_s[2]+dPhi));
+      |                                                                                                                        ^
+      |                                                                                     ---------
+      |                                                                                     static_cast<hcFloat> (              )
+engine/hcTools.cpp:462:85: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  462 |         Vec3D posHGC_bm_s               = Vec3D((hcFloat)radiusSphere, posHGC_s[1], (hcFloat)cyclicPhi(posHGC_s[2]+dPhi));
+      |                                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTools.cpp:445:63: warning: unused parameter ‘date’ [-Wunused-parameter]
+  445 | Vec3D parkerBackmapHGC_s(const Vec3D &posHGC_s, const hcDate &date, hcFloat radiusSphere, hcFloat solarWindSpeed, bool constRotSpeed)
+      |                                                 ~~~~~~~~~~~~~~^~~~
+  928 | template class Vec<2, float>;
+      |                ^~~~~~~~~~~~~
+
+check: 42 warning(s), 0 error(s) in the target files; 17 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

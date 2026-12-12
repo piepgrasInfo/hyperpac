@@ -1,0 +1,230 @@
+# engine/math/hcCoordTransform
+# from: Makefile dry run
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c engine/math/hcCoordTransform.cpp -o <tmp>/hcCoordTransform.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/math/hcCoordTransform.cpp:32:16: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   32 |         return retval;
+      |                ^~~~~~
+engine/math/hcCoordTransform.cpp:57:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   57 |         hcFloat sbo             = sinl(deltaO);
+      |                                   ~~~~^~~~~~~~
+engine/math/hcCoordTransform.cpp:58:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   58 |         hcFloat cbo             = cosl(deltaO);
+      |                                   ~~~~^~~~~~~~
+engine/math/hcCoordTransform.cpp:59:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   59 |         hcFloat sbp             = sinl(deltaP);
+      |                                   ~~~~^~~~~~~~
+engine/math/hcCoordTransform.cpp:60:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   60 |         hcFloat cbp             = cosl(deltaP);
+      |                                   ~~~~^~~~~~~~
+engine/math/hcCoordTransform.cpp:61:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   61 |         hcFloat sb1             = sinl(delta);
+      |                                   ~~~~^~~~~~~
+engine/math/hcCoordTransform.cpp:62:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   62 |         hcFloat cb1             = cosl(delta);
+      |                                   ~~~~^~~~~~~
+engine/math/hcCoordTransform.cpp:64:45: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   64 |         hcFloat sb2             = sbp * sb1 + cbp * cb1 * cosl(alphaP-alpha);
+      |                                   ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:65:40: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   65 |         hcFloat b2              = asinl(sb2);
+      |                                   ~~~~~^~~~~
+engine/math/hcCoordTransform.cpp:66:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   66 |         hcFloat cb2             = cosl(b2);
+      |                                   ~~~~^~~~
+engine/math/hcCoordTransform.cpp:67:60: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   67 |         hcFloat saa             = sinl(alphaP-alpha) * cb1 / cb2;
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/math/hcCoordTransform.cpp:70:55: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   70 |         hcFloat sbb             = sinl(alphaP-alphaO) * cbo;
+      |                                   ~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/math/hcCoordTransform.cpp:73:38: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   73 |         hcFloat a2              = 2.0*atanl(ta202);
+      |                                   ~~~^~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:76:30: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   76 |         Vec2D retval((double)a2, (double)b2);
+      |                              ^~
+      |                      ----------
+      |                      static_cast<double> (a2)
+engine/math/hcCoordTransform.cpp:76:42: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   76 |         Vec2D retval((double)a2, (double)b2);
+      |                                          ^~
+      |                                  ----------
+      |                                  static_cast<double> (b2)
+engine/math/hcCoordTransform.cpp:102:29: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  102 |     retval(0)       = atan2l(sinl(alpha) * cosl(epsilon) + tanl(delta) * sinl(epsilon),  cosl(alpha));
+      |                       ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:103:28: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  103 |     retval(1)       = asinl( sinl(delta) * cosl(epsilon) - cosl(delta) * sinl(epsilon) * sinl(alpha));
+      |                       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:126:29: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  126 |     retval(0)       = atan2l(sinl(lambda) * cosl(epsilon) - tanl(beta) * sinl(epsilon),  cosl(lambda));
+      |                       ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:127:28: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  127 |     retval(1)       = asinl( sinl(beta)   * cosl(epsilon) + cosl(beta) * sinl(epsilon) * sinl(lambda));
+      |                       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:179:48: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  179 |         hcFloat d0      = julian.day - 2451545 + julian.frac;
+      |                           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:321:62: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  321 |         Vec2D sunECL2D  = Vec2D(sunECL_s[2], (hcFloat)(PI/2.0)-sunECL_s[1]);
+      |                                                              ^
+      |                                              -----------------
+      |                                              static_cast<hcFloat> ((PI/2.0))
+engine/math/hcCoordTransform.cpp:321:46: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  321 |         Vec2D sunECL2D  = Vec2D(sunECL_s[2], (hcFloat)(PI/2.0)-sunECL_s[1]);
+      |                                              ^~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:323:62: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  323 |         Vec3D sunEQU_s  = Vec3D(sunECL_s[0], (hcFloat)(PI/2.0)-sunEQU2D[1], sunEQU2D[0]);
+      |                                                              ^
+      |                                              -----------------
+      |                                              static_cast<hcFloat> ((PI/2.0))
+engine/math/hcCoordTransform.cpp:323:46: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  323 |         Vec3D sunEQU_s  = Vec3D(sunECL_s[0], (hcFloat)(PI/2.0)-sunEQU2D[1], sunEQU2D[0]);
+      |                                              ^~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:349:62: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  349 |         Vec2D sunECL2D  = Vec2D(sunECL_s[2], (hcFloat)(PI/2.0)-sunECL_s[1]);
+      |                                                              ^
+      |                                              -----------------
+      |                                              static_cast<hcFloat> ((PI/2.0))
+engine/math/hcCoordTransform.cpp:349:46: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  349 |         Vec2D sunECL2D  = Vec2D(sunECL_s[2], (hcFloat)(PI/2.0)-sunECL_s[1]);
+      |                                              ^~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:351:62: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  351 |         Vec3D sunEQU_s  = Vec3D(sunECL_s[0], (hcFloat)(PI/2.0)-sunEQU2D[1], sunEQU2D[0]);
+      |                                                              ^
+      |                                              -----------------
+      |                                              static_cast<hcFloat> ((PI/2.0))
+engine/math/hcCoordTransform.cpp:351:46: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  351 |         Vec3D sunEQU_s  = Vec3D(sunECL_s[0], (hcFloat)(PI/2.0)-sunEQU2D[1], sunEQU2D[0]);
+      |                                              ^~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:356:56: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  356 |         double d0               = julian.day - 2451545 + julian.frac;           // days since epoch noon January 1, 2000 = Julian Day 2451545.0 (J2000.0)
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:382:56: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  382 |         double d0               = julian.day - 2451545 + julian.frac;           // days since epoch noon January 1, 2000 = Julian Day 2451545.0 (J2000.0)
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:519:63: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  519 |         double t        = (julian.day - 2451545 + julian.frac)/36525;           // centuries since epoch noon January 1, 2000 = Julian Day 2451545.0 (J2000.0)
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+engine/math/hcCoordTransform.cpp:547:63: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  547 |         double t        = (julian.day - 2451545 + julian.frac)/36525;           // centuries since epoch noon January 1, 2000 = Julian Day 2451545.0 (J2000.0)
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+engine/math/hcCoordTransform.cpp:572:56: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  572 |         double d0               = julian.day - 2451545 + julian.frac;           // days since epoch noon January 1, 2000 = Julian Day 2451545.0 (J2000.0)
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:597:56: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  597 |         double d0               = julian.day - 2451545 + julian.frac;           // days since epoch noon January 1, 2000 = Julian Day 2451545.0 (J2000.0)
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:620:56: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  620 |         double d0               = julian.day - 2451545 + julian.frac;           // days since epoch noon January 1, 2000 = Julian Day 2451545.0 (J2000.0)
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:641:56: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  641 |         double d0               = julian.day - 2451545 + julian.frac;           // days since epoch noon January 1, 2000 = Julian Day 2451545.0 (J2000.0)
+      |                                   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:665:61: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  665 |         rotMat.loadEulerTransform((hcFloat)(longitude-PI/2.0), latitude, (hcFloat)(PI/2.0));
+      |                                                             ^
+      |                                   ---------
+      |                                   static_cast<hcFloat> (     )
+engine/math/hcCoordTransform.cpp:665:35: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  665 |         rotMat.loadEulerTransform((hcFloat)(longitude-PI/2.0), latitude, (hcFloat)(PI/2.0));
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:665:90: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  665 |         rotMat.loadEulerTransform((hcFloat)(longitude-PI/2.0), latitude, (hcFloat)(PI/2.0));
+      |                                                                                          ^
+      |                                                                          -----------------
+      |                                                                          static_cast<hcFloat> ((PI/2.0))
+engine/math/hcCoordTransform.cpp:665:74: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  665 |         rotMat.loadEulerTransform((hcFloat)(longitude-PI/2.0), latitude, (hcFloat)(PI/2.0));
+      |                                                                          ^~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:689:61: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  689 |         rotMat.loadEulerTransform((hcFloat)(longitude-PI/2.0), latitude, (hcFloat)(PI/2.0));
+      |                                                             ^
+      |                                   ---------
+      |                                   static_cast<hcFloat> (     )
+engine/math/hcCoordTransform.cpp:689:35: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  689 |         rotMat.loadEulerTransform((hcFloat)(longitude-PI/2.0), latitude, (hcFloat)(PI/2.0));
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:689:90: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  689 |         rotMat.loadEulerTransform((hcFloat)(longitude-PI/2.0), latitude, (hcFloat)(PI/2.0));
+      |                                                                                          ^
+      |                                                                          -----------------
+      |                                                                          static_cast<hcFloat> ((PI/2.0))
+engine/math/hcCoordTransform.cpp:689:74: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  689 |         rotMat.loadEulerTransform((hcFloat)(longitude-PI/2.0), latitude, (hcFloat)(PI/2.0));
+      |                                                                          ^~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:706:40: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+  706 |         double T0               = (mjd.day - 51544.5) / 36525.0;
+      |                                    ~~~~^~~
+engine/math/hcCoordTransform.cpp:709:101: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  709 |         double lambda   = (gamma*(360.0/2.0/PI) + (1.915-0.0048*T0)*sinl(M) + 0.02*sinl(2*M)) * 2*PI/360.0;
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+engine/math/hcCoordTransform.cpp:710:57: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+  710 |         double omega    = (73.6667 + 0.013958 * (mjd.day+3242) / 365.25) * 2*PI/360.0;
+      |                                                 ~~~~~~~~^~~~~~
+engine/math/hcCoordTransform.cpp:713:32: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  713 |         double theta    = atanl(cosl(ang)*tanl(lm));
+      |                           ~~~~~^~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:753:40: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+  753 |         double T0               = (mjd.day - 51544.5) / 36525.0;
+      |                                    ~~~~^~~
+engine/math/hcCoordTransform.cpp:756:101: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  756 |         double lambda   = (gamma*(360.0/2.0/PI) + (1.915-0.0048*T0)*sinl(M) + 0.02*sinl(2*M)) * 2*PI/360.0;
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+engine/math/hcCoordTransform.cpp:757:57: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+  757 |         double omega    = (73.6667 + 0.013958 * (mjd.day+3242) / 365.25) * 2*PI/360.0;
+      |                                                 ~~~~~~~~^~~~~~
+engine/math/hcCoordTransform.cpp:760:32: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  760 |         double theta    = atanl(cosl(ang)*tanl(lm));
+      |                           ~~~~~^~~~~~~~~~~~~~~~~~~~
+engine/math/hcCoordTransform.cpp:800:57: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  800 |         er      = Vec3D((hcFloat)( sinl(theta)*cosl(phi)),      (hcFloat)(sinl(theta)*sinl(phi)), (hcFloat)( cosl(theta)));
+      |                                                         ^
+      |                         ---------
+      |                         static_cast<hcFloat> (           )
+engine/math/hcCoordTransform.cpp:800:96: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  800 |         er      = Vec3D((hcFloat)( sinl(theta)*cosl(phi)),      (hcFloat)(sinl(theta)*sinl(phi)), (hcFloat)( cosl(theta)));
+      |                                                                                                ^
+      |                                                                 ---------
+      |                                                                 static_cast<hcFloat> (          )
+engine/math/hcCoordTransform.cpp:800:121: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  800 |         er      = Vec3D((hcFloat)( sinl(theta)*cosl(phi)),      (hcFloat)(sinl(theta)*sinl(phi)), (hcFloat)( cosl(theta)));
+      |                                                                                                                         ^
+      |                                                                                                   ---------
+      |                                                                                                   static_cast<hcFloat> ( )
+engine/math/hcCoordTransform.cpp:801:57: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  801 |         et      = Vec3D((hcFloat)( cosl(theta)*cosl(phi)),      (hcFloat)(cosl(theta)*sinl(phi)), (hcFloat)(-sinl(theta)));
+      |                                                         ^
+      |                         ---------
+      |                         static_cast<hcFloat> (           )
+engine/math/hcCoordTransform.cpp:801:96: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  801 |         et      = Vec3D((hcFloat)( cosl(theta)*cosl(phi)),      (hcFloat)(cosl(theta)*sinl(phi)), (hcFloat)(-sinl(theta)));
+      |                                                                                                ^
+      |                                                                 ---------
+      |                                                                 static_cast<hcFloat> (          )
+engine/math/hcCoordTransform.cpp:801:121: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  801 |         et      = Vec3D((hcFloat)( cosl(theta)*cosl(phi)),      (hcFloat)(cosl(theta)*sinl(phi)), (hcFloat)(-sinl(theta)));
+      |                                                                                                                         ^
+      |                                                                                                   ---------
+      |                                                                                                   static_cast<hcFloat> ( )
+engine/math/hcCoordTransform.cpp:802:45: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  802 |         ep      = Vec3D((hcFloat)(-sinl(phi)),                          (hcFloat)(cosl(phi)),                     (hcFloat)0.0);; //*/
+      |                                             ^
+      |                         ---------------------
+      |                         static_cast<hcFloat> ((-sinl(phi)))
+engine/math/hcCoordTransform.cpp:802:92: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  802 |         ep      = Vec3D((hcFloat)(-sinl(phi)),                          (hcFloat)(cosl(phi)),                     (hcFloat)0.0);; //*/
+      |                                                                                            ^
+      |                                                                         --------------------
+      |                                                                         static_cast<hcFloat> ((cosl(phi)))
+engine/math/hcCoordTransform.cpp:802:124: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  802 |         ep      = Vec3D((hcFloat)(-sinl(phi)),                          (hcFloat)(cosl(phi)),                     (hcFloat)0.0);; //*/
+      |                                                                                                                            ^~~
+      |                                                                                                                   ------------
+      |                                                                                                                   static_cast<hcFloat> (0.0)
+engine/math/hcCoordTransform.cpp:802:115: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  802 |         ep      = Vec3D((hcFloat)(-sinl(phi)),                          (hcFloat)(cosl(phi)),                     (hcFloat)0.0);; //*/
+      |                                                                                                                   ^~~~~~~~~~~~
+
+check: 62 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

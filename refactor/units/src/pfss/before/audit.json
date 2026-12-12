@@ -1,0 +1,705 @@
+{
+  "files": [
+    "src/pfss.h",
+    "src/pfss.cpp"
+  ],
+  "classes": [
+    "PFSSsolution_SHC",
+    "PFSSsolution_SHC_sun",
+    "PFSSsolution_SHC_hoek",
+    "CSSS_magfield",
+    "PFSS_visualization"
+  ],
+  "score": 131,
+  "counts": {
+    "medium": 33,
+    "low": 30,
+    "high": 7,
+    "info": 2
+  },
+  "documented": [
+    46,
+    80
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 5,
+    "S04": 3,
+    "S07": 5,
+    "S08": 3,
+    "S09": 3,
+    "C01": 4,
+    "C05": 2,
+    "M01": 3,
+    "D01": 7,
+    "S05": 2,
+    "S06": 2,
+    "S02": 2,
+    "C02": 1,
+    "D04": 1,
+    "L01": 2,
+    "C04": 3,
+    "L03": 1,
+    "M03": 5,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "M07": 1,
+    "L04": 1,
+    "L05": 2,
+    "L06": 6,
+    "L13": 1,
+    "L09": 3,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 22,
+      "subject": "PFSSsolution_SHC",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 35,
+      "subject": "PFSSsolution_SHC",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 37,
+      "subject": "PFSSsolution_SHC",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 24,
+      "subject": "PFSSsolution_SHC",
+      "message": "5 fundamental/pointer member(s) without default member initializer (assLegPoly, coeffOrder, g, h, sourceSurfaceFactor): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 24,
+      "subject": "PFSSsolution_SHC",
+      "message": "5 public data member(s) (assLegPoly, coeffOrder, g, h, sourceSurfaceFactor) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 47,
+      "subject": "PFSSsolution_SHC",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): exportCoefficients (L47, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 44,
+      "subject": "PFSSsolution_SHC",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (importCoefficients) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/pfss.h",
+      "line": 24,
+      "subject": "PFSSsolution_SHC",
+      "message": "owning raw pointer member(s): assLegPoly (AssocLegendrePoly_sun**), g (hcFloat **), h (hcFloat **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 37,
+      "subject": "PFSSsolution_SHC",
+      "message": "3/17 public members undocumented: initNULL (L37), clear (L38), init (L39).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 54,
+      "subject": "PFSSsolution_SHC_sun",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 58,
+      "subject": "PFSSsolution_SHC_sun",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "src/pfss.h",
+      "line": 59,
+      "subject": "PFSSsolution_SHC_sun",
+      "message": "public non-virtual destructor in a class with virtual functions: deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 64,
+      "subject": "PFSSsolution_SHC_sun",
+      "message": "2 virtual function(s) in a derived class without `override` (init, eval): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 64,
+      "subject": "PFSSsolution_SHC_sun",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 62,
+      "subject": "PFSSsolution_SHC_sun",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): operator- (L62, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 54,
+      "subject": "PFSSsolution_SHC_sun",
+      "message": "class PFSSsolution_SHC_sun has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 64,
+      "subject": "PFSSsolution_SHC_sun",
+      "message": "2/7 public members undocumented: init (L64), eval (L66).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 69,
+      "subject": "PFSSsolution_SHC_hoek",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 73,
+      "subject": "PFSSsolution_SHC_hoek",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "src/pfss.h",
+      "line": 74,
+      "subject": "PFSSsolution_SHC_hoek",
+      "message": "public non-virtual destructor in a class with virtual functions: deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 79,
+      "subject": "PFSSsolution_SHC_hoek",
+      "message": "2 virtual function(s) in a derived class without `override` (init, eval): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 79,
+      "subject": "PFSSsolution_SHC_hoek",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 77,
+      "subject": "PFSSsolution_SHC_hoek",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): operator- (L77, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 69,
+      "subject": "PFSSsolution_SHC_hoek",
+      "message": "class PFSSsolution_SHC_hoek has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 72,
+      "subject": "PFSSsolution_SHC_hoek",
+      "message": "5/7 public members undocumented: PFSSsolution_SHC_hoek (L72), PFSSsolution_SHC_hoek (L73), ~PFSSsolution_SHC_hoek (L74), init (L79), eval (L81).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 90,
+      "subject": "CSSS_magfield",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 100,
+      "subject": "CSSS_magfield",
+      "message": "constructor `CSSS_magfield(const char *filename)` is callable with one argument and not `explicit`: `CSSS_magfield x = filename;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 105,
+      "subject": "CSSS_magfield",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 92,
+      "subject": "CSSS_magfield",
+      "message": "5 fundamental/pointer member(s) without default member initializer (assLegPoly, order, g, h, sourceSurfaceFactor): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 92,
+      "subject": "CSSS_magfield",
+      "message": "5 public data member(s) (assLegPoly, order, g, h, sourceSurfaceFactor) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 109,
+      "subject": "CSSS_magfield",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): eval (L109, body reads only), exportCoefficients (L112, body reads only), dump (L115, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 111,
+      "subject": "CSSS_magfield",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (load) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/pfss.h",
+      "line": 92,
+      "subject": "CSSS_magfield",
+      "message": "owning raw pointer member(s): assLegPoly (AssocLegendrePoly_sun**), g (double **), h (double **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 105,
+      "subject": "CSSS_magfield",
+      "message": "7/17 public members undocumented: initNULL (L105), clear (L106), init (L107), eval (L109), load (L111), exportCoefficients (L112), dump (L115).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "src/pfss.h",
+      "line": 124,
+      "subject": "PFSS_visualization",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 148,
+      "subject": "PFSS_visualization",
+      "message": "constructor `PFSS_visualization(char* filename)` is callable with one argument and not `explicit`: `PFSS_visualization x = filename;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 152,
+      "subject": "PFSS_visualization",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 132,
+      "subject": "PFSS_visualization",
+      "message": "14 fundamental/pointer member(s) without default member initializer (magLines, drawScale, numFrames, lowerSS, upperSS, lowerOrder, upperOrder, animationPlaying \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 127,
+      "subject": "PFSS_visualization",
+      "message": "18 public data member(s) (sun, sources, overlay, magfield, magLines, drawScale \u2026) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/pfss.h",
+      "line": 166,
+      "subject": "PFSS_visualization",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/pfss.h",
+      "line": 132,
+      "subject": "PFSS_visualization",
+      "message": "owning raw pointer member(s): magLines (hcDObject3D *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 127,
+      "subject": "PFSS_visualization",
+      "message": "17/32 public members undocumented: sun (L127), sources (L128), overlay (L130), magfield (L131), magLines (L132), drawScale (L133), lowerOrder (L138), contourProjScreenID (L146), PFSS_visualization (L148), PFSS_visualization (L149), ~PFSS_visualization (L150), init (L152) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "src/pfss.h",
+      "line": 1,
+      "subject": "pfss.h",
+      "message": "no `\\file` block although the header declares 2 free function(s) (getDipoleField, getDipoleCurrentField): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/pfss.cpp",
+      "line": 15,
+      "subject": "pfss.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/pfss.cpp",
+      "line": 16,
+      "subject": "pfss.cpp",
+      "message": "`using namespace boost` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 1289,
+      "subject": "pfss.cpp",
+      "message": "`#define maxNumPointsPerMagLine 1000`: an untyped macro \u2014 `inline constexpr <type> maxNumPointsPerMagLine = 1000;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 1507,
+      "subject": "pfss.cpp",
+      "message": "`#define outputwidth 800`: an untyped macro \u2014 `inline constexpr <type> outputwidth = 800;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 1508,
+      "subject": "pfss.cpp",
+      "message": "`#define outputheight 200`: an untyped macro \u2014 `inline constexpr <type> outputheight = 200;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 8,
+      "subject": "pfss.cpp",
+      "message": "2 C / quoted standard header include(s) (L8, L9): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 1092,
+      "subject": "pfss.cpp",
+      "message": "8 call(s) to malloc (L1092, L1093, L1094, L1095 \u2026 (+4)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 1276,
+      "subject": "pfss.cpp",
+      "message": "8 call(s) to free (L1276, L1277, L1278, L1279 \u2026 (+4)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 203,
+      "subject": "pfss.cpp",
+      "message": "15 call(s) to strncpy (L203, L226, L237, L257 \u2026 (+11)): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 309,
+      "subject": "pfss.cpp",
+      "message": "14 call(s) to strcat (L309, L312, L313, L325 \u2026 (+10)): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 304,
+      "subject": "pfss.cpp",
+      "message": "14 call(s) to sprintf (L304, L308, L320, L324 \u2026 (+10)): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 406,
+      "subject": "pfss.cpp",
+      "message": "23 `new` and 14 `delete` expression(s) (L406, L407, L408, L412, L413, L414 \u2026 (+31)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 107,
+      "subject": "pfss.cpp",
+      "message": "21 use(s) of NULL: `nullptr` (L107, L108, L109, L115 \u2026 (+17)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 32,
+      "subject": "pfss.cpp",
+      "message": "30 C-style cast(s) (L32, L68, L209, L228 \u2026 (+26)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 185,
+      "subject": "pfss.cpp",
+      "message": "17 fixed char buffer(s) (L185, L186, L297, L298 \u2026 (+13)): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 35,
+      "subject": "pfss.cpp",
+      "message": "33 write(s) to std streams outside dump/print functions (L35, L64, L91, L100, L314, L316 \u2026 (+27)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 774,
+      "subject": "pfss.cpp",
+      "message": "commented-out code L774\u2013L775: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 1368,
+      "subject": "pfss.cpp",
+      "message": "commented-out code L1368\u2013L1369: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 1319,
+      "subject": "pfss.cpp",
+      "message": "marker: TODO please review this",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 1320,
+      "subject": "pfss.cpp",
+      "message": "marker: TODO please review this",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 1524,
+      "subject": "pfss.cpp",
+      "message": "marker: TODO review this",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 1525,
+      "subject": "pfss.cpp",
+      "message": "marker: TODO review this",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 1551,
+      "subject": "pfss.cpp",
+      "message": "marker: TODO review this",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 1552,
+      "subject": "pfss.cpp",
+      "message": "marker: TODO review this",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 1000,
+      "subject": "pfss.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L1000).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 182,
+      "subject": "PFSSsolution_SHC::importCoefficients",
+      "message": "112-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/pfss.cpp",
+      "line": 1040,
+      "subject": "PFSS_visualization::compareCoeffFiles",
+      "message": "246-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/pfss.cpp",
+      "line": 1385,
+      "subject": "PFSS_visualization::loadAnimation",
+      "message": "121-line function.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/pfss.h",
+      "line": 1,
+      "subject": "PFSSsolution_SHC, PFSSsolution_SHC_sun, PFSSsolution_SHC_hoek, CSSS_magfield, PFSS_visualization",
+      "message": "no test file references PFSSsolution_SHC, PFSSsolution_SHC_sun, PFSSsolution_SHC_hoek, CSSS_magfield, PFSS_visualization (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,1508 @@
+{
+  "files": [
+    "src/instrument.h",
+    "src/instrument.cpp"
+  ],
+  "classes": [
+    "Observation",
+    "ObservationMagnetometer",
+    "ObservationSpeed",
+    "ObservationXuBorovsky",
+    "ObservationVelocity",
+    "ObservationImage",
+    "Instrument",
+    "InstrumentMagnetometer",
+    "InstrumentSpeed",
+    "InstrumentVelocity",
+    "InstrumentXuBorovsky",
+    "Imager",
+    "threadParameterLOS"
+  ],
+  "score": 227,
+  "counts": {
+    "medium": 64,
+    "low": 94,
+    "info": 1,
+    "high": 1
+  },
+  "documented": [
+    25,
+    161
+  ],
+  "tests": [
+    "tests/test_hcSpacecraft.cpp:13"
+  ],
+  "by_id": {
+    "S01": 24,
+    "S02": 13,
+    "S03": 6,
+    "S04": 11,
+    "S09": 8,
+    "C01": 1,
+    "C05": 11,
+    "D01": 26,
+    "S06": 10,
+    "S08": 5,
+    "C02": 2,
+    "S07": 2,
+    "M08": 3,
+    "D02": 1,
+    "D04": 1,
+    "M04": 2,
+    "M05": 2,
+    "L04": 2,
+    "L10": 6,
+    "L01": 1,
+    "L03": 1,
+    "M03": 2,
+    "M02": 1,
+    "M09": 1,
+    "M07": 1,
+    "L05": 6,
+    "L06": 6,
+    "L13": 3,
+    "L09": 2
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 23,
+      "subject": "Observation",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 29,
+      "subject": "Observation",
+      "message": "constructor `Observation(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `Observation x = date;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 34,
+      "subject": "Observation",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 35,
+      "subject": "Observation",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 36,
+      "subject": "Observation",
+      "message": "operator>= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 37,
+      "subject": "Observation",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 38,
+      "subject": "Observation",
+      "message": "operator<= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 34,
+      "subject": "Observation",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 30,
+      "subject": "Observation",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 31,
+      "subject": "Observation",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 26,
+      "subject": "Observation",
+      "message": "2 public data member(s) (date, instrument) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 34,
+      "subject": "Observation",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): operator== (L34, body reads only), operator> (L35, body reads only), operator>= (L36, body reads only), operator< (L37, body reads only), operator<= (L38, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 50,
+      "subject": "Observation",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 23,
+      "subject": "Observation",
+      "message": "class Observation has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 29,
+      "subject": "Observation",
+      "message": "14/18 public members undocumented: Observation (L29), Observation (L30), ~Observation (L31), operator= (L33), operator== (L34), operator> (L35), operator>= (L36), operator< (L37), operator<= (L38), clone (L46), toString (L48), exportBinary (L50) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 57,
+      "subject": "ObservationMagnetometer",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 62,
+      "subject": "ObservationMagnetometer",
+      "message": "constructor `ObservationMagnetometer(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `ObservationMagnetometer x = date;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 63,
+      "subject": "ObservationMagnetometer",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 64,
+      "subject": "ObservationMagnetometer",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 74,
+      "subject": "ObservationMagnetometer",
+      "message": "4 virtual function(s) in a derived class without `override` (getB, exportBinary, importBinary, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 60,
+      "subject": "ObservationMagnetometer",
+      "message": "1 public data member(s) (B) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 76,
+      "subject": "ObservationMagnetometer",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 57,
+      "subject": "ObservationMagnetometer",
+      "message": "class ObservationMagnetometer has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 62,
+      "subject": "ObservationMagnetometer",
+      "message": "10/12 public members undocumented: ObservationMagnetometer (L62), ObservationMagnetometer (L63), ~ObservationMagnetometer (L64), operator= (L66), operator+= (L68), clone (L70), operator/= (L72), exportBinary (L76), importBinary (L78), dump (L80).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 83,
+      "subject": "ObservationSpeed",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 88,
+      "subject": "ObservationSpeed",
+      "message": "constructor `ObservationSpeed(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `ObservationSpeed x = date;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 89,
+      "subject": "ObservationSpeed",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 90,
+      "subject": "ObservationSpeed",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 100,
+      "subject": "ObservationSpeed",
+      "message": "4 virtual function(s) in a derived class without `override` (getSpeed, exportBinary, importBinary, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 86,
+      "subject": "ObservationSpeed",
+      "message": "1 fundamental/pointer member(s) without default member initializer (speed): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 86,
+      "subject": "ObservationSpeed",
+      "message": "1 public data member(s) (speed) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 102,
+      "subject": "ObservationSpeed",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 83,
+      "subject": "ObservationSpeed",
+      "message": "class ObservationSpeed has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 86,
+      "subject": "ObservationSpeed",
+      "message": "11/12 public members undocumented: speed (L86), ObservationSpeed (L88), ObservationSpeed (L89), ~ObservationSpeed (L90), operator= (L92), operator+= (L94), operator/= (L96), clone (L98), exportBinary (L102), importBinary (L104), dump (L106).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 109,
+      "subject": "ObservationXuBorovsky",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 115,
+      "subject": "ObservationXuBorovsky",
+      "message": "constructor `ObservationXuBorovsky(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `ObservationXuBorovsky x = date;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 116,
+      "subject": "ObservationXuBorovsky",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 117,
+      "subject": "ObservationXuBorovsky",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 127,
+      "subject": "ObservationXuBorovsky",
+      "message": "5 virtual function(s) in a derived class without `override` (getDensity, getTemperature, exportBinary, importBinary, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 112,
+      "subject": "ObservationXuBorovsky",
+      "message": "2 fundamental/pointer member(s) without default member initializer (densProton, tempProton): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 112,
+      "subject": "ObservationXuBorovsky",
+      "message": "2 public data member(s) (densProton, tempProton) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 131,
+      "subject": "ObservationXuBorovsky",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 109,
+      "subject": "ObservationXuBorovsky",
+      "message": "class ObservationXuBorovsky has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 115,
+      "subject": "ObservationXuBorovsky",
+      "message": "12/14 public members undocumented: ObservationXuBorovsky (L115), ObservationXuBorovsky (L116), ~ObservationXuBorovsky (L117), operator= (L119), operator+= (L121), operator/= (L123), clone (L125), getDensity (L127), getTemperature (L129), exportBinary (L131), importBinary (L133), dump (L135).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 138,
+      "subject": "ObservationVelocity",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 143,
+      "subject": "ObservationVelocity",
+      "message": "constructor `ObservationVelocity(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `ObservationVelocity x = date;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 144,
+      "subject": "ObservationVelocity",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 145,
+      "subject": "ObservationVelocity",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 155,
+      "subject": "ObservationVelocity",
+      "message": "5 virtual function(s) in a derived class without `override` (getVelocity, getSpeed, exportBinary, importBinary, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 141,
+      "subject": "ObservationVelocity",
+      "message": "1 public data member(s) (velocity) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 159,
+      "subject": "ObservationVelocity",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 138,
+      "subject": "ObservationVelocity",
+      "message": "class ObservationVelocity has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 141,
+      "subject": "ObservationVelocity",
+      "message": "12/13 public members undocumented: velocity (L141), ObservationVelocity (L143), ObservationVelocity (L144), ~ObservationVelocity (L145), operator= (L147), operator+= (L149), operator/= (L151), clone (L153), getSpeed (L157), exportBinary (L159), importBinary (L161), dump (L163).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 166,
+      "subject": "ObservationImage",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 171,
+      "subject": "ObservationImage",
+      "message": "constructor `ObservationImage(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE, std::string filename=\"\")` is callable with one argument and not `explicit`: `ObservationImage x = date;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 172,
+      "subject": "ObservationImage",
+      "message": "constructor `ObservationImage(std::string line=\"\")` is callable with one argument and not `explicit`: `ObservationImage x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 174,
+      "subject": "ObservationImage",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 184,
+      "subject": "ObservationImage",
+      "message": "2 virtual function(s) in a derived class without `override` (toString, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 169,
+      "subject": "ObservationImage",
+      "message": "1 public data member(s) (filename) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 171,
+      "subject": "ObservationImage",
+      "message": "2 class-type parameter(s) passed by value (ObservationImage(std::string filename), ObservationImage(std::string line)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 166,
+      "subject": "ObservationImage",
+      "message": "class ObservationImage has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 169,
+      "subject": "ObservationImage",
+      "message": "11/11 public members undocumented: filename (L169), ObservationImage (L171), ObservationImage (L172), ObservationImage (L173), ~ObservationImage (L174), operator= (L176), operator+= (L178), operator/= (L180), clone (L182), toString (L184), dump (L186).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 189,
+      "subject": "Instrument",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 199,
+      "subject": "Instrument",
+      "message": "constructor `Instrument(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `Instrument x = id;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 200,
+      "subject": "Instrument",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 203,
+      "subject": "Instrument",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 205,
+      "subject": "Instrument",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 193,
+      "subject": "Instrument",
+      "message": "2 fundamental/pointer member(s) without default member initializer (samplePeriod, spacecraft): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 192,
+      "subject": "Instrument",
+      "message": "6 public data member(s) (id, samplePeriod, observationFiles, directory, observations, spacecraft) next to 9 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 214,
+      "subject": "Instrument",
+      "message": "5 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadObservations, getObservation, exportBinary, importBinary, resample) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 205,
+      "subject": "Instrument",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcSpacecraft *spacecraft), importBinary(hcSpacecraft *mount)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 189,
+      "subject": "Instrument",
+      "message": "class Instrument has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 199,
+      "subject": "Instrument",
+      "message": "6/19 public members undocumented: Instrument (L199), Instrument (L200), operator= (L201), ~Instrument (L203), init (L205), dump (L232).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 236,
+      "subject": "InstrumentMagnetometer",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 239,
+      "subject": "InstrumentMagnetometer",
+      "message": "constructor `InstrumentMagnetometer(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstrumentMagnetometer x = id;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 240,
+      "subject": "InstrumentMagnetometer",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 241,
+      "subject": "InstrumentMagnetometer",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 245,
+      "subject": "InstrumentMagnetometer",
+      "message": "2 virtual function(s) in a derived class without `override` (getB, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 245,
+      "subject": "InstrumentMagnetometer",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getB) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 236,
+      "subject": "InstrumentMagnetometer",
+      "message": "class InstrumentMagnetometer has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 239,
+      "subject": "InstrumentMagnetometer",
+      "message": "5/6 public members undocumented: InstrumentMagnetometer (L239), InstrumentMagnetometer (L240), ~InstrumentMagnetometer (L241), operator= (L243), dump (L248).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 251,
+      "subject": "InstrumentSpeed",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 254,
+      "subject": "InstrumentSpeed",
+      "message": "constructor `InstrumentSpeed(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstrumentSpeed x = id;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 255,
+      "subject": "InstrumentSpeed",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 256,
+      "subject": "InstrumentSpeed",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 260,
+      "subject": "InstrumentSpeed",
+      "message": "2 virtual function(s) in a derived class without `override` (getSpeed, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 260,
+      "subject": "InstrumentSpeed",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getSpeed) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 251,
+      "subject": "InstrumentSpeed",
+      "message": "class InstrumentSpeed has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 254,
+      "subject": "InstrumentSpeed",
+      "message": "6/6 public members undocumented: InstrumentSpeed (L254), InstrumentSpeed (L255), ~InstrumentSpeed (L256), operator= (L258), getSpeed (L260), dump (L262).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 265,
+      "subject": "InstrumentVelocity",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 268,
+      "subject": "InstrumentVelocity",
+      "message": "constructor `InstrumentVelocity(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstrumentVelocity x = id;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 269,
+      "subject": "InstrumentVelocity",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 270,
+      "subject": "InstrumentVelocity",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 274,
+      "subject": "InstrumentVelocity",
+      "message": "3 virtual function(s) in a derived class without `override` (getSpeed, getVelocity, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 274,
+      "subject": "InstrumentVelocity",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getSpeed, getVelocity) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 265,
+      "subject": "InstrumentVelocity",
+      "message": "class InstrumentVelocity has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 268,
+      "subject": "InstrumentVelocity",
+      "message": "7/7 public members undocumented: InstrumentVelocity (L268), InstrumentVelocity (L269), ~InstrumentVelocity (L270), operator= (L272), getSpeed (L274), getVelocity (L276), dump (L278).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 281,
+      "subject": "InstrumentXuBorovsky",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 284,
+      "subject": "InstrumentXuBorovsky",
+      "message": "constructor `InstrumentXuBorovsky(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstrumentXuBorovsky x = id;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 285,
+      "subject": "InstrumentXuBorovsky",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 286,
+      "subject": "InstrumentXuBorovsky",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 290,
+      "subject": "InstrumentXuBorovsky",
+      "message": "3 virtual function(s) in a derived class without `override` (getDensity, getTemperature, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 290,
+      "subject": "InstrumentXuBorovsky",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getDensity, getTemperature) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 281,
+      "subject": "InstrumentXuBorovsky",
+      "message": "class InstrumentXuBorovsky has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 284,
+      "subject": "InstrumentXuBorovsky",
+      "message": "7/7 public members undocumented: InstrumentXuBorovsky (L284), InstrumentXuBorovsky (L285), ~InstrumentXuBorovsky (L286), operator= (L288), getDensity (L290), getTemperature (L292), dump (L294).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 298,
+      "subject": "Imager",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 307,
+      "subject": "Imager",
+      "message": "constructor `Imager(hcFloat fov=0.5*2*PI/360.0, const std::string &configFN=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `Imager x = fov;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 308,
+      "subject": "Imager",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 311,
+      "subject": "Imager",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 315,
+      "subject": "Imager",
+      "message": "2 virtual function(s) in a derived class without `override` (init, loadObservationsVirtual): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 315,
+      "subject": "Imager",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 305,
+      "subject": "Imager",
+      "message": "1 fundamental/pointer member(s) without default member initializer (fov): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 305,
+      "subject": "Imager",
+      "message": "1 public data member(s) (fov) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 319,
+      "subject": "Imager",
+      "message": "6 function(s) whose result is the point of calling them lack `[[nodiscard]]` (renameObservations, createConfigFile, getObservation, drawImage, drawMagneticLOS, drawMagneticLOS_MP) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 315,
+      "subject": "Imager",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcSpacecraft *spacecraft), createMagneticLOS_threadEntryPoint(void *parameter)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 298,
+      "subject": "Imager",
+      "message": "class Imager has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 307,
+      "subject": "Imager",
+      "message": "15/16 public members undocumented: Imager (L307), Imager (L308), operator= (L310), ~Imager (L311), init (L315), loadObservationsVirtual (L317), renameObservations (L319), createConfigFile (L321), getObservation (L323), getView (L325), getBaseVectors (L327), drawImage (L331) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 300,
+      "subject": "Imager",
+      "message": "2 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 27,
+      "subject": "threadParameterLOS",
+      "message": "14 fundamental/pointer member(s) without default member initializer (threadID, workID, numRunningThreads, runningMutex, grid, threadRunning, width, height \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 48,
+      "subject": "threadParameterLOS",
+      "message": "1 class-type parameter(s) passed by value (init(Vec3D pos)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 48,
+      "subject": "threadParameterLOS",
+      "message": "7 raw pointer parameter(s) in the public API (init(uint *numRunningThreads), init(pthread_mutex_t *runningMutex), init(volatile _Atomic_word *threadRunning), init(SphericalGrid *grid), init(Imager *imager) \u2026): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.cpp",
+      "line": 25,
+      "subject": "threadParameterLOS",
+      "message": "class threadParameterLOS has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrument.cpp",
+      "line": 27,
+      "subject": "threadParameterLOS",
+      "message": "20/20 public members undocumented: threadID (L27), workID (L28), numRunningThreads (L29), runningMutex (L30), grid (L31), threadRunning (L33), width (L34), height (L35), imager (L36), canvas (L37), occ (L38), date (L39) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "src/instrument.h",
+      "line": 1,
+      "subject": "instrument.h",
+      "message": "no `\\file` block although the header declares 2 free function(s) (downloadLASCOimages, downloadEITimages): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 199,
+      "subject": "instrument.h",
+      "message": "7 use(s) of NULL: `nullptr` (L199, L239, L254, L268 \u2026 (+3)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 396,
+      "subject": "instrument.h",
+      "message": "2 C-style cast(s) (L396, L408): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 430,
+      "subject": "instrument.h",
+      "message": "1 write(s) to std streams outside dump/print functions (L430): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 345,
+      "subject": "Imager::drawImage",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 331,
+      "subject": "Imager::drawImage",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 335,
+      "subject": "Imager::drawMagneticLOS",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/instrument.h",
+      "line": 338,
+      "subject": "Imager::drawMagneticLOS_MP",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/instrument.cpp",
+      "line": 21,
+      "subject": "instrument.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 15,
+      "subject": "instrument.cpp",
+      "message": "1 C / quoted standard header include(s) (L15): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 828,
+      "subject": "instrument.cpp",
+      "message": "1 call(s) to strncpy (L828): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/instrument.cpp",
+      "line": 1856,
+      "subject": "instrument.cpp",
+      "message": "5 call(s) to sprintf (L1856, L1857, L1913, L1914 \u2026 (+1)): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/instrument.cpp",
+      "line": 151,
+      "subject": "instrument.cpp",
+      "message": "18 `new` and 1 `delete` expression(s) (L151, L237, L320, L417, L519, L614 \u2026 (+13)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 669,
+      "subject": "instrument.cpp",
+      "message": "15 use(s) of NULL: `nullptr` (L669, L743, L778, L783 \u2026 (+11)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "src/instrument.cpp",
+      "line": 1354,
+      "subject": "instrument.cpp",
+      "message": "7 C-style cast(s) (L1354, L1421, L1452, L1535 \u2026 (+3)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 166,
+      "subject": "instrument.cpp",
+      "message": "20 byte-reinterpreting cast(s) for binary I/O (L166, L174, L333, L347 \u2026 (+16)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 827,
+      "subject": "instrument.cpp",
+      "message": "4 fixed char buffer(s) (L827, L856, L1855, L1912): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 342,
+      "subject": "instrument.cpp",
+      "message": "26 write(s) to std streams outside dump/print functions (L342, L445, L547, L588, L684, L723 \u2026 (+20)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1476,
+      "subject": "instrument.cpp",
+      "message": "commented-out code L1476\u2013L1478: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1543,
+      "subject": "instrument.cpp",
+      "message": "commented-out code L1543\u2013L1544: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1621,
+      "subject": "instrument.cpp",
+      "message": "commented-out code L1621\u2013L1622: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1761,
+      "subject": "instrument.cpp",
+      "message": "commented-out code L1761\u2013L1762: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1770,
+      "subject": "instrument.cpp",
+      "message": "commented-out code L1770\u2013L1771: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1773,
+      "subject": "instrument.cpp",
+      "message": "commented-out code L1773\u2013L1774: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1273,
+      "subject": "instrument.cpp",
+      "message": "marker: TODO LASCO C2?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1308,
+      "subject": "instrument.cpp",
+      "message": "marker: TODO\", spacecraft);",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1412,
+      "subject": "instrument.cpp",
+      "message": "marker: TODO: employ Instrument::getObservation",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1434,
+      "subject": "instrument.cpp",
+      "message": "marker: TODO: let the user decide, how far off the image is allowed to be",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1435,
+      "subject": "instrument.cpp",
+      "message": "marker: TODO: this has to be remedied",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1539,
+      "subject": "instrument.cpp",
+      "message": "marker: TODO: elliptical",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "high",
+      "file": "src/instrument.cpp",
+      "line": 1860,
+      "subject": "instrument.cpp",
+      "message": "system(): shell injection surface and untestable; use the library API or std::filesystem (3, L1860, L1918, L1943).",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/instrument.cpp",
+      "line": 1628,
+      "subject": "instrument.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (2, L1628, L1638).",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1657,
+      "subject": "instrument.cpp",
+      "message": "sleep() (1, L1657).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1480,
+      "subject": "Imager::drawMagneticLOS",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1558,
+      "subject": "Imager::drawMagneticLOS_MP",
+      "message": "108-line function.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1558,
+      "subject": "Imager::drawMagneticLOS_MP",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/instrument.cpp",
+      "line": 1671,
+      "subject": "Imager::createMagneticLOS_threadEntryPoint",
+      "message": "113-line function.",
+      "verify": false
+    }
+  ]
+}

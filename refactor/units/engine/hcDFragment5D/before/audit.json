@@ -1,0 +1,47 @@
+{
+  "files": [
+    "engine/hcDFragment5D.h",
+    "engine/hcDFragment5D.cpp"
+  ],
+  "classes": [
+    "hcDFragment5D",
+    "CubeSimple5D",
+    "hcDProjected5DObject"
+  ],
+  "score": 3,
+  "counts": {
+    "low": 1,
+    "medium": 1
+  },
+  "documented": [
+    8,
+    8
+  ],
+  "tests": [
+    "tests/test_hcDFragment5D.cpp:12"
+  ],
+  "by_id": {
+    "S09": 1,
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDFragment5D.h",
+      "line": 74,
+      "subject": "hcDProjected5DObject",
+      "message": "2 public data member(s) (original, projection) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcDFragment5D.cpp",
+      "line": 74,
+      "subject": "hcDFragment5D.cpp",
+      "message": "3 `new` and 1 `delete` expression(s) (L74, L159, L160, L80): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    }
+  ]
+}

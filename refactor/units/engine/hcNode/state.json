@@ -1,0 +1,128 @@
+{
+  "unit": "engine/hcNode",
+  "files": [
+    "engine/hcNode.h",
+    "engine/hcNode.cpp"
+  ],
+  "classes": [
+    "hcNode",
+    "hcAstarNode",
+    "hcAstarNode_dirGraph",
+    "hcAstarNodeSet",
+    "hcAstarSearch",
+    "hcAstarGraphSearch"
+  ],
+  "status": "done",
+  "created": "2026-10-01T16:18:11",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-01T16:18:05",
+      "label": "",
+      "head": "8f82fff",
+      "dirty_files": 0,
+      "audit": {
+        "score": 116,
+        "high": 7,
+        "medium": 24,
+        "low": 33,
+        "info": 0,
+        "documented": 7,
+        "public_total": 67,
+        "tests": [
+          "tests/test_skeleton.cpp:598"
+        ]
+      },
+      "warnings": {
+        "target": 25,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 15,
+          "-Wunused-parameter": 3,
+          "-Wold-style-cast": 3,
+          "-Wextra": 2,
+          "-Wsign-conversion": 2
+        }
+      },
+      "tidy": {
+        "total": 113,
+        "by_check": {
+          "modernize-use-nullptr": 30,
+          "cppcoreguidelines-owning-memory": 18,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 11,
+          "cppcoreguidelines-pro-type-member-init": 9,
+          "cppcoreguidelines-special-member-functions": 5,
+          "modernize-use-nodiscard": 5,
+          "bugprone-derived-method-shadowing-base-method": 5,
+          "google-explicit-constructor": 3,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 3,
+          "misc-unused-parameters": 3,
+          "cppcoreguidelines-no-malloc": 3,
+          "cppcoreguidelines-pro-type-cstyle-cast": 3,
+          "misc-const-correctness": 3,
+          "readability-make-member-function-const": 2,
+          "bugprone-copy-constructor-init": 2,
+          "readability-simplify-boolean-expr": 2,
+          "cppcoreguidelines-narrowing-conversions": 2,
+          "cppcoreguidelines-init-variables": 2,
+          "clang-analyzer-security.ArrayBound": 1,
+          "modernize-use-equals-default": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 63,
+        "by_category": {
+          "config": 2,
+          "undocumented": 53,
+          "incomplete": 8
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-01T17:29:01",
+      "label": "",
+      "head": "fd7902c",
+      "dirty_files": 4,
+      "audit": {
+        "score": 20,
+        "high": 0,
+        "medium": 4,
+        "low": 12,
+        "info": 0,
+        "documented": 45,
+        "public_total": 45,
+        "tests": [
+          "tests/test_hcNode.cpp:10",
+          "tests/test_skeleton.cpp:598"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 7,
+        "by_check": {
+          "cppcoreguidelines-special-member-functions": 4,
+          "misc-const-correctness": 3
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "fd7902c"
+  ],
+  "notes": "",
+  "updated": "2026-10-01T17:34:38"
+}

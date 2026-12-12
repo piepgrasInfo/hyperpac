@@ -1,0 +1,157 @@
+# engine/hcNode
+$ /usr/bin/clang-tidy engine/hcNode.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcNode\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 113 diagnostic(s) in 20 check(s)
+
+## modernize-use-nullptr (30)
+- `engine/hcNode.cpp:42` use nullptr
+- `engine/hcNode.cpp:43` use nullptr
+- `engine/hcNode.cpp:44` use nullptr
+- `engine/hcNode.cpp:48` use nullptr
+- `engine/hcNode.cpp:55` use nullptr
+- `engine/hcNode.cpp:63` use nullptr
+- `engine/hcNode.cpp:64` use nullptr
+- `engine/hcNode.cpp:104` use nullptr
+- `engine/hcNode.cpp:109` use nullptr
+- `engine/hcNode.cpp:296` use nullptr
+- `engine/hcNode.cpp:360` use nullptr
+- `engine/hcNode.cpp:363` use nullptr
+- `engine/hcNode.cpp:371` use nullptr
+- `engine/hcNode.cpp:372` use nullptr
+- `engine/hcNode.cpp:373` use nullptr
+- `engine/hcNode.cpp:399` use nullptr
+- `engine/hcNode.cpp:413` use nullptr
+- `engine/hcNode.cpp:427` use nullptr
+- `engine/hcNode.cpp:469` use nullptr
+- `engine/hcNode.cpp:487` use nullptr
+- `engine/hcNode.cpp:505` use nullptr
+- `engine/hcNode.cpp:513` use nullptr
+- `engine/hcNode.cpp:539` use nullptr
+- `engine/hcNode.cpp:542` use nullptr
+- `engine/hcNode.cpp:544` use nullptr
+- `engine/hcNode.cpp:553` use nullptr
+- `engine/hcNode.cpp:595` use nullptr
+- `engine/hcNode.cpp:601` use nullptr
+- `engine/hcNode.cpp:618` use nullptr
+- `engine/hcNode.cpp:630` use nullptr
+
+## cppcoreguidelines-owning-memory (18)
+- `engine/hcNode.h:26` returning a newly created resource of type 'hcNode *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `engine/hcNode.h:49` returning a newly created resource of type 'hcNode *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `engine/hcNode.h:75` returning a newly created resource of type 'hcNode *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `engine/hcNode.cpp:51` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcNode.cpp:75` assigning newly created 'gsl::owner<>' to non-owner 'hcNode **'
+- `engine/hcNode.cpp:78` assigning newly created 'gsl::owner<>' to non-owner 'hcNode *'
+- `engine/hcNode.cpp:274` assigning newly created 'gsl::owner<>' to non-owner 'hcNode **'
+- `engine/hcNode.cpp:280` assigning newly created 'gsl::owner<>' to non-owner 'hcNode *'
+- `engine/hcNode.cpp:364` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcNode.cpp:398` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcNode.cpp:403` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcNode.cpp:468` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcNode.cpp:473` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcNode.cpp:540` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcNode.cpp:561` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcNode.cpp:600` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcNode.cpp:605` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcNode.cpp:617` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (11)
+- `engine/hcNode.h:41` annotate this function with 'override' or (rarely) 'final'
+- `engine/hcNode.h:47` 'virtual' is redundant since the function is already declared 'override'
+- `engine/hcNode.h:49` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcNode.h:52` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcNode.h:66` annotate this function with 'override' or (rarely) 'final'
+- `engine/hcNode.h:72` 'virtual' is redundant since the function is already declared 'override'
+- `engine/hcNode.h:73` 'virtual' is redundant since the function is already declared 'override'
+- `engine/hcNode.h:75` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcNode.h:76` annotate this function with 'override' or (rarely) 'final'
+- `engine/hcNode.h:77` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcNode.h:78` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## cppcoreguidelines-pro-type-member-init (9)
+- `engine/hcNode.cpp:17` constructor does not initialize these fields: parent, children, numChildren
+- `engine/hcNode.cpp:22` constructor does not initialize these fields: parent, children, numChildren
+- `engine/hcNode.cpp:28` constructor does not initialize these fields: parent, children, numChildren
+- `engine/hcNode.cpp:135` constructor does not initialize these fields: forwardCost, backwardCost
+- `engine/hcNode.cpp:140` constructor does not initialize these fields: forwardCost, backwardCost
+- `engine/hcNode.cpp:207` constructor does not initialize these fields: graphNode
+- `engine/hcNode.cpp:211` constructor does not initialize these fields: graphNode
+- `engine/hcNode.cpp:217` constructor does not initialize these fields: graphNode
+- `engine/hcNode.cpp:347` constructor does not initialize these fields: root, goalNode, numStepsToGoal, pathToGoal, solutionCost
+
+## cppcoreguidelines-special-member-functions (5)
+- `engine/hcNode.h:8` class 'hcNode' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcNode.h:33` class 'hcAstarNode' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcNode.h:58` class 'hcAstarNode_dirGraph' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcNode.h:100` class 'hcAstarSearch' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcNode.h:139` class 'hcAstarGraphSearch' defines a destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## modernize-use-nodiscard (5)
+- `engine/hcNode.h:26` function 'clone' should be marked [[nodiscard]]
+- `engine/hcNode.h:49` function 'clone' should be marked [[nodiscard]]
+- `engine/hcNode.h:75` function 'clone' should be marked [[nodiscard]]
+- `engine/hcNode.h:84` function 'findElement' should be marked [[nodiscard]]
+- `engine/hcNode.h:87` function 'hasElement' should be marked [[nodiscard]]
+
+## bugprone-derived-method-shadowing-base-method (5)
+- `engine/hcNode.h:43` 'hcAstarNode::clear' shadows method with the same name in class 'hcNode'
+- `engine/hcNode.h:44` 'hcAstarNode::initNULL' shadows method with the same name in class 'hcNode'
+- `engine/hcNode.h:68` 'hcAstarNode_dirGraph::clear' shadows method with the same name in class 'hcAstarNode'
+- `engine/hcNode.h:69` 'hcAstarNode_dirGraph::initNULL' shadows method with the same name in class 'hcAstarNode'
+- `engine/hcNode.h:154` 'hcAstarGraphSearch::dump' shadows method with the same name in class 'hcAstarSearch'
+
+## google-explicit-constructor (3)
+- `engine/hcNode.h:18` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcNode.h:90` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcNode.h:112` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## clang-analyzer-optin.cplusplus.VirtualCall (3)
+- `engine/hcNode.cpp:31` Call to virtual method 'hcNode::copy' during construction bypasses virtual dispatch
+- `engine/hcNode.cpp:143` Call to virtual method 'hcAstarNode::copy' during construction bypasses virtual dispatch
+- `engine/hcNode.cpp:220` Call to virtual method 'hcAstarNode_dirGraph::copy' during construction bypasses virtual dispatch
+
+## misc-unused-parameters (3)
+- `engine/hcNode.cpp:170` parameter 'other' is unused
+- `engine/hcNode.cpp:247` parameter 'other' is unused
+- `engine/hcNode.cpp:252` parameter 'other' is unused
+
+## cppcoreguidelines-no-malloc (3)
+- `engine/hcNode.cpp:364` do not manage memory manually; use RAII
+- `engine/hcNode.cpp:540` do not manage memory manually; use RAII
+- `engine/hcNode.cpp:561` do not manage memory manually; consider a container or a smart pointer
+
+## cppcoreguidelines-pro-type-cstyle-cast (3)
+- `engine/hcNode.cpp:445` do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead
+- `engine/hcNode.cpp:532` do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead
+- `engine/hcNode.cpp:561` do not use C-style cast to convert between unrelated types
+
+## misc-const-correctness (3)
+- `engine/hcNode.cpp:550` pointee of variable 'tempNode' of type 'hcAstarNode *' can be declared 'const'
+- `engine/hcNode.cpp:609` pointee of variable 'tempNode' of type 'hcAstarNode *' can be declared 'const'
+- `engine/hcNode.cpp:636` pointee of variable 'tempNode' of type 'hcAstarNode *' can be declared 'const'
+
+## readability-make-member-function-const (2)
+- `engine/hcNode.cpp:81` method 'getNumLeaves' can be made const
+- `engine/hcNode.cpp:628` method 'dump' can be made const
+
+## bugprone-copy-constructor-init (2)
+- `engine/hcNode.cpp:140` calling a base constructor other than the copy constructor
+- `engine/hcNode.cpp:217` calling a base constructor other than the copy constructor
+
+## readability-simplify-boolean-expr (2)
+- `engine/hcNode.cpp:288` redundant boolean literal in conditional return statement
+- `engine/hcNode.cpp:333` redundant boolean literal in conditional return statement
+
+## cppcoreguidelines-narrowing-conversions (2)
+- `engine/hcNode.cpp:325` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcNode.cpp:568` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+
+## cppcoreguidelines-init-variables (2)
+- `engine/hcNode.cpp:409` variable 'bestBet' is not initialized
+- `engine/hcNode.cpp:481` variable 'bestBet' is not initialized
+
+## clang-analyzer-security.ArrayBound (1)
+- `engine/hcNode.cpp:96` Out of bound access to memory after the end of the heap area
+
+## modernize-use-equals-default (1)
+- `engine/hcNode.cpp:207` use '= default' to define a trivial default constructor

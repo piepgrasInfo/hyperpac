@@ -1,0 +1,309 @@
+{
+  "files": [
+    "src/interpMagField.h",
+    "src/interpMagField.cpp"
+  ],
+  "classes": [
+    "InterplanetaryMagField",
+    "TrackedMagline"
+  ],
+  "score": 35,
+  "counts": {
+    "medium": 2,
+    "low": 26,
+    "high": 1,
+    "info": 1
+  },
+  "documented": [
+    71,
+    71
+  ],
+  "tests": [
+    "tests/test_hcStarSystem.cpp:14",
+    "tests/test_interpMagField.cpp:11"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S09": 2,
+    "C02": 1,
+    "C05": 2,
+    "M08": 1,
+    "M01": 1,
+    "L01": 1,
+    "M02": 1,
+    "L05": 17,
+    "L09": 3
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 184,
+      "subject": "InterplanetaryMagField",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 53,
+      "subject": "InterplanetaryMagField",
+      "message": "42 public data member(s) (overlay, sourceSurfaceIMG, photosphereIMG, sourceSurfaceIMG_fn, photosphereIMG_fn, labelTime \u2026) next to 12 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 127,
+      "subject": "InterplanetaryMagField",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 172,
+      "subject": "InterplanetaryMagField",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (initOverlay) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 137,
+      "subject": "InterplanetaryMagField",
+      "message": "2 raw pointer parameter(s) in the public API (control(GLFWwindow *window), screenshotCompilation(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 220,
+      "subject": "TrackedMagline",
+      "message": "8 public data member(s) (magfield, solution, magline, invPos, photScribble, ssScribble \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 248,
+      "subject": "TrackedMagline",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendToSolution, removeFromSolution) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/interpMagField.h",
+      "line": 222,
+      "subject": "TrackedMagline",
+      "message": "owning raw pointer member(s): magline (Magline3D *), photScribble (hcScribbleDot *), ssScribble (hcScribbleDot *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/interpMagField.cpp",
+      "line": 30,
+      "subject": "interpMagField.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/interpMagField.cpp",
+      "line": 97,
+      "subject": "interpMagField.cpp",
+      "message": "0 `new` and 5 `delete` expression(s) (L97, L126, L131, L167, L168): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 262,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L262\u2013L271: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 318,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L318\u2013L319: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 367,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L367\u2013L379: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 504,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L504\u2013L513: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 516,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L516\u2013L517: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 577,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L577\u2013L584: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 586,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L586\u2013L591: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 934,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L934\u2013L949: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1034,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1034\u2013L1035: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1055,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1055\u2013L1060: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1099,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1099\u2013L1103: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1105,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1105\u2013L1106: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1129,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1129\u2013L1132: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1136,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1136\u2013L1139: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1159,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1159\u2013L1166: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1168,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1168\u2013L1170: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1201,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1201\u2013L1208: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 231,
+      "subject": "InterplanetaryMagField::init",
+      "message": "159-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 542,
+      "subject": "InterplanetaryMagField::updateOverlay",
+      "message": "184-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1043,
+      "subject": "InterplanetaryMagField::computeRotationsAndExit",
+      "message": "104-line function.",
+      "verify": false
+    }
+  ]
+}

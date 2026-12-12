@@ -1,0 +1,497 @@
+{
+  "files": [
+    "engine/math/hcMatrix.h",
+    "engine/math/hcMatrix.cpp"
+  ],
+  "classes": [
+    "Matrix",
+    "MatrixNxN",
+    "Matrix2x2",
+    "Matrix3x3",
+    "Matrix4x4",
+    "Matrix5x5"
+  ],
+  "score": 73,
+  "counts": {
+    "medium": 19,
+    "low": 30,
+    "high": 1
+  },
+  "documented": [
+    42,
+    99
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 12,
+    "S02": 6,
+    "S05": 2,
+    "S08": 1,
+    "S09": 1,
+    "C01": 3,
+    "C05": 1,
+    "M06": 1,
+    "D01": 7,
+    "C02": 2,
+    "L02": 1,
+    "D04": 1,
+    "L03": 2,
+    "M05": 2,
+    "L04": 1,
+    "L05": 5,
+    "L06": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 27,
+      "subject": "Matrix",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 35,
+      "subject": "Matrix",
+      "message": "converting constructor from another `Matrix<...>` specialisation is implicit: intended (element-type promotion) or should it be `explicit`?",
+      "verify": true
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 43,
+      "subject": "Matrix",
+      "message": "1 class(es) derive from Matrix but nothing is virtual: fine for value-type inheritance as long as nothing is deleted through a base pointer \u2014 say so in the class doc, or make the destructor protected.",
+      "verify": true
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 43,
+      "subject": "Matrix",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 31,
+      "subject": "Matrix",
+      "message": "1 fundamental/pointer member(s) without default member initializer (content): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 31,
+      "subject": "Matrix",
+      "message": "1 public data member(s) (content) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 93,
+      "subject": "Matrix",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): solveSLE (L93, body reads only), transpose (L99, body reads only), subdump (L104, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 69,
+      "subject": "Matrix",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getElement) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 31,
+      "subject": "Matrix",
+      "message": "raw fixed-size array member(s) (content[rows * cols]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 45,
+      "subject": "Matrix",
+      "message": "4/27 public members undocumented: operator= (L45), addRow (L84), dump (L102), subdump (L104).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 613,
+      "subject": "MatrixNxN",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_ctor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 620,
+      "subject": "MatrixNxN",
+      "message": "converting constructor from another `MatrixNxN<...>` specialisation is implicit: intended (element-type promotion) or should it be `explicit`?",
+      "verify": true
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 624,
+      "subject": "MatrixNxN",
+      "message": "7 class(es) derive from MatrixNxN but nothing is virtual: fine for value-type inheritance as long as nothing is deleted through a base pointer \u2014 say so in the class doc, or make the destructor protected.",
+      "verify": true
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 624,
+      "subject": "MatrixNxN",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 630,
+      "subject": "MatrixNxN",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): det (L630, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 651,
+      "subject": "MatrixNxN",
+      "message": "1/11 public members undocumented: dump (L651).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 829,
+      "subject": "Matrix2x2",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 836,
+      "subject": "Matrix2x2",
+      "message": "constructor `Matrix2x2(const MatrixNxN<2, S> &other)` is callable with one argument and not `explicit`: `Matrix2x2 x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 839,
+      "subject": "Matrix2x2",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 829,
+      "subject": "Matrix2x2",
+      "message": "class Matrix2x2 has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 839,
+      "subject": "Matrix2x2",
+      "message": "7/10 public members undocumented: ~Matrix2x2 (L839), operator= (L841), operator= (L843), operator= (L846), scalex (L849), scaley (L852), scale (L855).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 863,
+      "subject": "Matrix3x3",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 870,
+      "subject": "Matrix3x3",
+      "message": "constructor `Matrix3x3(const MatrixNxN<3, S> &other)` is callable with one argument and not `explicit`: `Matrix3x3 x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 876,
+      "subject": "Matrix3x3",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 909,
+      "subject": "Matrix3x3",
+      "message": "1 class-type parameter(s) passed by value (rotateAroundAxis(Vec3D axis)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 866,
+      "subject": "Matrix3x3",
+      "message": "17/18 public members undocumented: Matrix3x3 (L866), Matrix3x3 (L868), Matrix3x3 (L870), Matrix3x3 (L873), ~Matrix3x3 (L876), operator= (L878), operator= (L880), convertSphericalToCartesian (L883), convertCartesianToSpherical (L885), scaley (L891), scalez (L894), scale (L897) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 922,
+      "subject": "Matrix4x4",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 929,
+      "subject": "Matrix4x4",
+      "message": "constructor `Matrix4x4(const MatrixNxN<4, S> &other)` is callable with one argument and not `explicit`: `Matrix4x4 x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 932,
+      "subject": "Matrix4x4",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 975,
+      "subject": "Matrix4x4",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): translate (L975, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 972,
+      "subject": "Matrix4x4",
+      "message": "2 class-type parameter(s) passed by value (rotateAtoB(const Vec3D a), rotateAtoB(const Vec3D b)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 934,
+      "subject": "Matrix4x4",
+      "message": "14/19 public members undocumented: operator= (L934), operator= (L936), set (L943), loadTFMatrix (L946), scalex (L948), scaley (L951), scalez (L954), scalew (L957), scale (L960), rotatex (L963), rotatey (L966), rotatez (L969) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 989,
+      "subject": "Matrix5x5",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 996,
+      "subject": "Matrix5x5",
+      "message": "constructor `Matrix5x5(const MatrixNxN<5, S> &other)` is callable with one argument and not `explicit`: `Matrix5x5 x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 999,
+      "subject": "Matrix5x5",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 992,
+      "subject": "Matrix5x5",
+      "message": "14/14 public members undocumented: Matrix5x5 (L992), Matrix5x5 (L994), Matrix5x5 (L996), ~Matrix5x5 (L999), operator= (L1001), operator= (L1003), loadTFMatrix (L1006), rotateXY (L1008), rotateXZ (L1011), rotateYZ (L1014), rotateXW (L1017), rotateYW (L1020) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 1,
+      "subject": "hcMatrix.h",
+      "message": "include guard `MATRICES_H` does not contain the file name `hcMatrix`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 1,
+      "subject": "hcMatrix.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 11,
+      "subject": "hcMatrix.h",
+      "message": "1 C / quoted standard header include(s) (L11): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 683,
+      "subject": "hcMatrix.h",
+      "message": "2 C-style cast(s) (L683, L699): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 282,
+      "subject": "hcMatrix.h",
+      "message": "8 write(s) to std streams outside dump/print functions (L282, L435, L488, L493, L494, L497 \u2026 (+2)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 200,
+      "subject": "hcMatrix.h",
+      "message": "commented-out code L200\u2013L201: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 344,
+      "subject": "hcMatrix.h",
+      "message": "commented-out code L344\u2013L345: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 390,
+      "subject": "hcMatrix.h",
+      "message": "commented-out code L390\u2013L391: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 670,
+      "subject": "hcMatrix.h",
+      "message": "commented-out code L670\u2013L671: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 675,
+      "subject": "hcMatrix.h",
+      "message": "commented-out code L675\u2013L676: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 986,
+      "subject": "hcMatrix.h",
+      "message": "marker: TODO: not tested",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.cpp",
+      "line": 2,
+      "subject": "hcMatrix.cpp",
+      "message": "2 C / quoted standard header include(s) (L2, L3): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.cpp",
+      "line": 455,
+      "subject": "hcMatrix.cpp",
+      "message": "1 C-style cast(s) (L455): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/math/hcMatrix.h",
+      "line": 1,
+      "subject": "Matrix, MatrixNxN, Matrix2x2, Matrix3x3, Matrix4x4, Matrix5x5",
+      "message": "no test file references Matrix, MatrixNxN, Matrix2x2, Matrix3x3, Matrix4x4, Matrix5x5 (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "files": [
+    "engine/hcWindowState.h",
+    "engine/hcWindowState.cpp"
+  ],
+  "classes": [
+    "hcWindowState"
+  ],
+  "score": 1,
+  "counts": {
+    "low": 1
+  },
+  "documented": [
+    14,
+    14
+  ],
+  "tests": [
+    "tests/test_hcCamera.cpp:16",
+    "tests/test_hcDFragment2D.cpp:20",
+    "tests/test_hcMenu.cpp:21",
+    "tests/test_hcProjection.cpp:15",
+    "tests/test_hcScene3D.cpp:15",
+    "tests/test_hcWindowState.cpp:7",
+    "tests/test_overlay.cpp:17"
+  ],
+  "by_id": {
+    "S09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcWindowState.h",
+      "line": 29,
+      "subject": "hcWindowState",
+      "message": "8 public data member(s) (width, height, framebufferWidth, framebufferHeight, aspectRatio, viewAspectRatio \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    }
+  ]
+}

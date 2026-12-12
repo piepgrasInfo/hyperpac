@@ -1,0 +1,116 @@
+{
+  "unit": "engine/math/hcLine",
+  "files": [
+    "engine/math/hcLine.h",
+    "engine/math/hcLine.cpp"
+  ],
+  "classes": [
+    "hcLine",
+    "hcLine2D",
+    "hcLine3D"
+  ],
+  "status": "done",
+  "created": "2026-09-26T23:26:04",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-26T23:26:02",
+      "label": "",
+      "head": "c754efa",
+      "dirty_files": 0,
+      "audit": {
+        "score": 40,
+        "high": 1,
+        "medium": 10,
+        "low": 15,
+        "info": 0,
+        "documented": 17,
+        "public_total": 28,
+        "tests": []
+      },
+      "warnings": {
+        "target": 14,
+        "other": 11,
+        "errors": 1,
+        "by_flag": {
+          "-Wfloat-conversion": 11,
+          "-Wunused-parameter": 1,
+          "-Wdangling-else": 1,
+          "-Wreturn-type": 1
+        }
+      },
+      "tidy": {
+        "total": 56,
+        "by_check": {
+          "misc-const-correctness": 22,
+          "cppcoreguidelines-narrowing-conversions": 9,
+          "cppcoreguidelines-avoid-magic-numbers": 4,
+          "cppcoreguidelines-special-member-functions": 3,
+          "modernize-use-equals-default": 3,
+          "readability-inconsistent-declaration-parameter-name": 2,
+          "modernize-use-nodiscard": 2,
+          "cppcoreguidelines-prefer-member-initializer": 2,
+          "google-explicit-constructor": 2,
+          "clang-diagnostic-error": 2,
+          "cppcoreguidelines-init-variables": 2,
+          "misc-unused-parameters": 1,
+          "performance-type-promotion-in-math-fn": 1,
+          "modernize-return-braced-init-list": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 53,
+        "by_category": {
+          "config": 2,
+          "other": 1,
+          "undocumented": 27,
+          "incomplete": 23
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-26T23:51:40",
+      "label": "",
+      "head": "bc6dd8c",
+      "dirty_files": 4,
+      "audit": {
+        "score": 8,
+        "high": 0,
+        "medium": 0,
+        "low": 8,
+        "info": 0,
+        "documented": 19,
+        "public_total": 19,
+        "tests": [
+          "tests/test_hcLine.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 11,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 4,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 3,
+          "modernize-return-braced-init-list": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "bc6dd8c"
+  ],
+  "notes": "",
+  "updated": "2026-09-26T23:53:51"
+}

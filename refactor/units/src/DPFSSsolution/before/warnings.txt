@@ -1,0 +1,71 @@
+# src/DPFSSsolution
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/DPFSSsolution.cpp -o <tmp>/DPFSSsolution.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./src/pfssSolution.h:8,
+                 from ./src/DPFSSsolution.h:6,
+                 from src/DPFSSsolution.cpp:3:
+src/DPFSSsolution.cpp:36:36: warning: declaration of ‘slice’ shadows a member of ‘DGrid’ [-Wshadow]
+   36 | void DGrid::init(bool radial, uint slice)
+      |                               ~~~~~^~~~~
+   56 |         uint slice;                                             /*!< \brief number of slice to be drawn                         */
+      |              ^~~~~
+src/DPFSSsolution.cpp:36:23: warning: declaration of ‘radial’ shadows a member of ‘DGrid’ [-Wshadow]
+   36 | void DGrid::init(bool radial, uint slice)
+      |                  ~~~~~^~~~~~
+   55 |     bool radial;                                        /*!< \brief radial or spherical slice to be drawn?      */
+      |          ^~~~~~
+src/DPFSSsolution.cpp:63:51: warning: declaration of ‘slice’ shadows a member of ‘DGrid’ [-Wshadow]
+   63 | hcDPointCloud3D *DGrid::createRadialFragment(uint slice)
+      |                                              ~~~~~^~~~~
+   56 |         uint slice;                                             /*!< \brief number of slice to be drawn                         */
+      |              ^~~~~
+src/DPFSSsolution.cpp:91:54: warning: declaration of ‘slice’ shadows a member of ‘DGrid’ [-Wshadow]
+   91 | hcDPointCloud3D *DGrid::createSphericalFragment(uint slice)
+      |                                                 ~~~~~^~~~~
+   56 |         uint slice;                                             /*!< \brief number of slice to be drawn                         */
+      |              ^~~~~
+src/DPFSSsolution.cpp:123:35: warning: declaration of ‘slice’ shadows a member of ‘DGrid’ [-Wshadow]
+  123 | void DGrid::set(bool radial, uint slice)
+      |                              ~~~~~^~~~~
+   56 |         uint slice;                                             /*!< \brief number of slice to be drawn                         */
+      |              ^~~~~
+src/DPFSSsolution.cpp:123:22: warning: declaration of ‘radial’ shadows a member of ‘DGrid’ [-Wshadow]
+  123 | void DGrid::set(bool radial, uint slice)
+      |                 ~~~~~^~~~~~
+   55 |     bool radial;                                        /*!< \brief radial or spherical slice to be drawn?      */
+      |          ^~~~~~
+src/DPFSSsolution.cpp:309:57: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  309 |         sun.texContainer.removeElement(sun.texContainer[sunTexPtr]);
+      |                                                         ^~~~~~~~~
+src/DPFSSsolution.cpp:328:20: warning: declaration of ‘solver’ shadows a member of ‘DPFSSsolution’ [-Wshadow]
+  328 |     LaplaceSolver &solver = getSolver();
+      |                    ^~~~~~
+   54 |     LaplaceSolver solver;           /*!< \brief the solver and its grid: the potential and the field                                            */
+      |                   ^~~~~~
+src/DPFSSsolution.cpp:339:42: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  339 |     invMap->createAtHeight(info, solver, height, visMagLinesNumTheta, visMagLinesNumPhi, visMagMaxSinLat, true, true);
+      |                                          ^~~~~~
+src/DPFSSsolution.cpp:227:29: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.3548387096774188e-1’ to ‘9.35483873e-1f’ [-Wfloat-conversion]
+  227 | #define visMagMaxSinLat 14.5/15.5
+      |                         ~~~~^~~~~
+  339 |     invMap->createAtHeight(info, solver, height, visMagLinesNumTheta, visMagLinesNumPhi, visMagMaxSinLat, true, true);
+      |                                                                                          ^~~~~~~~~~~~~~~
+src/DPFSSsolution.cpp:347:20: warning: declaration of ‘solver’ shadows a member of ‘DPFSSsolution’ [-Wshadow]
+  347 |     LaplaceSolver &solver = getSolver();
+      |                    ^~~~~~
+   54 |     LaplaceSolver solver;           /*!< \brief the solver and its grid: the potential and the field                                            */
+      |                   ^~~~~~
+src/DPFSSsolution.cpp:359:43: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  359 |     forwMap->createAtHeight(info, solver, height, visMagLinesNumTheta, visMagLinesNumPhi, visMagMaxSinLat, true, true);
+      |                                           ^~~~~~
+src/DPFSSsolution.cpp:227:29: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.3548387096774188e-1’ to ‘9.35483873e-1f’ [-Wfloat-conversion]
+  227 | #define visMagMaxSinLat 14.5/15.5
+      |                         ~~~~^~~~~
+  359 |     forwMap->createAtHeight(info, solver, height, visMagLinesNumTheta, visMagLinesNumPhi, visMagMaxSinLat, true, true);
+      |                                                                                           ^~~~~~~~~~~~~~~
+src/DPFSSsolution.cpp:391:103: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  391 |                         sun.compoundFragments[0].object->fragmentAt(0).texturePointer               = sunTexPtr;
+      |                                                                                                       ^~~~~~~~~
+
+check: 14 warning(s), 0 error(s) in the target files; 8 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

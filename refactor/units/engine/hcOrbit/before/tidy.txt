@@ -1,0 +1,136 @@
+# engine/hcOrbit
+$ /usr/bin/clang-tidy engine/hcOrbit.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcOrbit\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 106 diagnostic(s) in 13 check(s)
+
+## misc-const-correctness (31)
+- `engine/hcOrbit.cpp:90` variable 'cents' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:101` variable 'retval' of type 'int128' (aka '__int128') can be declared 'const'
+- `engine/hcOrbit.cpp:107` variable 'eps' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:109` variable 'cents' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:111` variable 'sma' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:112` variable 'ecc' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:113` variable 'inc' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:114` variable 'mlong' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:115` variable 'w' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:116` variable 'asc' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:118` variable 'p' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:140` variable 'x_dash' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:141` variable 'y_dash' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:144` variable 'x_ecl' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:145` variable 'y_ecl' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:146` variable 'z_ecl' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:148` variable 'x' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:149` variable 'y' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:150` variable 'z' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:229` variable 'equCoords' of type 'Vec2D' can be declared 'const'
+- `engine/hcOrbit.cpp:230` variable 'eclipCoords' of type 'Vec2D' can be declared 'const'
+- `engine/hcOrbit.cpp:237` variable 'j2000' of type 'hcDate' can be declared 'const'
+- `engine/hcOrbit.cpp:238` variable 'tdiff' of type 'long' can be declared 'const'
+- `engine/hcOrbit.cpp:239` variable 'phi' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:245` variable 'phi' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:246` variable 'rotAxisEQU' of type 'Vec2D' can be declared 'const'
+- `engine/hcOrbit.cpp:247` variable 'rotAxisECL' of type 'Vec2D' can be declared 'const'
+- `engine/hcOrbit.cpp:251` variable 'alphaECL' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:252` variable 'deltaECL' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:254` variable 'alphaEQU' of type 'double' can be declared 'const'
+- `engine/hcOrbit.cpp:255` variable 'deltaEQU' of type 'double' can be declared 'const'
+
+## cppcoreguidelines-avoid-magic-numbers (19)
+- `engine/hcOrbit.cpp:90` 86400 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:90` 36525.24 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:101` 36525.24 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:101` 86400 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:107` 1E-8 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:109` 86400 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:109` 36525.24 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:201` 3600 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:224` 3600 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:231` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:237` 2000 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:237` 12 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:257` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:257` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:257` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:257` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:257` 23.4 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:259` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcOrbit.cpp:260` 2.0 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-prefer-member-initializer (18)
+- `engine/hcOrbit.cpp:31` 'epoch' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:33` 'sma0' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:34` 'ecc0' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:35` 'inc0' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:36` 'mlong0' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:37` 'w0' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:38` 'asc0' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:40` 'd_sma' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:41` 'd_ecc' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:42` 'd_inc' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:43` 'd_mlong' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:44` 'd_w' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:45` 'd_asc' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:197` 'angle' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:198` 'rasc' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:199` 'decl' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:200` 'phi0' should be initialized in a member initializer of the constructor
+- `engine/hcOrbit.cpp:201` 'rotperiod' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-narrowing-conversions (12)
+- `engine/hcOrbit.cpp:101` narrowing conversion from 'double' to 'int128' (aka '__int128')
+- `engine/hcOrbit.cpp:131` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:134` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:135` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:140` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:141` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:144` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:145` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:146` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:239` narrowing conversion from 'int128' (aka '__int128') to 'float'
+- `engine/hcOrbit.cpp:257` narrowing conversion from 'long double' to 'double'
+- `engine/hcOrbit.cpp:261` narrowing conversion from 'long double' to 'double'
+
+## readability-make-member-function-const (6)
+- `engine/hcOrbit.cpp:88` method 'getSemiMajorAxis' can be made const
+- `engine/hcOrbit.cpp:99` method 'getOrbitalPeriod' can be made const
+- `engine/hcOrbit.cpp:105` method 'evaluateAt' can be made const
+- `engine/hcOrbit.cpp:161` method 'dump' can be made const
+- `engine/hcOrbit.cpp:227` method 'getCartRotAxis' can be made const
+- `engine/hcOrbit.cpp:276` method 'dump' can be made const
+
+## cppcoreguidelines-init-variables (5)
+- `engine/hcOrbit.cpp:127` variable 'eAnomaly' is not initialized
+- `engine/hcOrbit.cpp:249` variable 'alpha' is not initialized
+- `engine/hcOrbit.cpp:249` variable 'beta' is not initialized
+- `engine/hcOrbit.cpp:249` variable 'gamma' is not initialized
+- `engine/hcOrbit.cpp:249` variable 'cosx' is not initialized
+
+## cppcoreguidelines-pro-type-member-init (4)
+- `engine/hcOrbit.cpp:17` constructor does not initialize these fields: epoch, sma0, ecc0, inc0, mlong0, w0, asc0, d_sma, d_ecc, d_inc, d_mlong, d_w, d_asc
+- `engine/hcOrbit.cpp:22` constructor does not initialize these fields: epoch, sma0, ecc0, inc0, mlong0, w0, asc0, d_sma, d_ecc, d_inc, d_mlong, d_w, d_asc
+- `engine/hcOrbit.cpp:183` constructor does not initialize these fields: angle, rasc, decl, phi0, rotperiod
+- `engine/hcOrbit.cpp:188` constructor does not initialize these fields: angle, rasc, decl, phi0, rotperiod
+
+## bugprone-integer-division (3)
+- `engine/hcOrbit.cpp:90` result of integer division used in a floating point context; possible loss of precision
+- `engine/hcOrbit.cpp:109` result of integer division used in a floating point context; possible loss of precision
+- `engine/hcOrbit.cpp:282` result of integer division used in a floating point context; possible loss of precision
+
+## cppcoreguidelines-special-member-functions (2)
+- `engine/hcOrbit.h:16` class 'hcOrbit' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcOrbit.h:62` class 'hcObliquity' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+
+## modernize-use-equals-default (2)
+- `engine/hcOrbit.h:40` use '= default' to define a trivial destructor
+- `engine/hcOrbit.cpp:48` use '= default' to define a trivial copy-assignment operator
+
+## modernize-use-nodiscard (2)
+- `engine/hcOrbit.h:80` function 'getRotState' should be marked [[nodiscard]]
+- `engine/hcOrbit.h:81` function 'getOrientation' should be marked [[nodiscard]]
+
+## bugprone-implicit-widening-of-multiplication-result (1)
+- `engine/hcOrbit.cpp:224` performing an implicit widening conversion to type 'int128' (aka '__int128') of a multiplication performed in type 'int'
+
+## modernize-use-auto (1)
+- `engine/hcOrbit.cpp:238` use auto when initializing with a cast to avoid duplicating the type name

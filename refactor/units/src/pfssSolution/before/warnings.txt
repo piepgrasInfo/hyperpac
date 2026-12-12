@@ -1,0 +1,254 @@
+# src/pfssSolution
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/pfssSolution.cpp -o <tmp>/pfssSolution.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/pfssSolution.cpp:1645:9: warning: ‘/*’ within comment [-Wcomment]
+src/pfssSolution.cpp:1685:10: warning: ‘/*’ within comment [-Wcomment]
+src/pfssSolution.cpp:1689:10: warning: ‘/*’ within comment [-Wcomment]
+In file included from ./src/pfssSolution.h:8,
+                 from src/pfssSolution.cpp:1:
+src/pfssSolution.cpp:76:53: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0000000000000001e-1’ to ‘1.00000001e-1f’ [-Wfloat-conversion]
+   76 |     if(seed!=0) photBoundary.addSignedFractionNoise(0.1, seed);         // testing noise impact on computation
+      |                                                     ^~~
+src/pfssSolution.cpp:83:27: warning: use of old-style cast to ‘class SynopticInfo*’ [-Wold-style-cast]
+   83 |     ((SynopticInfo*)(&info))->operator =(photBoundary.synInfo);
+      |                           ^
+      |      -
+      |      static_cast<  -
+      |                    > (     )
+src/pfssSolution.cpp:188:101: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  188 |         if(option == "comptime")                computationTime         = (uint)atoi(argument.data());
+      |                                                                                                     ^
+      |                                                                           ------
+      |                                                                           static_cast<uint> (        )
+src/pfssSolution.cpp:190:109: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  190 |         if(option == "sizeofFloat")                     sizeofFloat             = (uint)atoi(argument.data());
+      |                                                                                                             ^
+      |                                                                                   ------
+      |                                                                                   static_cast<uint> (        )
+src/pfssSolution.cpp:303:68: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  303 |         info.computationTime    = (uint)((end-start)/hcDate::facSec);
+      |                                                                    ^
+      |                                   ------
+      |                                   static_cast<uint> (               )
+src/pfssSolution.cpp:304:43: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  304 |         info.solutionSteps              = retval;
+      |                                           ^~~~~~
+src/pfssSolution.cpp:265:74: warning: unused parameter ‘optionalID’ [-Wunused-parameter]
+  265 | bool PFSSsolution::computeKielGrid(const string &filename, const string &optionalID, hcFloat r_ss, uint compResR, hcFloat ell, uint scaleMethod)
+      |                                                            ~~~~~~~~~~~~~~^~~~~~~~~~
+src/pfssSolution.cpp:403:24: warning: declaration of ‘solver’ shadows a member of ‘PFSSsolution’ [-Wshadow]
+  403 |         LaplaceSolver &solver = getSolver();
+      |                        ^~~~~~
+   28 |     LaplaceSolver solver;           /*!< \brief the actual solver                                                                       */
+      |                   ^~~~~~
+src/pfssSolution.cpp:485:32: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  485 |     uint seconds = (stop-start)/hcDate::facSec;
+      |                    ~~~~~~~~~~~~^~~~~~~~~~~~~~~
+src/pfssSolution.cpp:505:46: warning: C++20 says that these are ambiguous, even though the second is reversed:
+  505 |                 if(data == *(list.elements[i])) list.removeElement(*list.elements[i]);
+      |                                              ^
+In file included from ./src/pfssSolution.h:14:
+  107 |         bool operator==(const FootpointData &other);
+      |              ^~~~~~~~
+src/pfssSolution.cpp:544:56: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  544 |         std::uniform_int_distribution<int> genX(0, numX-1);
+      |                                                    ~~~~^~
+src/pfssSolution.cpp:545:56: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  545 |         std::uniform_int_distribution<int> genY(0, numY-1);
+      |                                                    ~~~~^~
+src/pfssSolution.cpp:559:85: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  559 |                         int x                   = (uint)round(magl.posdata[0][2]*tfX);          // img position of footpoint
+      |                                                                                     ^
+      |                                                   ------
+      |                                                   static_cast<uint> (                )
+src/pfssSolution.cpp:559:51: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  559 |                         int x                   = (uint)round(magl.posdata[0][2]*tfX);          // img position of footpoint
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/pfssSolution.cpp:560:83: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  560 |                         int y                   = (int)round((lat-minLatitude)*tfY);
+      |                                                                                   ^
+      |                                                   -----
+      |                                                   static_cast<int> (               )
+src/pfssSolution.cpp:562:43: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  562 |                         if(y>=0 && y<(int)numY && lat >= -latThresh && lat <= latThresh && fabs(euv(x,y) - 1E-20)>1E-6)
+      |                                           ^~~~
+      |                                      ---------
+      |                                      static_cast<int> (numY)
+src/pfssSolution.cpp:562:101: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  562 |                         if(y>=0 && y<(int)numY && lat >= -latThresh && lat <= latThresh && fabs(euv(x,y) - 1E-20)>1E-6)
+      |                                                                                                     ^
+src/pfssSolution.cpp:562:103: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  562 |                         if(y>=0 && y<(int)numY && lat >= -latThresh && lat <= latThresh && fabs(euv(x,y) - 1E-20)>1E-6)
+      |                                                                                                       ^
+src/pfssSolution.cpp:565:41: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  565 |                                 imgFoot(x,y)= euv(x,y);
+      |                                         ^
+src/pfssSolution.cpp:565:43: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  565 |                                 imgFoot(x,y)= euv(x,y);
+      |                                           ^
+src/pfssSolution.cpp:565:51: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  565 |                                 imgFoot(x,y)= euv(x,y);
+      |                                                   ^
+src/pfssSolution.cpp:565:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  565 |                                 imgFoot(x,y)= euv(x,y);
+      |                                                     ^
+src/pfssSolution.cpp:612:49: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  612 |                                 }while(fabs(euv(xr,yr)-1E-20)<1E-6 && latr >= -latThresh && latr <= latThresh);
+      |                                                 ^~
+src/pfssSolution.cpp:612:52: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  612 |                                 }while(fabs(euv(xr,yr)-1E-20)<1E-6 && latr >= -latThresh && latr <= latThresh);
+      |                                                    ^~
+src/pfssSolution.cpp:613:45: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  613 |                                 imgFootRand(xr,yr)      = euv(xr,yr);
+      |                                             ^~
+src/pfssSolution.cpp:613:48: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  613 |                                 imgFootRand(xr,yr)      = euv(xr,yr);
+      |                                                ^~
+src/pfssSolution.cpp:613:63: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  613 |                                 imgFootRand(xr,yr)      = euv(xr,yr);
+      |                                                               ^~
+src/pfssSolution.cpp:613:66: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  613 |                                 imgFootRand(xr,yr)      = euv(xr,yr);
+      |                                                                  ^~
+src/pfssSolution.cpp:712:63: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  712 |                         int x           = (uint)round(lon*tfXr);                                                // img position of footpoint
+      |                                                               ^
+      |                                           ------
+      |                                           static_cast<uint> (  )
+src/pfssSolution.cpp:712:43: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  712 |                         int x           = (uint)round(lon*tfXr);                                                // img position of footpoint
+      |                                           ^~~~~~~~~~~~~~~~~~~~~
+src/pfssSolution.cpp:713:76: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  713 |                         int y           = (int)round((lat-minLatitude)*tfYr);
+      |                                                                            ^
+      |                                           -----
+      |                                           static_cast<int> (                )
+src/pfssSolution.cpp:715:43: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  715 |                         uint ind        = y*numPr+x;
+      |                                           ^
+src/pfssSolution.cpp:715:51: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  715 |                         uint ind        = y*numPr+x;
+      |                                                   ^
+src/pfssSolution.cpp:864:70: warning: use of old-style cast to ‘class EllipticalGrid*’ [-Wold-style-cast]
+  864 |                         EllipticalGrid* eGrid = (EllipticalGrid*)sol.grid;
+      |                                                                      ^~~~
+      |                                                 -
+      |                                                 static_cast<    -
+      |                                                                 > (      )
+src/pfssSolution.cpp:878:70: warning: use of old-style cast to ‘class EllipticalGrid*’ [-Wold-style-cast]
+  878 |                         EllipticalGrid* eGrid = (EllipticalGrid*)sol.grid;
+      |                                                                      ^~~~
+      |                                                 -
+      |                                                 static_cast<    -
+      |                                                                 > (      )
+src/pfssSolution.cpp:1064:85: warning: format ‘%s’ expects argument of type ‘char*’, but argument 2 has type ‘const std::string’ {aka ‘const std::__cxx11::basic_string<char>’} [-Wformat=]
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                       |                                                             |
+      |                       |                                                             char*
+      |                       const std::string {aka const std::__cxx11::basic_string<char>}
+src/pfssSolution.cpp:1115:31: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+      |                           ~~~~^~~~~
+src/pfssSolution.cpp:1116:31: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+      |                           ~~~~^~~~~~
+src/pfssSolution.cpp:1121:32: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+      |                           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+src/pfssSolution.cpp:1122:32: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+      |                           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+src/pfssSolution.cpp:1123:32: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+      |                           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+src/pfssSolution.cpp:1124:32: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+      |                           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+src/pfssSolution.cpp:1141:45: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+      |                                           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/pfssSolution.cpp:1142:45: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+      |                                           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/pfssSolution.cpp:1145:40: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                        ^
+src/pfssSolution.cpp:1145:42: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                          ^
+src/pfssSolution.cpp:1145:53: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                     ^
+src/pfssSolution.cpp:1145:55: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                       ^
+src/pfssSolution.cpp:1147:38: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                      ^
+src/pfssSolution.cpp:1147:40: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                        ^
+src/pfssSolution.cpp:1148:37: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                     ^
+src/pfssSolution.cpp:1148:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                       ^
+src/pfssSolution.cpp:1174:43: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                                           ^~~~
+src/pfssSolution.cpp:1174:49: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                                                 ^~~
+src/pfssSolution.cpp:1174:54: warning: conversion from ‘double’ to ‘float’ changes value from ‘-6.955e+8’ to ‘-6.95500032e+8f’ [-Wfloat-conversion]
+      |                                                      ^~~~~~
+src/pfssSolution.cpp:1174:62: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.955e+8’ to ‘6.95500032e+8f’ [-Wfloat-conversion]
+      |                                                              ^~~~~
+src/pfssSolution.cpp:1174:69: warning: conversion from ‘double’ to ‘float’ changes value from ‘-6.955e+8’ to ‘-6.95500032e+8f’ [-Wfloat-conversion]
+      |                                                                     ^~~~~~
+src/pfssSolution.cpp:1174:77: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.955e+8’ to ‘6.95500032e+8f’ [-Wfloat-conversion]
+      |                                                                             ^~~~~
+src/pfssSolution.cpp:1187:91: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+      |                                                                                           ^~~
+      |                                                                                  ------------
+      |                                                                                  static_cast<hcFloat> (1.0)
+src/pfssSolution.cpp:1187:82: warning: useless cast to type ‘double’ [-Wuseless-cast]
+      |                                                                                  ^~~~~~~~~~~~
+src/pfssSolution.cpp:1155:55: warning: unused parameter ‘imager’ [-Wunused-parameter]
+      |                                          ~~~~~~~~~~~~~^~~~~~
+src/pfssSolution.cpp:1156:31: warning: unused parameter ‘date’ [-Wunused-parameter]
+      |                 ~~~~~~~~~~~~~~^~~~
+src/pfssSolution.cpp:1243:91: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+      |                                                                                           ^~~
+      |                                                                                  ------------
+      |                                                                                  static_cast<hcFloat> (1.0)
+src/pfssSolution.cpp:1243:82: warning: useless cast to type ‘double’ [-Wuseless-cast]
+      |                                                                                  ^~~~~~~~~~~~
+src/pfssSolution.cpp:1252:81: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+      |                                                                   ~~~~~~~~~~~~~~^~~~~
+src/pfssSolution.cpp:1253:81: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+      |                                                                   ~~~~~~~~~~~~~~^~~~~
+src/pfssSolution.cpp:1285:50: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+      |                                                  ^
+      |                                   ----------------
+      |                                   static_cast<hcFloat> ((width))
+src/pfssSolution.cpp:1305:43: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                                           ^~~~
+src/pfssSolution.cpp:1305:49: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                                                 ^~~
+src/pfssSolution.cpp:1305:54: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                                                      ^~~
+src/pfssSolution.cpp:1305:59: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                                                           ^~
+src/pfssSolution.cpp:1305:63: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                                                               ^~~
+src/pfssSolution.cpp:1305:68: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |                                                                    ^~
+src/pfssSolution.cpp:1327:59: warning: use of old-style cast to ‘class EllipticalGrid*’ [-Wold-style-cast]
+      |                                                           ^~~~
+      |                                   -
+      |                                   static_cast<    -
+      |                                                   > (         )
+src/pfssSolution.cpp:1396:39: warning: declaration of ‘pos’ shadows a previous local [-Wshadow]
+      |                                       ^~~
+      |               ^~~
+src/pfssSolution.cpp:1397:90: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+      |                                                                                          ^~~
+      |                                                                                 ------------
+      |                                                                                 static_cast<hcFloat> (1.0)
+src/pfssSolution.cpp:1397:81: warning: useless cast to type ‘double’ [-Wuseless-cast]
+      |                                                                                 ^~~~~~~~~~~~
+src/pfssSolution.cpp:1479:18: warning: declaration of ‘info’ shadows a member of ‘PFSSsolution’ [-Wshadow]
+      |                  ^~~~
+   29 |     PFSSsolutionInfo info;              /*!< \brief information about solution                                                                          */
+      |                      ^~~~
+src/pfssSolution.cpp:1280:30: warning: unused parameter ‘photImg’ [-Wunused-parameter]
+      |                 ~~~~~~~~~~~~~^~~~~~~
+In file included from ./src/grids.h:16,
+                 from ./src/laplaceSolver.h:7:
+      |                                                                          ^~~~~~~~~~~~~~~~
+
+check: 82 warning(s), 0 error(s) in the target files; 11 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

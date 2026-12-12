@@ -1,0 +1,163 @@
+# src/delaunayVertex
+$ /usr/bin/clang-tidy src/delaunayVertex.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/delaunayVertex\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 121 diagnostic(s) in 19 check(s)
+
+## misc-const-correctness (28)
+- `src/delaunayVertex.cpp:55` variable 'temp1' of type 'Vec3D' can be declared 'const'
+- `src/delaunayVertex.cpp:56` variable 'temp2' of type 'Vec3D' can be declared 'const'
+- `src/delaunayVertex.cpp:63` variable 'scaler' of type 'float' can be declared 'const'
+- `src/delaunayVertex.cpp:133` variable 'dist' of type 'float' can be declared 'const'
+- `src/delaunayVertex.cpp:144` variable 't1' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:145` variable 't2' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:146` variable 't3' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:148` variable 't4' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:149` variable 't5' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:151` variable 't6' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:152` variable 't7' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:154` variable 't8' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:155` variable 't9' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:157` variable 'result' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayVertex.cpp:529` variable 'a' of type 'double' can be declared 'const'
+- `src/delaunayVertex.cpp:530` variable 'b' of type 'double' can be declared 'const'
+- `src/delaunayVertex.cpp:531` variable 'c' of type 'double' can be declared 'const'
+- `src/delaunayVertex.cpp:533` variable 's' of type 'double' can be declared 'const'
+- `src/delaunayVertex.cpp:535` variable 'r' of type 'double' can be declared 'const'
+- `src/delaunayVertex.cpp:537` variable 'tanS' of type 'double' can be declared 'const'
+- `src/delaunayVertex.cpp:554` variable 'tanE' of type 'double' can be declared 'const'
+- `src/delaunayVertex.cpp:634` variable 'pos0' of type 'Vec3D &' can be declared 'const'
+- `src/delaunayVertex.cpp:635` variable 'pos1' of type 'Vec3D &' can be declared 'const'
+- `src/delaunayVertex.cpp:636` variable 'pos2' of type 'Vec3D &' can be declared 'const'
+- `src/delaunayVertex.cpp:638` variable 'pos' of type 'Vec3D &' can be declared 'const'
+- `src/delaunayVertex.cpp:651` variable 'Bx' of type 'float' can be declared 'const'
+- `src/delaunayVertex.cpp:652` variable 'By' of type 'float' can be declared 'const'
+- `src/delaunayVertex.cpp:653` variable 'Bz' of type 'float' can be declared 'const'
+
+## modernize-use-nullptr (25)
+- `src/delaunayVertex.cpp:34` use nullptr
+- `src/delaunayVertex.cpp:51` use nullptr
+- `src/delaunayVertex.cpp:52` use nullptr
+- `src/delaunayVertex.cpp:53` use nullptr
+- `src/delaunayVertex.cpp:103` use nullptr
+- `src/delaunayVertex.cpp:111` use nullptr
+- `src/delaunayVertex.cpp:183` use nullptr
+- `src/delaunayVertex.cpp:198` use nullptr
+- `src/delaunayVertex.cpp:213` use nullptr
+- `src/delaunayVertex.cpp:251` use nullptr
+- `src/delaunayVertex.cpp:251` use nullptr
+- `src/delaunayVertex.cpp:251` use nullptr
+- `src/delaunayVertex.cpp:291` use nullptr
+- `src/delaunayVertex.cpp:293` use nullptr
+- `src/delaunayVertex.cpp:295` use nullptr
+- `src/delaunayVertex.cpp:304` use nullptr
+- `src/delaunayVertex.cpp:313` use nullptr
+- `src/delaunayVertex.cpp:314` use nullptr
+- `src/delaunayVertex.cpp:321` use nullptr
+- `src/delaunayVertex.cpp:575` use nullptr
+- `src/delaunayVertex.cpp:575` use nullptr
+- `src/delaunayVertex.cpp:575` use nullptr
+- `src/delaunayVertex.cpp:587` use nullptr
+- `src/delaunayVertex.cpp:587` use nullptr
+- `src/delaunayVertex.cpp:587` use nullptr
+
+## readability-make-member-function-const (11)
+- `src/delaunayVertex.cpp:114` method 'hasMember' can be made const
+- `src/delaunayVertex.cpp:142` method 'shareEdge' can be made const
+- `src/delaunayVertex.cpp:255` method 'isEdgeLeftOfPoint' can be made const
+- `src/delaunayVertex.cpp:310` method 'getPointsToTriangulate' can be made const
+- `src/delaunayVertex.cpp:377` method 'getBarycenter' can be made const
+- `src/delaunayVertex.cpp:399` method 'getPointsOfLongestSide' can be made const
+- `src/delaunayVertex.cpp:420` method 'getMaxSideLength' can be made const
+- `src/delaunayVertex.cpp:434` method 'getMinSideLength' can be made const
+- `src/delaunayVertex.cpp:448` method 'getMaxSideLength' can be made const
+- `src/delaunayVertex.cpp:472` method 'getMinSideLength' can be made const
+- `src/delaunayVertex.cpp:583` method 'dumpToFile' can be made const
+
+## cppcoreguidelines-avoid-magic-numbers (11)
+- `src/delaunayVertex.cpp:383` 0.333 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:387` 0.333 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:391` 0.333 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:533` 2.0 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:537` 0.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:538` 0.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:539` 0.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:540` 0.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:651` 3.0 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:652` 3.0 is a magic number; consider replacing it with a named constant
+- `src/delaunayVertex.cpp:653` 3.0 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-narrowing-conversions (10)
+- `src/delaunayVertex.cpp:31` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:63` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:70` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:133` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:555` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:562` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:628` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:651` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:652` narrowing conversion from 'double' to 'float'
+- `src/delaunayVertex.cpp:653` narrowing conversion from 'double' to 'float'
+
+## cppcoreguidelines-prefer-member-initializer (9)
+- `src/delaunayVertex.cpp:28` 'id' should be initialized in a member initializer of the constructor
+- `src/delaunayVertex.cpp:29` 'marked' should be initialized in a member initializer of the constructor
+- `src/delaunayVertex.cpp:31` 'radius' should be initialized in a member initializer of the constructor
+- `src/delaunayVertex.cpp:603` 'parent' should be initialized in a member initializer of the constructor
+- `src/delaunayVertex.cpp:608` 'parent' should be initialized in a member initializer of the constructor
+- `src/delaunayVertex.cpp:614` 'isPartOfFluxube' should be initialized in a member initializer of the constructor
+- `src/delaunayVertex.cpp:620` 'flux' should be initialized in a member initializer of the constructor
+- `src/delaunayVertex.cpp:621` 'meanMagVec' should be initialized in a member initializer of the constructor
+- `src/delaunayVertex.cpp:622` 'isPartOfFluxube' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-pro-type-member-init (4)
+- `src/delaunayVertex.cpp:15` constructor does not initialize these fields: id, radius, circumRadius, flatness, area, point0, point1, point2, vert0, vert1, vert2, retriangulated0, retriangulated1, retriangulated2, marked, payload
+- `src/delaunayVertex.cpp:20` constructor does not initialize these fields: id, radius, circumRadius, flatness, area, point0, point1, point2, vert0, vert1, vert2, retriangulated0, retriangulated1, retriangulated2, marked, payload
+- `src/delaunayVertex.cpp:25` constructor does not initialize these fields: flatness, area, retriangulated0, retriangulated1, retriangulated2
+- `src/delaunayVertex.cpp:611` constructor does not initialize these fields: flux
+
+## cert-err33-c (4)
+- `src/delaunayVertex.cpp:585` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayVertex.cpp:586` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayVertex.cpp:587` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayVertex.cpp:588` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-special-member-functions (3)
+- `src/delaunayVertex.h:23` class 'DelVert' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/delaunayVertex.h:122` class 'DelVertPayload' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator
+- `src/delaunayVertex.h:133` class 'DelVertPayloadMag' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## cppcoreguidelines-owning-memory (3)
+- `src/delaunayVertex.h:130` returning a newly created resource of type 'DelVertPayload *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/delaunayVertex.h:143` returning a newly created resource of type 'DelVertPayload *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/delaunayVertex.cpp:36` assigning newly created 'gsl::owner<>' to non-owner 'DelVertPayload *'
+
+## readability-simplify-boolean-expr (3)
+- `src/delaunayVertex.cpp:136` redundant boolean literal in conditional return statement
+- `src/delaunayVertex.cpp:159` redundant boolean literal in conditional return statement
+- `src/delaunayVertex.cpp:237` boolean expression can be simplified by DeMorgan's theorem
+
+## cppcoreguidelines-virtual-class-destructor (2)
+- `src/delaunayVertex.h:122` destructor of 'DelVertPayload' is public and non-virtual
+- `src/delaunayVertex.h:133` destructor of 'DelVertPayloadMag' is public and non-virtual
+
+## google-explicit-constructor (2)
+- `src/delaunayVertex.h:127` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/delaunayVertex.h:140` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## modernize-use-nodiscard (1)
+- `src/delaunayVertex.h:78` function 'isOnBoundary' should be marked [[nodiscard]]
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (1)
+- `src/delaunayVertex.h:143` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## bugprone-copy-constructor-init (1)
+- `src/delaunayVertex.cpp:20` calling a base constructor other than the copy constructor
+
+## misc-unused-parameters (1)
+- `src/delaunayVertex.cpp:20` parameter 'other' is unused
+
+## clang-analyzer-deadcode.DeadStores (1)
+- `src/delaunayVertex.cpp:413` Value stored to 'maxLength' is never read
+
+## clang-analyzer-optin.cplusplus.UninitializedObject (1)
+- `src/delaunayVertex.cpp:614` 1 uninitialized field at the end of the constructor call

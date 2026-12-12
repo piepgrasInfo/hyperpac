@@ -1,0 +1,307 @@
+# src/magMapping
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/magMapping.cpp -o <tmp>/magMapping.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from src/magMapping.cpp:1:
+./src/magMapping.h:38:78: warning: declaration of ‘grid’ shadows a member of ‘threadParameterMagMapping’ [-Wshadow]
+   38 |                         volatile _Atomic_word *threadRunning, SphericalGrid *grid)
+      |                                                               ~~~~~~~~~~~~~~~^~~~
+   28 |     SphericalGrid *grid;
+      |                    ^~~~
+./src/magMapping.h:38:48: warning: declaration of ‘threadRunning’ shadows a member of ‘threadParameterMagMapping’ [-Wshadow]
+   38 |                         volatile _Atomic_word *threadRunning, SphericalGrid *grid)
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+   30 |     volatile _Atomic_word *threadRunning;
+      |                            ^~~~~~~~~~~~~
+./src/magMapping.h:37:92: warning: declaration of ‘runningMutex’ shadows a member of ‘threadParameterMagMapping’ [-Wshadow]
+   37 |     void init(  uint threadID, volatile _Atomic_word *numRunningThreads, pthread_mutex_t * runningMutex,
+      |                                                                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+   27 |     pthread_mutex_t *runningMutex;
+      |                      ^~~~~~~~~~~~
+./src/magMapping.h:37:55: warning: declaration of ‘numRunningThreads’ shadows a member of ‘threadParameterMagMapping’ [-Wshadow]
+   37 |     void init(  uint threadID, volatile _Atomic_word *numRunningThreads, pthread_mutex_t * runningMutex,
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+   29 |     volatile _Atomic_word *numRunningThreads;
+      |                            ^~~~~~~~~~~~~~~~~
+./src/magMapping.h:37:22: warning: declaration of ‘threadID’ shadows a member of ‘threadParameterMagMapping’ [-Wshadow]
+   37 |     void init(  uint threadID, volatile _Atomic_word *numRunningThreads, pthread_mutex_t * runningMutex,
+      |                 ~~~~~^~~~~~~~
+   26 |     uint threadID;
+      |          ^~~~~~~~
+./src/magMapping.h:47:39: warning: declaration of ‘posStart’ shadows a member of ‘threadParameterMagMapping’ [-Wshadow]
+   47 |     void set(Magline *magline, Vec3D *posStart)
+      |                                ~~~~~~~^~~~~~~~
+   33 |         Vec3D *posStart;                        /*!< \brief pointer to position from which to start tracking field line, in computational coordinates   */
+      |                ^~~~~~~~
+./src/magMapping.h:47:23: warning: declaration of ‘magline’ shadows a member of ‘threadParameterMagMapping’ [-Wshadow]
+   47 |     void set(Magline *magline, Vec3D *posStart)
+      |              ~~~~~~~~~^~~~~~~
+   32 |     Magline *magline;                   /*!< \brief pointer to magline to be worked upon                                                                                                                */
+      |              ^~~~~~~
+src/magMapping.cpp:123:86: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  123 |                         Vec2D posHGC            = Vec2D(phi, (hcFloat)(PI/2.0 - theta));
+      |                                                                                      ^
+      |                                                              ---------
+      |                                                              static_cast<hcFloat> (   )
+src/magMapping.cpp:123:62: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  123 |                         Vec2D posHGC            = Vec2D(phi, (hcFloat)(PI/2.0 - theta));
+      |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/magMapping.cpp:136:72: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  136 |                                 uint r                  = (factor * cr + (1-factor) * img_r);
+      |                                                           ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+src/magMapping.cpp:137:72: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  137 |                                 uint g                  = (factor * cg + (1-factor) * img_g);
+      |                                                           ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+src/magMapping.cpp:138:72: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  138 |                                 uint b                  = (factor * cb + (1-factor) * img_b);
+      |                                                           ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+src/magMapping.cpp:139:69: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  139 |                                 img(x, img.height-y-1) = char2RGBA8(r,g,b,255);
+      |                                                                     ^
+src/magMapping.cpp:139:71: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  139 |                                 img(x, img.height-y-1) = char2RGBA8(r,g,b,255);
+      |                                                                       ^
+src/magMapping.cpp:139:73: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘unsigned char’ may change value [-Wconversion]
+  139 |                                 img(x, img.height-y-1) = char2RGBA8(r,g,b,255);
+      |                                                                         ^
+src/magMapping.cpp:157:145: warning: declaration of ‘height’ shadows a member of ‘MagMapping’ [-Wshadow]
+  157 | MagMapping::MagMapping(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+  160 |     hcFloat height;     /*!< \brief height position of map                                                      */
+      |             ^~~~~~
+src/magMapping.cpp:157:129: warning: declaration of ‘numPhi’ shadows a member of ‘MagMapping’ [-Wshadow]
+  157 | MagMapping::MagMapping(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                                                                                                                            ~~~~~^~~~~~
+   63 |         uint numPhi;            /*!< \brief number of "pixels" in zonal direction                                                                       */
+      |              ^~~~~~
+src/magMapping.cpp:157:114: warning: declaration of ‘numTheta’ shadows a member of ‘MagMapping’ [-Wshadow]
+  157 | MagMapping::MagMapping(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                                                                                                             ~~~~~^~~~~~~~
+   62 |     uint numTheta;              /*!< \brief number of "pixels" in meridional direction                                                          */
+      |          ^~~~~~~~
+src/magMapping.cpp:157:98: warning: declaration of ‘maxSinLat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  157 | MagMapping::MagMapping(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+   60 |         hcFloat maxSinLat;      /*!< \brief sinLat-Boundary in case of sinLatFormat==true                                                       */
+      |                 ^~~~~~~~~
+src/magMapping.cpp:157:78: warning: declaration of ‘compCoords’ shadows a member of ‘MagMapping’ [-Wshadow]
+  157 | MagMapping::MagMapping(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                                                                         ~~~~~^~~~~~~~~~
+   61 |         bool compCoords;        /*!< \brief height level in computationalCoords                                                                         */
+      |              ^~~~~~~~~~
+src/magMapping.cpp:157:59: warning: declaration of ‘sinLatFormat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  157 | MagMapping::MagMapping(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                                                      ~~~~~^~~~~~~~~~~~
+   59 |         bool sinLatFormat;      /*!< \brief azimuthal spacing linear in latitude (false, TODO not working) or sine(latitude) (true)     */
+      |              ^~~~~~~~~~~~
+src/magMapping.cpp:157:48: warning: declaration of ‘info’ shadows a member of ‘MagMapping’ [-Wshadow]
+  157 | MagMapping::MagMapping(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+   58 |         PFSSsolutionInfo info;
+      |                          ^~~~
+src/magMapping.cpp:227:144: warning: declaration of ‘height’ shadows a member of ‘MagMapping’ [-Wshadow]
+  227 | void MagMapping::init(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+  160 |     hcFloat height;     /*!< \brief height position of map                                                      */
+      |             ^~~~~~
+src/magMapping.cpp:227:128: warning: declaration of ‘numPhi’ shadows a member of ‘MagMapping’ [-Wshadow]
+  227 | void MagMapping::init(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                                                                                                                           ~~~~~^~~~~~
+   63 |         uint numPhi;            /*!< \brief number of "pixels" in zonal direction                                                                       */
+      |              ^~~~~~
+src/magMapping.cpp:227:113: warning: declaration of ‘numTheta’ shadows a member of ‘MagMapping’ [-Wshadow]
+  227 | void MagMapping::init(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                                                                                                            ~~~~~^~~~~~~~
+   62 |     uint numTheta;              /*!< \brief number of "pixels" in meridional direction                                                          */
+      |          ^~~~~~~~
+src/magMapping.cpp:227:97: warning: declaration of ‘maxSinLat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  227 | void MagMapping::init(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+   60 |         hcFloat maxSinLat;      /*!< \brief sinLat-Boundary in case of sinLatFormat==true                                                       */
+      |                 ^~~~~~~~~
+src/magMapping.cpp:227:77: warning: declaration of ‘compCoords’ shadows a member of ‘MagMapping’ [-Wshadow]
+  227 | void MagMapping::init(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                                                                        ~~~~~^~~~~~~~~~
+   61 |         bool compCoords;        /*!< \brief height level in computationalCoords                                                                         */
+      |              ^~~~~~~~~~
+src/magMapping.cpp:227:58: warning: declaration of ‘sinLatFormat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  227 | void MagMapping::init(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                                                     ~~~~~^~~~~~~~~~~~
+   59 |         bool sinLatFormat;      /*!< \brief azimuthal spacing linear in latitude (false, TODO not working) or sine(latitude) (true)     */
+      |              ^~~~~~~~~~~~
+src/magMapping.cpp:227:47: warning: declaration of ‘info’ shadows a member of ‘MagMapping’ [-Wshadow]
+  227 | void MagMapping::init(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height)
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+   58 |         PFSSsolutionInfo info;
+      |                          ^~~~
+src/magMapping.cpp:419:14: warning: variable ‘numPolChange’ set but not used [-Wunused-but-set-variable=]
+  419 |         uint numPolChange       = 0;
+      |              ^~~~~~~~~~~~
+src/magMapping.cpp:464:17: warning: declaration of ‘maxSinLat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  464 |         hcFloat maxSinLat       = sin(PI/2.0 - coords[index(0,0)][0]);
+      |                 ^~~~~~~~~
+   60 |         hcFloat maxSinLat;      /*!< \brief sinLat-Boundary in case of sinLatFormat==true                                                       */
+      |                 ^~~~~~~~~
+src/magMapping.cpp:484:92: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  484 |                         uint num                                = magl.getAllValuesAtHeight(height, posArr, magArr);
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+src/magMapping.cpp:545:80: warning: declaration of ‘compCoords’ shadows a member of ‘MagMapping’ [-Wshadow]
+  545 |                                 hcFloat maxSinLatIn, bool sinLatFormatIn, bool compCoords)
+      |                                                                           ~~~~~^~~~~~~~~~
+   61 |         bool compCoords;        /*!< \brief height level in computationalCoords                                                                         */
+      |              ^~~~~~~~~~
+src/magMapping.cpp:544:94: warning: declaration of ‘height’ shadows a member of ‘MagMapping’ [-Wshadow]
+  544 | bool MagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numThetaIn, uint numPhiIn,
+  160 |     hcFloat height;     /*!< \brief height position of map                                                      */
+      |             ^~~~~~
+src/magMapping.cpp:544:57: warning: declaration of ‘info’ shadows a member of ‘MagMapping’ [-Wshadow]
+  544 | bool MagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numThetaIn, uint numPhiIn,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+   58 |         PFSSsolutionInfo info;
+      |                          ^~~~
+src/magMapping.cpp:557:14: warning: declaration of ‘numTheta’ shadows a member of ‘MagMapping’ [-Wshadow]
+  557 |         uint numTheta           = numThetaIn == 0 ? solver.grid->numTheta       : numThetaIn;
+      |              ^~~~~~~~
+   62 |     uint numTheta;              /*!< \brief number of "pixels" in meridional direction                                                          */
+      |          ^~~~~~~~
+src/magMapping.cpp:558:14: warning: declaration of ‘numPhi’ shadows a member of ‘MagMapping’ [-Wshadow]
+  558 |         uint numPhi                     = numThetaIn == 0 ? solver.grid->numPhi         : numPhiIn;
+      |              ^~~~~~
+   63 |         uint numPhi;            /*!< \brief number of "pixels" in zonal direction                                                                       */
+      |              ^~~~~~
+src/magMapping.cpp:559:17: warning: declaration of ‘maxSinLat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  559 |         hcFloat maxSinLat       = numThetaIn == 0 ? solver.grid->maxSinLat      : maxSinLatIn;
+      |                 ^~~~~~~~~
+   60 |         hcFloat maxSinLat;      /*!< \brief sinLat-Boundary in case of sinLatFormat==true                                                       */
+      |                 ^~~~~~~~~
+src/magMapping.cpp:571:65: warning: use of old-style cast to ‘class EllipticalGrid*’ [-Wold-style-cast]
+  571 |                 EllipticalGrid* eGrid = (EllipticalGrid*)solver.grid;
+      |                                                                 ^~~~
+      |                                         -
+      |                                         static_cast<    -
+      |                                                         > (         )
+src/magMapping.cpp:576:63: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘double’ may change value [-Wconversion]
+  576 |         string message  = "took " + toStr((timeStop-timeStart)/hcDate::facSec) + " s to map with NUMTHREADS=" + to_string(NUMTHREADS);
+      |                                           ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+src/magMapping.cpp:582:76: warning: declaration of ‘compCoords’ shadows a member of ‘MagMapping’ [-Wshadow]
+  582 |                                 hcFloat maxSinLat, bool sinLatFormat, bool compCoords)
+      |                                                                       ~~~~~^~~~~~~~~~
+   61 |         bool compCoords;        /*!< \brief height level in computationalCoords                                                                         */
+      |              ^~~~~~~~~~
+src/magMapping.cpp:582:57: warning: declaration of ‘sinLatFormat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  582 |                                 hcFloat maxSinLat, bool sinLatFormat, bool compCoords)
+      |                                                    ~~~~~^~~~~~~~~~~~
+   59 |         bool sinLatFormat;      /*!< \brief azimuthal spacing linear in latitude (false, TODO not working) or sine(latitude) (true)     */
+      |              ^~~~~~~~~~~~
+src/magMapping.cpp:582:41: warning: declaration of ‘maxSinLat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  582 |                                 hcFloat maxSinLat, bool sinLatFormat, bool compCoords)
+   60 |         hcFloat maxSinLat;      /*!< \brief sinLat-Boundary in case of sinLatFormat==true                                                       */
+      |                 ^~~~~~~~~
+src/magMapping.cpp:581:125: warning: declaration of ‘numPhi’ shadows a member of ‘MagMapping’ [-Wshadow]
+  581 | bool MagMapping::createAtHeight_SP(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numTheta, uint numPhi,
+      |                                                                                                                        ~~~~~^~~~~~
+   63 |         uint numPhi;            /*!< \brief number of "pixels" in zonal direction                                                                       */
+      |              ^~~~~~
+src/magMapping.cpp:581:110: warning: declaration of ‘numTheta’ shadows a member of ‘MagMapping’ [-Wshadow]
+  581 | bool MagMapping::createAtHeight_SP(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numTheta, uint numPhi,
+      |                                                                                                         ~~~~~^~~~~~~~
+   62 |     uint numTheta;              /*!< \brief number of "pixels" in meridional direction                                                          */
+      |          ^~~~~~~~
+src/magMapping.cpp:581:97: warning: declaration of ‘height’ shadows a member of ‘MagMapping’ [-Wshadow]
+  581 | bool MagMapping::createAtHeight_SP(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numTheta, uint numPhi,
+  160 |     hcFloat height;     /*!< \brief height position of map                                                      */
+      |             ^~~~~~
+src/magMapping.cpp:581:60: warning: declaration of ‘info’ shadows a member of ‘MagMapping’ [-Wshadow]
+  581 | bool MagMapping::createAtHeight_SP(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numTheta, uint numPhi,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+   58 |         PFSSsolutionInfo info;
+      |                          ^~~~
+src/magMapping.cpp:608:76: warning: declaration of ‘compCoords’ shadows a member of ‘MagMapping’ [-Wshadow]
+  608 |                                 hcFloat maxSinLat, bool sinLatFormat, bool compCoords)
+      |                                                                       ~~~~~^~~~~~~~~~
+   61 |         bool compCoords;        /*!< \brief height level in computationalCoords                                                                         */
+      |              ^~~~~~~~~~
+src/magMapping.cpp:608:57: warning: declaration of ‘sinLatFormat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  608 |                                 hcFloat maxSinLat, bool sinLatFormat, bool compCoords)
+      |                                                    ~~~~~^~~~~~~~~~~~
+   59 |         bool sinLatFormat;      /*!< \brief azimuthal spacing linear in latitude (false, TODO not working) or sine(latitude) (true)     */
+      |              ^~~~~~~~~~~~
+src/magMapping.cpp:608:41: warning: declaration of ‘maxSinLat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  608 |                                 hcFloat maxSinLat, bool sinLatFormat, bool compCoords)
+   60 |         hcFloat maxSinLat;      /*!< \brief sinLat-Boundary in case of sinLatFormat==true                                                       */
+      |                 ^~~~~~~~~
+src/magMapping.cpp:607:125: warning: declaration of ‘numPhi’ shadows a member of ‘MagMapping’ [-Wshadow]
+  607 | bool MagMapping::createAtHeight_MP(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numTheta, uint numPhi,
+      |                                                                                                                        ~~~~~^~~~~~
+   63 |         uint numPhi;            /*!< \brief number of "pixels" in zonal direction                                                                       */
+      |              ^~~~~~
+src/magMapping.cpp:607:110: warning: declaration of ‘numTheta’ shadows a member of ‘MagMapping’ [-Wshadow]
+  607 | bool MagMapping::createAtHeight_MP(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numTheta, uint numPhi,
+      |                                                                                                         ~~~~~^~~~~~~~
+   62 |     uint numTheta;              /*!< \brief number of "pixels" in meridional direction                                                          */
+      |          ^~~~~~~~
+src/magMapping.cpp:607:97: warning: declaration of ‘height’ shadows a member of ‘MagMapping’ [-Wshadow]
+  607 | bool MagMapping::createAtHeight_MP(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numTheta, uint numPhi,
+  160 |     hcFloat height;     /*!< \brief height position of map                                                      */
+      |             ^~~~~~
+src/magMapping.cpp:607:60: warning: declaration of ‘info’ shadows a member of ‘MagMapping’ [-Wshadow]
+  607 | bool MagMapping::createAtHeight_MP(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numTheta, uint numPhi,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+   58 |         PFSSsolutionInfo info;
+      |                          ^~~~
+src/magMapping.cpp:673:59: warning: ‘++’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+  673 |                                                         ++numRunningThreads;
+      |                                                           ^~~~~~~~~~~~~~~~~
+src/magMapping.cpp:678:164: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  678 |                                                         int rc = pthread_create(&threads[j], NULL, MagMapping::createAtHeight_threadEntryPoint, (void*)(&tParams[j]));
+      |                                                                                                                                                                    ^
+      |                                                                                                                                                 -------
+      |                                                                                                                                                 static_cast<void*> ()
+src/magMapping.cpp:727:52: warning: use of old-style cast to ‘threadParamMag*’ {aka ‘struct threadParameterMagMapping*’} [-Wold-style-cast]
+  727 |         threadParamMag *param   = (threadParamMag*)parameter;
+      |                                                    ^~~~~~~~~
+      |                                   -
+      |                                   static_cast<    -
+      |                                                   > (       )
+src/magMapping.cpp:743:12: warning: ‘--’ expression of ‘volatile’-qualified type is deprecated [-Wvolatile]
+  743 |         --(*param->numRunningThreads);
+      |           ~^~~~~~~~~~~~~~~~~~~~~~~~~~
+src/magMapping.cpp:749:60: warning: declaration of ‘height’ shadows a member of ‘MagMapping’ [-Wshadow]
+  749 | void MagMapping::createMappingHeader(char *header, hcFloat height, hcFloat *otherHeights, uint numHeights, hcFloat lowerR, hcFloat upperR)
+  160 |     hcFloat height;     /*!< \brief height position of map                                                      */
+      |             ^~~~~~
+src/magMapping.cpp:867:26: warning: declaration of ‘info’ shadows a member of ‘MagMapping’ [-Wshadow]
+  867 |         PFSSsolutionInfo info;
+      |                          ^~~~
+   58 |         PFSSsolutionInfo info;
+      |                          ^~~~
+src/magMapping.cpp:868:17: warning: declaration of ‘height’ shadows a member of ‘MagMapping’ [-Wshadow]
+  868 |         hcFloat height;
+      |                 ^~~~~~
+  160 |     hcFloat height;     /*!< \brief height position of map                                                      */
+      |             ^~~~~~
+src/magMapping.cpp:869:14: warning: declaration of ‘sinLatFormat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  869 |         bool sinLatFormat, compCoords;
+      |              ^~~~~~~~~~~~
+   59 |         bool sinLatFormat;      /*!< \brief azimuthal spacing linear in latitude (false, TODO not working) or sine(latitude) (true)     */
+      |              ^~~~~~~~~~~~
+src/magMapping.cpp:869:28: warning: declaration of ‘compCoords’ shadows a member of ‘MagMapping’ [-Wshadow]
+  869 |         bool sinLatFormat, compCoords;
+      |                            ^~~~~~~~~~
+   61 |         bool compCoords;        /*!< \brief height level in computationalCoords                                                                         */
+      |              ^~~~~~~~~~
+src/magMapping.cpp:975:17: warning: declaration of ‘maxSinLat’ shadows a member of ‘MagMapping’ [-Wshadow]
+  975 |         hcFloat maxSinLat       = sin(PI/2.0 - coords[index(0, 0)][0]);
+      |                 ^~~~~~~~~
+   60 |         hcFloat maxSinLat;      /*!< \brief sinLat-Boundary in case of sinLatFormat==true                                                       */
+      |                 ^~~~~~~~~
+src/magMapping.cpp:985:74: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  985 |                         int x                   = (uint)round(foot[1]*tfX);                                             // img position of footpoint
+      |                                                                          ^
+      |                                                   ------
+      |                                                   static_cast<uint> (     )
+src/magMapping.cpp:985:51: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  985 |                         int x                   = (uint)round(foot[1]*tfX);                                             // img position of footpoint
+      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~~
+src/magMapping.cpp:986:98: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  986 |                         uint y                  = (uint)round((sin(PI/2.0-foot[0])-minSinLat)*tfY);
+      |                                                                                                  ^
+… 29 more lines
+
+check: 75 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

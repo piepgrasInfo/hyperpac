@@ -1,0 +1,430 @@
+{
+  "command": "/usr/bin/clang-tidy <tmp>/hcDFragmentND_tu.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDFragmentND\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 22,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcDFragmentND' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 50,
+      "col": 10,
+      "kind": "warning",
+      "message": "function 'hcDFragmentND::init' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 66,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: vao, vbo, ibo, numFloatsPerVertex, vbo_GPU_data, ibo_frag_data, numVertices, numIndices, texturePointer",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 72,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: vao, vbo, ibo, numFloatsPerVertex, vbo_GPU_data, ibo_frag_data, numVertices, numIndices, texturePointer",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 79,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: vao, vbo, ibo, numFloatsPerVertex, vbo_GPU_data, ibo_frag_data, numVertices, numIndices, texturePointer",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 126,
+      "col": 46,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 127,
+      "col": 45,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 128,
+      "col": 44,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 138,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 139,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 140,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 166,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 167,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'float *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 167,
+      "col": 37,
+      "kind": "warning",
+      "message": "performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')",
+      "check": "bugprone-implicit-widening-of-multiplication-result"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 168,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData<dim, vboDim> *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 179,
+      "col": 23,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 204,
+      "col": 5,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 205,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 212,
+      "col": 5,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 213,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 213,
+      "col": 12,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 225,
+      "col": 23,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 227,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 246,
+      "col": 5,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 247,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 254,
+      "col": 5,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 255,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 255,
+      "col": 12,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 262,
+      "col": 5,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 263,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 263,
+      "col": 12,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 270,
+      "col": 5,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 271,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 271,
+      "col": 12,
+      "kind": "warning",
+      "message": "32 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 311,
+      "col": 77,
+      "kind": "warning",
+      "message": "parameter 'vbo_data' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 311,
+      "col": 93,
+      "kind": "warning",
+      "message": "parameter 'ibo_data' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 311,
+      "col": 108,
+      "kind": "warning",
+      "message": "parameter 'numVert' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 311,
+      "col": 122,
+      "kind": "warning",
+      "message": "parameter 'numInd' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 311,
+      "col": 151,
+      "kind": "warning",
+      "message": "parameter 'draw' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 318,
+      "col": 23,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 318,
+      "col": 59,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 318,
+      "col": 79,
+      "kind": "warning",
+      "message": "pointer parameter 'ibo_data' can be pointer to const",
+      "check": "readability-non-const-parameter"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 342,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'float *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 342,
+      "col": 33,
+      "kind": "warning",
+      "message": "performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')",
+      "check": "bugprone-implicit-widening-of-multiplication-result"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 387,
+      "col": 23,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 443,
+      "col": 23,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 457,
+      "col": 23,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 478,
+      "col": 23,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 508,
+      "col": 33,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 509,
+      "col": 33,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragmentND.h",
+      "line": 510,
+      "col": 33,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 18,
+    "cppcoreguidelines-narrowing-conversions": 6,
+    "modernize-use-nullptr": 5,
+    "misc-unused-parameters": 5,
+    "cppcoreguidelines-owning-memory": 4,
+    "cppcoreguidelines-pro-type-cstyle-cast": 4,
+    "cppcoreguidelines-pro-type-member-init": 3,
+    "bugprone-implicit-widening-of-multiplication-result": 2,
+    "cppcoreguidelines-special-member-functions": 1,
+    "readability-inconsistent-declaration-parameter-name": 1,
+    "cert-err33-c": 1,
+    "readability-non-const-parameter": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

@@ -1,0 +1,46 @@
+{
+  "files": [
+    "engine/imageStatistics.h",
+    "engine/imageStatistics.cpp"
+  ],
+  "classes": [
+    "ImageStatistics"
+  ],
+  "score": 1,
+  "counts": {
+    "low": 1,
+    "info": 1
+  },
+  "documented": [
+    9,
+    9
+  ],
+  "tests": [
+    "tests/test_hcImageFITS.cpp:517",
+    "tests/test_imageStatistics.cpp:10"
+  ],
+  "by_id": {
+    "S09": 1,
+    "L01": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/imageStatistics.h",
+      "line": 28,
+      "subject": "ImageStatistics",
+      "message": "4 public data member(s) (numPixels, perc, mean, stddev) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/imageStatistics.cpp",
+      "line": 7,
+      "subject": "imageStatistics.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    }
+  ]
+}

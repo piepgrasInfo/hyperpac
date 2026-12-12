@@ -1,0 +1,261 @@
+# engine/physicsWrapper
+$ /usr/bin/clang-tidy engine/physicsWrapper.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/physicsWrapper\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 229 diagnostic(s) in 17 check(s)
+
+## cppcoreguidelines-owning-memory (47)
+- `engine/physicsWrapper.cpp:32` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape **'
+- `engine/physicsWrapper.cpp:34` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape *'
+- `engine/physicsWrapper.cpp:45` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/physicsWrapper.cpp:46` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:56` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:58` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape **'
+- `engine/physicsWrapper.cpp:59` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape *'
+- `engine/physicsWrapper.cpp:68` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:70` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape **'
+- `engine/physicsWrapper.cpp:71` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape *'
+- `engine/physicsWrapper.cpp:109` assigning newly created 'gsl::owner<>' to non-owner 'btBroadphaseInterface *'
+- `engine/physicsWrapper.cpp:111` assigning newly created 'gsl::owner<>' to non-owner 'btDefaultCollisionConfiguration *'
+- `engine/physicsWrapper.cpp:112` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionDispatcher *'
+- `engine/physicsWrapper.cpp:113` assigning newly created 'gsl::owner<>' to non-owner 'btSequentialImpulseConstraintSolver *'
+- `engine/physicsWrapper.cpp:114` assigning newly created 'gsl::owner<>' to non-owner 'btDiscreteDynamicsWorld *'
+- `engine/physicsWrapper.cpp:117` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape ****'
+- `engine/physicsWrapper.cpp:118` assigning newly created 'gsl::owner<>' to non-owner 'btMotionState ****'
+- `engine/physicsWrapper.cpp:119` assigning newly created 'gsl::owner<>' to non-owner 'btRigidBody ****'
+- `engine/physicsWrapper.cpp:120` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/physicsWrapper.cpp:166` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/physicsWrapper.cpp:167` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/physicsWrapper.cpp:168` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/physicsWrapper.cpp:171` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:172` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:173` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:176` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:177` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:178` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:182` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:183` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:184` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:185` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:209` initializing non-owner 'btCollisionShape ***' with a newly created 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:210` initializing non-owner 'btMotionState ***' with a newly created 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:211` initializing non-owner 'btRigidBody ***' with a newly created 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:217` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:218` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:219` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/physicsWrapper.cpp:240` assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape **'
+- `engine/physicsWrapper.cpp:241` assigning newly created 'gsl::owner<>' to non-owner 'btMotionState **'
+- … +7 more
+
+## cppcoreguidelines-no-malloc (32)
+- `engine/physicsWrapper.cpp:32` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:46` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:56` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:58` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:68` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:70` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:117` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:118` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:119` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:120` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:171` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:172` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:173` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:176` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:177` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:178` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:182` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:183` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:184` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:185` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:209` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:210` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:211` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:217` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:218` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:219` do not manage memory manually; use RAII
+- `engine/physicsWrapper.cpp:240` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:241` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:242` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:297` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:298` do not manage memory manually; consider a container or a smart pointer
+- `engine/physicsWrapper.cpp:299` do not manage memory manually; consider a container or a smart pointer
+
+## modernize-use-nullptr (28)
+- `engine/physicsWrapper.cpp:7` use nullptr
+- `engine/physicsWrapper.cpp:12` use nullptr
+- `engine/physicsWrapper.cpp:42` use nullptr
+- `engine/physicsWrapper.cpp:47` use nullptr
+- `engine/physicsWrapper.cpp:53` use nullptr
+- `engine/physicsWrapper.cpp:65` use nullptr
+- `engine/physicsWrapper.cpp:82` use nullptr
+- `engine/physicsWrapper.cpp:83` use nullptr
+- `engine/physicsWrapper.cpp:84` use nullptr
+- `engine/physicsWrapper.cpp:85` use nullptr
+- `engine/physicsWrapper.cpp:86` use nullptr
+- `engine/physicsWrapper.cpp:88` use nullptr
+- `engine/physicsWrapper.cpp:89` use nullptr
+- `engine/physicsWrapper.cpp:90` use nullptr
+- `engine/physicsWrapper.cpp:91` use nullptr
+- `engine/physicsWrapper.cpp:93` use nullptr
+- `engine/physicsWrapper.cpp:94` use nullptr
+- `engine/physicsWrapper.cpp:133` use nullptr
+- `engine/physicsWrapper.cpp:141` use nullptr
+- `engine/physicsWrapper.cpp:142` use nullptr
+- `engine/physicsWrapper.cpp:143` use nullptr
+- `engine/physicsWrapper.cpp:144` use nullptr
+- `engine/physicsWrapper.cpp:145` use nullptr
+- `engine/physicsWrapper.cpp:149` use nullptr
+- `engine/physicsWrapper.cpp:187` use nullptr
+- `engine/physicsWrapper.cpp:188` use nullptr
+- `engine/physicsWrapper.cpp:189` use nullptr
+- `engine/physicsWrapper.cpp:190` use nullptr
+
+## misc-const-correctness (28)
+- `engine/physicsWrapper.cpp:108` variable 'n' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/physicsWrapper.cpp:200` variable 'i' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/physicsWrapper.cpp:201` variable 'newNumberOfSlots' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/physicsWrapper.cpp:230` variable 'i' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/physicsWrapper.cpp:231` variable 'j' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/physicsWrapper.cpp:234` variable 'mass' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:235` variable 'restitution' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:236` variable 'friction' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:237` variable 'linDamping' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:238` variable 'angDamping' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:249` pointee of variable 'tf' of type 'Matrix4x4 *' can be declared 'const'
+- `engine/physicsWrapper.cpp:253` variable 'xx' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:254` variable 'xy' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:255` variable 'xz' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:256` variable 'yx' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:257` variable 'yy' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:258` variable 'yz' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:259` variable 'zx' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:260` variable 'zy' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:261` variable 'zz' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:263` variable 'w' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:264` variable 'x' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:265` variable 'y' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:266` variable 'z' of type 'float' can be declared 'const'
+- `engine/physicsWrapper.cpp:272` variable 'rbci' of type 'btRigidBody::btRigidBodyConstructionInfo' can be declared 'const'
+- `engine/physicsWrapper.cpp:309` variable 'i' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/physicsWrapper.cpp:310` variable 'j' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/physicsWrapper.cpp:318` variable 'quaternion' of type 'hcQuaternion' can be declared 'const'
+
+## cppcoreguidelines-pro-type-cstyle-cast (17)
+- `engine/physicsWrapper.cpp:32` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:58` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:70` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:117` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:118` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:119` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:120` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:167` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:209` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:210` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:211` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:240` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:241` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:242` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:297` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:298` do not use C-style cast to convert between unrelated types
+- `engine/physicsWrapper.cpp:299` do not use C-style cast to convert between unrelated types
+
+## cppcoreguidelines-prefer-member-initializer (16)
+- `engine/physicsWrapper.h:18` 'i' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.h:18` 'j' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.h:18` 'k' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:7` 'collisionShapes' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:12` 'collisionShapes' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:82` 'broadphase' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:83` 'collisionConfiguration' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:84` 'dispatcher' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:85` 'solver' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:86` 'dynamicsWorld' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:88` 'collisionShapes' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:89` 'motionStates' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:90` 'rigidBodies' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:91` 'numRigidBodyInstances' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:93` 'numInstances' should be initialized in a member initializer of the constructor
+- `engine/physicsWrapper.cpp:94` 'instanceOccupied' should be initialized in a member initializer of the constructor
+
+## bugprone-multi-level-implicit-pointer-conversion (15)
+- `engine/physicsWrapper.cpp:46` multilevel pointer conversion from 'btCollisionShape **' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:56` multilevel pointer conversion from 'btCollisionShape **' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:68` multilevel pointer conversion from 'btCollisionShape **' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:171` multilevel pointer conversion from 'btCollisionShape **' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:172` multilevel pointer conversion from 'btMotionState **' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:173` multilevel pointer conversion from 'btRigidBody **' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:176` multilevel pointer conversion from 'btCollisionShape ***' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:177` multilevel pointer conversion from 'btMotionState ***' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:178` multilevel pointer conversion from 'btRigidBody ***' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:182` multilevel pointer conversion from 'btCollisionShape ****' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:183` multilevel pointer conversion from 'btMotionState ****' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:184` multilevel pointer conversion from 'btRigidBody ****' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:217` multilevel pointer conversion from 'btCollisionShape ***' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:218` multilevel pointer conversion from 'btMotionState ***' to 'void *', please use explicit cast
+- `engine/physicsWrapper.cpp:219` multilevel pointer conversion from 'btRigidBody ***' to 'void *', please use explicit cast
+
+## cppcoreguidelines-narrowing-conversions (13)
+- `engine/physicsWrapper.cpp:250` narrowing conversion from 'double' to 'btScalar' (aka 'float')
+- `engine/physicsWrapper.cpp:251` narrowing conversion from 'double' to 'btScalar' (aka 'float')
+- `engine/physicsWrapper.cpp:252` narrowing conversion from 'double' to 'btScalar' (aka 'float')
+- `engine/physicsWrapper.cpp:253` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:254` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:255` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:256` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:257` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:258` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:259` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:260` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:261` narrowing conversion from 'double' to 'float'
+- `engine/physicsWrapper.cpp:263` narrowing conversion from 'double' to 'float'
+
+## cppcoreguidelines-avoid-magic-numbers (11)
+- `engine/physicsWrapper.cpp:115` 9.807 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:251` 7 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:252` 11 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:257` 5 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:258` 6 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:259` 8 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:260` 9 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:261` 10 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:263` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:330` 7 is a magic number; consider replacing it with a named constant
+- `engine/physicsWrapper.cpp:331` 11 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-init-variables (8)
+- `engine/physicsWrapper.cpp:41` variable 'i' is not initialized
+- `engine/physicsWrapper.cpp:148` variable 'i' is not initialized
+- `engine/physicsWrapper.cpp:148` variable 'j' is not initialized
+- `engine/physicsWrapper.cpp:148` variable 'k' is not initialized
+- `engine/physicsWrapper.cpp:232` variable 'k' is not initialized
+- `engine/physicsWrapper.cpp:293` variable 'i' is not initialized
+- `engine/physicsWrapper.cpp:293` variable 'j' is not initialized
+- `engine/physicsWrapper.cpp:293` variable 'k' is not initialized
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `engine/physicsWrapper.cpp:5` constructor does not initialize these fields: numFrags, mass, restitution, friction, linDamping, angDamping
+- `engine/physicsWrapper.cpp:10` constructor does not initialize these fields: numFrags, mass, restitution, friction, linDamping, angDamping
+- `engine/physicsWrapper.cpp:80` constructor does not initialize these fields: objects, numSlots, occupied, instanceTransformation
+
+## readability-make-member-function-const (3)
+- `engine/physicsWrapper.cpp:198` method 'createNewRigidBodyInstanceSlots' can be made const
+- `engine/physicsWrapper.cpp:228` method 'appendRigidBodyInstance' can be made const
+- `engine/physicsWrapper.cpp:307` method 'getWorldTransformation' can be made const
+
+## modernize-use-auto (3)
+- `engine/physicsWrapper.cpp:209` use auto when initializing with a cast to avoid duplicating the type name
+- `engine/physicsWrapper.cpp:210` use auto when initializing with a cast to avoid duplicating the type name
+- `engine/physicsWrapper.cpp:211` use auto when initializing with a cast to avoid duplicating the type name
+
+## cppcoreguidelines-special-member-functions (2)
+- `engine/physicsWrapper.h:21` class 'PhysicalObject' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/physicsWrapper.h:45` class 'PhysicalWorld' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## modernize-use-using (1)
+- `engine/physicsWrapper.h:10` use 'using' instead of 'typedef'
+
+## google-explicit-constructor (1)
+- `engine/physicsWrapper.h:34` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## clang-analyzer-core.CallAndMessage (1)
+- `engine/physicsWrapper.cpp:165` Called C++ object pointer is null

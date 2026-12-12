@@ -1,0 +1,115 @@
+{
+  "unit": "engine/hcEngine",
+  "files": [
+    "engine/hcEngine.h",
+    "engine/hcEngine.cpp"
+  ],
+  "classes": [
+    "hcEngine"
+  ],
+  "status": "done",
+  "created": "2026-10-02T17:05:06",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-02T17:04:57",
+      "label": "",
+      "head": "90f5972",
+      "dirty_files": 0,
+      "audit": {
+        "score": 33,
+        "high": 1,
+        "medium": 7,
+        "low": 14,
+        "info": 0,
+        "documented": 0,
+        "public_total": 15,
+        "tests": []
+      },
+      "warnings": {
+        "target": 13,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 6,
+          "-Wsign-conversion": 2,
+          "-Wunused-parameter": 1,
+          "-Wformat-security": 1,
+          "-Wold-style-cast": 1,
+          "-Wfloat-conversion": 1,
+          "-Wunused-variable": 1
+        }
+      },
+      "tidy": {
+        "total": 29,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 7,
+          "modernize-use-nullptr": 6,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "cppcoreguidelines-narrowing-conversions": 3,
+          "readability-make-member-function-const": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "modernize-avoid-c-arrays": 1,
+          "misc-unused-parameters": 1,
+          "modernize-use-equals-default": 1,
+          "cert-err33-c": 1,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+          "clang-analyzer-deadcode.DeadStores": 1,
+          "cppcoreguidelines-init-variables": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 16,
+        "by_category": {
+          "config": 2,
+          "undocumented": 14
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-02T17:54:00",
+      "label": "",
+      "head": "2af9d20",
+      "dirty_files": 3,
+      "audit": {
+        "score": 3,
+        "high": 0,
+        "medium": 0,
+        "low": 3,
+        "info": 0,
+        "documented": 9,
+        "public_total": 9,
+        "tests": [
+          "tests/test_hcEngine.cpp:12"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 17,
+        "by_check": {
+          "misc-const-correctness": 10,
+          "cppcoreguidelines-avoid-magic-numbers": 6,
+          "cppcoreguidelines-special-member-functions": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "2af9d20"
+  ],
+  "notes": "",
+  "updated": "2026-10-02T18:02:11"
+}

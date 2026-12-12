@@ -1,0 +1,35 @@
+{
+  "files": [
+    "engine/hcDFragment4D.h",
+    "engine/hcDFragment4D.cpp"
+  ],
+  "classes": [
+    "hcDFragment4D",
+    "CubeSimple4D"
+  ],
+  "score": 2,
+  "counts": {
+    "medium": 1
+  },
+  "documented": [
+    3,
+    3
+  ],
+  "tests": [
+    "tests/test_hcDFragment4D.cpp:14"
+  ],
+  "by_id": {
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcDFragment4D.cpp",
+      "line": 61,
+      "subject": "hcDFragment4D.cpp",
+      "message": "1 `new` and 1 `delete` expression(s) (L61, L67): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    }
+  ]
+}

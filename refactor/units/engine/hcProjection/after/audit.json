@@ -1,0 +1,140 @@
+{
+  "files": [
+    "engine/hcProjection.h",
+    "engine/hcProjection.cpp"
+  ],
+  "classes": [
+    "hcProjection",
+    "hcProjectionStereo",
+    "hcOrthographicProjection3D",
+    "hcPerspectiveProjection3D",
+    "hcPerspectiveProjection4D"
+  ],
+  "score": 13,
+  "counts": {
+    "low": 11,
+    "medium": 1
+  },
+  "documented": [
+    42,
+    42
+  ],
+  "tests": [
+    "tests/test_hcProjection.cpp:14"
+  ],
+  "by_id": {
+    "S09": 5,
+    "S07": 1,
+    "L10": 6
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcProjection.h",
+      "line": 49,
+      "subject": "hcProjection",
+      "message": "1 public data member(s) (planes) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcProjection.h",
+      "line": 105,
+      "subject": "hcProjectionStereo",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcProjection.h",
+      "line": 85,
+      "subject": "hcProjectionStereo",
+      "message": "3 public data member(s) (tangentPoint, sphereCenter, sphereRadius) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcProjection.h",
+      "line": 133,
+      "subject": "hcOrthographicProjection3D",
+      "message": "6 public data member(s) (left, right, bottom, top, near, far) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcProjection.h",
+      "line": 178,
+      "subject": "hcPerspectiveProjection3D",
+      "message": "7 public data member(s) (near, far, left, right, top, bottom \u2026) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcProjection.h",
+      "line": 234,
+      "subject": "hcPerspectiveProjection4D",
+      "message": "9 public data member(s) (near, far, left, right, top, bottom \u2026) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcProjection.h",
+      "line": 150,
+      "subject": "hcOrthographicProjection3D::hcOrthographicProjection3D",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcProjection.h",
+      "line": 199,
+      "subject": "hcPerspectiveProjection3D::hcPerspectiveProjection3D",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcProjection.h",
+      "line": 262,
+      "subject": "hcPerspectiveProjection4D::hcPerspectiveProjection4D",
+      "message": "9 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcProjection.cpp",
+      "line": 162,
+      "subject": "hcOrthographicProjection3D::hcOrthographicProjection3D",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcProjection.cpp",
+      "line": 223,
+      "subject": "hcPerspectiveProjection3D::hcPerspectiveProjection3D",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcProjection.cpp",
+      "line": 314,
+      "subject": "hcPerspectiveProjection4D::hcPerspectiveProjection4D",
+      "message": "9 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

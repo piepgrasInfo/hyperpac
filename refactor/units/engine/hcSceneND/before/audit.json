@@ -1,0 +1,259 @@
+{
+  "files": [
+    "engine/hcSceneND.h"
+  ],
+  "classes": [
+    "hcSceneND"
+  ],
+  "score": 35,
+  "counts": {
+    "medium": 7,
+    "low": 16,
+    "high": 1
+  },
+  "documented": [
+    13,
+    17
+  ],
+  "tests": [
+    "tests/test_hcDObjectND.cpp:81"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S06": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C02": 1,
+    "C05": 1,
+    "M01": 1,
+    "D01": 1,
+    "D02": 1,
+    "D04": 1,
+    "C04": 1,
+    "L03": 1,
+    "M03": 2,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L06": 6
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcSceneND.h",
+      "line": 29,
+      "subject": "hcSceneND",
+      "message": "rule of five incomplete: user-defined dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 70,
+      "subject": "hcSceneND",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSceneND.h",
+      "line": 58,
+      "subject": "hcSceneND",
+      "message": "two-phase initialisation (init(), clear(), initNULL()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 34,
+      "subject": "hcSceneND",
+      "message": "7 fundamental/pointer member(s) without default member initializer (instanceTransformation, instanceOccupied, numInstances, firstFreeInstance, numFreeInstances, numLightsources, lightsources): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 34,
+      "subject": "hcSceneND",
+      "message": "7 public data member(s) (instanceTransformation, instanceOccupied, numInstances, firstFreeInstance, numFreeInstances, numLightsources \u2026) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 67,
+      "subject": "hcSceneND",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 64,
+      "subject": "hcSceneND",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isAppended) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcSceneND.h",
+      "line": 34,
+      "subject": "hcSceneND",
+      "message": "owning raw pointer member(s): instanceTransformation (MatrixNxN<dim+1, float> **), instanceOccupied (bool **), numInstances (uint *), firstFreeInstance (uint *), numFreeInstances (uint *), lightsources (hcDirectionalLS **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSceneND.h",
+      "line": 37,
+      "subject": "hcSceneND",
+      "message": "4/17 public members undocumented: firstFreeInstance (L37), numFreeInstances (L38), numLightsources (L41), lightsources (L42).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 83,
+      "subject": "hcSceneND",
+      "message": "3 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 1,
+      "subject": "hcSceneND.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/hcSceneND.h",
+      "line": 227,
+      "subject": "hcSceneND.h",
+      "message": "`#define numberOfNewlyCreatedInstances 10`: an untyped macro \u2014 `inline constexpr <type> numberOfNewlyCreatedInstances = 10;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 11,
+      "subject": "hcSceneND.h",
+      "message": "2 C / quoted standard header include(s) (L11, L12): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcSceneND.h",
+      "line": 153,
+      "subject": "hcSceneND.h",
+      "message": "9 call(s) to malloc (L153, L155, L156, L157 \u2026 (+5)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcSceneND.h",
+      "line": 118,
+      "subject": "hcSceneND.h",
+      "message": "9 call(s) to free (L118, L120, L121, L122 \u2026 (+5)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcSceneND.h",
+      "line": 165,
+      "subject": "hcSceneND.h",
+      "message": "3 `new` and 3 `delete` expression(s) (L165, L182, L197, L117, L194, L215): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 94,
+      "subject": "hcSceneND.h",
+      "message": "9 use(s) of NULL: `nullptr` (L94, L113, L127, L136 \u2026 (+5)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 251,
+      "subject": "hcSceneND.h",
+      "message": "1 write(s) to std streams outside dump/print functions (L251): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 14,
+      "subject": "hcSceneND.h",
+      "message": "marker: TODO  !!!!:   take care of the instances, this implementation is just working",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 33,
+      "subject": "hcSceneND.h",
+      "message": "marker: TODO: do something with that! --------------",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 39,
+      "subject": "hcSceneND.h",
+      "message": "marker: TODO ----------------------------------------",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 73,
+      "subject": "hcSceneND.h",
+      "message": "marker: TODO: get rid of those two guys --------------------------------",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 155,
+      "subject": "hcSceneND.h",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSceneND.h",
+      "line": 198,
+      "subject": "hcSceneND.h",
+      "message": "marker: TODO",
+      "verify": false
+    }
+  ]
+}

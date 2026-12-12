@@ -1,0 +1,55 @@
+{
+  "files": [
+    "engine/math/hcHline.h",
+    "engine/math/hcHline.cpp"
+  ],
+  "classes": [
+    "hcHLineFlat"
+  ],
+  "score": 4,
+  "counts": {
+    "medium": 1,
+    "low": 2
+  },
+  "documented": [
+    6,
+    6
+  ],
+  "tests": [
+    "tests/test_hcHline.cpp:20"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S09": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/math/hcHline.h",
+      "line": 47,
+      "subject": "hcHLineFlat",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcHline.h",
+      "line": 31,
+      "subject": "hcHLineFlat",
+      "message": "2 public data member(s) (phi_i, phi_f) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/math/hcHline.cpp",
+      "line": 15,
+      "subject": "hcHLineFlat::init",
+      "message": "114-line function.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/pfssSolution · 2026-10-09}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} A comparison that cannot start, and cannot say why}\\[2pt]
+{\large pfssSolution, PS2 and PS11: the Stanford solution's message, and an ellipticity of 0 the solver refuses}
+
+\section{The Stanford solution}
+
+\cmd{PFSSsolution::loadAndMapStanfordSHC} loads a magnetogram and the Wilcox Solar Observatory's harmonic coefficients
+as Stanford publishes them (in microtesla), evaluates the field they give on a grid, saves the solution and maps it. It
+compares the Kiel solutions with Stanford's (\cmd{compare2Stanford}); both are parked. \cmd{loadAndMapCSSS} does the
+same for a file of the CSSS model's coefficients.
+
+\section{PS2, the message (\cmd{loadAndMapStanfordSHC}, its first lines)}
+
+\begin{Verbatim}
+if (!doesFileExist(photFilename) || !doesFileExist(StanfordCoeffFilename))
+{
+    printf("ERROR!\tPFSSsoluion::loadAndMapStanfordSHC\n\t input file '%s' does not exist or is directory\n",
+           photFilename);                              // a const std::string &
+    return false;
+}
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{A class through C's varargs.} Passing an object of a class with a non-trivial copy constructor or
+  destructor through \cmd{...} is conditionally supported with implementation-defined meaning ([expr.call]). GCC passes
+  it and warns (\cmd{-Wformat}); \cmd{\%s} then reads the object's bytes as a \cmd{char *}. The probe's message named
+  the file \cmd{'\textbackslash x..\$kU'} - garbage; another layout can crash. Clang refuses the line outright
+  (non-POD varargs): clang-tidy could not process the file, and the refactoring tidied a copy of this one line, then
+  put it back as it is.
+\item \textbf{It names one of two files}: a missing coefficient file is reported under the magnetogram's name.
+\end{itemize}
+
+\section{PS11, the ellipticity of 0 (found after the gate)}
+
+\begin{Verbatim}
+info.init(synInf, sizeof(hcFloat), MODEL_PFSS, METH_SHC, GROUP_STANFORD, r_ss, 0.0, 9, compResR, numT, numP);
+if(!loadPhotBoundary(photFilename)) return false;      // solver.init(..., info.ell = 0): refused
+\end{Verbatim}
+
+The description's ellipticity is 0 - perhaps meant as ``not applicable'' for a solution by spherical harmonics, which
+is spherical. \cmd{loadPhotBoundary} builds the solver's grid from the description, and \cmd{LaplaceSolver::init}
+refuses an ellipticity of 0 (``ellipticity 0.0 not allowed''): the function returns before it has read a coefficient.
+\cmd{loadAndMapCSSS} describes its solution the same way and stops at the same place - the reason its comment says
+``not working so far''. Pinned by \cmd{TheStanfordSolutionIsRefusedForItsEllipticityOfZero}.
+
+\newpage
+\section{The proposed fix}
+
+\begin{Verbatim}
+if (!doesFileExist(photFilename) || !doesFileExist(StanfordCoeffFilename))
+{
+    PRINTERR("input file '" + photFilename + "' or '" + StanfordCoeffFilename + "' does not exist");
+    return false;
+}
+...
+info.init(synInf, sizeof(hcFloat), MODEL_PFSS, METH_SHC, GROUP_STANFORD, r_ss, 1.0, 9, compResR, numT, numP);
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{The message through PRINTERR}, the project's way: both names, to stderr, with the place.
+\item \textbf{A sphere described as one}: the ellipticity 1, as \cmd{computeKielSHC} describes its solution by
+  spherical harmonics; the same in \cmd{loadAndMapCSSS} (its source surface is a sphere at 2.5 r\textsubscript{sol}).
+  No stored solution is affected: the old code never got far enough to save one.
+\item \textbf{The date recorded}: the Stanford solution records when it was computed and how long it took, the way
+  \cmd{computeKielSHC} does since PS10's fix - today its configuration would say it was produced on 1969-12-31.
+\end{itemize}
+
+\textbf{Tests:}
+\begin{itemize}
+\item a missing coefficient file reported by its own name, on stderr;
+\item a Stanford solution computed from coefficients written by \cmd{PFSSsolution\_SHC\_sun::exportCoefficients} (WSO's
+  microtesla divided by 100 on the way in): its field on the grid equals the formula's at the grid points; its date;
+\item the pinning test, \cmd{TheStanfordSolution}\-\cmd{IsRefusedForItsEllipticityOfZero}, turned around; the
+  CSSS path reaching \cmd{SphericalGrid::evaluateCSSS}.
+\end{itemize}
+
+\textbf{Cost:} about ten lines in the two functions, no API. Not in it: \cmd{compare2Stanford}'s third comparison,
+the grid's, passes an ellipticity of 0 too - that call is PS4's, in the studies' and comparisons' write-up.
+
+\end{document}

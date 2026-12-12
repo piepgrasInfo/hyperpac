@@ -1,0 +1,301 @@
+{
+  "files": [
+    "src/ellipticalGrid.h",
+    "src/ellipticalGrid.cpp"
+  ],
+  "classes": [
+    "EllipticalGrid"
+  ],
+  "score": 41,
+  "counts": {
+    "medium": 6,
+    "low": 19,
+    "high": 2,
+    "info": 1
+  },
+  "documented": [
+    16,
+    28
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S04": 2,
+    "S06": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "M01": 1,
+    "D01": 1,
+    "D04": 1,
+    "L10": 2,
+    "L11": 2,
+    "L01": 1,
+    "M03": 1,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "L04": 1,
+    "L06": 2,
+    "L13": 1,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/ellipticalGrid.h",
+      "line": 12,
+      "subject": "EllipticalGrid",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 35,
+      "subject": "EllipticalGrid",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 32,
+      "subject": "EllipticalGrid",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 17,
+      "subject": "EllipticalGrid",
+      "message": "10 virtual function(s) in a derived class without `override` (isElliptical, getPos, getB, setB, init, allocateGPUmem): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/ellipticalGrid.h",
+      "line": 40,
+      "subject": "EllipticalGrid",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 15,
+      "subject": "EllipticalGrid",
+      "message": "2 fundamental/pointer member(s) without default member initializer (prolate, a): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 15,
+      "subject": "EllipticalGrid",
+      "message": "1 public data member(s) (prolate) next to 22 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/ellipticalGrid.h",
+      "line": 25,
+      "subject": "EllipticalGrid",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): getSphericalPos (L25, body reads only), convertMagMapping (L51, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 23,
+      "subject": "EllipticalGrid",
+      "message": "4 class-type parameter(s) passed by value (setB(Vec3D value), getEllParamsFromPos(Vec3D pos), getGradientVectors(Vec3D cartPos), getTangentVectors(Vec3D cartPos)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 17,
+      "subject": "EllipticalGrid",
+      "message": "11 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isElliptical, getPos, getB, getEllAArray, getEllA, getEllParamsFromPos, getGradientVectors, getTangentVectors \u2026) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/ellipticalGrid.h",
+      "line": 76,
+      "subject": "EllipticalGrid",
+      "message": "owning raw pointer member(s): a (hcFloat *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/ellipticalGrid.h",
+      "line": 15,
+      "subject": "EllipticalGrid",
+      "message": "12/28 public members undocumented: prolate (L15), getPos (L19), getB (L21), setB (L23), getEllA (L29), initNULL_CPU (L38), initNULL (L40), clear_CPU (L42), clear (L44), dump (L46), convertMagMapping (L51), init (L53).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 1,
+      "subject": "ellipticalGrid.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 53,
+      "subject": "EllipticalGrid::init",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/ellipticalGrid.h",
+      "line": 53,
+      "subject": "EllipticalGrid::init",
+      "message": "2 bool parameters (sinLatGrid, clearGPU).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 5,
+      "subject": "ellipticalGrid.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 64,
+      "subject": "ellipticalGrid.cpp",
+      "message": "11 call(s) to memcpy (L64, L65, L66, L67 \u2026 (+7)): std::copy / assignment (memcpy on non-trivial types is UB).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 46,
+      "subject": "ellipticalGrid.cpp",
+      "message": "13 `new` and 1 `delete` expression(s) (L46, L58, L59, L60, L61, L62 \u2026 (+8)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 87,
+      "subject": "ellipticalGrid.cpp",
+      "message": "2 use(s) of NULL: `nullptr` (L87, L131).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 656,
+      "subject": "ellipticalGrid.cpp",
+      "message": "1 C-style cast(s) (L656): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 169,
+      "subject": "ellipticalGrid.cpp",
+      "message": "6 write(s) to std streams outside dump/print functions (L169, L255, L288, L308, L328, L349): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 813,
+      "subject": "ellipticalGrid.cpp",
+      "message": "marker: TODO: this method is inefficient because I didn't have time to find",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 853,
+      "subject": "ellipticalGrid.cpp",
+      "message": "marker: TODO: what happens if you call this twice?",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 257,
+      "subject": "ellipticalGrid.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L257).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 154,
+      "subject": "EllipticalGrid::init",
+      "message": "110-line function.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 154,
+      "subject": "EllipticalGrid::init",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/ellipticalGrid.cpp",
+      "line": 154,
+      "subject": "EllipticalGrid::init",
+      "message": "2 bool parameters (sinLatGrid, clearGPU): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/ellipticalGrid.h",
+      "line": 1,
+      "subject": "EllipticalGrid",
+      "message": "no test file references EllipticalGrid (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

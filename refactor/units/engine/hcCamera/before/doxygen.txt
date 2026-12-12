@@ -1,0 +1,45 @@
+# doxygen warnings for engine/hcCamera.h, engine/hcCamera.cpp: 33 (config 2, incomplete 16, other 1, undocumented 14)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (14)
+- `engine/hcCamera.h:36` Member operator=(const hcCameraND< dim > &other) (function) of class hcCameraND< 3 > is not documented.
+- `engine/hcCamera.h:36` Member operator=(const hcCameraND< dim > &other) (function) of class hcCameraND< 4 > is not documented.
+- `engine/hcCamera.h:36` Member operator=(const hcCameraND< dim > &other) (function) of class hcCameraND is not documented.
+- `engine/hcCamera.h:44` Member dump() const (function) of class hcCameraND< 3 > is not documented.
+- `engine/hcCamera.h:44` Member dump() const (function) of class hcCameraND< 4 > is not documented.
+- `engine/hcCamera.h:44` Member dump() const (function) of class hcCameraND is not documented.
+- `engine/hcCamera.h:120` Member zoomSensitivity (variable) of class hcCamera3D is not documented.
+- `engine/hcCamera.h:126` Member hcCamera3D(const hcPerspectiveProjection3D &proj=hcPerspectiveProjection3D(), const Vec3D &pos=origin3D) (function) of class hcCamera3D is not documented.
+- `engine/hcCamera.h:132` Member operator=(const hcCamera3D &other) (function) of class hcCamera3D is not documented.
+- `engine/hcCamera.h:146` Member yaw(float angle) (function) of class hcCamera3D is not documented.
+- `engine/hcCamera.h:147` Member pitch(float angle) (function) of class hcCamera3D is not documented.
+- `engine/hcCamera.h:148` Member roll(float angle) (function) of class hcCamera3D is not documented.
+- `engine/hcCamera.h:156` Member dump() (function) of class hcCamera3D is not documented.
+- `engine/hcCamera.h:180` Member operator=(const hcCamera4D &other) (function) of class hcCamera4D is not documented.
+
+## incomplete (16)
+- `engine/hcCamera.h:34` parameters of member hcCameraND::hcCameraND are not documented
+- `engine/hcCamera.h:42` parameters of member hcCameraND< 3 >::setPos are not documented
+- `engine/hcCamera.h:42` parameters of member hcCameraND< 4 >::setPos are not documented
+- `engine/hcCamera.h:42` parameters of member hcCameraND::setPos are not documented
+- `engine/hcCamera.h:130` parameters of member hcCamera3D::hcCamera3D are not documented
+- `engine/hcCamera.h:138` parameters of member hcCamera3D::copy are not documented
+- `engine/hcCamera.h:141` parameters of member hcCamera3D::setProjection are not documented
+- `engine/hcCamera.h:144` parameters of member hcCamera3D::lookat are not documented
+- `engine/hcCamera.h:151` parameters of member hcCamera3D::translate are not documented
+- `engine/hcCamera.h:154` parameters of member hcCamera3D::control are not documented
+- `engine/hcCamera.h:175` parameters of member hcCamera4D::hcCamera4D are not documented
+- `engine/hcCamera.h:176` parameters of member hcCamera4D::hcCamera4D are not documented
+- `engine/hcCamera.h:177` parameters of member hcCamera4D::hcCamera4D are not documented
+- `engine/hcCamera.h:183` parameters of member hcCamera4D::copy are not documented
+- `engine/hcCamera.h:185` parameters of member hcCamera4D::setProjection are not documented
+- `engine/hcCamera.h:186` parameters of member hcCamera4D::lookat are not documented
+
+## other (1)
+- `engine/hcCamera.h:126` Ignoring \brief command inside argument documentation
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

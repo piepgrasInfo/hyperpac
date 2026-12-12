@@ -1,0 +1,125 @@
+{
+  "files": [
+    "engine/hcDFragmentND.h"
+  ],
+  "classes": [
+    "hcDFragmentND"
+  ],
+  "score": 17,
+  "counts": {
+    "medium": 3,
+    "low": 6,
+    "high": 1
+  },
+  "documented": [
+    28,
+    28
+  ],
+  "tests": [
+    "tests/test_hcDFragmentND.cpp:14"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S09": 1,
+    "C01": 1,
+    "C03": 1,
+    "C02": 1,
+    "C05": 1,
+    "M01": 1,
+    "M08": 1,
+    "D02": 1,
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDFragmentND.h",
+      "line": 137,
+      "subject": "hcDFragmentND",
+      "message": "two-phase initialisation (clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDFragmentND.h",
+      "line": 74,
+      "subject": "hcDFragmentND",
+      "message": "10 public data member(s) (vao, vbo, ibo, vbo_frag_data, vbo_GPU_data, ibo_frag_data \u2026) next to 12 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcDFragmentND.h",
+      "line": 183,
+      "subject": "hcDFragmentND",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): pushToGPU (L183, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcDFragmentND.h",
+      "line": 148,
+      "subject": "hcDFragmentND",
+      "message": "2 member function(s) use no instance state (initGL (L148), createFragment (L158)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcDFragmentND.h",
+      "line": 112,
+      "subject": "hcDFragmentND",
+      "message": "1 class-type parameter(s) passed by value (operator=(hcDFragmentND<dim, vboDim> other)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcDFragmentND.h",
+      "line": 148,
+      "subject": "hcDFragmentND",
+      "message": "6 function(s) whose result is the point of calling them lack `[[nodiscard]]` (initGL, createFragment, createFragmentByArrayTF, createVBOGPUdata, pushToGPU, removeFromGPU) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcDFragmentND.h",
+      "line": 78,
+      "subject": "hcDFragmentND",
+      "message": "owning raw pointer member(s): vbo_frag_data (Vertex *), vbo_GPU_data (float *), ibo_frag_data (uint *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcDFragmentND.h",
+      "line": 158,
+      "subject": "hcDFragmentND",
+      "message": "4 raw pointer parameter(s) in the public API (createFragment(const Vertex *vbo_data), createFragment(const uint *ibo_data), createFragmentByArrayTF(Vertex *vbo_data), createFragmentByArrayTF(uint *ibo_data)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcDFragmentND.h",
+      "line": 195,
+      "subject": "hcDFragmentND",
+      "message": "3 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcDFragmentND.h",
+      "line": 275,
+      "subject": "hcDFragmentND.h",
+      "message": "4 `new` and 3 `delete` expression(s) (L275, L276, L277, L437, L256, L257 \u2026 (+1)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    }
+  ]
+}

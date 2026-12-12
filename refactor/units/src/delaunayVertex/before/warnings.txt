@@ -1,0 +1,132 @@
+# src/delaunayVertex
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/delaunayVertex.cpp -o <tmp>/delaunayVertex.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from src/delaunayVertex.cpp:1:
+./src/delaunayVertex.h:122:7: warning: ‘class DelVertPayload’ has virtual functions and accessible non-virtual destructor [-Wnon-virtual-dtor]
+  122 | class DelVertPayload{
+      |       ^~~~~~~~~~~~~~
+./src/delaunayVertex.h:133:7: warning: base class ‘class DelVertPayload’ has accessible non-virtual destructor [-Wnon-virtual-dtor]
+  133 | class DelVertPayloadMag : public DelVertPayload{
+      |       ^~~~~~~~~~~~~~~~~
+./src/delaunayVertex.h:133:7: warning: ‘class DelVertPayloadMag’ has virtual functions and accessible non-virtual destructor [-Wnon-virtual-dtor]
+src/delaunayVertex.cpp:20:1: warning: base class ‘class Vec3D’ should be explicitly initialized in the copy constructor [-Wextra]
+   20 | DelVert::DelVert(const DelVert &other){
+      | ^~~~~~~
+src/delaunayVertex.cpp:20:33: warning: unused parameter ‘other’ [-Wunused-parameter]
+   20 | DelVert::DelVert(const DelVert &other){
+      |                  ~~~~~~~~~~~~~~~^~~~~
+src/delaunayVertex.cpp:25:64: warning: declaration of ‘point2’ shadows a member of ‘DelVert’ [-Wshadow]
+   25 | DelVert::DelVert(DelPoint *point0, DelPoint *point1, DelPoint *point2, uint triangulationID){
+      |                                                      ~~~~~~~~~~^~~~~~
+   37 |     DelPoint *point2;       /*!< \brief third point constituting this vertex (triangle)                                                                                                 */
+      |               ^~~~~~
+src/delaunayVertex.cpp:25:46: warning: declaration of ‘point1’ shadows a member of ‘DelVert’ [-Wshadow]
+   25 | DelVert::DelVert(DelPoint *point0, DelPoint *point1, DelPoint *point2, uint triangulationID){
+      |                                    ~~~~~~~~~~^~~~~~
+   36 |     DelPoint *point1;       /*!< \brief second point constituting this vertex (triangle)                                                                                                */
+      |               ^~~~~~
+src/delaunayVertex.cpp:25:28: warning: declaration of ‘point0’ shadows a member of ‘DelVert’ [-Wshadow]
+   25 | DelVert::DelVert(DelPoint *point0, DelPoint *point1, DelPoint *point2, uint triangulationID){
+      |                  ~~~~~~~~~~^~~~~~
+   35 |     DelPoint *point0;       /*!< \brief first point constituting this vertex (triangle)                                                                                                 */
+      |               ^~~~~~
+src/delaunayVertex.cpp:31:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   31 |     this->radius = point0->coordsSpher[0];
+      |                    ~~~~~~~~~~~~~~~~~~~~~^
+src/delaunayVertex.cpp:63:32: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   63 |     float scaler = this->length();
+      |                    ~~~~~~~~~~~~^~
+src/delaunayVertex.cpp:67:29: warning: use of old-style cast to ‘class Vec3D*’ [-Wold-style-cast]
+   67 |     spherCoords = (*(Vec3D*)this).convCoordCart2Spher();
+      |                             ^~~~
+      |                     ------------
+      |                     static_cast<Vec3D*> (this)
+src/delaunayVertex.cpp:70:36: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   70 |     circumRadius = distOnUnitSphere(point0->coordsSpher, spherCoords);
+      |                    ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/delaunayVertex.cpp:104:9: warning: deleting object of polymorphic class type ‘DelVertPayload’ which has non-virtual destructor might cause undefined behavior [-Wdelete-non-virtual-dtor]
+  104 |         delete payload;
+      |         ^~~~~~~~~~~~~~
+src/delaunayVertex.cpp:131:29: warning: use of old-style cast to ‘class Vec3D*’ [-Wold-style-cast]
+  131 |     spherCoords = (*(Vec3D*)this).convCoordCart2Spher();
+      |                             ^~~~
+      |                     ------------
+      |                     static_cast<Vec3D*> (this)
+src/delaunayVertex.cpp:133:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  133 |     float dist = distOnUnitSphere(point.coordsSpher, spherCoords);
+      |                  ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/delaunayVertex.cpp:311:55: warning: declaration of ‘point2’ shadows a member of ‘DelVert’ [-Wshadow]
+  311 |       uint numElements, DelPoint *&point1, DelPoint *&point2){
+      |                                            ~~~~~~~~~~~^~~~~~
+   37 |     DelPoint *point2;       /*!< \brief third point constituting this vertex (triangle)                                                                                                 */
+      |               ^~~~~~
+src/delaunayVertex.cpp:311:36: warning: declaration of ‘point1’ shadows a member of ‘DelVert’ [-Wshadow]
+  311 |       uint numElements, DelPoint *&point1, DelPoint *&point2){
+      |                         ~~~~~~~~~~~^~~~~~
+   36 |     DelPoint *point1;       /*!< \brief second point constituting this vertex (triangle)                                                                                                */
+      |               ^~~~~~
+src/delaunayVertex.cpp:555:31: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  555 |     area = 4 * atan(tanE) * r * r;
+      |            ~~~~~~~~~~~~~~~~~~~^~~
+src/delaunayVertex.cpp:562:87: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  562 |     flatness = (getMaxSideLength() * point0->coordsSpher[0] * point0->coordsSpher[0]) / computeArea_double();
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+src/delaunayVertex.cpp:569:29: warning: use of old-style cast to ‘class Vec3D*’ [-Wold-style-cast]
+  569 |     spherCoords = (*(Vec3D*)this).convCoordCart2Spher();
+      |                             ^~~~
+      |                     ------------
+      |                     static_cast<Vec3D*> (this)
+src/delaunayVertex.cpp:575:58: warning: unsigned conversion from ‘int’ to ‘unsigned int’ changes value from ‘-1’ to ‘4294967295’ [-Wsign-conversion]
+  575 |     printf("v0: %i\nv1: %i\nv2: %i\n\n", vert0 == NULL ? -1 : vert0->id, vert1 == NULL ? -1 : vert1->id, vert2 == NULL ? -1 : vert2->id);
+      |                                                          ^~
+src/delaunayVertex.cpp:575:90: warning: unsigned conversion from ‘int’ to ‘unsigned int’ changes value from ‘-1’ to ‘4294967295’ [-Wsign-conversion]
+  575 |     printf("v0: %i\nv1: %i\nv2: %i\n\n", vert0 == NULL ? -1 : vert0->id, vert1 == NULL ? -1 : vert1->id, vert2 == NULL ? -1 : vert2->id);
+      |                                                                                          ^~
+src/delaunayVertex.cpp:575:122: warning: unsigned conversion from ‘int’ to ‘unsigned int’ changes value from ‘-1’ to ‘4294967295’ [-Wsign-conversion]
+  575 |     printf("v0: %i\nv1: %i\nv2: %i\n\n", vert0 == NULL ? -1 : vert0->id, vert1 == NULL ? -1 : vert1->id, vert2 == NULL ? -1 : vert2->id);
+      |                                                                                                                          ^~
+src/delaunayVertex.cpp:587:65: warning: unsigned conversion from ‘int’ to ‘unsigned int’ changes value from ‘-1’ to ‘4294967295’ [-Wsign-conversion]
+  587 |     fprintf(file, "v0: %i\nv1: %i\nv2: %i\n\n", vert0 == NULL ? -1 : vert0->id, vert1 == NULL ? -1 : vert1->id, vert2 == NULL ? -1 : vert2->id);
+      |                                                                 ^~
+src/delaunayVertex.cpp:587:97: warning: unsigned conversion from ‘int’ to ‘unsigned int’ changes value from ‘-1’ to ‘4294967295’ [-Wsign-conversion]
+  587 |     fprintf(file, "v0: %i\nv1: %i\nv2: %i\n\n", vert0 == NULL ? -1 : vert0->id, vert1 == NULL ? -1 : vert1->id, vert2 == NULL ? -1 : vert2->id);
+      |                                                                                                 ^~
+src/delaunayVertex.cpp:587:129: warning: unsigned conversion from ‘int’ to ‘unsigned int’ changes value from ‘-1’ to ‘4294967295’ [-Wsign-conversion]
+  587 |     fprintf(file, "v0: %i\nv1: %i\nv2: %i\n\n", vert0 == NULL ? -1 : vert0->id, vert1 == NULL ? -1 : vert1->id, vert2 == NULL ? -1 : vert2->id);
+      |                                                                                                                                 ^~
+src/delaunayVertex.cpp:601:41: warning: declaration of ‘parent’ shadows a member of ‘DelVertPayload’ [-Wshadow]
+  601 | DelVertPayload::DelVertPayload(DelVert *parent){
+      |                                ~~~~~~~~~^~~~~~
+  125 |     DelVert *parent;
+      |              ^~~~~~
+src/delaunayVertex.cpp:611:47: warning: declaration of ‘parent’ shadows a member of ‘DelVertPayloadMag’ [-Wshadow]
+  611 | DelVertPayloadMag::DelVertPayloadMag(DelVert *parent)\
+      |                                      ~~~~~~~~~^~~~~~
+  125 |     DelVert *parent;
+      |              ^~~~~~
+src/delaunayVertex.cpp:628:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  628 |     flux = parent->computeArea_double() * meanMagVec[0];
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+src/delaunayVertex.cpp:638:32: warning: use of old-style cast to ‘class Vec3D*’ [-Wold-style-cast]
+  638 |     Vec3D &pos      = *(Vec3D*)parent;
+      |                                ^~~~~~
+      |                        --------------
+      |                        static_cast<Vec3D*> (parent)
+src/delaunayVertex.cpp:651:62: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  651 |     float Bx        = (magVec0[0] + magVec1[0] + magVec2[0]) / 3.0;
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/delaunayVertex.cpp:652:62: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  652 |     float By        = (magVec0[1] + magVec1[1] + magVec2[1]) / 3.0;
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/delaunayVertex.cpp:653:62: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  653 |     float Bz        = (magVec0[2] + magVec1[2] + magVec2[2]) / 3.0;
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/delaunayVertex.cpp:246:1: warning: control reaches end of non-void function [-Wreturn-type]
+  246 | }
+      | ^
+src/delaunayVertex.cpp:618:27: warning: ‘*this.DelVertPayloadMag::DelVertPayload.DelVertPayload::parent’ is used uninitialized [-Wuninitialized]
+  618 |     :DelVertPayload(parent){
+      |                           ^
+
+check: 35 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

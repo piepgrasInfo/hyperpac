@@ -1,0 +1,309 @@
+{
+  "command": "/usr/bin/clang-tidy src/fluxtube.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/fluxtube\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/fluxtube.h",
+      "line": 53,
+      "col": 46,
+      "kind": "warning",
+      "message": "512 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 58,
+      "col": 21,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 48,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 60,
+      "col": 40,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 62,
+      "col": 33,
+      "kind": "warning",
+      "message": "10000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 74,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 105,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 109,
+      "col": 88,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 137,
+      "col": 108,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 139,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 144,
+      "col": 39,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 146,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 153,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 175,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 203,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 207,
+      "col": 30,
+      "kind": "warning",
+      "message": "2048 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 239,
+      "col": 33,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 275,
+      "col": 21,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 291,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 296,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 310,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 321,
+      "col": 90,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 326,
+      "col": 90,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 331,
+      "col": 90,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 338,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 359,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 399,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 400,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 411,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 469,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 473,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 482,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'vertex' of type 'DelVert &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 504,
+      "col": 86,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 511,
+      "col": 86,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 518,
+      "col": 86,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 535,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 562,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 21,
+    "cppcoreguidelines-avoid-magic-numbers": 14,
+    "modernize-avoid-c-arrays": 2
+  },
+  "skipped": "",
+  "stderr": ""
+}

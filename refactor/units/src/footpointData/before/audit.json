@@ -1,0 +1,268 @@
+{
+  "files": [
+    "src/footpointData.h",
+    "src/footpointData.cpp"
+  ],
+  "classes": [
+    "FootpointData"
+  ],
+  "score": 41,
+  "counts": {
+    "medium": 13,
+    "low": 10,
+    "info": 1,
+    "high": 1
+  },
+  "documented": [
+    0,
+    30
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S02": 1,
+    "S03": 6,
+    "S04": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "D01": 2,
+    "D04": 1,
+    "L08": 1,
+    "L10": 2,
+    "L01": 1,
+    "M02": 1,
+    "L04": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 13,
+      "subject": "FootpointData",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 36,
+      "subject": "FootpointData",
+      "message": "constructor `FootpointData(const std::string &line)` is callable with one argument and not `explicit`: `FootpointData x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 47,
+      "subject": "FootpointData",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 49,
+      "subject": "FootpointData",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 51,
+      "subject": "FootpointData",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 53,
+      "subject": "FootpointData",
+      "message": "operator>= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 55,
+      "subject": "FootpointData",
+      "message": "operator<= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 47,
+      "subject": "FootpointData",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 43,
+      "subject": "FootpointData",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 57,
+      "subject": "FootpointData",
+      "message": "two-phase initialisation (initNULL()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 23,
+      "subject": "FootpointData",
+      "message": "9 fundamental/pointer member(s) without default member initializer (mapNumTheta, mapNumPhi, mapMaxSinLat, latThresh, euvNumTheta, euvNumPhi, euvNumInvalidPixels, ratioRand \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 17,
+      "subject": "FootpointData",
+      "message": "16 public data member(s) (solutionInfo, statsEUVcopy, statsFoot, statsOpen, statsClosed, statsRandMean \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 47,
+      "subject": "FootpointData",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): operator== (L47, body reads only), operator> (L49, body reads only), operator< (L51, body reads only), operator>= (L53, body reads only), operator<= (L55, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 38,
+      "subject": "FootpointData",
+      "message": "6 class-type parameter(s) passed by value (FootpointData(PFSSsolutionInfo info), FootpointData(ImageStatistics statsEUV), FootpointData(ImageStatistics statsFoot), FootpointData(ImageStatistics statsOpen), FootpointData(ImageStatistics statsClosed), FootpointData(ImageStatistics statsRandMean)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 61,
+      "subject": "FootpointData",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (toString) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 13,
+      "subject": "FootpointData",
+      "message": "class FootpointData has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 17,
+      "subject": "FootpointData",
+      "message": "30/30 public members undocumented: solutionInfo (L17), statsEUVcopy (L18), statsFoot (L19), statsOpen (L20), statsClosed (L21), statsRandMean (L22), mapNumTheta (L23), mapNumPhi (L24), mapMaxSinLat (L25), latThresh (L26), wavelength (L27), euvNumTheta (L28) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 1,
+      "subject": "footpointData.h",
+      "message": "no `\\file` block although the header declares 1 free function(s) (clearDuplicateEntriesFromFootpointFile): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 8,
+      "subject": "footpointData.h",
+      "message": "1 typedef(s): `using X = ...;` (L8).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 38,
+      "subject": "FootpointData::FootpointData",
+      "message": "16 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/footpointData.cpp",
+      "line": 12,
+      "subject": "footpointData.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/footpointData.cpp",
+      "line": 20,
+      "subject": "footpointData.cpp",
+      "message": "1 `new` and 0 `delete` expression(s) (L20): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/footpointData.cpp",
+      "line": 32,
+      "subject": "footpointData.cpp",
+      "message": "2 write(s) to std streams outside dump/print functions (L32, L251): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/footpointData.cpp",
+      "line": 98,
+      "subject": "FootpointData::FootpointData",
+      "message": "16 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/footpointData.h",
+      "line": 1,
+      "subject": "FootpointData",
+      "message": "no test file references FootpointData (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

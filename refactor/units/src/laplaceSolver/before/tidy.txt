@@ -1,0 +1,120 @@
+# src/laplaceSolver
+$ /usr/bin/clang-tidy src/laplaceSolver.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/laplaceSolver\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 193 diagnostic(s) in 18 check(s)
+
+## misc-const-correctness (154)
+- `src/laplaceSolver.cpp:94` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/laplaceSolver.cpp:105` variable 'numR' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:106` variable 'numT' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:107` variable 'numP' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:108` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:109` pointee of variable 'psi' of type 'double *' can be declared 'const'
+- `src/laplaceSolver.cpp:118` variable 'km' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:119` variable 'kp' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:121` variable 'ind_imjk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:122` variable 'ind_ipjk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:124` variable 'ind_ijmk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:125` variable 'ind_ijpk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:127` variable 'ind_ijkm' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:128` variable 'ind_ijkp' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:130` variable 'ind_imjmk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:131` variable 'ind_imjpk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:132` variable 'ind_ipjmk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:133` variable 'ind_ipjpk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:135` variable 'ind_imjkm' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:136` variable 'ind_imjkp' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:137` variable 'ind_ipjkm' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:138` variable 'ind_ipjkp' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:140` variable 'ind_ijmkm' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:141` variable 'ind_ijmkp' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:142` variable 'ind_ijpkm' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:143` variable 'ind_ijpkp' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:145` variable 'psi_imjk' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:146` variable 'psi_ipjk' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:153` variable 'ind_pole' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:154` variable 'ind_pole_m' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:155` variable 'ind_pole_p' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/laplaceSolver.cpp:165` variable 'psi_ijmk' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:166` variable 'psi_ijpk' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:168` variable 'psi_ijkm' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:169` variable 'psi_ijkp' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:171` variable 'psi_imjmk' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:172` variable 'psi_imjpk' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:173` variable 'psi_ipjmk' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:174` variable 'psi_ipjpk' of type 'double' can be declared 'const'
+- `src/laplaceSolver.cpp:176` variable 'psi_imjkm' of type 'double' can be declared 'const'
+- … +114 more
+
+## modernize-use-nullptr (7)
+- `src/laplaceSolver.h:26` use nullptr
+- `src/laplaceSolver.h:26` use nullptr
+- `src/laplaceSolver.h:27` use nullptr
+- `src/laplaceSolver.h:27` use nullptr
+- `src/laplaceSolver.cpp:79` use nullptr
+- `src/laplaceSolver.cpp:273` use nullptr
+- `src/laplaceSolver.cpp:331` use nullptr
+
+## readability-make-member-function-const (5)
+- `src/laplaceSolver.cpp:276` method 'iterateElliptic_MT' can be made const
+- `src/laplaceSolver.cpp:372` method 'iterateElliptic_ST' can be made const
+- `src/laplaceSolver.cpp:402` method 'iterateSpheric' can be made const
+- `src/laplaceSolver.cpp:498` method 'computeLowerBoundary_CPU' can be made const
+- `src/laplaceSolver.cpp:534` method 'getMaxIncrement' can be made const
+
+## cppcoreguidelines-avoid-magic-numbers (4)
+- `src/laplaceSolver.cpp:367` 100 is a magic number; consider replacing it with a named constant
+- `src/laplaceSolver.cpp:550` 1000000 is a magic number; consider replacing it with a named constant
+- `src/laplaceSolver.cpp:551` 1E-2 is a magic number; consider replacing it with a named constant
+- `src/laplaceSolver.cpp:586` 100 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `src/laplaceSolver.h:24` constructor does not initialize these fields: threadID, runningMutex, grid, numRunningThreads, threadRunning, idx, gppt
+- `src/laplaceSolver.cpp:31` constructor does not initialize these fields: grid, solutionComputed, d_solver, d_grid, d_image, d_surfaceShapeLookup, onDevice
+- `src/laplaceSolver.cpp:36` constructor does not initialize these fields: grid, solutionComputed, d_solver, d_grid, d_image, d_surfaceShapeLookup, onDevice
+
+## cppcoreguidelines-narrowing-conversions (3)
+- `src/laplaceSolver.cpp:224` narrowing conversion from 'double' to 'float'
+- `src/laplaceSolver.cpp:558` narrowing conversion from 'double' to 'float'
+- `src/laplaceSolver.cpp:635` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+
+## modernize-avoid-c-arrays (3)
+- `src/laplaceSolver.cpp:292` do not declare C-style arrays, use 'std::array' instead
+- `src/laplaceSolver.cpp:293` do not declare C-style arrays, use 'std::array' instead
+- `src/laplaceSolver.cpp:294` do not declare C-style arrays, use 'std::array' instead
+
+## modernize-deprecated-headers (2)
+- `src/laplaceSolver.cpp:12` inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead
+- `src/laplaceSolver.cpp:13` inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead
+
+## cppcoreguidelines-pro-type-cstyle-cast (2)
+- `src/laplaceSolver.cpp:238` do not use C-style cast to convert between unrelated types
+- `src/laplaceSolver.cpp:500` do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead
+
+## cppcoreguidelines-owning-memory (2)
+- `src/laplaceSolver.cpp:287` initializing non-owner 'bool *' with a newly created 'gsl::owner<>'
+- `src/laplaceSolver.cpp:369` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## modernize-use-using (1)
+- `src/laplaceSolver.h:44` use 'using' instead of 'typedef'
+
+## cppcoreguidelines-special-member-functions (1)
+- `src/laplaceSolver.h:46` class 'LaplaceSolver' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `src/laplaceSolver.h:77` function 'LaplaceSolver::computeSolution' has a definition with different parameter names
+
+## google-build-using-namespace (1)
+- `src/laplaceSolver.cpp:19` do not use namespace using-directives; use using-declarations instead
+
+## misc-unused-parameters (1)
+- `src/laplaceSolver.cpp:36` parameter 'solver' is unused
+
+## modernize-use-auto (1)
+- `src/laplaceSolver.cpp:238` use auto when initializing with a cast to avoid duplicating the type name
+
+## cert-err33-c (1)
+- `src/laplaceSolver.cpp:248` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-init-variables (1)
+- `src/laplaceSolver.cpp:555` variable 'retval' is not initialized

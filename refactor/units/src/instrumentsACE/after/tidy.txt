@@ -1,0 +1,69 @@
+# src/instrumentsACE
+$ /usr/bin/clang-tidy src/instrumentsACE.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrumentsACE\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 53 diagnostic(s) in 6 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (41)
+- `src/instrumentsACE.cpp:76` 5 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:83` 7 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:84` 8 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:84` 1E6 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:85` 9 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:86` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:87` 11 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:87` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:88` 12 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:88` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:89` 15 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:89` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:90` 18 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:90` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:91` 21 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:91` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:92` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:92` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:193` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:197` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:199` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:276` 27 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:333` 30 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:336` 27 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:337` 28 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:338` 29 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:392` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:393` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:394` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:424` 12 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:427` 9 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:427` 1E-9 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:461` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:494` 1.5 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:514` 720.0 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:515` 720.0 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:516` 720.0 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:517` 720.0 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:533` 1.5 is a magic number; consider replacing it with a named constant
+- `src/instrumentsACE.cpp:553` 240.0 is a magic number; consider replacing it with a named constant
+- … +1 more
+
+## modernize-use-auto (4)
+- `src/instrumentsACE.cpp:60` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsACE.cpp:67` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsACE.cpp:68` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/instrumentsACE.cpp:69` use auto when initializing with a template cast to avoid duplicating the type name
+
+## misc-const-correctness (3)
+- `src/instrumentsACE.cpp:173` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsACE.cpp:219` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsACE.cpp:246` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## cppcoreguidelines-owning-memory (3)
+- `src/instrumentsACE.cpp:297` returning a newly created resource of type 'ObsACE_SWEPAM_full *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrumentsACE.cpp:360` returning a newly created resource of type 'ObsACE_SWESWI *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+- `src/instrumentsACE.cpp:445` returning a newly created resource of type 'ObsACE_MAG_4min *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'
+
+## google-build-using-namespace (1)
+- `src/instrumentsACE.cpp:13` do not use namespace using-directives; use using-declarations instead
+
+## performance-inefficient-string-concatenation (1)
+- `src/instrumentsACE.cpp:219` string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead

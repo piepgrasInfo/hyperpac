@@ -1,0 +1,51 @@
+{
+  "files": [
+    "engine/hcDFragment2D.h",
+    "engine/hcDFragment2D.cpp"
+  ],
+  "classes": [
+    "hcDFragment2D",
+    "hcDPoint2D",
+    "hcDLineSeg2D",
+    "hcDCircle2D",
+    "hcDRectangle2D",
+    "hcDFrame2D",
+    "hcDHypLineSeg2D"
+  ],
+  "score": 3,
+  "counts": {
+    "low": 1,
+    "medium": 1
+  },
+  "documented": [
+    13,
+    13
+  ],
+  "tests": [
+    "tests/test_hcDFragment2D.cpp:16"
+  ],
+  "by_id": {
+    "S06": 1,
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 38,
+      "subject": "hcDFragment2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 96,
+      "subject": "hcDFragment2D.cpp",
+      "message": "14 `new` and 0 `delete` expression(s) (L96, L97, L147, L148, L191, L192 \u2026 (+8)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    }
+  ]
+}

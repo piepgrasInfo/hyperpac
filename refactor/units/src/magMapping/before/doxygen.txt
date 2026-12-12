@@ -1,0 +1,68 @@
+# doxygen warnings for src/magMapping.h, src/magMapping.cpp: 56 (config 2, incomplete 36, param-mismatch 6, undocumented 12)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (12)
+- `src/magMapping.h:24` Compound threadParameterMagMapping is not documented.
+- `src/magMapping.h:26` Member threadID (variable) of struct threadParameterMagMapping is not documented.
+- `src/magMapping.h:27` Member runningMutex (variable) of struct threadParameterMagMapping is not documented.
+- `src/magMapping.h:28` Member grid (variable) of struct threadParameterMagMapping is not documented.
+- `src/magMapping.h:29` Member numRunningThreads (variable) of struct threadParameterMagMapping is not documented.
+- `src/magMapping.h:30` Member threadRunning (variable) of struct threadParameterMagMapping is not documented.
+- `src/magMapping.h:37` Member init(uint threadID, volatile _Atomic_word *numRunningThreads, pthread_mutex_t *runningMutex, volatile _Atomic_word *threadRunning, SphericalGrid *grid) (function) of struct threadParameterMagMapping is not documented.
+- `src/magMapping.h:47` Member set(Magline *magline, Vec3D *posStart) (function) of struct threadParameterMagMapping is not documented.
+- `src/magMapping.h:55` Compound MagMapping is not documented.
+- `src/magMapping.h:58` Member info (variable) of class MagMapping is not documented.
+- `src/magMapping.h:91` Member getNumTheta() (function) of class MagMapping is not documented.
+- `src/magMapping.h:92` Member getNumPhi() (function) of class MagMapping is not documented.
+
+## incomplete (36)
+- `src/magMapping.cpp:404` parameters of member MagMapping::diffFootpoints are not documented
+- `src/magMapping.cpp:404` return type of member MagMapping::diffFootpoints is not documented
+- `src/magMapping.cpp:605` parameters of member MagMapping::createAtHeight_MP are not documented
+- `src/magMapping.cpp:605` return type of member MagMapping::createAtHeight_MP is not documented
+- `src/magMapping.cpp:723` parameters of member MagMapping::createAtHeight_threadEntryPoint are not documented
+- `src/magMapping.cpp:723` return type of member MagMapping::createAtHeight_threadEntryPoint is not documented
+- `src/magMapping.cpp:1002` parameters of member MagMapping::exportASCII are not documented
+- `src/magMapping.cpp:1002` return type of member MagMapping::exportASCII is not documented
+- `src/magMapping.h:67` parameters of member MagMapping::MagMapping are not documented
+- `src/magMapping.h:74` parameters of member MagMapping::MagMapping are not documented
+- `src/magMapping.h:77` parameters of member MagMapping::operator= are not documented
+- `src/magMapping.h:77` return type of member MagMapping::operator= is not documented
+- `src/magMapping.h:78` parameters of member MagMapping::operator() are not documented
+- `src/magMapping.h:78` return type of member MagMapping::operator() is not documented
+- `src/magMapping.h:86` parameters of member MagMapping::init are not documented
+- `src/magMapping.h:89` return type of member MagMapping::isComputed is not documented
+- `src/magMapping.h:95` parameters of member MagMapping::getCoords are not documented
+- `src/magMapping.h:95` return type of member MagMapping::getCoords is not documented
+- `src/magMapping.h:98` parameters of member MagMapping::setCoords are not documented
+- `src/magMapping.h:98` return type of member MagMapping::setCoords is not documented
+- `src/magMapping.h:101` return type of member MagMapping::getHeight is not documented
+- `src/magMapping.h:104` parameters of member MagMapping::exportBinary are not documented
+- `src/magMapping.h:104` return type of member MagMapping::exportBinary is not documented
+- `src/magMapping.h:107` parameters of member MagMapping::importBinary are not documented
+- `src/magMapping.h:107` return type of member MagMapping::importBinary is not documented
+- `src/magMapping.h:113` return type of member MagMapping::getOpenFlux is not documented
+- `src/magMapping.h:121` parameters of member MagMapping::createAtHeight_SP are not documented
+- `src/magMapping.h:121` return type of member MagMapping::createAtHeight_SP is not documented
+- `src/magMapping.h:131` parameters of member MagMapping::createMappingHeader are not documented
+- `src/magMapping.h:134` return type of member MagMapping::getExpansionFactorComment is not documented
+- `src/magMapping.h:137` return type of member MagMapping::exportImagePolarity is not documented
+- `src/magMapping.h:140` parameters of member MagMapping::exportImageFootpoint are not documented
+- `src/magMapping.h:140` return type of member MagMapping::exportImageFootpoint is not documented
+- `src/magMapping.h:146` return type of member MagMapping::exportExpansionFactorImage is not documented
+- `src/magMapping.h:149` return type of member MagMapping::exportImageMagfield is not documented
+- `src/magMapping.h:152` parameters of member MagMapping::dump are not documented
+
+## param-mismatch (6)
+- `src/magMapping.cpp:531` argument 'numTheta' of command @param is not found in the argument list of MagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numThetaIn, uint numPhiIn, hcFloat maxSinLatIn, bool sinLatFormatIn, bool compCoords)
+- `src/magMapping.cpp:531` argument 'numPhi' of command @param is not found in the argument list of MagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numThetaIn, uint numPhiIn, hcFloat maxSinLatIn, bool sinLatFormatIn, bool compCoords)
+- `src/magMapping.cpp:531` argument 'maxSinLat' of command @param is not found in the argument list of MagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numThetaIn, uint numPhiIn, hcFloat maxSinLatIn, bool sinLatFormatIn, bool compCoords)
+- `src/magMapping.cpp:531` argument 'minSinLat' of command @param is not found in the argument list of MagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numThetaIn, uint numPhiIn, hcFloat maxSinLatIn, bool sinLatFormatIn, bool compCoords)
+- `src/magMapping.cpp:531` argument 'sinLatGrid' of command @param is not found in the argument list of MagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numThetaIn, uint numPhiIn, hcFloat maxSinLatIn, bool sinLatFormatIn, bool compCoords)
+- `src/magMapping.cpp:531` The following parameters of MagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, hcFloat height, uint numThetaIn, uint numPhiIn, hcFloat maxSinLatIn, bool sinLatFormatIn, bool compCoords) are not documented:
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

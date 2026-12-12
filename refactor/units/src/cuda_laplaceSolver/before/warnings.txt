@@ -1,0 +1,109 @@
+# src/cuda_laplaceSolver
+# from: compile_commands.json
+$ clang++ -x cuda --cuda-path=/opt/cuda --cuda-gpu-arch=sm_75 --no-cuda-version-check -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/cuda_laplaceSolver.cu -o <tmp>/cuda_laplaceSolver.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2 -Wno-unknown-warning-option
+
+In file included from src/cuda_laplaceSolver.cu:3:
+In file included from ./src/laplaceSolver.h:10:
+In file included from ./src/sourceSurfShape.h:4:
+In file included from ./engine/hcDObject3D.h:7:
+In file included from ./engine/hcDFragment3D.h:9:
+In file included from ./engine/math/hcSphere.h:9:
+In file included from ./engine/math/hcCircle.h:16:
+src/cuda_laplaceSolver.cu:53:43: error: no viable overloaded operator[] for type 'Vec3D'
+   53 |         hcFloat B_r     = B_l / __sinf(pos[1]);
+      |                                        ~~~^~
+   92 |       [[nodiscard]] HC_HOST_DEVICE T operator[](uint n) const;
+      |                                      ^
+src/cuda_laplaceSolver.cu:55:28: error: no viable overloaded operator[] for type 'Vec3D'
+   55 |         hcFloat dp              = pos_p[0]  - pos[0];
+      |                                   ~~~~~^~
+   92 |       [[nodiscard]] HC_HOST_DEVICE T operator[](uint n) const;
+      |                                      ^
+src/cuda_laplaceSolver.cu:55:38: error: no viable overloaded operator[] for type 'Vec3D'
+   55 |         hcFloat dp              = pos_p[0]  - pos[0];
+      |                                               ~~~^~
+   92 |       [[nodiscard]] HC_HOST_DEVICE T operator[](uint n) const;
+      |                                      ^
+src/cuda_laplaceSolver.cu:56:24: error: no viable overloaded operator[] for type 'Vec3D'
+   56 |                 hcFloat dpp             = pos_pp[0] - pos[0];
+      |                                           ~~~~~~^~
+   92 |       [[nodiscard]] HC_HOST_DEVICE T operator[](uint n) const;
+      |                                      ^
+src/cuda_laplaceSolver.cu:56:33: error: no viable overloaded operator[] for type 'Vec3D'
+   56 |                 hcFloat dpp             = pos_pp[0] - pos[0];
+      |                                                       ~~~^~
+   92 |       [[nodiscard]] HC_HOST_DEVICE T operator[](uint n) const;
+      |                                      ^
+src/cuda_laplaceSolver.cu:66:12: error: reference to __host__ function 'setPsi' in __global__ function
+   66 |         gr.setPsi(ind, psi);
+      |            ^
+  508 | inline void SphericalGrid::setPsi(uint index, hcFloat value)
+      |                            ^
+src/cuda_laplaceSolver.cu:89:19: error: reference to __host__ function 'getPosArray' in __global__ function
+   89 |         Vec3D *pos              = gr.getPosArray();
+      |                                      ^
+  494 | inline Vec3D* SphericalGrid::getPosArray() const
+      |                              ^
+src/cuda_laplaceSolver.cu:90:20: error: reference to __host__ function 'getPsiArray' in __global__ function
+   90 |         hcFloat *psi    = gr.getPsiArray();
+      |                              ^
+  489 | inline hcFloat* SphericalGrid::getPsiArray() const
+      |                                ^
+src/cuda_laplaceSolver.cu:103:7: error: reference to __host__ function 'setTemp' in __global__ function
+  103 |                         gr.setTemp(ind, 0.0);
+      |                            ^
+  533 | inline void SphericalGrid::setTemp(uint index, hcFloat value)
+      |                            ^
+src/cuda_laplaceSolver.cu:104:7: error: reference to __host__ function 'setRelError' in __global__ function
+  104 |                         gr.setRelError(ind, 0.0);
+      |                            ^
+  516 | inline void SphericalGrid::setRelError(uint index, hcFloat value)
+      |                            ^
+src/cuda_laplaceSolver.cu:108:32: error: reference to __host__ function 'getIndex' in __global__ function
+  108 |                         uint ind_r_m    = i==0                          ? gr.getIndex(i,j,k)                                    : gr.getIndex(i-1,j,k);
+      |                                                                              ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+src/cuda_laplaceSolver.cu:108:57: error: reference to __host__ function 'getIndex' in __global__ function
+  108 |                         uint ind_r_m    = i==0                          ? gr.getIndex(i,j,k)                                    : gr.getIndex(i-1,j,k);
+      |                                                                                                                                      ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+src/cuda_laplaceSolver.cu:109:39: error: reference to __host__ function 'getIndex' in __global__ function
+  109 |                         uint ind_r_p    = i==numR-1                     ? gr.getIndex(i,j,k)                                    : gr.getIndex(i+1,j,k);
+      |                                                                              ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+src/cuda_laplaceSolver.cu:109:65: error: reference to __host__ function 'getIndex' in __global__ function
+  109 |                         uint ind_r_p    = i==numR-1                     ? gr.getIndex(i,j,k)                                    : gr.getIndex(i+1,j,k);
+      |                                                                                                                                      ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+src/cuda_laplaceSolver.cu:111:45: error: reference to __host__ function 'getIndex' in __global__ function
+  111 |                         uint ind_t_m    = j==0                          ? 0                                                                             : gr.getIndex(i,j-1,k);
+      |                                                                                                                                                              ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+src/cuda_laplaceSolver.cu:112:49: error: reference to __host__ function 'getIndex' in __global__ function
+  112 |                         uint ind_t_p    = j==numT-1                     ? 0                                                                             : gr.getIndex(i,j+1,k);
+      |                                                                                                                                                              ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+src/cuda_laplaceSolver.cu:114:37: error: reference to __host__ function 'getIndex' in __global__ function
+  114 |                         uint ind_p_m    = k==0                          ? gr.getIndex(i,j,numP-1)                               : gr.getIndex(i,j,k-1);
+      |                                                                              ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+src/cuda_laplaceSolver.cu:114:67: error: reference to __host__ function 'getIndex' in __global__ function
+  114 |                         uint ind_p_m    = k==0                          ? gr.getIndex(i,j,numP-1)                               : gr.getIndex(i,j,k-1);
+      |                                                                                                                                      ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+src/cuda_laplaceSolver.cu:115:38: error: reference to __host__ function 'getIndex' in __global__ function
+  115 |                         uint ind_p_p    = k==numP-1             ? gr.getIndex(i,j,0)                                    : gr.getIndex(i,j,k+1);
+      |                                                                      ^
+  472 | inline uint SphericalGrid::getIndex(uint i, uint j, uint k) const
+      |                            ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+
+check: 0 warning(s), 20 error(s) in the target files; 8 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 1

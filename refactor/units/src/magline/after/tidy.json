@@ -1,0 +1,910 @@
+{
+  "command": "/usr/bin/clang-tidy src/magline.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/magline\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/magline.h",
+      "line": 126,
+      "col": 42,
+      "kind": "warning",
+      "message": "1E1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 16,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 132,
+      "col": 17,
+      "kind": "warning",
+      "message": "240 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 132,
+      "col": 17,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 134,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 138,
+      "col": 17,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 140,
+      "col": 51,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 140,
+      "col": 52,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 143,
+      "col": 14,
+      "kind": "warning",
+      "message": "1E-9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 146,
+      "col": 55,
+      "kind": "warning",
+      "message": "0.99999 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 146,
+      "col": 74,
+      "kind": "warning",
+      "message": "1.0000001 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 155,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 156,
+      "col": 12,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 208,
+      "col": 34,
+      "kind": "warning",
+      "message": "4.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 216,
+      "col": 28,
+      "kind": "warning",
+      "message": "3.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 216,
+      "col": 32,
+      "kind": "warning",
+      "message": "32.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 216,
+      "col": 44,
+      "kind": "warning",
+      "message": "9.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 216,
+      "col": 48,
+      "kind": "warning",
+      "message": "32.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 224,
+      "col": 28,
+      "kind": "warning",
+      "message": "1932.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 224,
+      "col": 35,
+      "kind": "warning",
+      "message": "2197.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 224,
+      "col": 49,
+      "kind": "warning",
+      "message": "7200.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 224,
+      "col": 56,
+      "kind": "warning",
+      "message": "2197.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 224,
+      "col": 70,
+      "kind": "warning",
+      "message": "7296.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 224,
+      "col": 77,
+      "kind": "warning",
+      "message": "2197.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 232,
+      "col": 28,
+      "kind": "warning",
+      "message": "439.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 232,
+      "col": 34,
+      "kind": "warning",
+      "message": "216 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 232,
+      "col": 45,
+      "kind": "warning",
+      "message": "8.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 232,
+      "col": 56,
+      "kind": "warning",
+      "message": "3680.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 232,
+      "col": 63,
+      "kind": "warning",
+      "message": "513.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 232,
+      "col": 76,
+      "kind": "warning",
+      "message": "845.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 232,
+      "col": 82,
+      "kind": "warning",
+      "message": "4104.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 28,
+      "kind": "warning",
+      "message": "8.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 32,
+      "kind": "warning",
+      "message": "27.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 44,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 55,
+      "kind": "warning",
+      "message": "3544.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 62,
+      "kind": "warning",
+      "message": "2565.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 76,
+      "kind": "warning",
+      "message": "1859.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 83,
+      "kind": "warning",
+      "message": "4104.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 97,
+      "kind": "warning",
+      "message": "11.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 240,
+      "col": 102,
+      "kind": "warning",
+      "message": "40.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 263,
+      "col": 14,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 268,
+      "col": 13,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 273,
+      "col": 11,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 289,
+      "col": 17,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 305,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 306,
+      "col": 13,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 311,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 312,
+      "col": 13,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 334,
+      "col": 16,
+      "kind": "warning",
+      "message": "240 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 334,
+      "col": 16,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 335,
+      "col": 12,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 335,
+      "col": 13,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 342,
+      "col": 15,
+      "kind": "warning",
+      "message": "240 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 342,
+      "col": 15,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 344,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 348,
+      "col": 14,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 354,
+      "col": 43,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 354,
+      "col": 44,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 363,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 373,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 396,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 469,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 550,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 551,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 552,
+      "col": 11,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 552,
+      "col": 16,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 562,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 563,
+      "col": 12,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 563,
+      "col": 17,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 572,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 573,
+      "col": 12,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 573,
+      "col": 17,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 595,
+      "col": 14,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 595,
+      "col": 23,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 595,
+      "col": 24,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 596,
+      "col": 14,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 596,
+      "col": 23,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 596,
+      "col": 24,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 605,
+      "col": 14,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 605,
+      "col": 23,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 605,
+      "col": 24,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 606,
+      "col": 14,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 606,
+      "col": 23,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 606,
+      "col": 24,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 613,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 614,
+      "col": 16,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 614,
+      "col": 21,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 622,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 623,
+      "col": 15,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 623,
+      "col": 26,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 623,
+      "col": 31,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 667,
+      "col": 16,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 667,
+      "col": 19,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 679,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 687,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 697,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 703,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 710,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 752,
+      "col": 40,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 761,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 791,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 826,
+      "col": 28,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 826,
+      "col": 32,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 826,
+      "col": 36,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 826,
+      "col": 40,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 828,
+      "col": 30,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 828,
+      "col": 34,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 828,
+      "col": 38,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 829,
+      "col": 34,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 829,
+      "col": 38,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 830,
+      "col": 30,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/magline.cpp",
+      "line": 830,
+      "col": 38,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 55,
+    "bugprone-signed-bitwise": 34,
+    "misc-const-correctness": 22,
+    "google-build-using-namespace": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

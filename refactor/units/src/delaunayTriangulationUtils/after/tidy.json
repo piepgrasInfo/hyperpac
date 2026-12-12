@@ -1,0 +1,152 @@
+{
+  "command": "/usr/bin/clang-tidy src/delaunayTriangulationUtils.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/delaunayTriangulationUtils\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/delaunayTriangulationUtils.h",
+      "line": 33,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'DelPoint' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.h",
+      "line": 121,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'DelPointPr' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.h",
+      "line": 149,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'DelPointPayload' defines a default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.h",
+      "line": 178,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'DelPointPayloadMag' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 35,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 75,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 111,
+      "col": 8,
+      "kind": "warning",
+      "message": "call to 'fabs' promotes float to double",
+      "check": "performance-type-promotion-in-math-fn"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 142,
+      "col": 11,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 143,
+      "col": 11,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 198,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 257,
+      "col": 15,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 258,
+      "col": 15,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 259,
+      "col": 15,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 262,
+      "col": 42,
+      "kind": "warning",
+      "message": "267.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 262,
+      "col": 50,
+      "kind": "warning",
+      "message": "410 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 262,
+      "col": 65,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.cpp",
+      "line": 262,
+      "col": 71,
+      "kind": "warning",
+      "message": "5.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "modernize-use-auto": 6,
+    "cppcoreguidelines-special-member-functions": 4,
+    "cppcoreguidelines-avoid-magic-numbers": 4,
+    "misc-const-correctness": 1,
+    "performance-type-promotion-in-math-fn": 1,
+    "cert-err33-c": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

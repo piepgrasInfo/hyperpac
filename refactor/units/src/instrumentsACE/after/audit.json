@@ -1,0 +1,194 @@
+{
+  "files": [
+    "src/instrumentsACE.h",
+    "src/instrumentsACE.cpp"
+  ],
+  "classes": [
+    "ObsACE_SWEPAM_full",
+    "ObsACE_SWESWI",
+    "ObsACE_MAG_4min",
+    "InstACE_SWEPAM_full",
+    "InstACE_SWESWI",
+    "InstACE_MAG_4min",
+    "CoutFormat"
+  ],
+  "score": 17,
+  "counts": {
+    "low": 15,
+    "info": 1,
+    "medium": 1
+  },
+  "documented": [
+    58,
+    58
+  ],
+  "tests": [
+    "tests/test_instrumentsACE.cpp:10"
+  ],
+  "by_id": {
+    "S09": 2,
+    "C05": 3,
+    "S01": 1,
+    "C08": 2,
+    "L06": 5,
+    "L01": 1,
+    "M02": 1,
+    "M09": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 43,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "8 public data member(s) (speedProt, ACEepoch, ratioHE4toProt, velProton_GSM, velProton_GSE, velProton_RTN \u2026) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 73,
+      "subject": "ObsACE_SWEPAM_full",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 92,
+      "subject": "ObsACE_SWESWI",
+      "message": "11 public data member(s) (speedProt, ACEepoch, ratioHE4toProt, velProton_GSM, velProton_GSE, velProton_RTN \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 126,
+      "subject": "ObsACE_SWESWI",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 169,
+      "subject": "ObsACE_MAG_4min",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 22,
+      "subject": "CoutFormat",
+      "message": "rule of zero possible: no owning resources, yet dtor are user-defined \u2014 `= default` them or remove them (verify they do nothing beyond memberwise copy).",
+      "verify": true
+    },
+    {
+      "id": "C08",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 24,
+      "subject": "CoutFormat",
+      "message": "flags returns `const std::ios::fmtflags flags = cout.` by const value: blocks move-from and gains nothing.",
+      "verify": false
+    },
+    {
+      "id": "C08",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 25,
+      "subject": "CoutFormat",
+      "message": "fill returns `const char fill = cout.` by const value: blocks move-from and gains nothing.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsACE.h",
+      "line": 188,
+      "subject": "instrumentsACE.h",
+      "message": "marker: TODO: the getters then take",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/instrumentsACE.cpp",
+      "line": 13,
+      "subject": "instrumentsACE.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/instrumentsACE.cpp",
+      "line": 297,
+      "subject": "instrumentsACE.cpp",
+      "message": "3 `new` and 0 `delete` expression(s) (L297, L360, L445): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 158,
+      "subject": "instrumentsACE.cpp",
+      "message": "8 byte-reinterpreting cast(s) for binary I/O (L158, L180, L371, L372 \u2026 (+4)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 24,
+      "subject": "instrumentsACE.cpp",
+      "message": "7 write(s) to std streams outside dump/print functions (L24, L25, L36, L37, L193, L197 \u2026 (+1)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 94,
+      "subject": "instrumentsACE.cpp",
+      "message": "marker: TODO AC1 (deferred: velocity-at-1977.pdf): the velocity is turned before the date is set - at 1977's",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 114,
+      "subject": "instrumentsACE.cpp",
+      "message": "marker: TODO AC4, deferred:",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 167,
+      "subject": "instrumentsACE.cpp",
+      "message": "marker: TODO AC17 (deferred: epoch-and-cut-records.pdf): the own values are read unchecked",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/instrumentsACE.cpp",
+      "line": 475,
+      "subject": "instrumentsACE.cpp",
+      "message": "marker: TODO: the sample period: 0,",
+      "verify": false
+    }
+  ]
+}

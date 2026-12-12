@@ -1,0 +1,43 @@
+{
+  "files": [
+    "src/cuda_laplaceSolver.cu"
+  ],
+  "classes": [],
+  "score": 3,
+  "counts": {
+    "medium": 1,
+    "low": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [
+    "tests/test_grids.cpp:1123",
+    "tests/test_laplaceSolver.cpp:87"
+  ],
+  "by_id": {
+    "M02": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 477,
+      "subject": "cuda_laplaceSolver.cu",
+      "message": "1 `new` and 0 `delete` expression(s) (L477): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 433,
+      "subject": "cuda_laplaceSolver.cu",
+      "message": "4 write(s) to std streams outside dump/print functions (L433, L569, L570, L576): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    }
+  ]
+}

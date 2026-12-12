@@ -1,0 +1,515 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/physicsWrapper.cpp -o <tmp>/physicsWrapper.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 18,
+      "col": 37,
+      "kind": "warning",
+      "message": "declaration of \u2018k\u2019 shadows a member of \u2018ThreeUints\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 17,
+      "col": 16,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 18,
+      "col": 29,
+      "kind": "warning",
+      "message": "declaration of \u2018j\u2019 shadows a member of \u2018ThreeUints\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 17,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 18,
+      "col": 21,
+      "kind": "warning",
+      "message": "declaration of \u2018i\u2019 shadows a member of \u2018ThreeUints\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 17,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 10,
+      "col": 37,
+      "kind": "warning",
+      "message": "declaration of \u2018numFrags\u2019 shadows a member of \u2018PhysicalObject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 24,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 21,
+      "col": 32,
+      "kind": "warning",
+      "message": "declaration of \u2018numFrags\u2019 shadows a member of \u2018PhysicalObject\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 24,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 32,
+      "col": 86,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btCollisionShape**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 58,
+      "col": 90,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btCollisionShape**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 70,
+      "col": 86,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btCollisionShape**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 104,
+      "col": 63,
+      "kind": "warning",
+      "message": "declaration of \u2018instanceTransformation\u2019 shadows a member of \u2018PhysicalWorld\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 64,
+      "col": 17,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 104,
+      "col": 33,
+      "kind": "warning",
+      "message": "declaration of \u2018instanceOccupied\u2019 shadows a member of \u2018PhysicalWorld\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 63,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 103,
+      "col": 106,
+      "kind": "warning",
+      "message": "declaration of \u2018numInstances\u2019 shadows a member of \u2018PhysicalWorld\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 62,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 103,
+      "col": 90,
+      "kind": "warning",
+      "message": "declaration of \u2018occupied\u2019 shadows a member of \u2018PhysicalWorld\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 61,
+      "col": 30,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 103,
+      "col": 56,
+      "kind": "warning",
+      "message": "declaration of \u2018objects\u2019 shadows a member of \u2018PhysicalWorld\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 59,
+      "col": 19,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 103,
+      "col": 32,
+      "kind": "warning",
+      "message": "declaration of \u2018numSlots\u2019 shadows a member of \u2018PhysicalWorld\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 60,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 115,
+      "col": 47,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018btScalar\u2019 {aka \u2018float\u2019} changes value from \u2018-9.8070000000000004e+0\u2019 to \u2018-9.80700016e+0\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 117,
+      "col": 92,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btCollisionShape****\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 118,
+      "col": 92,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btMotionState****\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 119,
+      "col": 92,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btRigidBody****\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 120,
+      "col": 92,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018using uint = unsigned int*\u2019 {aka \u2018unsigned int*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 167,
+      "col": 90,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class ThreeUints*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 209,
+      "col": 123,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btCollisionShape***\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 210,
+      "col": 123,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btMotionState***\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 211,
+      "col": 123,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btRigidBody***\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 240,
+      "col": 109,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btCollisionShape**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 241,
+      "col": 103,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btMotionState**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 242,
+      "col": 99,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btRigidBody**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 250,
+      "col": 34,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018btScalar\u2019 {aka \u2018float\u2019} may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 251,
+      "col": 34,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018btScalar\u2019 {aka \u2018float\u2019} may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 252,
+      "col": 35,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018btScalar\u2019 {aka \u2018float\u2019} may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 253,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 254,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 255,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 256,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 257,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 258,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 259,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 260,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 261,
+      "col": 34,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 263,
+      "col": 23,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 282,
+      "col": 73,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018void*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 297,
+      "col": 110,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btCollisionShape***\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 298,
+      "col": 110,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btMotionState***\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 299,
+      "col": 110,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class btRigidBody***\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 293,
+      "col": 16,
+      "kind": "warning",
+      "message": "unused variable \u2018k\u2019",
+      "flag": "-Wunused-variable",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 44,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wold-style-cast": 18,
+      "-Wfloat-conversion": 14,
+      "-Wshadow": 11,
+      "-Wunused-variable": 1
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

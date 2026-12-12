@@ -1,0 +1,309 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcCSP.cpp -o <tmp>/hcCSP.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 69,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class hcCSP_node\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 69,
+      "col": 66,
+      "kind": "warning",
+      "message": "unused parameter \u2018other\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 74,
+      "col": 45,
+      "kind": "warning",
+      "message": "declaration of \u2018initialDomain\u2019 shadows a member of \u2018hcCSP_variableNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 29,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 114,
+      "col": 36,
+      "kind": "warning",
+      "message": "declaration of \u2018initialDomain\u2019 shadows a member of \u2018hcCSP_variableNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 29,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 215,
+      "col": 54,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018using uint = unsigned int*\u2019 {aka \u2018unsigned int*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 220,
+      "col": 57,
+      "kind": "warning",
+      "message": "declaration of \u2018arity\u2019 shadows a member of \u2018hcCSP_allowedCombination\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 59,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 256,
+      "col": 42,
+      "kind": "warning",
+      "message": "declaration of \u2018arity\u2019 shadows a member of \u2018hcCSP_allowedCombination\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 59,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 260,
+      "col": 56,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018using uint = unsigned int*\u2019 {aka \u2018unsigned int*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 284,
+      "col": 49,
+      "kind": "warning",
+      "message": "declaration of \u2018arity\u2019 shadows a member of \u2018hcCSP_constraintNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 83,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 297,
+      "col": 83,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class hcCSP_variableNode**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 325,
+      "col": 38,
+      "kind": "warning",
+      "message": "declaration of \u2018arity\u2019 shadows a member of \u2018hcCSP_constraintNode\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 83,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 329,
+      "col": 87,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class hcCSP_variableNode**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 352,
+      "col": 65,
+      "kind": "warning",
+      "message": "unused parameter \u2018other\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 352,
+      "col": 77,
+      "kind": "warning",
+      "message": "unused parameter \u2018setOtherNeighbor\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 773,
+      "col": 66,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018bool*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 785,
+      "col": 63,
+      "kind": "warning",
+      "message": "declaration of \u2018variables\u2019 shadows a member of \u2018hcCSP_assignment\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 172,
+      "col": 26,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 810,
+      "col": 60,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018bool*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 843,
+      "col": 34,
+      "kind": "warning",
+      "message": "declaration of \u2018numVariables\u2019 shadows a member of \u2018hcCSP_assignment\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.h",
+      "line": 171,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 846,
+      "col": 95,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class hcCSP_variableNode**\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 847,
+      "col": 73,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018using uint = unsigned int*\u2019 {aka \u2018unsigned int*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 848,
+      "col": 72,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018bool*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 849,
+      "col": 72,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018using uint = unsigned int*\u2019 {aka \u2018unsigned int*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 514,
+      "col": 1,
+      "kind": "warning",
+      "message": "control reaches end of non-void function",
+      "flag": "-Wreturn-type",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcCSP.cpp",
+      "line": 679,
+      "col": 1,
+      "kind": "warning",
+      "message": "control reaches end of non-void function",
+      "flag": "-Wreturn-type",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 24,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wold-style-cast": 10,
+      "-Wshadow": 8,
+      "-Wunused-parameter": 3,
+      "-Wreturn-type": 2,
+      "-Wextra": 1
+    }
+  },
+  "how": "Makefile dry run",
+  "generated_tu": false
+}

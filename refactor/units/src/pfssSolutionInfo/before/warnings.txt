@@ -1,0 +1,124 @@
+# src/pfssSolutionInfo
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/pfssSolutionInfo.cpp -o <tmp>/pfssSolutionInfo.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/pfssSolutionInfo.cpp:39:145: warning: declaration of ‘numPhi’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   39 |                                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+      |                                                                                                                                            ~~~~~^~~~~~
+In file included from src/pfssSolutionInfo.cpp:1:
+   22 |     uint numPhi;                                                                /*!< \brief number of grid points in zonal direction                                            */
+      |          ^~~~~~
+src/pfssSolutionInfo.cpp:39:130: warning: declaration of ‘numTheta’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   39 |                                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+      |                                                                                                                             ~~~~~^~~~~~~~
+   21 |     uint numTheta;                                                              /*!< \brief number of grid points in meridional direction                                       */
+      |          ^~~~~~~~
+src/pfssSolutionInfo.cpp:39:119: warning: declaration of ‘numR’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   39 |                                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+      |                                                                                                                  ~~~~~^~~~
+   20 |     uint numR;                                                                  /*!< \brief number of grid points in radial direction                                           */
+      |          ^~~~
+src/pfssSolutionInfo.cpp:39:104: warning: declaration of ‘orderSHC’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   39 |                                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+      |                                                                                                   ~~~~~^~~~~~~~
+   19 |     uint orderSHC;                                                              /*!< \brief maximum principal order of SHC solution (if method==METH_SHC)       */
+      |          ^~~~~~~~
+src/pfssSolutionInfo.cpp:39:94: warning: declaration of ‘ell’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   39 |                                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+   18 |     hcFloat ell;                                                                /*!< \brief ellipticity of source surface (if method==METH_ELLIPTICAL)          */
+      |             ^~~
+src/pfssSolutionInfo.cpp:39:81: warning: declaration of ‘rss’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   39 |                                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+   17 |     hcFloat rss;                                                                /*!< \brief source surface radius                                                                               (m)     */
+      |             ^~~
+src/pfssSolutionInfo.cpp:38:115: warning: declaration of ‘group’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   38 | PFSSsolutionInfo::PFSSsolutionInfo(SynopticInfo synInf, uint sizeofFloat, modelID model, methodID method, groupID group,
+      |                                                                                                           ~~~~~~~~^~~~~
+   16 |     groupID group;                                                              /*!< \brief working group which computed this solution                                          */
+      |             ^~~~~
+src/pfssSolutionInfo.cpp:38:99: warning: declaration of ‘method’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   38 | PFSSsolutionInfo::PFSSsolutionInfo(SynopticInfo synInf, uint sizeofFloat, modelID model, methodID method, groupID group,
+      |                                                                                          ~~~~~~~~~^~~~~~
+   15 |     methodID method;                                                    /*!< \brief method applied for (PFSS) computation                                                       */
+      |              ^~~~~~
+src/pfssSolutionInfo.cpp:38:83: warning: declaration of ‘model’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   38 | PFSSsolutionInfo::PFSSsolutionInfo(SynopticInfo synInf, uint sizeofFloat, modelID model, methodID method, groupID group,
+      |                                                                           ~~~~~~~~^~~~~
+   14 |     modelID model;                                                              /*!< \brief model employed for magnetic computation                                                     */
+      |             ^~~~~
+src/pfssSolutionInfo.cpp:38:62: warning: declaration of ‘sizeofFloat’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+   38 | PFSSsolutionInfo::PFSSsolutionInfo(SynopticInfo synInf, uint sizeofFloat, modelID model, methodID method, groupID group,
+      |                                                         ~~~~~^~~~~~~~~~~
+   13 |     uint sizeofFloat;                                                   /*!< \brief floating point type used for computation 4=float, 8=double          */
+      |          ^~~~~~~~~~~
+src/pfssSolutionInfo.cpp:63:21: warning: use of old-style cast to ‘class SynopticInfo*’ [-Wold-style-cast]
+   63 |     ((SynopticInfo*)this)->operator=(other);
+      |                     ^~~~
+      |      -
+      |      static_cast<  -
+      |                    > (  )
+src/pfssSolutionInfo.cpp:136:21: warning: use of old-style cast to ‘class SynopticInfo*’ [-Wold-style-cast]
+  136 |     ((SynopticInfo*)this)->initNULL();
+      |                     ^~~~
+      |      -
+      |      static_cast<  -
+      |                    > (  )
+src/pfssSolutionInfo.cpp:145:129: warning: declaration of ‘numPhi’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  145 |                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+      |                                                                                                                            ~~~~~^~~~~~
+   22 |     uint numPhi;                                                                /*!< \brief number of grid points in zonal direction                                            */
+      |          ^~~~~~
+src/pfssSolutionInfo.cpp:145:114: warning: declaration of ‘numTheta’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  145 |                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+      |                                                                                                             ~~~~~^~~~~~~~
+   21 |     uint numTheta;                                                              /*!< \brief number of grid points in meridional direction                                       */
+      |          ^~~~~~~~
+src/pfssSolutionInfo.cpp:145:103: warning: declaration of ‘numR’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  145 |                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+      |                                                                                                  ~~~~~^~~~
+   20 |     uint numR;                                                                  /*!< \brief number of grid points in radial direction                                           */
+      |          ^~~~
+src/pfssSolutionInfo.cpp:145:88: warning: declaration of ‘orderSHC’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  145 |                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+      |                                                                                   ~~~~~^~~~~~~~
+   19 |     uint orderSHC;                                                              /*!< \brief maximum principal order of SHC solution (if method==METH_SHC)       */
+      |          ^~~~~~~~
+src/pfssSolutionInfo.cpp:145:78: warning: declaration of ‘ell’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  145 |                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+   18 |     hcFloat ell;                                                                /*!< \brief ellipticity of source surface (if method==METH_ELLIPTICAL)          */
+      |             ^~~
+src/pfssSolutionInfo.cpp:145:65: warning: declaration of ‘rss’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  145 |                                                         hcFloat rss, hcFloat ell, uint orderSHC, uint numR, uint numTheta, uint numPhi)
+   17 |     hcFloat rss;                                                                /*!< \brief source surface radius                                                                               (m)     */
+      |             ^~~
+src/pfssSolutionInfo.cpp:144:108: warning: declaration of ‘group’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  144 | void PFSSsolutionInfo::init(SynopticInfo synInf, uint sizeofFloat, modelID model, methodID method, groupID group,
+      |                                                                                                    ~~~~~~~~^~~~~
+   16 |     groupID group;                                                              /*!< \brief working group which computed this solution                                          */
+      |             ^~~~~
+src/pfssSolutionInfo.cpp:144:92: warning: declaration of ‘method’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  144 | void PFSSsolutionInfo::init(SynopticInfo synInf, uint sizeofFloat, modelID model, methodID method, groupID group,
+      |                                                                                   ~~~~~~~~~^~~~~~
+   15 |     methodID method;                                                    /*!< \brief method applied for (PFSS) computation                                                       */
+      |              ^~~~~~
+src/pfssSolutionInfo.cpp:144:76: warning: declaration of ‘model’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  144 | void PFSSsolutionInfo::init(SynopticInfo synInf, uint sizeofFloat, modelID model, methodID method, groupID group,
+      |                                                                    ~~~~~~~~^~~~~
+   14 |     modelID model;                                                              /*!< \brief model employed for magnetic computation                                                     */
+      |             ^~~~~
+src/pfssSolutionInfo.cpp:144:55: warning: declaration of ‘sizeofFloat’ shadows a member of ‘PFSSsolutionInfo’ [-Wshadow]
+  144 | void PFSSsolutionInfo::init(SynopticInfo synInf, uint sizeofFloat, modelID model, methodID method, groupID group,
+      |                                                  ~~~~~^~~~~~~~~~~
+   13 |     uint sizeofFloat;                                                   /*!< \brief floating point type used for computation 4=float, 8=double          */
+      |          ^~~~~~~~~~~
+src/pfssSolutionInfo.cpp:147:25: warning: use of old-style cast to ‘class SynopticInfo*’ [-Wold-style-cast]
+  147 |         ((SynopticInfo*)this)->operator =(synInf);
+      |                         ^~~~
+      |          -
+      |          static_cast<  -
+      |                        > (  )
+src/pfssSolutionInfo.cpp:224:36: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  224 |         if(indent > 0) ind << setw(indent) << setfill(' ') << " ";
+      |                                    ^~~~~~
+
+check: 24 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

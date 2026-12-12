@@ -1,0 +1,331 @@
+{
+  "files": [
+    "src/swregimes.h",
+    "src/swregimes.cpp"
+  ],
+  "classes": [
+    "SWstream",
+    "SWregime"
+  ],
+  "score": 51,
+  "counts": {
+    "medium": 16,
+    "low": 14,
+    "info": 1,
+    "high": 1
+  },
+  "documented": [
+    3,
+    22
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 3,
+    "S02": 2,
+    "S03": 6,
+    "S04": 2,
+    "S09": 2,
+    "C01": 2,
+    "C02": 2,
+    "D01": 4,
+    "C05": 1,
+    "D04": 1,
+    "L01": 1,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 1,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 12,
+      "subject": "SWstream",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 19,
+      "subject": "SWstream",
+      "message": "constructor `SWstream(std::string line=\"\")` is callable with one argument and not `explicit`: `SWstream x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 23,
+      "subject": "SWstream",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const SWstream&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 24,
+      "subject": "SWstream",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const SWstream&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 25,
+      "subject": "SWstream",
+      "message": "operator>= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const SWstream&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 26,
+      "subject": "SWstream",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const SWstream&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 27,
+      "subject": "SWstream",
+      "message": "operator<= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const SWstream&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 23,
+      "subject": "SWstream",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 20,
+      "subject": "SWstream",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 15,
+      "subject": "SWstream",
+      "message": "3 public data member(s) (start, end, spacecraft) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 23,
+      "subject": "SWstream",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): operator== (L23, body reads only), operator> (L24, body reads only), operator>= (L25, body reads only), operator< (L26, body reads only), operator<= (L27, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 19,
+      "subject": "SWstream",
+      "message": "1 class-type parameter(s) passed by value (SWstream(std::string line)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 12,
+      "subject": "SWstream",
+      "message": "class SWstream has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 19,
+      "subject": "SWstream",
+      "message": "9/12 public members undocumented: SWstream (L19), SWstream (L20), operator= (L22), operator== (L23), operator> (L24), operator>= (L25), operator< (L26), operator<= (L27), dump (L29).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 33,
+      "subject": "SWregime",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 40,
+      "subject": "SWregime",
+      "message": "constructor `SWregime(std::string filename=\"\", spacecraftID=SC_NONE)` is callable with one argument and not `explicit`: `SWregime x = filename;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 41,
+      "subject": "SWregime",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 42,
+      "subject": "SWregime",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 36,
+      "subject": "SWregime",
+      "message": "3 public data member(s) (spacecraft, filename, streams) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 48,
+      "subject": "SWregime",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): getStreamAt (L48, body reads only), dump (L50, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 40,
+      "subject": "SWregime",
+      "message": "2 class-type parameter(s) passed by value (SWregime(std::string filename), loadFile(std::string filename)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 46,
+      "subject": "SWregime",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadFile) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 33,
+      "subject": "SWregime",
+      "message": "class SWregime has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 36,
+      "subject": "SWregime",
+      "message": "10/10 public members undocumented: spacecraft (L36), filename (L37), streams (L38), SWregime (L40), SWregime (L41), ~SWregime (L42), operator= (L44), loadFile (L46), getStreamAt (L48), dump (L50).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 1,
+      "subject": "swregimes.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/swregimes.cpp",
+      "line": 9,
+      "subject": "swregimes.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/swregimes.cpp",
+      "line": 270,
+      "subject": "swregimes.cpp",
+      "message": "1 `new` and 1 `delete` expression(s) (L270, L274): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/swregimes.cpp",
+      "line": 284,
+      "subject": "swregimes.cpp",
+      "message": "2 use(s) of NULL: `nullptr` (L284, L317).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/swregimes.cpp",
+      "line": 25,
+      "subject": "swregimes.cpp",
+      "message": "11 write(s) to std streams outside dump/print functions (L25, L65, L77, L115, L133, L145 \u2026 (+5)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/swregimes.cpp",
+      "line": 39,
+      "subject": "swregimes.cpp",
+      "message": "commented-out code L39\u2013L40: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/swregimes.cpp",
+      "line": 21,
+      "subject": "SWstream::SWstream",
+      "message": "143-line function.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/swregimes.h",
+      "line": 1,
+      "subject": "SWstream, SWregime",
+      "message": "no test file references SWstream, SWregime (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

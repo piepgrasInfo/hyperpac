@@ -1,0 +1,124 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/instrumentsACE · 2026-10-04}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} ACE's solar wind velocity, turned at 1977}\\[2pt]
+{\large instrumentsACE, AC1: the frame of a record's velocity is the wrong day's}
+
+\section{What a plasma record does}
+
+ACE's SWEPAM and SWESWI files give the solar wind's proton velocity in three frames - GSE, GSM and RTN - and the
+craft's position in GSE (Earth-centred, in km). A record keeps all of them, and turns the RTN velocity into
+heliocentric HAE: the RTN frame is the craft's (R points from the Sun to the craft), so the craft's HAE position is
+needed, and \cmd{GSE2HAE} gets it by adding the Earth's heliocentric position on the record's date.
+
+\begin{Verbatim}
+Vec3D pos_HAE   = GSE2HAE(posGSE, date);                     // instrumentsACE.cpp:71 (SWESWI :281)
+velocity        = HGRTN2HAE(velProton_RTN, pos_HAE, date);   // :72
+speed           = speedProt;
+date            = hcDate(year, HC_UTC, HC_GREGORIAN);        // :74 - the date is set here
+\end{Verbatim}
+
+The date is set two lines after it is used. Until then it is \cmd{hcDate}'s default, \textbf{1977-01-01}: the
+Earth's position added is that day's, the RTN frame is built around a craft where ACE was not, and the velocity is
+turned by it.
+
+\section{How far off, measured}
+
+A radial wind of 400\,km/s, ACE at L1 (1.5 million km sunward of the Earth), a record in the middle of every month
+from 1998 to 2012 - 180 records, SPICE's kernels loaded - compared with the same velocity turned on the record's own
+date:
+
+\begin{tabularx}{\linewidth}{@{}LP{3.2cm}P{3.2cm}@{}}
+\toprule
+\textbf{Record} & \textbf{Angle to the right velocity} & \textbf{Length}\\
+\midrule
+mid-January, any year (the Earth about where it was on 1977-01-01) & 14\textdegree & 400\,km/s, both\\
+mid-July, any year (the Earth on the other side of the Sun) & 166\textdegree & 400\,km/s, both\\
+all 180 records & mean 91\textdegree, worst 166.7\textdegree & unchanged\\
+\bottomrule
+\end{tabularx}
+
+The probe before the gate gave the same picture for 2007-07-02: stored $(-78\,357,\ 392\,250,\ 20)$\,m/s, right
+$(70\,458,\ -393\,746,\ 7)$\,m/s - nearly opposite.
+
+\begin{note}
+\textbf{The direction is wrong, the speed is not.} A rotation keeps a vector's length, so the record's speed - the
+file's bulk speed - and the instrument's \cmd{getSpeed} (the velocity's length, for SWESWI) are right. The error
+follows the Earth's place in its orbit: the further a record's date from New Year, the larger it is, up to nearly
+reversed in midsummer.
+\end{note}
+
+\newpage
+\section{Who reads it}
+
+\begin{itemize}
+\item \textbf{Nothing live.} ACE's craft is commented out in scene 2 (\cmd{interpMagField.cpp:325}), so its
+  instruments are never made.
+\item \textbf{XuBorovskyCompare}, the batch analysis that would use ACE, reads the speed, the density and the
+  temperature (\cmd{XuBorovskyCompare.cpp:1228-1230}, \cmd{:1384-1386}) - not the velocity's direction. Its results
+  would not change.
+\item \cmd{InstrumentVelocity::getVelocity} hands the velocity out, and the instruments' compilations store it: any
+  future use of the direction - the wind's flow angle, an aberration correction - would read it turned wrongly.
+\item SWEPAM's and SWESWI's instruments also place themselves by their records: their \cmd{getPos} turns a
+  record's GSE position into HAE after construction, at the record's own date. That position is right.
+\end{itemize}
+
+\section{The proposed fix}
+
+\begin{itemize}
+\item \textbf{Set the date first}, then turn the velocity: move \cmd{date = hcDate(year, HC\_UTC, HC\_GREGORIAN)}
+  above the two lines that use it, in both records (SWEPAM and SWESWI parse the same columns; pass A puts them on one
+  parser, so the fix is made once).
+\item \textbf{Tests:} a radial RTN wind comes out along the craft's HAE position, on a January and a July date
+  (SPICE's kernels needed - skipped without them, as test\_spice is); the speed is unchanged.
+\item \textbf{Compilations:} an ACE compilation written before keeps the turned velocities until it is made again.
+  Since UL2, \cmd{Instrument::loadObservations} makes a compilation it cannot read again; one it can read stays. The
+  existing compilations (none in the repository) would have to be deleted by hand, or the fix could change the
+  record's layout - not proposed.
+\end{itemize}
+
+\textbf{Cost:} two lines moved in each record, one test. No API change.
+
+\section{Status}
+
+Confirmed by a probe before instrumentsACE's gate (2026-10-03) and measured for this page (2026-10-04).
+\textbf{Deferred} at the gate, as asked; recorded in BUGS.md as AC1.
+
+\end{document}

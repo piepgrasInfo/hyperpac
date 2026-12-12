@@ -1,0 +1,501 @@
+{
+  "command": "clang++ -x cuda --cuda-path=/opt/cuda --cuda-gpu-arch=sm_75 --no-cuda-version-check -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/cuda_laplaceSolver.cu -o <tmp>/cuda_laplaceSolver.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2 -Wno-unknown-warning-option",
+  "returncode": 1,
+  "diagnostics": [
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 129,
+      "col": 17,
+      "kind": "warning",
+      "message": "implicit conversion loses floating-point precision: 'double' to 'float'",
+      "flag": "-Wimplicit-float-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "col": 21,
+      "kind": "warning",
+      "message": "declaration shadows a field of 'threadParameterLaplace'",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 15,
+      "col": 10,
+      "kind": "note",
+      "message": "previous declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "col": 56,
+      "kind": "warning",
+      "message": "declaration shadows a field of 'threadParameterLaplace'",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 18,
+      "col": 28,
+      "kind": "note",
+      "message": "previous declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "col": 97,
+      "kind": "warning",
+      "message": "declaration shadows a field of 'threadParameterLaplace'",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 16,
+      "col": 22,
+      "kind": "note",
+      "message": "previous declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 27,
+      "col": 34,
+      "kind": "warning",
+      "message": "declaration shadows a field of 'threadParameterLaplace'",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 19,
+      "col": 28,
+      "kind": "note",
+      "message": "previous declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 27,
+      "col": 69,
+      "kind": "warning",
+      "message": "declaration shadows a field of 'threadParameterLaplace'",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 17,
+      "col": 20,
+      "kind": "note",
+      "message": "previous declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 38,
+      "col": 26,
+      "kind": "warning",
+      "message": "declaration shadows a field of 'threadParameterLaplace'",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 21,
+      "col": 10,
+      "kind": "note",
+      "message": "previous declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 38,
+      "col": 43,
+      "kind": "warning",
+      "message": "declaration shadows a field of 'threadParameterLaplace'",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 22,
+      "col": 10,
+      "kind": "note",
+      "message": "previous declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 53,
+      "col": 43,
+      "kind": "error",
+      "message": "no viable overloaded operator[] for type 'Vec3D'",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 92,
+      "col": 38,
+      "kind": "note",
+      "message": "candidate function not viable: call to __host__ function from __global__ function",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 55,
+      "col": 28,
+      "kind": "error",
+      "message": "no viable overloaded operator[] for type 'Vec3D'",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 92,
+      "col": 38,
+      "kind": "note",
+      "message": "candidate function not viable: call to __host__ function from __global__ function",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 55,
+      "col": 38,
+      "kind": "error",
+      "message": "no viable overloaded operator[] for type 'Vec3D'",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 92,
+      "col": 38,
+      "kind": "note",
+      "message": "candidate function not viable: call to __host__ function from __global__ function",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 56,
+      "col": 24,
+      "kind": "error",
+      "message": "no viable overloaded operator[] for type 'Vec3D'",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 92,
+      "col": 38,
+      "kind": "note",
+      "message": "candidate function not viable: call to __host__ function from __global__ function",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 56,
+      "col": 33,
+      "kind": "error",
+      "message": "no viable overloaded operator[] for type 'Vec3D'",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 92,
+      "col": 38,
+      "kind": "note",
+      "message": "candidate function not viable: call to __host__ function from __global__ function",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 66,
+      "col": 12,
+      "kind": "error",
+      "message": "reference to __host__ function 'setPsi' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 508,
+      "col": 28,
+      "kind": "note",
+      "message": "'setPsi' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 89,
+      "col": 19,
+      "kind": "error",
+      "message": "reference to __host__ function 'getPosArray' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 494,
+      "col": 30,
+      "kind": "note",
+      "message": "'getPosArray' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 90,
+      "col": 20,
+      "kind": "error",
+      "message": "reference to __host__ function 'getPsiArray' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 489,
+      "col": 32,
+      "kind": "note",
+      "message": "'getPsiArray' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 103,
+      "col": 7,
+      "kind": "error",
+      "message": "reference to __host__ function 'setTemp' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 533,
+      "col": 28,
+      "kind": "note",
+      "message": "'setTemp' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 104,
+      "col": 7,
+      "kind": "error",
+      "message": "reference to __host__ function 'setRelError' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 516,
+      "col": 28,
+      "kind": "note",
+      "message": "'setRelError' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 108,
+      "col": 32,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 108,
+      "col": 57,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 109,
+      "col": 39,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 109,
+      "col": 65,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 111,
+      "col": 45,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 112,
+      "col": 49,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 114,
+      "col": 37,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 114,
+      "col": 67,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 115,
+      "col": 38,
+      "kind": "error",
+      "message": "reference to __host__ function 'getIndex' in __global__ function",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 472,
+      "col": 28,
+      "kind": "note",
+      "message": "'getIndex' declared here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "(driver)",
+      "line": 0,
+      "col": 0,
+      "kind": "fatal error",
+      "message": "too many errors emitted, stopping now [-ferror-limit=]",
+      "flag": "",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 0,
+    "errors_target": 20,
+    "warnings_other": 8,
+    "errors_other": 0,
+    "by_flag_target": {}
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

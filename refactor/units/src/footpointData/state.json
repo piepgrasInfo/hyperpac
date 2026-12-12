@@ -1,0 +1,114 @@
+{
+  "unit": "src/footpointData",
+  "files": [
+    "src/footpointData.h",
+    "src/footpointData.cpp"
+  ],
+  "classes": [
+    "FootpointData",
+    "RecordFile"
+  ],
+  "status": "done",
+  "created": "2026-10-03T12:55:08",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-03T12:55:03",
+      "label": "",
+      "head": "9433a24",
+      "dirty_files": 0,
+      "audit": {
+        "score": 41,
+        "high": 1,
+        "medium": 13,
+        "low": 10,
+        "info": 1,
+        "documented": 0,
+        "public_total": 30,
+        "tests": []
+      },
+      "warnings": {
+        "target": 31,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 15,
+          "-Wshadow": 14,
+          "(no flag)": 1,
+          "-Wunused-parameter": 1
+        }
+      },
+      "tidy": {
+        "total": 77,
+        "by_check": {
+          "bugprone-unchecked-string-to-number-conversion": 32,
+          "cppcoreguidelines-avoid-magic-numbers": 19,
+          "cppcoreguidelines-prefer-member-initializer": 16,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "modernize-use-using": 1,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-explicit-constructor": 1,
+          "modernize-use-nodiscard": 1,
+          "google-build-using-namespace": 1,
+          "misc-const-correctness": 1,
+          "performance-unnecessary-value-param": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 33,
+        "by_category": {
+          "config": 2,
+          "undocumented": 30,
+          "stale-doc": 1
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-03T13:33:32",
+      "label": "",
+      "head": "ac97e84",
+      "dirty_files": 6,
+      "audit": {
+        "score": 17,
+        "high": 0,
+        "medium": 6,
+        "low": 5,
+        "info": 1,
+        "documented": 28,
+        "public_total": 28,
+        "tests": [
+          "tests/test_footpointData.cpp:8"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 35,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 31,
+          "google-build-using-namespace": 1,
+          "performance-enum-size": 1,
+          "modernize-return-braced-init-list": 1,
+          "misc-const-correctness": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "ac97e84"
+  ],
+  "notes": "",
+  "updated": "2026-10-03T13:33:45"
+}

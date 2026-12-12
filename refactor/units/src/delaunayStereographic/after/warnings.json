@@ -1,0 +1,24 @@
+{
+  "command": "g++ -std=c++20 -I. -c src/delaunayStereographic.cpp -o <tmp>/delaunayStereographic.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 1,
+  "diagnostics": [
+    {
+      "file": "/usr/include/bullet/BulletCollision/CollisionDispatch/btCollisionWorld.h",
+      "line": 77,
+      "col": 10,
+      "kind": "fatal error",
+      "message": "LinearMath/btVector3.h: No such file or directory",
+      "flag": "",
+      "in_focus": false
+    }
+  ],
+  "counts": {
+    "warnings_target": 0,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 1,
+    "by_flag_target": {}
+  },
+  "how": "fallback (no build rule found for this file)",
+  "generated_tu": false
+}

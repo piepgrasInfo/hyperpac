@@ -1,0 +1,123 @@
+# engine/fonthandler
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/fonthandler.cpp -o <tmp>/fonthandler.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/fonthandler.cpp:19:53: warning: declaration of ‘size’ shadows a member of ‘Fonthandler’ [-Wshadow]
+   19 | Fonthandler::Fonthandler(const char *filename, uint size)
+      |                                                ~~~~~^~~~
+In file included from engine/fonthandler.cpp:1:
+   15 |     uint size;
+      |          ^~~~
+engine/fonthandler.cpp:19:38: warning: declaration of ‘filename’ shadows a member of ‘Fonthandler’ [-Wshadow]
+   19 | Fonthandler::Fonthandler(const char *filename, uint size)
+      |                          ~~~~~~~~~~~~^~~~~~~~
+   16 |     std::string filename;
+      |                 ^~~~~~~~
+engine/fonthandler.cpp:38:53: warning: declaration of ‘size’ shadows a member of ‘Fonthandler’ [-Wshadow]
+   38 | void Fonthandler::init(const string &filename, uint size)
+      |                                                ~~~~~^~~~
+   15 |     uint size;
+      |          ^~~~
+engine/fonthandler.cpp:38:38: warning: declaration of ‘filename’ shadows a member of ‘Fonthandler’ [-Wshadow]
+   38 | void Fonthandler::init(const string &filename, uint size)
+      |                        ~~~~~~~~~~~~~~^~~~~~~~
+   16 |     std::string filename;
+      |                 ^~~~~~~~
+engine/fonthandler.cpp:77:19: warning: conversion to ‘unsigned int’ from ‘FT_Int’ {aka ‘int’} may change the sign of the result [-Wsign-conversion]
+   77 |   FT_Int  x_max = xStart + bitmap->width;
+      |                   ^~~~~~
+engine/fonthandler.cpp:77:26: warning: conversion to ‘FT_Int’ {aka ‘int’} from ‘unsigned int’ may change the sign of the result [-Wsign-conversion]
+   77 |   FT_Int  x_max = xStart + bitmap->width;
+      |                   ~~~~~~~^~~~~~~~~~~~~~~
+engine/fonthandler.cpp:78:19: warning: conversion to ‘unsigned int’ from ‘FT_Int’ {aka ‘int’} may change the sign of the result [-Wsign-conversion]
+   78 |   FT_Int  y_max = yStart + bitmap->rows;
+      |                   ^~~~~~
+engine/fonthandler.cpp:78:26: warning: conversion to ‘FT_Int’ {aka ‘int’} from ‘unsigned int’ may change the sign of the result [-Wsign-conversion]
+   78 |   FT_Int  y_max = yStart + bitmap->rows;
+      |                   ~~~~~~~^~~~~~~~~~~~~~
+engine/fonthandler.cpp:91:27: warning: conversion to ‘unsigned int’ from ‘FT_Int’ {aka ‘int’} may change the sign of the result [-Wsign-conversion]
+   91 |         if(bitmap->buffer[q * bitmap->width + p])
+      |                           ^
+engine/fonthandler.cpp:91:47: warning: conversion to ‘unsigned int’ from ‘FT_Int’ {aka ‘int’} may change the sign of the result [-Wsign-conversion]
+   91 |         if(bitmap->buffer[q * bitmap->width + p])
+      |                                               ^
+engine/fonthandler.cpp:92:21: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘FT_Int’ {aka ‘int’} may change the sign of the result [-Wsign-conversion]
+   92 |                 img(i, imgHeight-j-1)   = color;
+      |                     ^
+engine/fonthandler.cpp:92:35: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘FT_Int’ {aka ‘int’} may change the sign of the result [-Wsign-conversion]
+   92 |                 img(i, imgHeight-j-1)   = color;
+      |                        ~~~~~~~~~~~^~
+engine/fonthandler.cpp:96:36: warning: declaration of ‘size’ shadows a member of ‘Fonthandler’ [-Wshadow]
+   96 | void Fonthandler::setCharSize(uint size)
+      |                               ~~~~~^~~~
+   15 |     uint size;
+      |          ^~~~
+engine/fonthandler.cpp:121:50: warning: use of old-style cast to ‘FT_Fixed’ {aka ‘long int’} [-Wold-style-cast]
+  121 |     matrix.xx = (FT_Fixed)(cos(angle)  * 0x10000L);
+      |                                                  ^
+      |                 ----------
+      |                 static_cast<FT_Fixed> (           )
+engine/fonthandler.cpp:122:50: warning: use of old-style cast to ‘FT_Fixed’ {aka ‘long int’} [-Wold-style-cast]
+  122 |     matrix.xy = (FT_Fixed)(-sin(angle) * 0x10000L);
+      |                                                  ^
+      |                 ----------
+      |                 static_cast<FT_Fixed> (           )
+engine/fonthandler.cpp:123:50: warning: use of old-style cast to ‘FT_Fixed’ {aka ‘long int’} [-Wold-style-cast]
+  123 |     matrix.yx = (FT_Fixed)(sin(angle)  * 0x10000L);
+      |                                                  ^
+      |                 ----------
+      |                 static_cast<FT_Fixed> (           )
+engine/fonthandler.cpp:124:50: warning: use of old-style cast to ‘FT_Fixed’ {aka ‘long int’} [-Wold-style-cast]
+  124 |     matrix.yy = (FT_Fixed)(cos(angle)  * 0x10000L);
+      |                                                  ^
+      |                 ----------
+      |                 static_cast<FT_Fixed> (           )
+engine/fonthandler.cpp:133:29: warning: conversion to ‘FT_ULong’ {aka ‘long unsigned int’} from ‘__gnu_cxx::__alloc_traits<std::allocator<char>, char>::value_type’ {aka ‘char’} may change the sign of the result [-Wsign-conversion]
+  133 |         error = FT_Load_Char(face, text[i], FT_LOAD_RENDER);
+      |                 ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/fonthandler.cpp:143:46: warning: conversion from ‘FT_Pos’ {aka ‘long int’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  143 |             yMax = pen.y + slot->bitmap.rows - ((face->bbox.yMin)>>6);
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+engine/fonthandler.cpp:150:26: warning: conversion from ‘FT_Pos’ {aka ‘long int’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  150 |     width  = (pen.x >> 6)+1; // TODO: +1 might be wrong, but printing an f would otherwise throw an error
+      |              ~~~~~~~~~~~~^~
+engine/fonthandler.cpp:175:51: warning: use of old-style cast to ‘FT_Fixed’ {aka ‘long int’} [-Wold-style-cast]
+  175 |     matrix.xx   = (FT_Fixed)(cos(angle) * 0x10000L);
+      |                                                   ^
+      |                   ----------
+      |                   static_cast<FT_Fixed> (          )
+engine/fonthandler.cpp:176:52: warning: use of old-style cast to ‘FT_Fixed’ {aka ‘long int’} [-Wold-style-cast]
+  176 |     matrix.xy   = (FT_Fixed)(-sin(angle) * 0x10000L);
+      |                                                    ^
+      |                   ----------
+      |                   static_cast<FT_Fixed> (           )
+engine/fonthandler.cpp:177:51: warning: use of old-style cast to ‘FT_Fixed’ {aka ‘long int’} [-Wold-style-cast]
+  177 |     matrix.yx   = (FT_Fixed)(sin(angle) * 0x10000L);
+      |                                                   ^
+      |                   ----------
+      |                   static_cast<FT_Fixed> (          )
+engine/fonthandler.cpp:178:51: warning: use of old-style cast to ‘FT_Fixed’ {aka ‘long int’} [-Wold-style-cast]
+  178 |     matrix.yy   = (FT_Fixed)(cos(angle) * 0x10000L);
+      |                                                   ^
+      |                   ----------
+      |                   static_cast<FT_Fixed> (          )
+engine/fonthandler.cpp:187:49: warning: conversion to ‘FT_ULong’ {aka ‘long unsigned int’} from ‘char’ may change the sign of the result [-Wsign-conversion]
+  187 |         error = FT_Load_Char(face, text.data()[i], FT_LOAD_RENDER);
+      |                                    ~~~~~~~~~~~~~^
+engine/fonthandler.cpp:198:69: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘FT_Int’ {aka ‘int’} may change the sign of the result [-Wsign-conversion]
+  198 |         drawBitmap(&slot->bitmap, slot->bitmap_left, height - slot->bitmap_top + ((face->bbox.yMin)>>6), color, width, height, img);
+      |                                                               ~~~~~~^~~~~~~~~~
+engine/fonthandler.cpp:198:80: warning: conversion from ‘FT_Pos’ {aka ‘long int’} to ‘FT_Int’ {aka ‘int’} may change value [-Wconversion]
+  198 |         drawBitmap(&slot->bitmap, slot->bitmap_left, height - slot->bitmap_top + ((face->bbox.yMin)>>6), color, width, height, img);
+      |                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+engine/fonthandler.cpp:198:113: warning: conversion to ‘FT_Int’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  198 |         drawBitmap(&slot->bitmap, slot->bitmap_left, height - slot->bitmap_top + ((face->bbox.yMin)>>6), color, width, height, img);
+      |                                                                                                                 ^~~~~
+engine/fonthandler.cpp:198:120: warning: conversion to ‘FT_Int’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  198 |         drawBitmap(&slot->bitmap, slot->bitmap_left, height - slot->bitmap_top + ((face->bbox.yMin)>>6), color, width, height, img);
+      |                                                                                                                        ^~~~~~
+engine/fonthandler.cpp:171:13: warning: unused variable ‘j’ [-Wunused-variable]
+  171 |     uint i, j;
+      |             ^
+
+check: 30 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

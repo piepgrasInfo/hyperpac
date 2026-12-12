@@ -1,0 +1,357 @@
+{
+  "files": [
+    "engine/hcCamera.h",
+    "engine/hcCamera.cpp"
+  ],
+  "classes": [
+    "hcCameraND",
+    "hcCamera3D",
+    "hcCamera4D"
+  ],
+  "score": 49,
+  "counts": {
+    "medium": 10,
+    "low": 24,
+    "high": 1
+  },
+  "documented": [
+    29,
+    38
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 3,
+    "S09": 3,
+    "C01": 3,
+    "D01": 3,
+    "S02": 3,
+    "S04": 1,
+    "C02": 1,
+    "M08": 1,
+    "L02": 1,
+    "D04": 1,
+    "L08": 1,
+    "L03": 1,
+    "M05": 1,
+    "L05": 2,
+    "L06": 9,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 24,
+      "subject": "hcCameraND",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 28,
+      "subject": "hcCameraND",
+      "message": "3 public data member(s) (pos, orientation, inv_orientation) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 38,
+      "subject": "hcCameraND",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): update (L38, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 36,
+      "subject": "hcCameraND",
+      "message": "2/9 public members undocumented: operator= (L36), dump (L44).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 117,
+      "subject": "hcCamera3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 126,
+      "subject": "hcCamera3D",
+      "message": "constructor `hcCamera3D(const hcPerspectiveProjection3D &proj=hcPerspectiveProjection3D(), const Vec3D &pos=origin3D)` is callable with one argument and not `explicit`: `hcCamera3D x = proj;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 130,
+      "subject": "hcCamera3D",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 122,
+      "subject": "hcCamera3D",
+      "message": "3 public data member(s) (projection, up, right) next to 10 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 156,
+      "subject": "hcCamera3D",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L156, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 143,
+      "subject": "hcCamera3D",
+      "message": "1 class-type parameter(s) passed by value (lookat(Vec3D upDir)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 153,
+      "subject": "hcCamera3D",
+      "message": "1 raw pointer parameter(s) in the public API (control(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 120,
+      "subject": "hcCamera3D",
+      "message": "6/17 public members undocumented: zoomSensitivity (L120), operator= (L132), yaw (L146), pitch (L147), roll (L148), dump (L156).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 165,
+      "subject": "hcCamera4D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 173,
+      "subject": "hcCamera4D",
+      "message": "constructor `hcCamera4D(const hcPerspectiveProjection4D &proj = hcPerspectiveProjection4D(), const Vec<4, float> &pos=Vec4D(0.0, 0.0, 0.0, 0.0))` is callable with one argument and not `explicit`: `hcCamera4D x = proj;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 177,
+      "subject": "hcCamera4D",
+      "message": "constructor `hcCamera4D(const hcPerspectiveProjection4D &proj)` is callable with one argument and not `explicit`: `hcCamera4D x = proj;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 168,
+      "subject": "hcCamera4D",
+      "message": "4 public data member(s) (projection, up, right, over) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcCamera.h",
+      "line": 186,
+      "subject": "hcCamera4D",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): lookat (L186, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 180,
+      "subject": "hcCamera4D",
+      "message": "1/12 public members undocumented: operator= (L180).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 1,
+      "subject": "hcCamera.h",
+      "message": "include guard `CAMERA_H` does not contain the file name `hcCamera`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 1,
+      "subject": "hcCamera.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/hcCamera.h",
+      "line": 8,
+      "subject": "hcCamera.h",
+      "message": "1 typedef(s): `using X = ...;` (L8).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 5,
+      "subject": "hcCamera.cpp",
+      "message": "1 C / quoted standard header include(s) (L5): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 90,
+      "subject": "hcCamera.cpp",
+      "message": "3 C-style cast(s) (L90, L100, L423): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 292,
+      "subject": "hcCamera.cpp",
+      "message": "commented-out code L292\u2013L293: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 309,
+      "subject": "hcCamera.cpp",
+      "message": "commented-out code L309\u2013L310: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 61,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: are two normalizations necesary?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 307,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: this should be active, though something nasty happens with the camera",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 324,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: this should be active, though something nasty happens with the camera",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 337,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO should be active",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 363,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: here something has to be thought of",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 368,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: are two normalizations necesary?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 396,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: here something has to be thought of",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 401,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO: are two normalizations necesary?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcCamera.cpp",
+      "line": 427,
+      "subject": "hcCamera.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcCamera.h",
+      "line": 1,
+      "subject": "hcCameraND, hcCamera3D, hcCamera4D",
+      "message": "no test file references hcCameraND, hcCamera3D, hcCamera4D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

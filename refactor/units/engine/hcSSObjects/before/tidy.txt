@@ -1,0 +1,153 @@
+# engine/hcSSObjects
+$ /usr/bin/clang-tidy engine/hcSSObjects.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcSSObjects\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 111 diagnostic(s) in 19 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (31)
+- `engine/hcSSObjects.h:26` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.h:54` 2.5 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.h:54` 450000 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:120` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:155` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:157` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:170` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:170` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:170` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:170` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:171` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:171` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:171` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:171` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:172` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:172` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:172` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:172` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:173` 1.3 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:174` 1.3 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:175` 1.3 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:193` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:217` 230 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:217` 150 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:217` 150 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:217` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:346` 2000 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:491` 150 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:491` 200 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:491` 150 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:491` 255 is a magic number; consider replacing it with a named constant
+
+## misc-const-correctness (23)
+- `engine/hcSSObjects.cpp:111` variable 'camPos' of type 'Vec3D' can be declared 'const'
+- `engine/hcSSObjects.cpp:112` variable 'distVec' of type 'Vec3D' can be declared 'const'
+- `engine/hcSSObjects.cpp:113` variable 'camForw' of type 'Vec3D' can be declared 'const'
+- `engine/hcSSObjects.cpp:114` variable 'viewDist' of type 'double' can be declared 'const'
+- `engine/hcSSObjects.cpp:115` variable 'near' of type 'double' can be declared 'const'
+- `engine/hcSSObjects.cpp:116` variable 'alpha' of type 'double' can be declared 'const'
+- `engine/hcSSObjects.cpp:117` variable 'near_proj' of type 'double' can be declared 'const'
+- `engine/hcSSObjects.cpp:118` variable 'top' of type 'double' can be declared 'const'
+- `engine/hcSSObjects.cpp:119` variable 'bottom' of type 'double' can be declared 'const'
+- `engine/hcSSObjects.cpp:147` variable 'fragment' of type 'hcDCompoundFragment3D &' can be declared 'const'
+- `engine/hcSSObjects.cpp:157` variable 'fragment' of type 'hcDCompoundFragment3D &' can be declared 'const'
+- `engine/hcSSObjects.cpp:193` variable 'numSpiralPoints' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcSSObjects.cpp:194` variable 'posHAE_c' of type 'Vec3D' can be declared 'const'
+- `engine/hcSSObjects.cpp:195` variable 'posHAE_s' of type 'Vec3D' can be declared 'const'
+- `engine/hcSSObjects.cpp:196` variable 'dr' of type 'double' can be declared 'const'
+- `engine/hcSSObjects.cpp:209` variable 'posHAE_c' of type 'Vec3D' can be declared 'const'
+- `engine/hcSSObjects.cpp:210` variable 'posHAE_s' of type 'Vec3D' can be declared 'const'
+- `engine/hcSSObjects.cpp:346` variable 'j2000' of type 'hcDate' can be declared 'const'
+- `engine/hcSSObjects.cpp:381` variable 'retval' of type 'int' can be declared 'const'
+- `engine/hcSSObjects.cpp:407` variable 'retval' of type 'int' can be declared 'const'
+- `engine/hcSSObjects.cpp:430` variable 'retval' of type 'int' can be declared 'const'
+- `engine/hcSSObjects.cpp:479` variable 'orbitalPeriod' of type 'int128' (aka '__int128') can be declared 'const'
+- `engine/hcSSObjects.cpp:480` variable 'dt' of type 'int128' (aka '__int128') can be declared 'const'
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (9)
+- `engine/hcSSObjects.h:36` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcSSObjects.h:70` annotate this function with 'override' or (rarely) 'final'
+- `engine/hcSSObjects.h:85` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcSSObjects.h:111` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcSSObjects.h:114` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcSSObjects.h:117` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcSSObjects.h:120` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcSSObjects.h:123` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcSSObjects.h:126` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-use-auto (6)
+- `engine/hcSSObjects.cpp:170` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcSSObjects.cpp:171` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcSSObjects.cpp:172` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcSSObjects.cpp:177` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcSSObjects.cpp:204` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcSSObjects.cpp:482` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-owning-memory (5)
+- `engine/hcSSObjects.cpp:177` initializing non-owner 'hcDObject3D *' with a newly created 'gsl::owner<>'
+- `engine/hcSSObjects.cpp:204` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `engine/hcSSObjects.cpp:235` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcSSObjects.cpp:482` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `engine/hcSSObjects.cpp:494` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## bugprone-derived-method-shadowing-base-method (4)
+- `engine/hcSSObjects.h:40` 'hcSSobject::initNULL' shadows method with the same name in class 'hcSet<hcDFragmentND<3, 9>>'
+- `engine/hcSSObjects.h:41` 'hcSSobject::clear' shadows method with the same name in class 'hcDCompoundObject3D'
+- `engine/hcSSObjects.h:88` 'hcPlanet::initNULL' shadows method with the same name in class 'hcSSobject'
+- `engine/hcSSObjects.h:89` 'hcPlanet::clear' shadows method with the same name in class 'hcSSobject'
+
+## readability-inconsistent-declaration-parameter-name (4)
+- `engine/hcSSObjects.h:50` function 'hcSSobject::update' has a definition with different parameter names
+- `engine/hcSSObjects.h:60` function 'hcSSobject::setRadius' has a definition with different parameter names
+- `engine/hcSSObjects.h:111` function 'hcPlanet::getPos' has a definition with different parameter names
+- `engine/hcSSObjects.h:117` function 'hcPlanet::update' has a definition with different parameter names
+
+## clang-analyzer-optin.cplusplus.VirtualCall (4)
+- `engine/hcSSObjects.cpp:23` Call to virtual method 'hcSSobject::appendCoordinateSystem' during construction bypasses virtual dispatch
+- `engine/hcSSObjects.cpp:347` Call to virtual method 'hcPlanet::appendModel' during construction bypasses virtual dispatch
+- `engine/hcSSObjects.cpp:348` Call to virtual method 'hcPlanet::plotTrajectory' during construction bypasses virtual dispatch
+- `engine/hcSSObjects.cpp:349` Call to virtual method 'hcPlanet::appendCoordinateSystem' during construction bypasses virtual dispatch
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (4)
+- `engine/hcSSObjects.cpp:47` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcSSObjects.cpp:47` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcSSObjects.cpp:241` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcSSObjects.cpp:283` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cppcoreguidelines-narrowing-conversions (4)
+- `engine/hcSSObjects.cpp:131` narrowing conversion from 'double' to 'float'
+- `engine/hcSSObjects.cpp:149` narrowing conversion from 'double' to 'float'
+- `engine/hcSSObjects.cpp:159` narrowing conversion from 'double' to 'float'
+- `engine/hcSSObjects.cpp:471` narrowing conversion from 'double' to 'float'
+
+## modernize-use-nullptr (3)
+- `engine/hcSSObjects.h:50` use nullptr
+- `engine/hcSSObjects.h:117` use nullptr
+- `engine/hcSSObjects.cpp:108` use nullptr
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `engine/hcSSObjects.cpp:19` constructor does not initialize these fields: name, mass, radius
+- `engine/hcSSObjects.cpp:26` constructor does not initialize these fields: name, mass, radius
+- `engine/hcSSObjects.cpp:33` constructor does not initialize these fields: name, mass, radius
+
+## cppcoreguidelines-special-member-functions (2)
+- `engine/hcSSObjects.h:23` class 'hcSSobject' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcSSObjects.h:73` class 'hcPlanet' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## modernize-use-equals-default (2)
+- `engine/hcSSObjects.h:36` use '= default' to define a trivial destructor
+- `engine/hcSSObjects.h:85` use '= default' to define a trivial destructor
+
+## cert-err33-c (2)
+- `engine/hcSSObjects.cpp:47` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcSSObjects.cpp:241` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## misc-unused-parameters (2)
+- `engine/hcSSObjects.cpp:82` parameter 'date' is unused
+- `engine/hcSSObjects.cpp:87` parameter 'date' is unused
+
+## modernize-avoid-c-arrays (1)
+- `engine/hcSSObjects.h:26` do not declare C-style arrays, use 'std::array' instead
+
+## google-build-using-namespace (1)
+- `engine/hcSSObjects.cpp:7` do not use namespace using-directives; use using-declarations instead
+
+## modernize-return-braced-init-list (1)
+- `engine/hcSSObjects.cpp:84` avoid repeating the return type from the declaration; use a braced initializer list instead

@@ -1,0 +1,117 @@
+{
+  "unit": "src/swregimes",
+  "files": [
+    "src/swregimes.h",
+    "src/swregimes.cpp"
+  ],
+  "classes": [
+    "SWstream",
+    "SWregime"
+  ],
+  "status": "done",
+  "created": "2026-10-03T13:34:42",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-03T13:34:35",
+      "label": "",
+      "head": "b09ef12",
+      "dirty_files": 0,
+      "audit": {
+        "score": 51,
+        "high": 1,
+        "medium": 16,
+        "low": 14,
+        "info": 1,
+        "documented": 3,
+        "public_total": 22,
+        "tests": []
+      },
+      "warnings": {
+        "target": 39,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wconversion": 28,
+          "-Wsign-conversion": 9,
+          "-Wshadow": 2
+        }
+      },
+      "tidy": {
+        "total": 110,
+        "by_check": {
+          "misc-const-correctness": 44,
+          "cppcoreguidelines-avoid-magic-numbers": 37,
+          "readability-make-member-function-const": 6,
+          "performance-unnecessary-value-param": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "google-explicit-constructor": 2,
+          "readability-container-size-empty": 2,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "cppcoreguidelines-prefer-member-initializer": 2,
+          "modernize-use-nullptr": 2,
+          "cppcoreguidelines-narrowing-conversions": 2,
+          "modernize-use-equals-default": 1,
+          "google-build-using-namespace": 1,
+          "clang-analyzer-optin.cplusplus.UninitializedObject": 1,
+          "cppcoreguidelines-init-variables": 1,
+          "modernize-use-auto": 1,
+          "cppcoreguidelines-owning-memory": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 24,
+        "by_category": {
+          "config": 2,
+          "undocumented": 20,
+          "stale-doc": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-03T15:15:08",
+      "label": "",
+      "head": "74b4c9d",
+      "dirty_files": 0,
+      "audit": {
+        "score": 6,
+        "high": 0,
+        "medium": 1,
+        "low": 4,
+        "info": 1,
+        "documented": 15,
+        "public_total": 15,
+        "tests": [
+          "tests/test_swregimes.cpp:8"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 13,
+        "by_check": {
+          "misc-const-correctness": 8,
+          "performance-inefficient-string-concatenation": 4,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "74b4c9d"
+  ],
+  "notes": "",
+  "updated": "2026-10-03T15:26:00"
+}

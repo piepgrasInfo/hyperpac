@@ -1,0 +1,129 @@
+{
+  "unit": "src/magline",
+  "files": [
+    "src/magline.h",
+    "src/magline.cpp"
+  ],
+  "classes": [
+    "Magline"
+  ],
+  "status": "done",
+  "created": "2026-10-10T17:46:38",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-10T17:46:32",
+      "label": "",
+      "head": "f360474",
+      "dirty_files": 0,
+      "audit": {
+        "score": 46,
+        "high": 1,
+        "medium": 11,
+        "low": 19,
+        "info": 1,
+        "documented": 21,
+        "public_total": 28,
+        "tests": [
+          "tests/test_delaunayTriangulationSpherical.cpp:466",
+          "tests/test_delaunayTriangulationUtils.cpp:240",
+          "tests/test_instrument.cpp:12",
+          "tests/support/globals.cpp:22"
+        ]
+      },
+      "warnings": {
+        "target": 9,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wold-style-cast": 6,
+          "-Wfloat-conversion": 2,
+          "-Wunused-but-set-variable=": 1
+        }
+      },
+      "tidy": {
+        "total": 226,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 78,
+          "misc-const-correctness": 68,
+          "bugprone-signed-bitwise": 30,
+          "cppcoreguidelines-owning-memory": 15,
+          "readability-simplify-boolean-expr": 6,
+          "readability-make-member-function-const": 5,
+          "modernize-use-auto": 4,
+          "clang-analyzer-deadcode.DeadStores": 3,
+          "cppcoreguidelines-macro-usage": 2,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "modernize-use-nullptr": 2,
+          "cppcoreguidelines-pro-type-cstyle-cast": 2,
+          "cppcoreguidelines-init-variables": 2,
+          "modernize-return-braced-init-list": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "modernize-deprecated-headers": 1,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-narrowing-conversions": 1,
+          "clang-analyzer-security.ArrayBound": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 26,
+        "by_category": {
+          "config": 2,
+          "undocumented": 8,
+          "incomplete": 14,
+          "param-mismatch": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-10T18:32:26",
+      "label": "",
+      "head": "6470bac",
+      "dirty_files": 3,
+      "audit": {
+        "score": 13,
+        "high": 0,
+        "medium": 1,
+        "low": 11,
+        "info": 1,
+        "documented": 24,
+        "public_total": 24,
+        "tests": [
+          "tests/test_delaunayTriangulationSpherical.cpp:466",
+          "tests/test_delaunayTriangulationUtils.cpp:240",
+          "tests/test_instrument.cpp:12",
+          "tests/test_magline.cpp:7",
+          "tests/support/globals.cpp:22"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 112,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 55,
+          "bugprone-signed-bitwise": 34,
+          "misc-const-correctness": 22,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "6470bac"
+  ],
+  "notes": "",
+  "updated": "2026-10-10T18:49:36"
+}

@@ -1,0 +1,41 @@
+{
+  "files": [
+    "engine/cuda_testEnv.cu"
+  ],
+  "classes": [],
+  "score": 2,
+  "counts": {
+    "low": 2
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [
+    "tests/test_testEnv.cpp:137"
+  ],
+  "by_id": {
+    "L03": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/cuda_testEnv.cu",
+      "line": 5,
+      "subject": "cuda_testEnv.cu",
+      "message": "1 C / quoted standard header include(s) (L5): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/cuda_testEnv.cu",
+      "line": 25,
+      "subject": "cuda_testEnv.cu",
+      "message": "5 write(s) to std streams outside dump/print functions (L25, L40, L77, L116, L127): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    }
+  ]
+}

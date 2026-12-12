@@ -1,0 +1,51 @@
+# engine/overlay
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/overlay.cpp -o <tmp>/overlay.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/overlay.cpp:11:33: warning: unused parameter ‘other’ [-Wunused-parameter]
+   11 | Overlay::Overlay(const Overlay &other){
+      |                  ~~~~~~~~~~~~~~~^~~~~
+engine/overlay.cpp:88:26: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+   88 |     float reqRelHeight = reqHeight / heightPixelScale;
+      |                          ^~~~~~~~~
+engine/overlay.cpp:89:25: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+   89 |     float reqRelWidth = reqWidth / heightPixelScale;
+      |                         ^~~~~~~~
+engine/overlay.cpp:96:34: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+   96 |     uint pixelHeight = relHeight * heightPixelScale;
+      |                        ~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+engine/overlay.cpp:97:32: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+   97 |     uint pixelWidth = relWidth * widthPixelScale;
+      |                       ~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/overlay.cpp:104:63: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  104 |     uint result = objectAt(screenID).texContainer.addTexture2D(textImage, false);
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+engine/overlay.cpp:108:12: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  108 |     return result;
+      |            ^~~~~~
+engine/overlay.cpp:111:34: warning: unused parameter ‘pos’ [-Wunused-parameter]
+  111 | int createTextLabel(const Vec2D &pos, const char *text, const Fonthandler &font)
+      |                     ~~~~~~~~~~~~~^~~
+engine/overlay.cpp:111:51: warning: unused parameter ‘text’ [-Wunused-parameter]
+  111 | int createTextLabel(const Vec2D &pos, const char *text, const Fonthandler &font)
+      |                                       ~~~~~~~~~~~~^~~~
+engine/overlay.cpp:111:76: warning: unused parameter ‘font’ [-Wunused-parameter]
+  111 | int createTextLabel(const Vec2D &pos, const char *text, const Fonthandler &font)
+      |                                                         ~~~~~~~~~~~~~~~~~~~^~~~
+engine/overlay.cpp:121:37: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  121 |     uint pixelHeight    = relHeight * heightPixelScale;
+      |                           ~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+engine/overlay.cpp:122:37: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  122 |     uint pixelWidth     = relWidth  * widthPixelScale;
+      |                           ~~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/overlay.cpp:132:27: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  132 |     reqRelHeight        = reqHeight / heightPixelScale;
+      |                           ^~~~~~~~~
+engine/overlay.cpp:133:27: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  133 |     reqRelWidth         = reqWidth  / heightPixelScale; // TODO:widthPixelScale?
+      |                           ^~~~~~~~
+engine/overlay.cpp:196:74: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+  196 |     hcDObject2D *frame = new hcDObject2D(*(new hcDFrame2D(width, height, 0.01)));
+      |                                                                          ^~~~
+
+check: 15 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

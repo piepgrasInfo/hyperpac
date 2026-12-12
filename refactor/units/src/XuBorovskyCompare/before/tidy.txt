@@ -1,0 +1,370 @@
+# src/XuBorovskyCompare
+$ /usr/bin/clang-tidy src/XuBorovskyCompare.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/XuBorovskyCompare\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 607 diagnostic(s) in 30 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (178)
+- `src/XuBorovskyCompare.cpp:152` 8.617333262145E-5 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:154` 1E3 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:155` 1E6 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:156` 1E9 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:158` 0.841 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:158` 0.315 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:158` 0.222 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:158` 0.171 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:159` 8.77E-11 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:159` 1.42 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:159` 3.44 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:159` 2.12 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:160` 0.0561 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:160` 0.752 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:160` 0.445 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:160` 1.14 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:378` 20 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:379` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:380` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:381` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:383` 20 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:384` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:385` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:386` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:387` 20 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:388` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:389` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:390` 24 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:397` 1E-3 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:398` 1E-3 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:400` 1E-3 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:400` 1E-3 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:405` 15 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:409` 15 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:538` 5 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:542` 5 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:787` 2.0 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:788` 2.0 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:789` 2.0 is a magic number; consider replacing it with a named constant
+- `src/XuBorovskyCompare.cpp:790` 2.0 is a magic number; consider replacing it with a named constant
+- … +138 more
+
+## misc-const-correctness (165)
+- `src/XuBorovskyCompare.cpp:90` variable 'signFoot' of type 'bool' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:91` variable 'signInsitu' of type 'bool' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:152` variable 'kb' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:153` variable 'T' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:154` variable 'v' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:155` variable 'n' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:156` variable 'B' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:158` variable 'q1val' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:159` variable 'q2val' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:160` variable 'q3val' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:162` variable 'q1' of type 'bool' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:163` variable 'q2' of type 'bool' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:164` variable 'q3' of type 'bool' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:312` variable 'speed' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:313` variable 'magInsitu' of type 'Vec3D' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:314` variable 'magFoot' of type 'Vec3D' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:347` variable 'numComparedSamples' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/XuBorovskyCompare.cpp:563` variable 'CRnum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/XuBorovskyCompare.cpp:582` variable 'binNum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/XuBorovskyCompare.cpp:630` variable 'tmp' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:786` variable 'even' of type 'bool' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:821` variable 'numThreads' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/XuBorovskyCompare.cpp:931` variable 'frac' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:993` pointee of variable 'excludedRot' of type 'uint *' (aka 'unsigned int *') can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1009` variable 'info' of type 'PFSSsolutionInfo' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1043` variable 'solution' of type 'PFSSsolution &' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1043` variable 'posSC_HAE_s' of type 'Vec3D &' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1043` variable 'time' of type 'hcDate &' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1043` variable 'ellipticity' of type 'double &' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1043` variable 'ss' of type 'double &' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1043` variable 'swSpeed' of type 'double &' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1045` pointee of variable 'ellGrid' of type 'EllipticalGrid *' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1046` variable 'prolate' of type 'bool' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1047` variable 'posBM_HAE_s' of type 'Vec3D' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1049` variable 'ell' of type 'double' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1051` variable 'posBM_HAE_c' of type 'Vec3D' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1052` variable 'posHGC_c' of type 'Vec3D' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1053` variable 'line' of type 'hcLine3D' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1058` variable 'v0' of type 'Vec3D' can be declared 'const'
+- `src/XuBorovskyCompare.cpp:1059` variable 'v1' of type 'Vec3D' can be declared 'const'
+- … +125 more
+
+## cppcoreguidelines-owning-memory (74)
+- `src/XuBorovskyCompare.cpp:288` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/XuBorovskyCompare.cpp:289` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:290` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:291` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:292` assigning newly created 'gsl::owner<>' to non-owner 'hcSortedListStorage<MagfieldInsituCompareSample> *'
+- `src/XuBorovskyCompare.cpp:489` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/XuBorovskyCompare.cpp:490` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/XuBorovskyCompare.cpp:491` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/XuBorovskyCompare.cpp:523` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:524` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:525` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:526` assigning newly created 'gsl::owner<>' to non-owner 'hcSortedListStorage<XuBorovskySample> **'
+- `src/XuBorovskyCompare.cpp:527` assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')
+- `src/XuBorovskyCompare.cpp:528` assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')
+- `src/XuBorovskyCompare.cpp:530` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:538` assigning newly created 'gsl::owner<>' to non-owner 'hcSortedListStorage<XuBorovskySample> *'
+- `src/XuBorovskyCompare.cpp:539` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:540` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/XuBorovskyCompare.cpp:640` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:641` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:681` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:682` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:683` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:684` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:685` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:686` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:687` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:688` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:689` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:690` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:691` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:692` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:693` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:694` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:695` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:763` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:764` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:765` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:766` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/XuBorovskyCompare.cpp:767` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- … +34 more
+
+## modernize-use-nullptr (48)
+- `src/XuBorovskyCompare.h:82` use nullptr
+- `src/XuBorovskyCompare.h:82` use nullptr
+- `src/XuBorovskyCompare.h:82` use nullptr
+- `src/XuBorovskyCompare.h:90` use nullptr
+- `src/XuBorovskyCompare.h:90` use nullptr
+- `src/XuBorovskyCompare.h:90` use nullptr
+- `src/XuBorovskyCompare.h:141` use nullptr
+- `src/XuBorovskyCompare.h:141` use nullptr
+- `src/XuBorovskyCompare.h:142` use nullptr
+- `src/XuBorovskyCompare.h:144` use nullptr
+- `src/XuBorovskyCompare.h:152` use nullptr
+- `src/XuBorovskyCompare.h:152` use nullptr
+- `src/XuBorovskyCompare.h:153` use nullptr
+- `src/XuBorovskyCompare.h:155` use nullptr
+- `src/XuBorovskyCompare.h:163` use nullptr
+- `src/XuBorovskyCompare.cpp:253` use nullptr
+- `src/XuBorovskyCompare.cpp:254` use nullptr
+- `src/XuBorovskyCompare.cpp:255` use nullptr
+- `src/XuBorovskyCompare.cpp:256` use nullptr
+- `src/XuBorovskyCompare.cpp:257` use nullptr
+- `src/XuBorovskyCompare.cpp:475` use nullptr
+- `src/XuBorovskyCompare.cpp:476` use nullptr
+- `src/XuBorovskyCompare.cpp:477` use nullptr
+- `src/XuBorovskyCompare.cpp:478` use nullptr
+- `src/XuBorovskyCompare.cpp:479` use nullptr
+- `src/XuBorovskyCompare.cpp:480` use nullptr
+- `src/XuBorovskyCompare.cpp:482` use nullptr
+- `src/XuBorovskyCompare.cpp:1187` use nullptr
+- `src/XuBorovskyCompare.cpp:1189` use nullptr
+- `src/XuBorovskyCompare.cpp:1213` use nullptr
+- `src/XuBorovskyCompare.cpp:1213` use nullptr
+- `src/XuBorovskyCompare.cpp:1214` use nullptr
+- `src/XuBorovskyCompare.cpp:1215` use nullptr
+- `src/XuBorovskyCompare.cpp:1216` use nullptr
+- `src/XuBorovskyCompare.cpp:1317` use nullptr
+- `src/XuBorovskyCompare.cpp:1320` use nullptr
+- `src/XuBorovskyCompare.cpp:1367` use nullptr
+- `src/XuBorovskyCompare.cpp:1367` use nullptr
+- `src/XuBorovskyCompare.cpp:1368` use nullptr
+- `src/XuBorovskyCompare.cpp:1369` use nullptr
+- … +8 more
+
+## bugprone-pointer-arithmetic-on-polymorphic-object (25)
+- `src/XuBorovskyCompare.cpp:232` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:232` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:318` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:336` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:405` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:409` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:544` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:612` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:671` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:672` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:673` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:674` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:716` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:717` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:718` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:719` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:920` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:925` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:931` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:931` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:1251` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:1252` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:1278` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:1280` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/XuBorovskyCompare.cpp:1281` pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type
+
+## cert-err33-c (19)
+- `src/XuBorovskyCompare.cpp:1191` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1206` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1308` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1322` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1339` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1346` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1467` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1477` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1491` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1504` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1659` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1675` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1685` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1687` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1690` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1709` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1809` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1900` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/XuBorovskyCompare.cpp:1908` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## modernize-use-auto (18)
+- `src/XuBorovskyCompare.cpp:691` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:692` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:693` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:694` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:695` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:763` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:764` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:765` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:766` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:767` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:1045` use auto when initializing with a cast to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:1234` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:1242` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:1390` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:1416` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:1436` use auto when initializing with a cast to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:1509` use auto when initializing with new to avoid duplicating the type name
+- `src/XuBorovskyCompare.cpp:1721` use auto when initializing with new to avoid duplicating the type name
+
+## readability-make-member-function-const (8)
+- `src/XuBorovskyCompare.cpp:63` method 'operator==' can be made const
+- `src/XuBorovskyCompare.cpp:68` method 'operator>' can be made const
+- `src/XuBorovskyCompare.cpp:73` method 'operator>=' can be made const
+- `src/XuBorovskyCompare.cpp:78` method 'operator<' can be made const
+- `src/XuBorovskyCompare.cpp:83` method 'operator<=' can be made const
+- `src/XuBorovskyCompare.cpp:345` method 'dump' can be made const
+- `src/XuBorovskyCompare.cpp:555` method 'addSample' can be made const
+- `src/XuBorovskyCompare.cpp:638` method 'dump' can be made const
+
+## cppcoreguidelines-narrowing-conversions (8)
+- `src/XuBorovskyCompare.cpp:1194` narrowing conversion from 'double' to 'int128' (aka '__int128')
+- `src/XuBorovskyCompare.cpp:1200` narrowing conversion from 'double' to 'int128' (aka '__int128')
+- `src/XuBorovskyCompare.cpp:1325` narrowing conversion from 'double' to 'int128' (aka '__int128')
+- `src/XuBorovskyCompare.cpp:1333` narrowing conversion from 'double' to 'int128' (aka '__int128')
+- `src/XuBorovskyCompare.cpp:1508` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/XuBorovskyCompare.cpp:1508` narrowing conversion from 'int128' (aka '__int128') to 'double'
+- `src/XuBorovskyCompare.cpp:1514` narrowing conversion from 'double' to 'int128' (aka '__int128')
+- `src/XuBorovskyCompare.cpp:1549` narrowing conversion from 'double' to 'int128' (aka '__int128')
+
+## cppcoreguidelines-prefer-member-initializer (7)
+- `src/XuBorovskyCompare.cpp:39` 'date' should be initialized in a member initializer of the constructor
+- `src/XuBorovskyCompare.cpp:40` 'magFoot' should be initialized in a member initializer of the constructor
+- `src/XuBorovskyCompare.cpp:41` 'magInsitu' should be initialized in a member initializer of the constructor
+- `src/XuBorovskyCompare.cpp:42` 'speed' should be initialized in a member initializer of the constructor
+- `src/XuBorovskyCompare.cpp:119` 'density' should be initialized in a member initializer of the constructor
+- `src/XuBorovskyCompare.cpp:120` 'temperature' should be initialized in a member initializer of the constructor
+- `src/XuBorovskyCompare.cpp:121` 'CRnum' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-pro-type-member-init (7)
+- `src/XuBorovskyCompare.cpp:45` constructor does not initialize these fields: speed
+- `src/XuBorovskyCompare.cpp:124` constructor does not initialize these fields: density, temperature, CRnum
+- `src/XuBorovskyCompare.cpp:199` constructor does not initialize these fields: instMag, instSpeed, samplePeriod, method, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta, compResPhi, numRequestedSamples, numAvailableSamplesSpeed, numAvailableSamplesMag, numBins, binUpperBounds, numAvailableSamples, numCorrPolarity, numFalsePolarity, bins
+- `src/XuBorovskyCompare.cpp:208` constructor does not initialize these fields: instMag, instSpeed, samplePeriod, method, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta, compResPhi, numRequestedSamples, numAvailableSamplesSpeed, numAvailableSamplesMag, numBins, binUpperBounds, numAvailableSamples, numCorrPolarity, numFalsePolarity, bins
+- `src/XuBorovskyCompare.cpp:429` constructor does not initialize these fields: valid, instMag, instXB, samplePeriod, method, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta, compResPhi, numCR, numExcludedSamples, numRequestedSamples, numValidSamples, CRnumbers, numExcludedRot, excludedRot, compTime, numThreads, bins, numCorrPolarity, numFalsePolarity
+- `src/XuBorovskyCompare.cpp:439` constructor does not initialize these fields: valid, instMag, instXB, samplePeriod, method, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta, compResPhi, numCR, numExcludedSamples, numRequestedSamples, numValidSamples, CRnumbers, numExcludedRot, excludedRot, compTime, numThreads, bins, numCorrPolarity, numFalsePolarity
+- `src/XuBorovskyCompare.cpp:1145` constructor does not initialize these fields: threadID, mutexRun, mutexStruct, numRunningThreads, threadRunning, compXB, instrMag, instrXB, regime, excludeRegime, numExcluded, excludedRot, ss, ellipticity, shcOrder, compResR, compResTheta, compResPhi
+
+## performance-unnecessary-value-param (6)
+- `src/XuBorovskyCompare.cpp:436` parameter 'icmeFN' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies
+- `src/XuBorovskyCompare.cpp:521` parameter 'icmeFN' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies
+- `src/XuBorovskyCompare.cpp:1006` the parameter 'inDir' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+- `src/XuBorovskyCompare.cpp:1166` parameter 'inDir' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies
+- `src/XuBorovskyCompare.cpp:1317` the parameter 'inDir' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+- `src/XuBorovskyCompare.cpp:1502` the parameter 'inDir' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+
+## clang-analyzer-deadcode.DeadStores (6)
+- `src/XuBorovskyCompare.cpp:754` Value stored to 'cv_aveCorrEJ' is never read
+- `src/XuBorovskyCompare.cpp:755` Value stored to 'cv_aveCorrCH' is never read
+- `src/XuBorovskyCompare.cpp:756` Value stored to 'cv_aveCorrSR' is never read
+- `src/XuBorovskyCompare.cpp:757` Value stored to 'cv_aveCorrSB' is never read
+- `src/XuBorovskyCompare.cpp:758` Value stored to 'cv_aveCorrAll' is never read
+- `src/XuBorovskyCompare.cpp:1225` Value stored to 'posSC_HAE_s' during its initialization is never read
+
+## modernize-avoid-c-arrays (5)
+- `src/XuBorovskyCompare.cpp:1518` do not declare C-style arrays, use 'std::array' instead
+- `src/XuBorovskyCompare.cpp:1519` do not declare C-style arrays, use 'std::array' instead
+- `src/XuBorovskyCompare.cpp:1520` do not declare C-style arrays, use 'std::array' instead
+- `src/XuBorovskyCompare.cpp:1911` do not declare C VLA arrays, use 'std::vector' instead
+- `src/XuBorovskyCompare.cpp:1932` do not declare C VLA arrays, use 'std::vector' instead
+
+## cppcoreguidelines-special-member-functions (4)
+- `src/XuBorovskyCompare.h:12` class 'MagfieldInsituCompareSample' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/XuBorovskyCompare.h:36` class 'XuBorovskySample' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/XuBorovskyCompare.h:54` class 'MagfieldInsituCompare' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+- `src/XuBorovskyCompare.h:99` class 'XuBorovskyCompare' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (4)
+- `src/XuBorovskyCompare.h:20` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/XuBorovskyCompare.h:43` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/XuBorovskyCompare.h:82` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/XuBorovskyCompare.h:141` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## readability-non-const-parameter (4)
+- `src/XuBorovskyCompare.cpp:270` pointer parameter 'binUpperBounds' can be pointer to const
+- `src/XuBorovskyCompare.cpp:504` pointer parameter 'excludedRot' can be pointer to const
+- `src/XuBorovskyCompare.cpp:506` pointer parameter 'CRnumbers' can be pointer to const
+- `src/XuBorovskyCompare.cpp:993` pointer parameter 'excludedRot' can be pointer to const
+
+## cppcoreguidelines-init-variables (4)
+- `src/XuBorovskyCompare.cpp:1401` variable 'error' is not initialized
+- `src/XuBorovskyCompare.cpp:1827` variable 'compResTheta' is not initialized
+- `src/XuBorovskyCompare.cpp:1827` variable 'compResPhi' is not initialized
+- `src/XuBorovskyCompare.cpp:1828` variable 'geomFactor' is not initialized
+
+## modernize-use-equals-default (3)
+- `src/XuBorovskyCompare.h:23` use '= default' to define a trivial destructor
+- `src/XuBorovskyCompare.h:47` use '= default' to define a trivial destructor
+- `src/XuBorovskyCompare.cpp:1145` use '= default' to define a trivial default constructor
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (2)
+- `src/XuBorovskyCompare.h:47` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/XuBorovskyCompare.h:51` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## readability-simplify-boolean-expr (2)
+- `src/XuBorovskyCompare.cpp:1002` redundant boolean literal in conditional return statement
+- `src/XuBorovskyCompare.cpp:1457` redundant boolean literal in if statement condition
+
+## bugprone-unused-local-non-trivial-variable (2)
+- `src/XuBorovskyCompare.cpp:1354` unused local variable 'strMag' of type 'string' (aka 'basic_string<char>')
+- `src/XuBorovskyCompare.cpp:1355` unused local variable 'strXB' of type 'string' (aka 'basic_string<char>')
+
+## clang-analyzer-optin.performance.Padding (1)
+- `src/XuBorovskyCompare.h:99` Excessive padding in 'class XuBorovskyCompare' (35 padding bytes, where 3 is optimal). Optimal fields order: start, end, instMag, instXB, samplePeriod, ellipticity, sourceSurfaceRadius, numRequestedSamples, numValidSamples, CRnumbers, excludedRot, compTime, bins, numCorrPolarity, numFalsePolarity, icmeFN, method, shcOrder, compResR, compResTheta, compResPhi, numCR, numExcludedSamples, numExcludedRot, numThreads, valid, consider reordering the fields or adding explicit padding members
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `src/XuBorovskyCompare.h:165` function 'batchXuBorovsky' has a definition with different parameter names
+
+## google-build-using-namespace (1)
+- `src/XuBorovskyCompare.cpp:19` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-avoid-non-const-global-variables (1)
+- `src/XuBorovskyCompare.cpp:1041` variable 'maximum' is non-const and globally accessible, consider making it const
+
+## modernize-use-using (1)
+- `src/XuBorovskyCompare.cpp:1183` use 'using' instead of 'typedef'
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (1)
+- `src/XuBorovskyCompare.cpp:1257` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cppcoreguidelines-pro-type-cstyle-cast (1)
+- `src/XuBorovskyCompare.cpp:1436` do not use C-style cast to convert between unrelated types
+
+## bugprone-integer-division (1)
+- `src/XuBorovskyCompare.cpp:1508` result of integer division used in a floating point context; possible loss of precision

@@ -1,0 +1,170 @@
+# engine/hcStarSystem
+$ /usr/bin/clang-tidy engine/hcStarSystem.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcStarSystem\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 291 diagnostic(s) in 15 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (181)
+- `engine/hcStarSystem.h:47` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:24` 32 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:32` 1E6 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:33` 1E4 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:34` 1E5 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:38` 1E6 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:39` 1E4 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:40` 1E5 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:74` 2000 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:74` 12 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:75` 1.5 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:77` 3E4 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:94` 32 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:97` 300.0 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:103` 0.005 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:103` 0.005 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:103` 0.005 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:128` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:165` 0.03 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:181` 10.0 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:184` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:185` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:291` 0.38709927 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:291` 0.20563593 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:291` 7.00497902 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:291` 252.25032350 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:291` 77.45779628 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:291` 48.33076593 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:292` 0.00000037 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:292` 0.00001906 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:292` 0.00594749 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:292` 149472.67411175 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:292` 0.16047689 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:292` 0.12534081 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:294` 0.72333566 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:294` 0.00677672 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:294` 3.39467605 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:294` 181.97909950 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:294` 131.60246718 is a magic number; consider replacing it with a named constant
+- `engine/hcStarSystem.cpp:294` 76.67984255 is a magic number; consider replacing it with a named constant
+- … +141 more
+
+## misc-const-correctness (56)
+- `engine/hcStarSystem.cpp:97` variable 'campos' of type 'Vec3D' can be declared 'const'
+- `engine/hcStarSystem.cpp:117` variable 'retval' of type 'int' can be declared 'const'
+- `engine/hcStarSystem.cpp:182` variable 'rollConstant' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:187` variable 'delta' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:188` variable 'rollang' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:194` variable 'incTime' of type 'int128' (aka '__int128') can be declared 'const'
+- `engine/hcStarSystem.cpp:286` variable 'sunOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:291` variable 'mercuryOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:294` variable 'venusOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:297` variable 'earthOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:300` variable 'marsOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:303` variable 'jupiterOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:306` variable 'saturnOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:309` variable 'uranusOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:312` variable 'neptuneOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:315` variable 'plutoOrbit' of type 'hcOrbit' can be declared 'const'
+- `engine/hcStarSystem.cpp:321` variable 'sunMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:322` variable 'mercuryMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:323` variable 'venusMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:324` variable 'earthMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:325` variable 'marsMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:326` variable 'jupiterMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:327` variable 'saturnMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:328` variable 'uranusMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:329` variable 'neptuneMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:330` variable 'plutoMass' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:332` variable 'sunRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:333` variable 'mercuryRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:334` variable 'venusRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:335` variable 'earthRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:336` variable 'marsRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:337` variable 'jupiterRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:338` variable 'saturnRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:339` variable 'uranusRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:340` variable 'neptuneRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:341` variable 'plutoRadius' of type 'double' can be declared 'const'
+- `engine/hcStarSystem.cpp:344` variable 'sunAxis' of type 'hcObliquity' can be declared 'const'
+- `engine/hcStarSystem.cpp:346` variable 'mercAxis' of type 'hcObliquity' can be declared 'const'
+- `engine/hcStarSystem.cpp:347` variable 'venusAxis' of type 'hcObliquity' can be declared 'const'
+- `engine/hcStarSystem.cpp:348` variable 'earthAxis' of type 'hcObliquity' can be declared 'const'
+- … +16 more
+
+## modernize-use-nullptr (10)
+- `engine/hcStarSystem.cpp:265` use nullptr
+- `engine/hcStarSystem.cpp:266` use nullptr
+- `engine/hcStarSystem.cpp:267` use nullptr
+- `engine/hcStarSystem.cpp:268` use nullptr
+- `engine/hcStarSystem.cpp:269` use nullptr
+- `engine/hcStarSystem.cpp:270` use nullptr
+- `engine/hcStarSystem.cpp:271` use nullptr
+- `engine/hcStarSystem.cpp:272` use nullptr
+- `engine/hcStarSystem.cpp:273` use nullptr
+- `engine/hcStarSystem.cpp:274` use nullptr
+
+## modernize-use-auto (10)
+- `engine/hcStarSystem.cpp:357` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:358` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:359` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:360` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:361` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:362` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:363` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:364` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:365` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcStarSystem.cpp:366` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-pro-type-member-init (6)
+- `engine/hcStarSystem.cpp:16` constructor does not initialize these fields: animationPlaying, animationSpeed, drawScale
+- `engine/hcStarSystem.cpp:23` constructor does not initialize these fields: animationSpeed, drawScale
+- `engine/hcStarSystem.cpp:44` constructor does not initialize these fields: animationPlaying, animationSpeed, drawScale
+- `engine/hcStarSystem.cpp:229` constructor does not initialize these fields: sun, sun_h, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, pluto
+- `engine/hcStarSystem.cpp:236` constructor does not initialize these fields: sun, sun_h, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, pluto
+- `engine/hcStarSystem.cpp:243` constructor does not initialize these fields: sun, sun_h, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, pluto
+
+## cppcoreguidelines-narrowing-conversions (6)
+- `engine/hcStarSystem.cpp:187` narrowing conversion from 'int128' (aka '__int128') to 'double'
+- `engine/hcStarSystem.cpp:188` narrowing conversion from 'int128' (aka '__int128') to 'double'
+- `engine/hcStarSystem.cpp:190` narrowing conversion from 'double' to 'float'
+- `engine/hcStarSystem.cpp:190` narrowing conversion from 'double' to 'float'
+- `engine/hcStarSystem.cpp:194` narrowing conversion from 'double' to 'int128' (aka '__int128')
+- `engine/hcStarSystem.cpp:194` narrowing conversion from 'int128' (aka '__int128') to 'double'
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (5)
+- `engine/hcStarSystem.h:38` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcStarSystem.h:52` 'virtual' is redundant since the function is already declared 'override'
+- `engine/hcStarSystem.h:67` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcStarSystem.h:93` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcStarSystem.h:101` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## misc-unused-parameters (5)
+- `engine/hcStarSystem.cpp:44` parameter 'other' is unused
+- `engine/hcStarSystem.cpp:128` parameter 'element' is unused
+- `engine/hcStarSystem.cpp:168` parameter 'programID' is unused
+- `engine/hcStarSystem.cpp:173` parameter 'timediff' is unused
+- `engine/hcStarSystem.cpp:236` parameter 'other' is unused
+
+## bugprone-derived-method-shadowing-base-method (4)
+- `engine/hcStarSystem.h:42` 'hcStarSystem::clear' shadows method with the same name in class 'hcScene3D'
+- `engine/hcStarSystem.h:97` 'hcSolarSystem::initNULL' shadows method with the same name in class 'hcStarSystem'
+- `engine/hcStarSystem.h:98` 'hcSolarSystem::clear' shadows method with the same name in class 'hcStarSystem'
+- `engine/hcStarSystem.h:99` 'hcSolarSystem::init' shadows method with the same name in class 'hcScene3D'
+
+## cppcoreguidelines-special-member-functions (2)
+- `engine/hcStarSystem.h:17` class 'hcStarSystem' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcStarSystem.h:74` class 'hcSolarSystem' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (2)
+- `engine/hcStarSystem.h:36` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcStarSystem.h:91` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/hcStarSystem.h:46` function 'hcStarSystem::appendObject' has a definition with different parameter names
+
+## google-build-using-namespace (1)
+- `engine/hcStarSystem.cpp:4` do not use namespace using-directives; use using-declarations instead
+
+## bugprone-copy-constructor-init (1)
+- `engine/hcStarSystem.cpp:236` calling a base constructor other than the copy constructor
+
+## modernize-use-equals-default (1)
+- `engine/hcStarSystem.cpp:250` use '= default' to define a trivial destructor

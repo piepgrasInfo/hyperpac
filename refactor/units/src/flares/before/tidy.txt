@@ -1,0 +1,217 @@
+# src/flares
+$ /usr/bin/clang-tidy src/flares.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/flares\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 183 diagnostic(s) in 21 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (49)
+- `src/flares.cpp:17` 100 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:17` 100 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:17` 100 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:17` 255 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:18` 200 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:18` 200 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:18` 200 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:18` 255 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:19` 200 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:19` 255 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:20` 200 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:20` 255 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:21` 200 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:21` 255 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:27` 2000 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:27` 12 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:28` 2000 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:28` 12 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:29` 2000 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:29` 12 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:110` 0.03 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:172` 200 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:172` 50 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:172` 200 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:172` 255 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:172` 0.02 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:223` 20 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:224` 5 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:225` 5 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:226` 5 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:227` 10 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:257` 5 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:257` 6 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:258` 6 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:275` 5 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:285` 6 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:286` 6 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:289` 6 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:293` 7 is a magic number; consider replacing it with a named constant
+- `src/flares.cpp:323` 70 is a magic number; consider replacing it with a named constant
+- … +9 more
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (45)
+- `src/flares.cpp:257` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:262` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:267` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:272` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:279` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:285` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:295` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:314` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:314` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:315` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:315` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:316` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:316` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:321` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:322` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:323` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:323` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:323` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:325` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:325` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:326` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:326` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:330` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:331` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:335` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:335` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:336` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:336` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:339` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:340` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:346` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:346` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:347` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:347` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:350` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:351` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:362` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:362` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:363` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/flares.cpp:363` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- … +5 more
+
+## misc-const-correctness (18)
+- `src/flares.cpp:97` variable 'posHGC' of type 'Vec2D' can be declared 'const'
+- `src/flares.cpp:111` variable 'posIMG' of type 'Vec2D' can be declared 'const'
+- `src/flares.cpp:115` variable 'setPos' of type 'int' can be declared 'const'
+- `src/flares.cpp:248` variable 'c' of type 'char' can be declared 'const'
+- `src/flares.cpp:321` variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/flares.cpp:322` variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/flares.cpp:323` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/flares.cpp:333` variable 'timeStart' of type 'hcDate' can be declared 'const'
+- `src/flares.cpp:370` variable 'merid' of type 'double' can be declared 'const'
+- `src/flares.cpp:371` variable 'pos' of type 'Vec2D' can be declared 'const'
+- `src/flares.cpp:401` variable 'vector' of type 'Vec3D' can be declared 'const'
+- `src/flares.cpp:402` variable 'dir' of type 'Vec3D' can be declared 'const'
+- `src/flares.cpp:407` variable 'scale' of type 'double' can be declared 'const'
+- `src/flares.cpp:425` variable 'flare' of type 'Flare &' can be declared 'const'
+- `src/flares.cpp:426` variable 'ind1' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/flares.cpp:427` variable 'ind2' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/flares.cpp:428` variable 'mappos' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/flares.cpp:429` variable 'frag' of type 'hcDFragmentND<3, 9> &' can be declared 'const'
+
+## bugprone-unchecked-string-to-number-conversion (16)
+- `src/flares.cpp:321` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:322` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:323` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:323` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:323` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:330` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:331` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:339` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:340` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:350` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:351` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:366` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:366` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:367` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:367` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/flares.cpp:373` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+
+## modernize-use-nullptr (8)
+- `src/flares.cpp:71` use nullptr
+- `src/flares.cpp:72` use nullptr
+- `src/flares.cpp:126` use nullptr
+- `src/flares.cpp:128` use nullptr
+- `src/flares.cpp:134` use nullptr
+- `src/flares.cpp:135` use nullptr
+- `src/flares.cpp:172` use nullptr
+- `src/flares.cpp:381` use nullptr
+
+## modernize-avoid-c-arrays (7)
+- `src/flares.cpp:223` do not declare C-style arrays, use 'std::array' instead
+- `src/flares.cpp:224` do not declare C-style arrays, use 'std::array' instead
+- `src/flares.cpp:225` do not declare C-style arrays, use 'std::array' instead
+- `src/flares.cpp:226` do not declare C-style arrays, use 'std::array' instead
+- `src/flares.cpp:227` do not declare C-style arrays, use 'std::array' instead
+- `src/flares.cpp:229` do not declare C-style arrays, use 'std::array' instead
+- `src/flares.cpp:305` do not declare C-style arrays, use 'std::array' instead
+
+## bugprone-throwing-static-initialization (5)
+- `src/flares.cpp:17` initialization of 'colorA' with static storage duration may throw an exception that cannot be caught
+- `src/flares.cpp:18` initialization of 'colorB' with static storage duration may throw an exception that cannot be caught
+- `src/flares.cpp:19` initialization of 'colorC' with static storage duration may throw an exception that cannot be caught
+- `src/flares.cpp:20` initialization of 'colorM' with static storage duration may throw an exception that cannot be caught
+- `src/flares.cpp:21` initialization of 'colorX' with static storage duration may throw an exception that cannot be caught
+
+## misc-unused-parameters (5)
+- `src/flares.cpp:165` parameter 'other' is unused
+- `src/flares.cpp:419` parameter 'date' is unused
+- `src/flares.cpp:419` parameter 'photIMG' is unused
+- `src/flares.cpp:419` parameter 'minTheta' is unused
+- `src/flares.cpp:419` parameter 'maxTheta' is unused
+
+## cppcoreguidelines-owning-memory (4)
+- `src/flares.cpp:110` initializing non-owner 'hcScribbleDot *' with a newly created 'gsl::owner<>'
+- `src/flares.cpp:234` initializing non-owner 'hcDObject3D *' with a newly created 'gsl::owner<>'
+- `src/flares.cpp:387` initializing non-owner 'Flare *' with a newly created 'gsl::owner<>'
+- `src/flares.cpp:404` initializing non-owner 'hcDVector3D *' with a newly created 'gsl::owner<>'
+
+## modernize-use-auto (4)
+- `src/flares.cpp:110` use auto when initializing with new to avoid duplicating the type name
+- `src/flares.cpp:234` use auto when initializing with new to avoid duplicating the type name
+- `src/flares.cpp:387` use auto when initializing with new to avoid duplicating the type name
+- `src/flares.cpp:404` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-narrowing-conversions (4)
+- `src/flares.cpp:111` narrowing conversion from 'double' to 'float'
+- `src/flares.cpp:111` narrowing conversion from 'double' to 'float'
+- `src/flares.cpp:111` narrowing conversion from 'double' to 'float'
+- `src/flares.cpp:111` narrowing conversion from 'double' to 'float'
+
+## cppcoreguidelines-special-member-functions (3)
+- `src/flares.h:11` class 'Flare' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/flares.h:65` class 'FlareScribble' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator
+- `src/flares.h:75` class 'FlareContainer' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `src/flares.cpp:23` constructor does not initialize these fields: type, mag, posInObject, scrib, scribImg
+- `src/flares.cpp:34` constructor does not initialize these fields: type, mag, posInObject, scrib, scribImg
+- `src/flares.cpp:40` constructor does not initialize these fields: type, mag, posInObject, scrib, scribImg
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (2)
+- `src/flares.h:72` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/flares.h:83` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## cppcoreguidelines-init-variables (2)
+- `src/flares.cpp:99` variable 'color' is not initialized
+- `src/flares.cpp:389` variable 'color' is not initialized
+
+## modernize-use-equals-default (2)
+- `src/flares.cpp:177` use '= default' to define a trivial destructor
+- `src/flares.cpp:195` use '= default' to define a trivial destructor
+
+## clang-analyzer-deadcode.DeadStores (2)
+- `src/flares.cpp:251` Value stored to 'mStop' is never read
+- `src/flares.cpp:426` Value stored to 'ind1' during its initialization is never read
+
+## google-explicit-constructor (1)
+- `src/flares.h:70` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## clang-analyzer-optin.cplusplus.UninitializedObject (1)
+- `src/flares.cpp:43` 1 uninitialized field at the end of the constructor call
+
+## bugprone-copy-constructor-init (1)
+- `src/flares.cpp:165` calling a base constructor other than the copy constructor
+
+## cert-err33-c (1)
+- `src/flares.cpp:279` the value returned by this function should not be disregarded; neglecting it may lead to errors

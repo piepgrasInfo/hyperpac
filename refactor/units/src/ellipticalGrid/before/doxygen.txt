@@ -1,0 +1,56 @@
+# doxygen warnings for src/ellipticalGrid.h, src/ellipticalGrid.cpp: 42 (config 2, incomplete 15, param-mismatch 2, stale-doc 12, undocumented 11)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (11)
+- `src/ellipticalGrid.h:15` Member prolate (variable) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:19` Member getPos(uint index, bool ellipticCoords=false) const (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:21` Member getB(uint index, bool ellipticCoords=false) const (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:23` Member setB(uint index, Vec3D value, bool ellipticCoords=false) (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:29` Member getEllA(uint index) const (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:38` Member initNULL_CPU() (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:40` Member initNULL() (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:42` Member clear_CPU() (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:44` Member clear() (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:46` Member dump() const (function) of class EllipticalGrid is not documented.
+- `src/ellipticalGrid.h:51` Member convertMagMapping(MagMapping &map) (function) of class EllipticalGrid is not documented.
+
+## incomplete (15)
+- `src/ellipticalGrid.h:17` return type of member EllipticalGrid::isElliptical is not documented
+- `src/ellipticalGrid.h:25` parameters of member EllipticalGrid::getSphericalPos are not documented
+- `src/ellipticalGrid.h:25` return type of member EllipticalGrid::getSphericalPos is not documented
+- `src/ellipticalGrid.h:27` return type of member EllipticalGrid::getEllAArray is not documented
+- `src/ellipticalGrid.h:32` parameters of member EllipticalGrid::EllipticalGrid are not documented
+- `src/ellipticalGrid.h:35` parameters of member EllipticalGrid::operator= are not documented
+- `src/ellipticalGrid.h:35` return type of member EllipticalGrid::operator= is not documented
+- `src/ellipticalGrid.h:36` parameters of member EllipticalGrid::operator= are not documented
+- `src/ellipticalGrid.h:36` return type of member EllipticalGrid::operator= is not documented
+- `src/ellipticalGrid.h:49` parameters of member EllipticalGrid::getEllParamsFromPos are not documented
+- `src/ellipticalGrid.h:49` return type of member EllipticalGrid::getEllParamsFromPos is not documented
+- `src/ellipticalGrid.h:57` parameters of member EllipticalGrid::getGradientVectors are not documented
+- `src/ellipticalGrid.h:57` return type of member EllipticalGrid::getGradientVectors is not documented
+- `src/ellipticalGrid.h:60` parameters of member EllipticalGrid::getTangentVectors are not documented
+- `src/ellipticalGrid.h:60` return type of member EllipticalGrid::getTangentVectors is not documented
+
+## param-mismatch (2)
+- `src/ellipticalGrid.cpp:149` argument 'rDistribution' of command @param is not found in the argument list of EllipticalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR, uint numR, bool clearGPU=true, hcFloat ell=1.0)
+- `src/ellipticalGrid.cpp:149` The following parameters of EllipticalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR, uint numR, bool clearGPU=true, hcFloat ell=1.0) are not documented:
+
+## stale-doc (12)
+- `src/ellipticalGrid.cpp:433` documented symbol 'void SphericalGrid::compDerivR' was not declared or defined.
+- `src/ellipticalGrid.cpp:483` documented symbol 'void SphericalGrid::compDerivT' was not declared or defined.
+- `src/ellipticalGrid.cpp:535` documented symbol 'void SphericalGrid::compDerivP' was not declared or defined.
+- `src/ellipticalGrid.cpp:563` documented symbol 'Vec3D SphericalGrid::getBFromPsi' was not declared or defined.
+- `src/ellipticalGrid.cpp:765` documented symbol 'Vec3D Vec3D::convCoordCart2Ell' was not declared or defined.
+- `src/ellipticalGrid.cpp:784` documented symbol 'Vec3D Vec3D::convCoordEll2Cart' was not declared or defined.
+- `src/ellipticalGrid.cpp:801` documented symbol 'Vec3D Vec3D::convCoordSpher2Ell' was not declared or defined.
+- `src/ellipticalGrid.cpp:806` documented symbol 'Vec3D Vec3D::convCoordEll2Spher' was not declared or defined.
+- `src/ellipticalGrid.cpp:811` documented symbol 'Vec3D Vec3D::convVecCart2Ell' was not declared or defined.
+- `src/ellipticalGrid.cpp:830` documented symbol 'Vec3D Vec3D::convVecEll2Cart' was not declared or defined.
+- `src/ellipticalGrid.cpp:840` documented symbol 'Vec3D Vec3D::convVecSpher2Ell' was not declared or defined.
+- `src/ellipticalGrid.cpp:846` documented symbol 'Vec3D Vec3D::convVecEll2Spher' was not declared or defined.
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

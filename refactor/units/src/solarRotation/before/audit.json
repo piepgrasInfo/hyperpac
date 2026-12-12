@@ -1,0 +1,44 @@
+{
+  "files": [
+    "src/solarRotation.h",
+    "src/solarRotation.cpp"
+  ],
+  "classes": [],
+  "score": 1,
+  "counts": {
+    "info": 1,
+    "low": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [
+    "tests/test_negotiator.cpp:17",
+    "tests/test_solarRotation.cpp:13"
+  ],
+  "by_id": {
+    "L01": 1,
+    "M05": 1
+  },
+  "findings": [
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/solarRotation.cpp",
+      "line": 14,
+      "subject": "solarRotation.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/solarRotation.cpp",
+      "line": 61,
+      "subject": "solarRotation.cpp",
+      "message": "1 C-style cast(s) (L61): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    }
+  ]
+}

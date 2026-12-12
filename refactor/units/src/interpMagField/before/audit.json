@@ -1,0 +1,446 @@
+{
+  "files": [
+    "src/interpMagField.h",
+    "src/interpMagField.cpp"
+  ],
+  "classes": [
+    "InterplanetaryMagField",
+    "TrackedMagline"
+  ],
+  "score": 61,
+  "counts": {
+    "medium": 12,
+    "low": 27,
+    "high": 2,
+    "info": 3
+  },
+  "documented": [
+    29,
+    77
+  ],
+  "tests": [
+    "tests/test_hcStarSystem.cpp:14"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S06": 1,
+    "S07": 2,
+    "S08": 2,
+    "S09": 2,
+    "C02": 1,
+    "C05": 2,
+    "M01": 2,
+    "M08": 2,
+    "D01": 4,
+    "D05": 1,
+    "C01": 1,
+    "D04": 1,
+    "L01": 3,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "L04": 1,
+    "L05": 8,
+    "L06": 2,
+    "L13": 1,
+    "L09": 4
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 22,
+      "subject": "InterplanetaryMagField",
+      "message": "rule of five incomplete: user-defined dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 97,
+      "subject": "InterplanetaryMagField",
+      "message": "4 virtual function(s) in a derived class without `override` (update, draw, control, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 93,
+      "subject": "InterplanetaryMagField",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 28,
+      "subject": "InterplanetaryMagField",
+      "message": "38 fundamental/pointer member(s) without default member initializer (sourceSurfaceIMG, photosphereIMG, labelTime, labelCR, labelInstrument, labelModel, labelMethod, labelGroup \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 27,
+      "subject": "InterplanetaryMagField",
+      "message": "42 public data member(s) (overlay, sourceSurfaceIMG, photosphereIMG, sourceSurfaceIMG_fn, photosphereIMG_fn, labelTime \u2026) next to 15 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 98,
+      "subject": "InterplanetaryMagField",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 95,
+      "subject": "InterplanetaryMagField",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init, initOverlay) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/interpMagField.h",
+      "line": 28,
+      "subject": "InterplanetaryMagField",
+      "message": "owning raw pointer member(s): sourceSurfaceIMG (hcMenuScribbleImage *), photosphereIMG (hcMenuScribbleImage *), labelTime (hcMenuLabel *), labelCR (hcMenuLabel *), labelInstrument (hcMenuLabel *), labelModel (hcMenuLabel *), labelMethod (hcMenuLabel *), labelGroup (hcMenuLabel *), labelGrid (hcMenuLabel *), labelIDstring (hcMenuLabel *), subSolarPoint (hcScribble *), earthParkerBackmapped (hcScribble *), ulyssesParkerBackmapped (hcScribble *), stereoAbackmapped (hcScribble *), stereoBbackmapped (hcScribble *), flares (FlareContainer *), ulysses (hcDSpacecraft *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 99,
+      "subject": "InterplanetaryMagField",
+      "message": "2 raw pointer parameter(s) in the public API (control(GLFWwindow *window), screenshotCompilation(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 22,
+      "subject": "InterplanetaryMagField",
+      "message": "class InterplanetaryMagField has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 27,
+      "subject": "InterplanetaryMagField",
+      "message": "45/59 public members undocumented: overlay (L27), sourceSurfaceIMG (L28), photosphereIMG (L29), sourceSurfaceIMG_fn (L30), photosphereIMG_fn (L31), labelTime (L35), labelCR (L36), labelInstrument (L37), labelModel (L38), labelMethod (L39), labelGroup (L40), labelGrid (L41) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 115,
+      "subject": "InterplanetaryMagField",
+      "message": "1 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (screenshot).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 171,
+      "subject": "TrackedMagline",
+      "message": "two-phase initialisation (init(), initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 150,
+      "subject": "TrackedMagline",
+      "message": "8 fundamental/pointer member(s) without default member initializer (magfield, solution, magline, invPos, photScribble, ssScribble, maglineAppended, scribblesAppended): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 150,
+      "subject": "TrackedMagline",
+      "message": "8 public data member(s) (magfield, solution, magline, invPos, photScribble, ssScribble \u2026) next to 9 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 192,
+      "subject": "TrackedMagline",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L192, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 177,
+      "subject": "TrackedMagline",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendToSolution, removeFromSolution) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/interpMagField.h",
+      "line": 152,
+      "subject": "TrackedMagline",
+      "message": "owning raw pointer member(s): magline (Magline3D *), photScribble (hcScribbleDot *), ssScribble (hcScribbleDot *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 171,
+      "subject": "TrackedMagline",
+      "message": "2 raw pointer parameter(s) in the public API (init(InterplanetaryMagField *magfield), init(DPFSSsolution *solution)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 147,
+      "subject": "TrackedMagline",
+      "message": "class TrackedMagline has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/interpMagField.h",
+      "line": 174,
+      "subject": "TrackedMagline",
+      "message": "3/18 public members undocumented: initNULL (L174), clear (L175), dump (L192).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/interpMagField.h",
+      "line": 1,
+      "subject": "interpMagField.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/interpMagField.cpp",
+      "line": 27,
+      "subject": "interpMagField.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/interpMagField.cpp",
+      "line": 30,
+      "subject": "interpMagField.cpp",
+      "message": "`using namespace fs` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/interpMagField.cpp",
+      "line": 31,
+      "subject": "interpMagField.cpp",
+      "message": "`using namespace boost` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/interpMagField.cpp",
+      "line": 83,
+      "subject": "interpMagField.cpp",
+      "message": "51 `new` and 5 `delete` expression(s) (L83, L89, L90, L278, L283, L314 \u2026 (+50)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 55,
+      "subject": "interpMagField.cpp",
+      "message": "92 use(s) of NULL: `nullptr` (L55, L56, L57, L59 \u2026 (+88)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "src/interpMagField.cpp",
+      "line": 716,
+      "subject": "interpMagField.cpp",
+      "message": "9 C-style cast(s) (L716, L724, L735, L746 \u2026 (+5)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 96,
+      "subject": "interpMagField.cpp",
+      "message": "15 write(s) to std streams outside dump/print functions (L96, L121, L136, L151, L176, L177 \u2026 (+9)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 315,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L315\u2013L317: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 325,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L325\u2013L326: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 596,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L596\u2013L597: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 639,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L639\u2013L642: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1217,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1217\u2013L1218: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1234,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1234\u2013L1245: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1375,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1375\u2013L1380: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1412,
+      "subject": "interpMagField.cpp",
+      "message": "commented-out code L1412\u2013L1413: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 282,
+      "subject": "interpMagField.cpp",
+      "message": "marker: TODO: activate for flares",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 656,
+      "subject": "interpMagField.cpp",
+      "message": "marker: TODO strange error for hcSet<hcDOpjectND <> >",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/interpMagField.cpp",
+      "line": 1233,
+      "subject": "interpMagField.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (3, L1233, L1326, L1442).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 272,
+      "subject": "InterplanetaryMagField::init",
+      "message": "199-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/interpMagField.cpp",
+      "line": 622,
+      "subject": "InterplanetaryMagField::updateOverlay",
+      "message": "207-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 984,
+      "subject": "InterplanetaryMagField::screenshotCompilation",
+      "message": "150-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/interpMagField.cpp",
+      "line": 1228,
+      "subject": "InterplanetaryMagField::computeRotationsAndExit",
+      "message": "160-line function.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+# src/grids
+$ /usr/bin/clang-tidy src/grids.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/grids\.h$' --quiet -- -x cuda -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 481 diagnostic(s) in 25 check(s)
+
+## misc-const-correctness (173)
+- `src/grids.h:244` variable 'ind0' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:245` variable 'ind1' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:260` variable 'ind1' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:335` variable 'elliptical' of type 'bool' can be declared 'const'
+- `src/grids.h:360` variable 'kk' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:361` variable 'phi_mm' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:362` variable 'phi_mp' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:363` variable 'phi_pm' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:364` variable 'phi_pp' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:365` variable 'theta_m' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:366` variable 'theta_p' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:380` variable 'n0' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:381` variable 'n1' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:382` variable 'n2' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:383` variable 'n3' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:384` variable 'n4' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:385` variable 'n5' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:386` variable 'n6' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:387` variable 'n7' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:389` variable 'm0' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:390` variable 'm1' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:391` variable 'm2' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:392` variable 'm3' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:393` variable 'm4' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:394` variable 'm5' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:395` variable 'm6' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:396` variable 'm7' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:456` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/grids.h:475` variable 'elliptical' of type 'bool' can be declared 'const'
+- `src/grids.h:476` variable 'egr' of type 'EllipticalGrid &' can be declared 'const'
+- `src/grids.h:478` variable 'ind_000' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:479` variable 'ind_100' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:480` variable 'ind_010' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:481` variable 'ind_110' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:482` variable 'ind_001' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:483` variable 'ind_101' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:484` variable 'ind_011' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:485` variable 'ind_111' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/grids.h:489` variable 'pos_010' of type 'Vec3D' can be declared 'const'
+- `src/grids.h:490` variable 'pos_110' of type 'Vec3D' can be declared 'const'
+- … +133 more
+
+## cppcoreguidelines-narrowing-conversions (51)
+- `src/grids.h:246` narrowing conversion from 'double' to 'float'
+- `src/grids.h:380` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:381` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:382` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:383` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:384` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:385` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:386` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:387` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:389` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:390` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:391` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:392` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:393` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:394` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:395` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:396` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:399` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:400` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:401` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:402` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:403` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:404` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:405` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:406` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:478` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:479` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:480` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:481` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:482` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:483` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:484` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.h:485` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/grids.cpp:605` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- `src/grids.cpp:606` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- `src/grids.cpp:631` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- `src/grids.cpp:632` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- `src/grids.cpp:641` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- `src/grids.cpp:642` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- `src/grids.cpp:661` narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined
+- … +11 more
+
+## cppcoreguidelines-owning-memory (47)
+- `src/grids.cpp:49` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/grids.cpp:50` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/grids.cpp:51` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:52` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:53` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:256` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/grids.cpp:257` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/grids.cpp:258` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:259` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:260` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:261` assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'
+- `src/grids.cpp:262` assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'
+- `src/grids.cpp:263` assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'
+- `src/grids.cpp:264` assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'
+- `src/grids.cpp:265` assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'
+- `src/grids.cpp:266` assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'
+- `src/grids.cpp:267` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:268` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:269` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:270` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:271` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:272` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:273` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:274` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:275` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:276` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:277` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:278` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:279` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:280` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:281` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:282` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:283` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:284` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:285` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/grids.cpp:638` initializing non-owner 'Vec<3, float> *' with a newly created 'gsl::owner<>'
+- `src/grids.cpp:639` initializing non-owner 'Vec<3, float> *' with a newly created 'gsl::owner<>'
+- `src/grids.cpp:653` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/grids.cpp:654` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/grids.cpp:658` initializing non-owner 'Vec<3, double> *' with a newly created 'gsl::owner<>'
+- … +7 more
+
+## cppcoreguidelines-init-variables (38)
+- `src/grids.h:398` variable 'i0' is not initialized
+- `src/grids.h:398` variable 'j0' is not initialized
+- `src/grids.h:398` variable 'k0' is not initialized
+- `src/grids.h:398` variable 'i1' is not initialized
+- `src/grids.h:398` variable 'j1' is not initialized
+- `src/grids.h:398` variable 'k1' is not initialized
+- `src/grids.h:398` variable 'i2' is not initialized
+- `src/grids.h:398` variable 'j2' is not initialized
+- `src/grids.h:398` variable 'k2' is not initialized
+- `src/grids.h:398` variable 'i3' is not initialized
+- `src/grids.h:398` variable 'j3' is not initialized
+- `src/grids.h:398` variable 'k3' is not initialized
+- `src/grids.h:398` variable 'i4' is not initialized
+- `src/grids.h:398` variable 'j4' is not initialized
+- `src/grids.h:398` variable 'k4' is not initialized
+- `src/grids.h:398` variable 'i5' is not initialized
+- `src/grids.h:398` variable 'j5' is not initialized
+- `src/grids.h:398` variable 'k5' is not initialized
+- `src/grids.h:398` variable 'i6' is not initialized
+- `src/grids.h:398` variable 'j6' is not initialized
+- `src/grids.h:398` variable 'k6' is not initialized
+- `src/grids.h:398` variable 'i7' is not initialized
+- `src/grids.h:398` variable 'j7' is not initialized
+- `src/grids.h:398` variable 'k7' is not initialized
+- `src/grids.h:452` variable 'retval' is not initialized
+- `src/grids.h:545` variable 'x' is not initialized
+- `src/grids.h:545` variable 'y' is not initialized
+- `src/grids.h:545` variable 'z' is not initialized
+- `src/grids.cpp:182` variable 'numT' is not initialized
+- `src/grids.cpp:182` variable 'numP' is not initialized
+- `src/grids.cpp:183` variable 'geometricFactor' is not initialized
+- `src/grids.cpp:570` variable 'i' is not initialized
+- `src/grids.cpp:570` variable 'j' is not initialized
+- `src/grids.cpp:570` variable 'k' is not initialized
+- `src/grids.cpp:578` variable 'i' is not initialized
+- `src/grids.cpp:578` variable 'j' is not initialized
+- `src/grids.cpp:578` variable 'k' is not initialized
+- `src/grids.cpp:579` variable 'ind1' is not initialized
+
+## cppcoreguidelines-avoid-magic-numbers (36)
+- `src/grids.h:159` 8 is a magic number; consider replacing it with a named constant
+- `src/grids.h:246` 10 is a magic number; consider replacing it with a named constant
+- `src/grids.h:295` 8 is a magic number; consider replacing it with a named constant
+- `src/grids.h:304` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.h:314` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.h:327` 5 is a magic number; consider replacing it with a named constant
+- `src/grids.h:328` 6 is a magic number; consider replacing it with a named constant
+- `src/grids.h:329` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.h:373` 5 is a magic number; consider replacing it with a named constant
+- `src/grids.h:374` 6 is a magic number; consider replacing it with a named constant
+- `src/grids.h:375` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.h:385` 5 is a magic number; consider replacing it with a named constant
+- `src/grids.h:386` 6 is a magic number; consider replacing it with a named constant
+- `src/grids.h:387` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.h:394` 5 is a magic number; consider replacing it with a named constant
+- `src/grids.h:395` 6 is a magic number; consider replacing it with a named constant
+- `src/grids.h:396` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.h:404` 5 is a magic number; consider replacing it with a named constant
+- `src/grids.h:405` 6 is a magic number; consider replacing it with a named constant
+- `src/grids.h:406` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.h:451` 8 is a magic number; consider replacing it with a named constant
+- `src/grids.h:454` 20 is a magic number; consider replacing it with a named constant
+- `src/grids.h:454` 20 is a magic number; consider replacing it with a named constant
+- `src/grids.h:463` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.h:483` 5 is a magic number; consider replacing it with a named constant
+- `src/grids.h:484` 6 is a magic number; consider replacing it with a named constant
+- `src/grids.h:485` 7 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:202` 2.0 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:623` 8 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:656` 8 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:676` 16 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:851` 8 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:890` 0.000001 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:910` 0.000001 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:923` 2.5 is a magic number; consider replacing it with a named constant
+- `src/grids.cpp:924` 5 is a magic number; consider replacing it with a named constant
+
+## modernize-use-nullptr (34)
+- `src/grids.h:581` use nullptr
+- `src/grids.h:649` use nullptr
+- `src/grids.cpp:75` use nullptr
+- `src/grids.cpp:76` use nullptr
+- `src/grids.cpp:77` use nullptr
+- `src/grids.cpp:78` use nullptr
+- `src/grids.cpp:79` use nullptr
+- `src/grids.cpp:80` use nullptr
+- `src/grids.cpp:81` use nullptr
+- `src/grids.cpp:82` use nullptr
+- `src/grids.cpp:83` use nullptr
+- `src/grids.cpp:84` use nullptr
+- `src/grids.cpp:85` use nullptr
+- `src/grids.cpp:86` use nullptr
+- `src/grids.cpp:87` use nullptr
+- `src/grids.cpp:88` use nullptr
+- `src/grids.cpp:89` use nullptr
+- `src/grids.cpp:90` use nullptr
+- `src/grids.cpp:91` use nullptr
+- `src/grids.cpp:92` use nullptr
+- `src/grids.cpp:93` use nullptr
+- `src/grids.cpp:94` use nullptr
+- `src/grids.cpp:95` use nullptr
+- `src/grids.cpp:96` use nullptr
+- `src/grids.cpp:97` use nullptr
+- `src/grids.cpp:98` use nullptr
+- `src/grids.cpp:99` use nullptr
+- `src/grids.cpp:100` use nullptr
+- `src/grids.cpp:101` use nullptr
+- `src/grids.cpp:102` use nullptr
+- `src/grids.cpp:103` use nullptr
+- `src/grids.cpp:104` use nullptr
+- `src/grids.cpp:122` use nullptr
+- `src/grids.cpp:441` use nullptr
+
+## bugprone-signed-bitwise (30)
+- `src/grids.h:304` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:314` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:353` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:354` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:355` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:356` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:463` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:463` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:469` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:469` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:469` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:513` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:513` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:513` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:519` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:519` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:520` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:520` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:525` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:525` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:526` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:526` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:543` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:543` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:582` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:582` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:582` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:583` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:583` use of a signed integer operand with a binary bitwise operator
+- `src/grids.h:583` use of a signed integer operand with a binary bitwise operator
+
+## modernize-use-nodiscard (13)
+- `src/grids.h:104` function 'isElliptical' should be marked [[nodiscard]]
+- `src/grids.h:106` function 'getPos' should be marked [[nodiscard]]
+- `src/grids.h:108` function 'getB' should be marked [[nodiscard]]
+- `src/grids.h:117` function 'getPsi' should be marked [[nodiscard]]
+- `src/grids.h:123` function 'getTemp' should be marked [[nodiscard]]
+- `src/grids.h:127` function 'getRelError' should be marked [[nodiscard]]
+- `src/grids.h:129` function 'getPsiArray' should be marked [[nodiscard]]
+- `src/grids.h:132` function 'getRelErrorArray' should be marked [[nodiscard]]
+- `src/grids.h:135` function 'getPosArray' should be marked [[nodiscard]]
+- `src/grids.h:138` function 'getBArray' should be marked [[nodiscard]]
+- `src/grids.h:141` function 'getTempArray' should be marked [[nodiscard]]
+- `src/grids.h:147` function 'getStepSize' should be marked [[nodiscard]]
+- `src/grids.h:150` function 'getIndex' should be marked [[nodiscard]]
+
+## readability-make-member-function-const (12)
+- `src/grids.cpp:298` method 'getScalingFactors' can be made const
+- `src/grids.cpp:439` method 'clearValues' can be made const
+- `src/grids.cpp:512` method 'setPsi' can be made const
+- `src/grids.cpp:536` method 'setRelError' can be made const
+- `src/grids.cpp:560` method 'setTemp' can be made const
+- `src/grids.cpp:568` method 'getIndexPhiPlus' can be made const
+- `src/grids.cpp:576` method 'printGridIndicesFromIndex' can be made const
+- `src/grids.cpp:708` method 'diff' can be made const
+- `src/grids.cpp:725` method 'maxSpacingR' can be made const
+- `src/grids.cpp:761` method 'maxSpacingTheta' can be made const
+- `src/grids.cpp:797` method 'maxSpacingPhi' can be made const
+- `src/grids.cpp:833` method 'evaluateCSSS' can be made const
+
+## clang-analyzer-optin.cplusplus.VirtualCall (9)
+- `src/grids.cpp:12` Call to virtual method 'SphericalGrid::initNULL' during construction bypasses virtual dispatch
+- `src/grids.cpp:17` Call to virtual method 'SphericalGrid::initNULL' during construction bypasses virtual dispatch
+- `src/grids.cpp:23` Call to virtual method 'SphericalGrid::clear' during destruction bypasses virtual dispatch
+- `src/grids.cpp:31` Call to virtual method 'SphericalGrid::clear' during construction bypasses virtual dispatch
+- `src/grids.cpp:66` Call to virtual method 'SphericalGrid::initNULL_CPU' during construction bypasses virtual dispatch
+- `src/grids.cpp:128` Call to virtual method 'SphericalGrid::clear_CPU' during construction bypasses virtual dispatch
+- `src/grids.cpp:128` Call to virtual method 'SphericalGrid::clear_CPU' during destruction bypasses virtual dispatch
+- `src/grids.cpp:167` Call to virtual method 'SphericalGrid::initNULL_CPU' during construction bypasses virtual dispatch
+- `src/grids.cpp:167` Call to virtual method 'SphericalGrid::initNULL_CPU' during destruction bypasses virtual dispatch
+
+## cppcoreguidelines-pro-type-cstyle-cast (7)
+- `src/grids.h:476` do not use C-style cast to convert between unrelated types
+- `src/grids.cpp:55` do not use C-style cast to convert between unrelated types
+- `src/grids.cpp:55` do not use C-style cast to convert between unrelated types
+- `src/grids.cpp:56` do not use C-style cast to convert between unrelated types
+- `src/grids.cpp:56` do not use C-style cast to convert between unrelated types
+- `src/grids.cpp:57` do not use C-style cast to convert between unrelated types
+- `src/grids.cpp:57` do not use C-style cast to convert between unrelated types
+
+## modernize-use-auto (6)
+- `src/grids.cpp:638` use auto when initializing with new to avoid duplicating the type name
+- `src/grids.cpp:639` use auto when initializing with new to avoid duplicating the type name
+- `src/grids.cpp:658` use auto when initializing with new to avoid duplicating the type name
+- `src/grids.cpp:659` use auto when initializing with new to avoid duplicating the type name
+- `src/grids.cpp:678` use auto when initializing with new to avoid duplicating the type name
+- `src/grids.cpp:679` use auto when initializing with new to avoid duplicating the type name
+
+## misc-unused-parameters (5)
+- `src/grids.cpp:176` parameter 'a' is unused
+- `src/grids.cpp:457` parameter 'computationalCoords' is unused
+- `src/grids.cpp:478` parameter 'ellipticCoords' is unused
+- `src/grids.cpp:488` parameter 'ellipticCoords' is unused
+- `src/grids.cpp:867` parameter 'ellipticCoords' is unused
+
+## bugprone-inc-dec-in-conditions (3)
+- `src/grids.h:337` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `src/grids.h:338` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `src/grids.h:339` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+
+## readability-inconsistent-declaration-parameter-name (2)
+- `src/grids.h:46` function 'SphericalGrid::SphericalGrid' has a definition with different parameter names
+- `src/grids.h:106` function 'SphericalGrid::getPos' has a definition with different parameter names
+
+## misc-unconventional-assign-operator (2)
+- `src/grids.h:49` operator=() should not be marked 'virtual'
+- `src/grids.cpp:26` operator=() should not be marked 'virtual'
+
+## readability-simplify-boolean-expr (2)
+- `src/grids.h:378` redundant boolean literal in if statement condition
+- `src/grids.h:615` redundant boolean literal in if statement condition
+
+## cppcoreguidelines-pro-type-member-init (2)
+- `src/grids.cpp:10` constructor does not initialize these fields: sizeofFloat, numR, numTheta, numPhi, numGridPoints, sinLatGrid, maxSinLat, minSinLat, lowerR, upperR, geometricFactor, d_memStruct, onDevice, harmSolution, pos, B, psi, relError, temp, g, h, p, p_r, p_t, p_p, s_ijk, s_imjk, s_ipjk, s_ijmk, s_ijpk, s_ijkm, s_ijkp, s_imjmk, s_imjpk, s_ipjmk, s_ipjpk, s_imjkm, s_imjkp, s_ipjkm, s_ipjkp, s_ijmkm, s_ijmkp, s_ijpkm, s_ijpkp, s_ijmmk, s_imjmmk, s_ipjmmk, s_ijmmkm, s_ijmmkp, s_ijppk, s_imjppk, s_ipjppk, s_ijppkm, s_ijppkp
+- `src/grids.cpp:15` constructor does not initialize these fields: sizeofFloat, numR, numTheta, numPhi, numGridPoints, sinLatGrid, maxSinLat, minSinLat, lowerR, upperR, geometricFactor, d_memStruct, onDevice, harmSolution, pos, B, psi, relError, temp, g, h, p, p_r, p_t, p_p, s_ijk, s_imjk, s_ipjk, s_ijmk, s_ijpk, s_ijkm, s_ijkp, s_imjmk, s_imjpk, s_ipjmk, s_ipjpk, s_imjkm, s_imjkp, s_ipjkm, s_ipjkp, s_ijmkm, s_ijmkp, s_ijpkm, s_ijpkp, s_ijmmk, s_imjmmk, s_ipjmmk, s_ijmmkm, s_ijmmkp, s_ijppk, s_imjppk, s_ipjppk, s_ijppkm, s_ijppkp
+
+## modernize-return-braced-init-list (2)
+- `src/grids.cpp:464` avoid repeating the return type from the declaration; use a braced initializer list instead
+- `src/grids.cpp:484` avoid repeating the return type from the declaration; use a braced initializer list instead
+
+## misc-use-anonymous-namespace (2)
+- `src/grids.cpp:887` function 'getOptimalGridParameters_hi' declared 'static', move to anonymous namespace instead
+- `src/grids.cpp:907` function 'getOptimalGridParameters_lo' declared 'static', move to anonymous namespace instead
+
+## cppcoreguidelines-special-member-functions (1)
+- `src/grids.h:26` class 'SphericalGrid' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## bugprone-suspicious-semicolon (1)
+- `src/grids.h:339` potentially unintended semicolon
+
+## cert-err33-c (1)
+- `src/grids.h:418` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## modernize-deprecated-headers (1)
+- `src/grids.cpp:6` inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead
+
+## google-build-using-namespace (1)
+- `src/grids.cpp:8` do not use namespace using-directives; use using-declarations instead

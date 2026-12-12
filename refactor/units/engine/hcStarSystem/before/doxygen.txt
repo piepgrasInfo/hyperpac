@@ -1,0 +1,51 @@
+# doxygen warnings for engine/hcStarSystem.h, engine/hcStarSystem.cpp: 41 (config 2, incomplete 7, undocumented 32)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (32)
+- `engine/hcStarSystem.h:25` Member drawScale (variable) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:29` Member date (variable) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:30` Member testlight (variable) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:32` Member ssObjects (variable) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:36` Member hcStarSystem(const char *path) (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:40` Member operator=(const hcStarSystem &other) (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:42` Member clear() (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:43` Member initNULL() (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:44` Member init(const std::string &path, const hcCamera3D &camera=hcCamera3D()) (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:48` Member removeElement(hcSSobject &element) (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:50` Member update() (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:53` Member draw(float timediff, GLuint programID) (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:54` Member control(GLFWwindow *window, int128 dt, double scrollX, double scrollY, bool updateCamera) (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:67` Member dump() const (function) of class hcStarSystem is not documented.
+- `engine/hcStarSystem.h:74` Compound hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:77` Member sun (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:78` Member sun_h (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:79` Member mercury (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:80` Member venus (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:81` Member earth (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:82` Member mars (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:83` Member jupiter (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:84` Member saturn (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:85` Member uranus (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:86` Member neptune (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:87` Member pluto (variable) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:91` Member hcSolarSystem(const char *path) (function) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:95` Member operator=(const hcSolarSystem &other) (function) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:97` Member initNULL() (function) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:98` Member clear() (function) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:99` Member init() (function) of class hcSolarSystem is not documented.
+- `engine/hcStarSystem.h:101` Member dump() const (function) of class hcSolarSystem is not documented.
+
+## incomplete (7)
+- `engine/hcStarSystem.cpp:110` parameters of member hcStarSystem::appendObject are not documented
+- `engine/hcStarSystem.cpp:110` return type of member hcStarSystem::appendObject is not documented
+- `engine/hcStarSystem.h:35` parameters of member hcStarSystem::hcStarSystem are not documented
+- `engine/hcStarSystem.h:47` parameters of member hcStarSystem::removeElement are not documented
+- `engine/hcStarSystem.h:47` return type of member hcStarSystem::removeElement is not documented
+- `engine/hcStarSystem.h:52` parameters of member hcStarSystem::draw are not documented
+- `engine/hcStarSystem.h:90` parameters of member hcSolarSystem::hcSolarSystem are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

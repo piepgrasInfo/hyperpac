@@ -1,0 +1,58 @@
+# engine/math/hcMatrix
+$ /usr/bin/clang-tidy engine/math/hcMatrix.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcMatrix\.h$' --quiet -- -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -std=c++20
+
+clang-tidy: 101 diagnostic(s) in 3 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (94)
+- `engine/math/hcMatrix.h:1221` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.h:1231` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.h:1231` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.h:1238` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.h:1240` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:45` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:47` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:48` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:49` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:65` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:67` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:68` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:69` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:78` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:79` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:80` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:90` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:91` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:102` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:140` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:142` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:143` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:144` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:179` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:180` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:181` 9 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:182` 10 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:183` 15 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:193` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:194` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:195` 10 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:196` 15 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:207` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:208` 10 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:209` 15 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:249` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:250` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:251` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:252` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:284` 5 is a magic number; consider replacing it with a named constant
+- … +54 more
+
+## google-explicit-constructor (6)
+- `engine/math/hcMatrix.h:68` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:705` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:926` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:979` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:1098` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:1231` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## modernize-avoid-c-arrays (1)
+- `engine/math/hcMatrix.h:58` do not declare C-style arrays, use 'std::array' instead

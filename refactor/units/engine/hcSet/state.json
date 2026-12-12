@@ -1,0 +1,110 @@
+{
+  "unit": "engine/hcSet",
+  "files": [
+    "engine/hcSet.h"
+  ],
+  "classes": [
+    "hcSet",
+    "hcSetStorage",
+    "hcDualSet"
+  ],
+  "status": "done",
+  "created": "2026-09-24T17:32:55",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-25T14:09:34",
+      "label": "pre-refactor @484ad59",
+      "head": "484ad59",
+      "dirty_files": 0,
+      "audit": {
+        "score": 61,
+        "high": 3,
+        "medium": 13,
+        "low": 20,
+        "info": 0,
+        "documented": 9,
+        "public_total": 39,
+        "tests": [
+          "tests/test_hcSet.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 2,
+        "other": 17,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 2
+        }
+      },
+      "tidy": {
+        "total": 33,
+        "by_check": {
+          "bugprone-inc-dec-in-conditions": 9,
+          "cppcoreguidelines-owning-memory": 7,
+          "cppcoreguidelines-narrowing-conversions": 4,
+          "cppcoreguidelines-special-member-functions": 3,
+          "google-explicit-constructor": 3,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "modernize-use-using": 1,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "modernize-use-nodiscard": 1,
+          "modernize-use-nullptr": 1,
+          "readability-simplify-boolean-expr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 69,
+        "by_category": {
+          "config": 2,
+          "undocumented": 47,
+          "incomplete": 20
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-25T14:57:51",
+      "label": "after hcSet rewrite",
+      "head": "a4714dd",
+      "dirty_files": 9,
+      "audit": {
+        "score": 16,
+        "high": 0,
+        "medium": 3,
+        "low": 10,
+        "info": 0,
+        "documented": 36,
+        "public_total": 36,
+        "tests": [
+          "tests/test_hcSet.cpp:18"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 17,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 3,
+        "by_check": {
+          "misc-const-correctness": 2,
+          "cppcoreguidelines-owning-memory": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "71d3d68"
+  ],
+  "notes": "",
+  "updated": "2026-09-25T15:05:21"
+}

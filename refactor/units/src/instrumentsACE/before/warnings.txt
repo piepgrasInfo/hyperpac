@@ -1,0 +1,307 @@
+# src/instrumentsACE
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/instrumentsACE.cpp -o <tmp>/instrumentsACE.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/instrumentsACE.cpp:26:36: warning: base ‘ObservationVelocity’ will be initialized after [-Wreorder]
+   26 |         ObservationXuBorovsky(other)
+      |                                    ^
+src/instrumentsACE.cpp:26:36: warning:   base ‘ObservationXuBorovsky’ [-Wreorder]
+src/instrumentsACE.cpp:24:1: warning:   when initialized here [-Wreorder]
+   24 | ObsACE_SWEPAM_full::ObsACE_SWEPAM_full(const ObsACE_SWEPAM_full &other) :
+      | ^~~~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:24:1: warning: base class ‘class Observation’ should be explicitly initialized in the copy constructor [-Wextra]
+src/instrumentsACE.cpp:24:1: warning: base class ‘class ObservationSpeed’ should be explicitly initialized in the copy constructor [-Wextra]
+src/instrumentsACE.cpp:61:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   61 |         densProton                      = densProton            == (hcFloat)-9999.9 ? 0.0 : densProton*1E6;
+      |                                                                              ^~~~~~
+      |                                                                    ----------------
+      |                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:61:68: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   61 |         densProton                      = densProton            == (hcFloat)-9999.9 ? 0.0 : densProton*1E6;
+      |                                                                    ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:62:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   62 |         tempProton                      = tempProton            == (hcFloat)-9999.9 ? 0.0 : tempProton;
+      |                                                                              ^~~~~~
+      |                                                                    ----------------
+      |                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:62:68: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   62 |         tempProton                      = tempProton            == (hcFloat)-9999.9 ? 0.0 : tempProton;
+      |                                                                    ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:63:70: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   63 |         ratioHE4toProt          = ratioHE4toProt        == (hcFloat)-9999.9 ? 0.0 : ratioHE4toProt;
+      |                                                                      ^~~~~~
+      |                                                            ----------------
+      |                                                            static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:63:60: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   63 |         ratioHE4toProt          = ratioHE4toProt        == (hcFloat)-9999.9 ? 0.0 : ratioHE4toProt;
+      |                                                            ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:64:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   64 |         speedProt                       = speedProt             == (hcFloat)-9999.9 ? 0.0 : speedProt*1E3;
+      |                                                                              ^~~~~~
+      |                                                                    ----------------
+      |                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:64:68: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   64 |         speedProt                       = speedProt             == (hcFloat)-9999.9 ? 0.0 : speedProt*1E3;
+      |                                                                    ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:65:53: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   65 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                     ^~~~~~
+      |                                           ----------------
+      |                                           static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:65:43: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   65 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                           ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:65:81: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   65 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                                                 ^~~~~~
+      |                                                                       ----------------
+      |                                                                       static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:65:71: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   65 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                                       ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:65:109: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   65 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                                                                             ^~~~~~
+      |                                                                                                   ----------------
+      |                                                                                                   static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:65:99: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   65 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                                                                   ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:66:53: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   66 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                     ^~~~~~
+      |                                           ----------------
+      |                                           static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:66:43: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   66 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                           ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:66:81: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   66 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                                                 ^~~~~~
+      |                                                                       ----------------
+      |                                                                       static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:66:71: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   66 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                                       ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:66:109: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   66 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                                                                             ^~~~~~
+      |                                                                                                   ----------------
+      |                                                                                                   static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:66:99: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   66 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                                                                   ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:67:53: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   67 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                     ^~~~~~
+      |                                           ----------------
+      |                                           static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:67:43: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   67 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                           ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:67:81: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   67 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                                                 ^~~~~~
+      |                                                                       ----------------
+      |                                                                       static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:67:71: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   67 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                                       ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:67:109: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   67 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                                                                             ^~~~~~
+      |                                                                                                   ----------------
+      |                                                                                                   static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:67:99: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   67 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                                                                   ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:68:64: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   68 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                ^~~~~~
+      |                                                      ----------------
+      |                                                      static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:68:54: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   68 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                      ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:68:95: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   68 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                                               ^~~~~~
+      |                                                                                     ----------------
+      |                                                                                     static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:68:85: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   68 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                                     ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:68:126: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   68 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                                                                              ^~~~~~
+      |                                                                                                                    ----------------
+      |                                                                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:68:116: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   68 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                                                                    ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:69:64: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   69 |         posGSM                          = posxGSM == (hcFloat)-9999.9 || posyGSM == (hcFloat)-9999.9 || poszGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSM, posyGSM, poszGSM)*1E3;
+      |                                                                ^~~~~~
+      |                                                      ----------------
+      |                                                      static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:69:54: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   69 |         posGSM                          = posxGSM == (hcFloat)-9999.9 || posyGSM == (hcFloat)-9999.9 || poszGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSM, posyGSM, poszGSM)*1E3;
+      |                                                      ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:69:95: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   69 |         posGSM                          = posxGSM == (hcFloat)-9999.9 || posyGSM == (hcFloat)-9999.9 || poszGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSM, posyGSM, poszGSM)*1E3;
+      |                                                                                               ^~~~~~
+      |                                                                                     ----------------
+      |                                                                                     static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:69:85: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   69 |         posGSM                          = posxGSM == (hcFloat)-9999.9 || posyGSM == (hcFloat)-9999.9 || poszGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSM, posyGSM, poszGSM)*1E3;
+      |                                                                                     ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:69:126: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   69 |         posGSM                          = posxGSM == (hcFloat)-9999.9 || posyGSM == (hcFloat)-9999.9 || poszGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSM, posyGSM, poszGSM)*1E3;
+      |                                                                                                                              ^~~~~~
+      |                                                                                                                    ----------------
+      |                                                                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:69:116: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   69 |         posGSM                          = posxGSM == (hcFloat)-9999.9 || posyGSM == (hcFloat)-9999.9 || poszGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSM, posyGSM, poszGSM)*1E3;
+      |                                                                                                                    ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:231:36: warning: base ‘ObservationVelocity’ will be initialized after [-Wreorder]
+  231 |         ObservationXuBorovsky(other)
+      |                                    ^
+src/instrumentsACE.cpp:231:36: warning:   base ‘ObservationXuBorovsky’ [-Wreorder]
+src/instrumentsACE.cpp:229:1: warning:   when initialized here [-Wreorder]
+  229 | ObsACE_SWESWI::ObsACE_SWESWI(const ObsACE_SWESWI &other)        :
+      | ^~~~~~~~~~~~~
+src/instrumentsACE.cpp:229:1: warning: base class ‘class Observation’ should be explicitly initialized in the copy constructor [-Wextra]
+src/instrumentsACE.cpp:229:1: warning: base class ‘class ObservationSpeed’ should be explicitly initialized in the copy constructor [-Wextra]
+src/instrumentsACE.cpp:267:57: warning: conversion from ‘long int’ to ‘int’ may change value [-Wconversion]
+  267 |         n64                                     = strtol(strParser(line, " ", 27).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:271:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  271 |         densProton                      = densProton            == (hcFloat)-9999.9 ? 0.0 : densProton*1E6;
+      |                                                                              ^~~~~~
+      |                                                                    ----------------
+      |                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:271:68: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  271 |         densProton                      = densProton            == (hcFloat)-9999.9 ? 0.0 : densProton*1E6;
+      |                                                                    ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:272:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  272 |         tempProton                      = tempProton            == (hcFloat)-9999.9 ? 0.0 : tempProton;
+      |                                                                              ^~~~~~
+      |                                                                    ----------------
+      |                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:272:68: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  272 |         tempProton                      = tempProton            == (hcFloat)-9999.9 ? 0.0 : tempProton;
+      |                                                                    ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:273:70: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  273 |         ratioHE4toProt          = ratioHE4toProt        == (hcFloat)-9999.9 ? 0.0 : ratioHE4toProt;
+      |                                                                      ^~~~~~
+      |                                                            ----------------
+      |                                                            static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:273:60: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  273 |         ratioHE4toProt          = ratioHE4toProt        == (hcFloat)-9999.9 ? 0.0 : ratioHE4toProt;
+      |                                                            ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:274:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  274 |         speedProt                       = speedProt             == (hcFloat)-9999.9 ? 0.0 : speedProt*1E3;
+      |                                                                              ^~~~~~
+      |                                                                    ----------------
+      |                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:274:68: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  274 |         speedProt                       = speedProt             == (hcFloat)-9999.9 ? 0.0 : speedProt*1E3;
+      |                                                                    ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:275:53: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  275 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                     ^~~~~~
+      |                                           ----------------
+      |                                           static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:275:43: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  275 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                           ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:275:81: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  275 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                                                 ^~~~~~
+      |                                                                       ----------------
+      |                                                                       static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:275:71: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  275 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                                       ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:275:109: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  275 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                                                                             ^~~~~~
+      |                                                                                                   ----------------
+      |                                                                                                   static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:275:99: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  275 |         velProton_GSE           = xGSE == (hcFloat)-9999.9 || yGSE == (hcFloat)-9999.9 || zGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSE, yGSE, zGSE)*1E3;
+      |                                                                                                   ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:276:53: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  276 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                     ^~~~~~
+      |                                           ----------------
+      |                                           static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:276:43: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  276 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                           ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:276:81: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  276 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                                                 ^~~~~~
+      |                                                                       ----------------
+      |                                                                       static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:276:71: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  276 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                                       ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:276:109: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  276 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                                                                             ^~~~~~
+      |                                                                                                   ----------------
+      |                                                                                                   static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:276:99: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  276 |         velProton_RTN           = xRTN == (hcFloat)-9999.9 || yRTN == (hcFloat)-9999.9 || zRTN == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xRTN, yRTN, zRTN)*1E3;
+      |                                                                                                   ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:277:53: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  277 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                     ^~~~~~
+      |                                           ----------------
+      |                                           static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:277:43: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  277 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                           ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:277:81: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  277 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                                                 ^~~~~~
+      |                                                                       ----------------
+      |                                                                       static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:277:71: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  277 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                                       ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:277:109: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  277 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                                                                             ^~~~~~
+      |                                                                                                   ----------------
+      |                                                                                                   static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:277:99: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  277 |         velProton_GSM           = xGSM == (hcFloat)-9999.9 || yGSM == (hcFloat)-9999.9 || zGSM == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(xGSM, yGSM, zGSM)*1E3;
+      |                                                                                                   ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:278:64: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  278 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                ^~~~~~
+      |                                                      ----------------
+      |                                                      static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:278:54: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  278 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                      ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:278:95: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  278 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                                               ^~~~~~
+      |                                                                                     ----------------
+      |                                                                                     static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:278:85: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  278 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                                     ^~~~~~~~~~~~~~~~
+src/instrumentsACE.cpp:278:126: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  278 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+      |                                                                                                                              ^~~~~~
+      |                                                                                                                    ----------------
+      |                                                                                                                    static_cast<hcFloat> (-9999.9)
+src/instrumentsACE.cpp:278:116: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  278 |         posGSE                          = posxGSE == (hcFloat)-9999.9 || posyGSE == (hcFloat)-9999.9 || poszGSE == (hcFloat)-9999.9 ? Vec3D(0.0,0.0,0.0) : Vec3D(posxGSE, posyGSE, poszGSE)*1E3;
+… 126 more lines
+
+check: 112 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

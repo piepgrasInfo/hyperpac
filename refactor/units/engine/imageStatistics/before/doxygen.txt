@@ -1,0 +1,22 @@
+# doxygen warnings for src/imageStatistics.h, src/imageStatistics.cpp: 12 (config 2, incomplete 4, undocumented 6)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (6)
+- `src/imageStatistics.h:9` Compound ImageStatistics is not documented.
+- `src/imageStatistics.h:18` Member ImageStatistics(const ImageStatistics &other) (function) of class ImageStatistics is not documented.
+- `src/imageStatistics.h:19` Member ImageStatistics(percentiles perc, uint numPixels, hcFloat mean, hcFloat stddev) (function) of class ImageStatistics is not documented.
+- `src/imageStatistics.h:30` Member initNULL() (function) of class ImageStatistics is not documented.
+- `src/imageStatistics.h:32` Member toString() const (function) of class ImageStatistics is not documented.
+- `src/imageStatistics.h:34` Member dump() const (function) of class ImageStatistics is not documented.
+
+## incomplete (4)
+- `src/imageStatistics.h:22` parameters of member ImageStatistics::operator= are not documented
+- `src/imageStatistics.h:22` return type of member ImageStatistics::operator= is not documented
+- `src/imageStatistics.h:25` parameters of member ImageStatistics::operator+= are not documented
+- `src/imageStatistics.h:28` parameters of member ImageStatistics::operator/= are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

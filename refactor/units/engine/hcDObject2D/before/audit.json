@@ -1,0 +1,113 @@
+{
+  "files": [
+    "engine/hcDObject2D.h",
+    "engine/hcDObject2D.cpp"
+  ],
+  "classes": [
+    "hcDObject2D"
+  ],
+  "score": 17,
+  "counts": {
+    "medium": 4,
+    "low": 4,
+    "high": 1
+  },
+  "documented": [
+    2,
+    9
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 2,
+    "S02": 1,
+    "S06": 1,
+    "S07": 1,
+    "S09": 1,
+    "D01": 1,
+    "D04": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDObject2D.h",
+      "line": 11,
+      "subject": "hcDObject2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDObject2D.h",
+      "line": 19,
+      "subject": "hcDObject2D",
+      "message": "constructor `hcDObject2D(hcDFragment2D &fragment)` is callable with one argument and not `explicit`: `hcDObject2D x = fragment;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDObject2D.h",
+      "line": 21,
+      "subject": "hcDObject2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDObject2D.h",
+      "line": 28,
+      "subject": "hcDObject2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDObject2D.h",
+      "line": 25,
+      "subject": "hcDObject2D",
+      "message": "two-phase initialisation (init(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDObject2D.h",
+      "line": 15,
+      "subject": "hcDObject2D",
+      "message": "1 public data member(s) (modelTransformation) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDObject2D.h",
+      "line": 15,
+      "subject": "hcDObject2D",
+      "message": "7/9 public members undocumented: modelTransformation (L15), hcDObject2D (L19), ~hcDObject2D (L21), operator= (L23), init (L25), init (L26), dump (L28).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcDObject2D.h",
+      "line": 1,
+      "subject": "hcDObject2D.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcDObject2D.h",
+      "line": 1,
+      "subject": "hcDObject2D",
+      "message": "no test file references hcDObject2D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

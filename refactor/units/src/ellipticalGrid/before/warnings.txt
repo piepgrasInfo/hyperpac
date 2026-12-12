@@ -1,0 +1,140 @@
+# src/ellipticalGrid
+# from: compile_commands.json
+$ clang++ -x cuda --cuda-path=/opt/cuda --cuda-gpu-arch=sm_75 --no-cuda-version-check -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/ellipticalGrid.cpp -o <tmp>/ellipticalGrid.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2 -Wno-unknown-warning-option
+
+In file included from src/ellipticalGrid.cpp:3:
+In file included from ./src/ellipticalGrid.h:7:
+In file included from ./src/grids.h:11:
+In file included from ./src/pfss.h:6:
+In file included from ./engine/hcScene3D.h:6:
+In file included from ./engine/hcDObject3D.h:7:
+In file included from ./engine/hcDFragment3D.h:9:
+In file included from ./engine/math/hcSphere.h:9:
+In file included from ./engine/math/hcCircle.h:16:
+src/ellipticalGrid.cpp:105:9: warning: use of old-style cast [-Wold-style-cast]
+  105 |         memcpy((char*)pos,     (char*)other.getPosArray(),              numGridPoints * sizeof(Vec3D));
+      |                ^      ~~~
+src/ellipticalGrid.cpp:105:25: warning: use of old-style cast [-Wold-style-cast]
+  105 |         memcpy((char*)pos,     (char*)other.getPosArray(),              numGridPoints * sizeof(Vec3D));
+      |                                ^      ~~~~~~~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:106:9: warning: use of old-style cast [-Wold-style-cast]
+  106 |         memcpy((char*)B,        (char*)other.getBArray(),               numGridPoints * sizeof(Vec3D));
+      |                ^      ~
+src/ellipticalGrid.cpp:106:22: warning: use of old-style cast [-Wold-style-cast]
+  106 |         memcpy((char*)B,        (char*)other.getBArray(),               numGridPoints * sizeof(Vec3D));
+      |                                 ^      ~~~~~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:234:6: warning: use of old-style cast [-Wold-style-cast]
+  234 |                                 *(Matrix<3,3,hcFloat>*)(&p[ind]) = h[ind] * sqrt(g[ind].det());
+      |                                  ^                     ~~~~~~~~~
+src/ellipticalGrid.cpp:396:12: warning: declaration shadows a field of 'EllipticalGrid' [-Wshadow]
+  396 |                         hcFloat a               = getEllA(i);
+      |                                 ^
+   76 |     hcFloat *a;                                         /*!< \brief parameter a of ellipsis                                                                                                                             */
+      |              ^
+src/ellipticalGrid.cpp:429:10: warning: declaration shadows a field of 'EllipticalGrid' [-Wshadow]
+  429 |         hcFloat a               = a0 + (a1 - a0) * drm;
+      |                 ^
+   76 |     hcFloat *a;                                         /*!< \brief parameter a of ellipsis                                                                                                                             */
+      |              ^
+src/ellipticalGrid.cpp:477:17: warning: use of old-style cast [-Wold-style-cast]
+  477 |                                 if(i==0)                        *(Matrix<3,3,hcFloat>*)(&deriv[ind]) =  1/(dxp*dxpp2 - dxp2*dxpp) * (f*(-dxpp2+dxp2) + fp*dxpp2 - fpp*dxp2);
+      |                                                                  ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:478:25: warning: use of old-style cast [-Wold-style-cast]
+  478 |                                 else if(i==numR-1)      *(Matrix<3,3,hcFloat>*)(&deriv[ind]) = -1/(dxm*dxmm2 - dxm2*dxmm) * (f*(-dxmm2+dxm2) + fm*dxmm2 - fmm*dxm2);
+      |                                                          ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:479:14: warning: use of old-style cast [-Wold-style-cast]
+  479 |                                 else                            *(Matrix<3,3,hcFloat>*)(&deriv[ind]) =  1/(dxp*dxm2  + dxp2*dxm ) * (fm*(-dxp2) - f*(dxm2-dxp2) + fp*dxm2);
+      |                                                                  ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:530:6: warning: use of old-style cast [-Wold-style-cast]
+  530 |                                 *(Matrix<3,3,hcFloat>*)(&deriv[ind]) =  1/(dxp*dxm2  + dxp2*dxm ) * (fm*(-dxp2) - f*(dxm2-dxp2) + fp*dxm2);
+      |                                  ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:558:6: warning: use of old-style cast [-Wold-style-cast]
+  558 |                                 *(Matrix<3,3,hcFloat>*)(&deriv[ind]) =
+      |                                  ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:602:10: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  602 |         hcFloat p               = position[2];
+      |                 ^
+  185 |         Matrix3x3 *p;                                   /*!< \brief metric helper variable (sqrt(g)*g)                                                                                                  */
+      |                    ^
+src/ellipticalGrid.cpp:664:94: warning: declaration shadows a field of 'EllipticalGrid' [-Wshadow]
+  664 | bool EllipticalGrid::getGradientVectors(Vec3D cartPos, Vec3D &er, Vec3D &et, Vec3D &ep, bool prolate) const
+      |                                                                                              ^
+   15 |         bool prolate;
+      |              ^
+src/ellipticalGrid.cpp:708:93: warning: declaration shadows a field of 'EllipticalGrid' [-Wshadow]
+  708 | bool EllipticalGrid::getTangentVectors(Vec3D cartPos, Vec3D &er, Vec3D &et, Vec3D &ep, bool prolate) const
+      |                                                                                             ^
+   15 |         bool prolate;
+      |              ^
+src/ellipticalGrid.cpp:873:11: warning: unused variable 'magS2' [-Wunused-variable]
+  873 |                                 Vec3D magS2             = magE.convVecEll2Spher(posE, *this);
+      |                                       ^~~~~
+In file included from src/ellipticalGrid.cpp:3:
+In file included from ./src/ellipticalGrid.h:7:
+In file included from ./src/grids.h:11:
+In file included from ./src/pfss.h:6:
+In file included from ./engine/hcScene3D.h:6:
+In file included from ./engine/hcDObject3D.h:7:
+In file included from ./engine/hcDFragment3D.h:9:
+In file included from ./engine/math/hcSphere.h:9:
+In file included from ./engine/math/hcCircle.h:16:
+src/ellipticalGrid.cpp:105:9: warning: use of old-style cast [-Wold-style-cast]
+  105 |         memcpy((char*)pos,     (char*)other.getPosArray(),              numGridPoints * sizeof(Vec3D));
+      |                ^      ~~~
+src/ellipticalGrid.cpp:105:25: warning: use of old-style cast [-Wold-style-cast]
+  105 |         memcpy((char*)pos,     (char*)other.getPosArray(),              numGridPoints * sizeof(Vec3D));
+      |                                ^      ~~~~~~~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:106:9: warning: use of old-style cast [-Wold-style-cast]
+  106 |         memcpy((char*)B,        (char*)other.getBArray(),               numGridPoints * sizeof(Vec3D));
+      |                ^      ~
+src/ellipticalGrid.cpp:106:22: warning: use of old-style cast [-Wold-style-cast]
+  106 |         memcpy((char*)B,        (char*)other.getBArray(),               numGridPoints * sizeof(Vec3D));
+      |                                 ^      ~~~~~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:234:6: warning: use of old-style cast [-Wold-style-cast]
+  234 |                                 *(Matrix<3,3,hcFloat>*)(&p[ind]) = h[ind] * sqrt(g[ind].det());
+      |                                  ^                     ~~~~~~~~~
+src/ellipticalGrid.cpp:396:12: warning: declaration shadows a field of 'EllipticalGrid' [-Wshadow]
+  396 |                         hcFloat a               = getEllA(i);
+      |                                 ^
+   76 |     hcFloat *a;                                         /*!< \brief parameter a of ellipsis                                                                                                                             */
+      |              ^
+src/ellipticalGrid.cpp:429:10: warning: declaration shadows a field of 'EllipticalGrid' [-Wshadow]
+  429 |         hcFloat a               = a0 + (a1 - a0) * drm;
+      |                 ^
+   76 |     hcFloat *a;                                         /*!< \brief parameter a of ellipsis                                                                                                                             */
+      |              ^
+src/ellipticalGrid.cpp:477:17: warning: use of old-style cast [-Wold-style-cast]
+  477 |                                 if(i==0)                        *(Matrix<3,3,hcFloat>*)(&deriv[ind]) =  1/(dxp*dxpp2 - dxp2*dxpp) * (f*(-dxpp2+dxp2) + fp*dxpp2 - fpp*dxp2);
+      |                                                                  ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:478:25: warning: use of old-style cast [-Wold-style-cast]
+  478 |                                 else if(i==numR-1)      *(Matrix<3,3,hcFloat>*)(&deriv[ind]) = -1/(dxm*dxmm2 - dxm2*dxmm) * (f*(-dxmm2+dxm2) + fm*dxmm2 - fmm*dxm2);
+      |                                                          ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:479:14: warning: use of old-style cast [-Wold-style-cast]
+  479 |                                 else                            *(Matrix<3,3,hcFloat>*)(&deriv[ind]) =  1/(dxp*dxm2  + dxp2*dxm ) * (fm*(-dxp2) - f*(dxm2-dxp2) + fp*dxm2);
+      |                                                                  ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:530:6: warning: use of old-style cast [-Wold-style-cast]
+  530 |                                 *(Matrix<3,3,hcFloat>*)(&deriv[ind]) =  1/(dxp*dxm2  + dxp2*dxm ) * (fm*(-dxp2) - f*(dxm2-dxp2) + fp*dxm2);
+      |                                  ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:558:6: warning: use of old-style cast [-Wold-style-cast]
+  558 |                                 *(Matrix<3,3,hcFloat>*)(&deriv[ind]) =
+      |                                  ^                     ~~~~~~~~~~~~~
+src/ellipticalGrid.cpp:602:10: warning: declaration shadows a field of 'SphericalGrid' [-Wshadow]
+  602 |         hcFloat p               = position[2];
+      |                 ^
+  185 |         Matrix3x3 *p;                                   /*!< \brief metric helper variable (sqrt(g)*g)                                                                                                  */
+      |                    ^
+src/ellipticalGrid.cpp:664:94: warning: declaration shadows a field of 'EllipticalGrid' [-Wshadow]
+  664 | bool EllipticalGrid::getGradientVectors(Vec3D cartPos, Vec3D &er, Vec3D &et, Vec3D &ep, bool prolate) const
+      |                                                                                              ^
+   15 |         bool prolate;
+      |              ^
+src/ellipticalGrid.cpp:708:93: warning: declaration shadows a field of 'EllipticalGrid' [-Wshadow]
+  708 | bool EllipticalGrid::getTangentVectors(Vec3D cartPos, Vec3D &er, Vec3D &et, Vec3D &ep, bool prolate) const
+      |                                                                                             ^
+   15 |         bool prolate;
+      |              ^
+src/ellipticalGrid.cpp:873:11: warning: unused variable 'magS2' [-Wunused-variable]
+  873 |                                 Vec3D magS2             = magE.convVecEll2Spher(posE, *this);
+      |                                       ^~~~~
+
+check: 32 warning(s), 0 error(s) in the target files; 164 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

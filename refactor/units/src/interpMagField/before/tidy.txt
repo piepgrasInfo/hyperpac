@@ -1,0 +1,288 @@
+# src/interpMagField
+$ /usr/bin/clang-tidy src/interpMagField.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/interpMagField\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 511 diagnostic(s) in 21 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (193)
+- `src/interpMagField.cpp:33` 155 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:33` 50 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:33` 50 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:33` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:34` 50 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:34` 50 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:34` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:34` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:35` 150 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:35` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:35` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:75` 2.0 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:76` 2.0 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:89` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:89` 150 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:89` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:89` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:89` 0.03 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:90` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:90` 150 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:90` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:90` 255 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:90` 0.03 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:208` 14 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:212` 2.0 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:212` 2.0 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:275` 2008 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:275` 21 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:275` 45 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:287` 2014 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:287` 6 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:287` 16 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:287` 12 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:288` 2014 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:288` 6 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:288` 16 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:288` 13 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:289` 2014 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:289` 6 is a magic number; consider replacing it with a named constant
+- `src/interpMagField.cpp:289` 16 is a magic number; consider replacing it with a named constant
+- … +153 more
+
+## modernize-use-nullptr (101)
+- `src/interpMagField.cpp:55` use nullptr
+- `src/interpMagField.cpp:56` use nullptr
+- `src/interpMagField.cpp:57` use nullptr
+- `src/interpMagField.cpp:59` use nullptr
+- `src/interpMagField.cpp:60` use nullptr
+- `src/interpMagField.cpp:89` use nullptr
+- `src/interpMagField.cpp:90` use nullptr
+- `src/interpMagField.cpp:101` use nullptr
+- `src/interpMagField.cpp:101` use nullptr
+- `src/interpMagField.cpp:114` use nullptr
+- `src/interpMagField.cpp:114` use nullptr
+- `src/interpMagField.cpp:114` use nullptr
+- `src/interpMagField.cpp:126` use nullptr
+- `src/interpMagField.cpp:134` use nullptr
+- `src/interpMagField.cpp:162` use nullptr
+- `src/interpMagField.cpp:163` use nullptr
+- `src/interpMagField.cpp:168` use nullptr
+- `src/interpMagField.cpp:168` use nullptr
+- `src/interpMagField.cpp:168` use nullptr
+- `src/interpMagField.cpp:180` use nullptr
+- `src/interpMagField.cpp:181` use nullptr
+- `src/interpMagField.cpp:227` use nullptr
+- `src/interpMagField.cpp:228` use nullptr
+- `src/interpMagField.cpp:229` use nullptr
+- `src/interpMagField.cpp:230` use nullptr
+- `src/interpMagField.cpp:231` use nullptr
+- `src/interpMagField.cpp:232` use nullptr
+- `src/interpMagField.cpp:233` use nullptr
+- `src/interpMagField.cpp:234` use nullptr
+- `src/interpMagField.cpp:235` use nullptr
+- `src/interpMagField.cpp:236` use nullptr
+- `src/interpMagField.cpp:239` use nullptr
+- `src/interpMagField.cpp:240` use nullptr
+- `src/interpMagField.cpp:241` use nullptr
+- `src/interpMagField.cpp:242` use nullptr
+- `src/interpMagField.cpp:243` use nullptr
+- `src/interpMagField.cpp:244` use nullptr
+- `src/interpMagField.cpp:245` use nullptr
+- `src/interpMagField.cpp:246` use nullptr
+- `src/interpMagField.cpp:247` use nullptr
+- … +61 more
+
+## misc-const-correctness (98)
+- `src/interpMagField.cpp:75` variable 'minTheta' of type 'double' can be declared 'const'
+- `src/interpMagField.cpp:76` variable 'maxTheta' of type 'double' can be declared 'const'
+- `src/interpMagField.cpp:85` variable 'posSS' of type 'Vec3D' can be declared 'const'
+- `src/interpMagField.cpp:86` variable 'posPhot' of type 'Vec3D' can be declared 'const'
+- `src/interpMagField.cpp:87` variable 'posPhoIMG' of type 'Vec2D' can be declared 'const'
+- `src/interpMagField.cpp:88` variable 'posSSIMG' of type 'Vec2D' can be declared 'const'
+- `src/interpMagField.cpp:106` variable 'retval' of type 'bool' can be declared 'const'
+- `src/interpMagField.cpp:117` variable 'retval' of type 'bool' can be declared 'const'
+- `src/interpMagField.cpp:146` variable 'retPhot' of type 'int' can be declared 'const'
+- `src/interpMagField.cpp:147` variable 'retSS' of type 'int' can be declared 'const'
+- `src/interpMagField.cpp:171` variable 'retPhot' of type 'bool' can be declared 'const'
+- `src/interpMagField.cpp:172` variable 'retSS' of type 'bool' can be declared 'const'
+- `src/interpMagField.cpp:279` variable 'pos' of type 'int' can be declared 'const'
+- `src/interpMagField.cpp:291` variable 'helpos' of type 'Vec2D' can be declared 'const'
+- `src/interpMagField.cpp:299` variable 'fnUlyssesHAE' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:300` variable 'fnUlyssesHAED' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:301` variable 'fnUlyssesHEEQ' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:302` variable 'fnStereoA' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:303` variable 'fnSoho' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:304` variable 'fnACE' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:305` variable 'fnPSP' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:306` variable 'fnVoy1' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:307` variable 'fnVoy2' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:308` variable 'fnStereoB' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:311` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:313` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:318` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:320` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:322` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:324` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:327` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:329` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:336` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:345` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:354` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:363` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:372` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:387` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:402` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/interpMagField.cpp:403` variable 'fovC1' of type 'double' can be declared 'const'
+- … +58 more
+
+## cppcoreguidelines-narrowing-conversions (29)
+- `src/interpMagField.cpp:87` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:87` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:87` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:87` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:88` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:88` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:88` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:88` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:647` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/interpMagField.cpp:719` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:726` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:726` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:726` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:727` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:737` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:737` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:737` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:738` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:748` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:748` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:748` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:749` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:759` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:759` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:759` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:760` narrowing conversion from 'double' to 'float'
+- `src/interpMagField.cpp:874` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/interpMagField.cpp:968` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined
+- `src/interpMagField.cpp:968` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'GLsizei' (aka 'int') is implementation-defined
+
+## cppcoreguidelines-owning-memory (25)
+- `src/interpMagField.cpp:83` assigning newly created 'gsl::owner<>' to non-owner 'Magline3D *'
+- `src/interpMagField.cpp:89` initializing non-owner 'hcScribbleDot *' with a newly created 'gsl::owner<>'
+- `src/interpMagField.cpp:90` initializing non-owner 'hcScribbleDot *' with a newly created 'gsl::owner<>'
+- `src/interpMagField.cpp:283` assigning newly created 'gsl::owner<>' to non-owner 'FlareContainer *'
+- `src/interpMagField.cpp:314` assigning newly created 'gsl::owner<>' to non-owner 'hcDSpacecraft *'
+- `src/interpMagField.cpp:476` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuScribbleImage *'
+- `src/interpMagField.cpp:477` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuScribbleImage *'
+- `src/interpMagField.cpp:480` assigning newly created 'gsl::owner<>' to non-owner 'hcScribble *'
+- `src/interpMagField.cpp:481` assigning newly created 'gsl::owner<>' to non-owner 'hcScribble *'
+- `src/interpMagField.cpp:482` assigning newly created 'gsl::owner<>' to non-owner 'hcScribble *'
+- `src/interpMagField.cpp:483` assigning newly created 'gsl::owner<>' to non-owner 'hcScribble *'
+- `src/interpMagField.cpp:484` assigning newly created 'gsl::owner<>' to non-owner 'hcScribble *'
+- `src/interpMagField.cpp:507` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuLabel *'
+- `src/interpMagField.cpp:508` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuLabel *'
+- `src/interpMagField.cpp:509` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuLabel *'
+- `src/interpMagField.cpp:510` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuLabel *'
+- `src/interpMagField.cpp:511` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuLabel *'
+- `src/interpMagField.cpp:512` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuLabel *'
+- `src/interpMagField.cpp:513` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuLabel *'
+- `src/interpMagField.cpp:514` assigning newly created 'gsl::owner<>' to non-owner 'hcMenuLabel *'
+- `src/interpMagField.cpp:861` initializing non-owner 'TrackedMagline *' with a newly created 'gsl::owner<>'
+- `src/interpMagField.cpp:963` initializing non-owner 'BYTE *' (aka 'unsigned char *') with a newly created 'gsl::owner<>'
+- `src/interpMagField.cpp:981` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/interpMagField.cpp:1265` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/interpMagField.cpp:1323` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## modernize-use-auto (18)
+- `src/interpMagField.cpp:89` use auto when initializing with new to avoid duplicating the type name
+- `src/interpMagField.cpp:90` use auto when initializing with new to avoid duplicating the type name
+- `src/interpMagField.cpp:474` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:574` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:601` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:625` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:861` use auto when initializing with new to avoid duplicating the type name
+- `src/interpMagField.cpp:998` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1215` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1230` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1294` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1295` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1330` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1331` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1332` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1333` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1334` use auto when initializing with a cast to avoid duplicating the type name
+- `src/interpMagField.cpp:1391` use auto when initializing with a cast to avoid duplicating the type name
+
+## bugprone-unused-local-non-trivial-variable (11)
+- `src/interpMagField.cpp:299` unused local variable 'fnUlyssesHAE' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:300` unused local variable 'fnUlyssesHAED' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:301` unused local variable 'fnUlyssesHEEQ' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:302` unused local variable 'fnStereoA' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:303` unused local variable 'fnSoho' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:304` unused local variable 'fnACE' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:305` unused local variable 'fnPSP' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:306` unused local variable 'fnVoy1' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:307` unused local variable 'fnVoy2' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:308` unused local variable 'fnStereoB' of type 'string' (aka 'basic_string<char>')
+- `src/interpMagField.cpp:1328` unused local variable 'dir' of type 'string' (aka 'basic_string<char>')
+
+## cppcoreguidelines-pro-type-cstyle-cast (8)
+- `src/interpMagField.cpp:177` do not use C-style cast to convert between unrelated types
+- `src/interpMagField.cpp:177` do not use C-style cast to convert between unrelated types
+- `src/interpMagField.cpp:178` do not use C-style cast to convert between unrelated types
+- `src/interpMagField.cpp:178` do not use C-style cast to convert between unrelated types
+- `src/interpMagField.cpp:188` do not use C-style cast to convert between unrelated types
+- `src/interpMagField.cpp:189` do not use C-style cast to convert between unrelated types
+- `src/interpMagField.cpp:192` do not use C-style cast to convert between unrelated types
+- `src/interpMagField.cpp:193` do not use C-style cast to convert between unrelated types
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (5)
+- `src/interpMagField.h:87` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/interpMagField.h:97` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/interpMagField.h:98` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/interpMagField.h:99` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/interpMagField.h:123` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## bugprone-throwing-static-initialization (4)
+- `src/interpMagField.cpp:33` initialization of 'colorStereoA' with static storage duration may throw an exception that cannot be caught
+- `src/interpMagField.cpp:34` initialization of 'colorStereoB' with static storage duration may throw an exception that cannot be caught
+- `src/interpMagField.cpp:35` initialization of 'colorUlyssesHEEQ' with static storage duration may throw an exception that cannot be caught
+- `src/interpMagField.cpp:208` initialization of 'stdFont' with static storage duration may throw an exception that cannot be caught
+
+## cppcoreguidelines-avoid-non-const-global-variables (4)
+- `src/interpMagField.cpp:33` variable 'colorStereoA' is non-const and globally accessible, consider making it const
+- `src/interpMagField.cpp:34` variable 'colorStereoB' is non-const and globally accessible, consider making it const
+- `src/interpMagField.cpp:35` variable 'colorUlyssesHEEQ' is non-const and globally accessible, consider making it const
+- `src/interpMagField.cpp:208` variable 'stdFont' is non-const and globally accessible, consider making it const
+
+## google-build-using-namespace (3)
+- `src/interpMagField.cpp:27` do not use namespace using-directives; use using-declarations instead
+- `src/interpMagField.cpp:30` do not use namespace using-directives; use using-declarations instead
+- `src/interpMagField.cpp:31` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-special-member-functions (2)
+- `src/interpMagField.h:22` class 'InterplanetaryMagField' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/interpMagField.h:147` class 'TrackedMagline' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+
+## cppcoreguidelines-pro-type-member-init (2)
+- `src/interpMagField.cpp:47` constructor does not initialize these fields: magfield, solution, magline, invPos, photScribble, ssScribble, maglineAppended, scribblesAppended
+- `src/interpMagField.cpp:210` constructor does not initialize these fields: sourceSurfaceIMG, photosphereIMG, labelTime, labelCR, labelInstrument, labelModel, labelMethod, labelGroup, labelGrid, labelIDstring, subSolarPoint, earthParkerBackmapped, ulyssesParkerBackmapped, stereoAbackmapped, stereoBbackmapped, flares, ulysses, ulysses2, ulysses3, ulysses4, stereoA, stereoB, soho, ace, psp, voy1, voy2, darkTheme, pinCamToEarth, gridVisible, gridRadial, gridSlice, showInvMapping, showForwMapping, showTrackedMaglines, flaresVisible, euvVisible, euvID
+
+## cert-err33-c (2)
+- `src/interpMagField.cpp:420` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/interpMagField.cpp:1298` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## bugprone-derived-method-shadowing-base-method (1)
+- `src/interpMagField.h:94` 'InterplanetaryMagField::clear' shadows method with the same name in class 'hcScene3D'
+
+## readability-make-member-function-const (1)
+- `src/interpMagField.cpp:185` method 'dump' can be made const
+
+## cppcoreguidelines-init-variables (1)
+- `src/interpMagField.cpp:710` variable 'dPhi' is not initialized
+
+## readability-convert-member-functions-to-static (1)
+- `src/interpMagField.cpp:959` method 'screenshot' can be made static
+
+## bugprone-implicit-widening-of-multiplication-result (1)
+- `src/interpMagField.cpp:963` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## readability-static-accessed-through-instance (1)
+- `src/interpMagField.cpp:1232` static member accessed through instance

@@ -1,0 +1,401 @@
+{
+  "files": [
+    "src/grids.h",
+    "src/grids.cpp"
+  ],
+  "classes": [
+    "SphericalGrid"
+  ],
+  "score": 53,
+  "counts": {
+    "medium": 7,
+    "low": 29,
+    "high": 2,
+    "info": 1
+  },
+  "documented": [
+    58,
+    111
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S04": 2,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "M01": 1,
+    "M08": 1,
+    "D01": 1,
+    "D04": 1,
+    "M04": 2,
+    "M05": 1,
+    "L04": 2,
+    "L06": 4,
+    "L09": 3,
+    "L10": 6,
+    "L11": 2,
+    "L01": 1,
+    "L03": 1,
+    "M03": 1,
+    "M02": 1,
+    "M09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/grids.h",
+      "line": 26,
+      "subject": "SphericalGrid",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 49,
+      "subject": "SphericalGrid",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 46,
+      "subject": "SphericalGrid",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/grids.h",
+      "line": 51,
+      "subject": "SphericalGrid",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 29,
+      "subject": "SphericalGrid",
+      "message": "54 fundamental/pointer member(s) without default member initializer (sizeofFloat, numR, numTheta, numPhi, numGridPoints, sinLatGrid, maxSinLat, minSinLat \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 29,
+      "subject": "SphericalGrid",
+      "message": "54 public data member(s) (sizeofFloat, numR, numTheta, numPhi, numGridPoints, sinLatGrid \u2026) next to 53 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/grids.h",
+      "line": 98,
+      "subject": "SphericalGrid",
+      "message": "6 member function(s) look const-correct but are not declared const (verify each): maxSpacingR (L98, body reads only), maxSpacingTheta (L100, body reads only), maxSpacingPhi (L102, body reads only), getBFromPsi (L163, by name; no body found), exportEntireGrid (L169, body reads only), evaluateCSSS (L172, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 110,
+      "subject": "SphericalGrid",
+      "message": "1 class-type parameter(s) passed by value (setB(Vec3D value)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 82,
+      "subject": "SphericalGrid",
+      "message": "21 function(s) whose result is the point of calling them lack `[[nodiscard]]` (allocateGPUmem, pushToGPU, pullFromGPU, isElliptical, getPos, getB, getPsi, getTemp \u2026) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/grids.h",
+      "line": 176,
+      "subject": "SphericalGrid",
+      "message": "owning raw pointer member(s): pos (Vec3D *), B (Vec3D *), psi (hcFloat *), relError (hcFloat *), temp (hcFloat *), g (Matrix3x3 *), h (Matrix3x3 *), p (Matrix3x3 *), p_r (Matrix3x3 *), p_t (Matrix3x3 *), p_p (Matrix3x3 *), s_ijk (hcFloat *), s_imjk (hcFloat *), s_ipjk (hcFloat *), s_ijmk (hcFloat *), s_ijpk (hcFloat *), s_ijkm (hcFloat *), s_ijkp (hcFloat *), s_imjmk (hcFloat *), s_imjpk (hcFloat *), s_ipjmk (hcFloat *), s_ipjpk (hcFloat *), s_imjkm (hcFloat *), s_imjkp (hcFloat *), s_ipjkm (hcFloat *), s_ipjkp (hcFloat *), s_ijmkm (hcFloat *), s_ijmkp (hcFloat *), s_ijpkm (hcFloat *), s_ijpkp (hcFloat *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 157,
+      "subject": "SphericalGrid",
+      "message": "7 raw pointer parameter(s) in the public API (computeLowerBoundaryPsi(float *image), compDerivR(Matrix3x3 *arr), compDerivR(Matrix3x3 *deriv), compDerivT(Matrix3x3 *arr), compDerivT(Matrix3x3 *deriv) \u2026): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/grids.h",
+      "line": 51,
+      "subject": "SphericalGrid",
+      "message": "53/111 public members undocumented: initNULL (L51), initNULL_CPU (L52), clear (L54), clear_CPU (L55), d_memStruct (L76), getPos (L106), getB (L108), setB (L110), dumpCoords (L112), getPsi (L117), setPsi (L119), setRelError (L121) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 1,
+      "subject": "grids.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 581,
+      "subject": "grids.h",
+      "message": "2 use(s) of NULL: `nullptr` (L581, L649).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "src/grids.h",
+      "line": 476,
+      "subject": "grids.h",
+      "message": "4 C-style cast(s) (L476, L525, L526, L655): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 252,
+      "subject": "grids.h",
+      "message": "43 write(s) to std streams outside dump/print functions (L252, L408, L409, L410, L411, L412 \u2026 (+37)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 335,
+      "subject": "grids.h",
+      "message": "marker: TODO: should always be true, regardless of ellipticgrid or sphericalgrid",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 581,
+      "subject": "grids.h",
+      "message": "marker: TODO: ugly,away with this",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 649,
+      "subject": "grids.h",
+      "message": "marker: TODO: ugly,away with this",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 295,
+      "subject": "SphericalGrid::getNearestNeighbors",
+      "message": "129-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/grids.h",
+      "line": 442,
+      "subject": "SphericalGrid::getInterpolatedB",
+      "message": "218-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 57,
+      "subject": "SphericalGrid::init",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 57,
+      "subject": "SphericalGrid::init",
+      "message": "2 bool parameters (sinLatGrid, clearGPU).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 61,
+      "subject": "SphericalGrid::getOptimalGridParameters",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.h",
+      "line": 64,
+      "subject": "SphericalGrid::initMembers",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/grids.cpp",
+      "line": 8,
+      "subject": "grids.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 6,
+      "subject": "grids.cpp",
+      "message": "1 C / quoted standard header include(s) (L6): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 55,
+      "subject": "grids.cpp",
+      "message": "5 call(s) to memcpy (L55, L56, L57, L58 \u2026 (+1)): std::copy / assignment (memcpy on non-trivial types is UB).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/grids.cpp",
+      "line": 49,
+      "subject": "grids.cpp",
+      "message": "41 `new` and 36 `delete` expression(s) (L49, L50, L51, L52, L53, L256 \u2026 (+71)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 75,
+      "subject": "grids.cpp",
+      "message": "32 use(s) of NULL: `nullptr` (L75, L76, L77, L78 \u2026 (+28)).",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 604,
+      "subject": "grids.cpp",
+      "message": "12 byte-reinterpreting cast(s) for binary I/O (L604, L605, L606, L622 \u2026 (+8)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 248,
+      "subject": "grids.cpp",
+      "message": "11 write(s) to std streams outside dump/print functions (L248, L507, L517, L541, L555, L565 \u2026 (+5)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 178,
+      "subject": "grids.cpp",
+      "message": "marker: TODO: ifdef",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 175,
+      "subject": "SphericalGrid::init",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 175,
+      "subject": "SphericalGrid::init",
+      "message": "2 bool parameters (sinLatGrid, clearGPU): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 243,
+      "subject": "SphericalGrid::initMembers",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 298,
+      "subject": "SphericalGrid::getScalingFactors",
+      "message": "139-line function.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/grids.cpp",
+      "line": 927,
+      "subject": "SphericalGrid::getOptimalGridParameters",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/grids.h",
+      "line": 1,
+      "subject": "SphericalGrid",
+      "message": "no test file references SphericalGrid (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+# engine/skeleton
+# from: Makefile dry run
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/skeleton.cpp -o <tmp>/skeleton.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./engine/negotiator.h:16,
+                 from ./engine/skeleton.h:6,
+                 from engine/skeleton.cpp:1:
+engine/skeleton.cpp:20:92: warning: declaration of ‘parent’ shadows a member of ‘hcTransformationNode’ [-Wshadow]
+   20 | hcTransformationNode::hcTransformationNode(const aiNode &node, uint numAnimations, hcNode *parent)
+      |                                                                                    ~~~~~~~~^~~~~~
+In file included from ./engine/skeleton.h:4:
+   12 |     hcNode *parent;
+      |             ^~~~~~
+engine/skeleton.cpp:38:95: warning: declaration of ‘parent’ shadows a member of ‘hcTransformationNode’ [-Wshadow]
+   38 | void hcTransformationNode::initTreeFromAssimp(const aiNode &node, uint numAnimations, hcNode *parent){
+      |                                                                                       ~~~~~~~~^~~~~~
+   12 |     hcNode *parent;
+      |             ^~~~~~
+engine/skeleton.cpp:159:30: warning: unused parameter ‘other’ [-Wunused-parameter]
+  159 | hcBone::hcBone(const hcBone &other){
+      |                ~~~~~~~~~~~~~~^~~~~
+engine/skeleton.cpp:177:65: warning: use of old-style cast to ‘uint*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  177 |     vertexIDs       = (uint*)  malloc(sizeof(uint)  * numWeights);
+      |                                                                 ^
+      |                       -------
+      |                       static_cast<uint*> (                       )
+engine/skeleton.cpp:178:65: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  178 |     weights         = (float*) malloc(sizeof(float) * numWeights);
+      |                                                                 ^
+      |                       --------
+      |                       static_cast<float*> (                      )
+engine/skeleton.cpp:251:62: warning: use of old-style cast to ‘uint*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  251 |     vertexIDs   = (uint*) malloc(sizeof(uint) * newNumWeights);
+      |                                                              ^
+      |                   -------
+      |                   static_cast<uint*> (                        )
+engine/skeleton.cpp:252:62: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  252 |     weights     = (float*)malloc(sizeof(float)* newNumWeights);
+      |                                                              ^
+      |                   --------
+      |                   static_cast<float*> (                       )
+engine/skeleton.cpp:285:51: warning: declaration of ‘numBones’ shadows a member of ‘hcShaderBoneStructure’ [-Wshadow]
+  285 | hcShaderBoneStructure::hcShaderBoneStructure(uint numBones){
+      |                                              ~~~~~^~~~~~~~
+   86 |     uint numBones;              /*!< \brief number of bones in skeleton */
+      |          ^~~~~~~~
+engine/skeleton.cpp:320:39: warning: declaration of ‘numBones’ shadows a member of ‘hcShaderBoneStructure’ [-Wshadow]
+  320 | void hcShaderBoneStructure::init(uint numBones){
+      |                                  ~~~~~^~~~~~~~
+   86 |     uint numBones;              /*!< \brief number of bones in skeleton */
+      |          ^~~~~~~~
+engine/skeleton.cpp:326:73: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  326 |     tfContentData       = (float*) malloc(sizeof(float ) * numBones * 16);
+      |                                                                         ^
+      |                           --------
+      |                           static_cast<float*> (                          )
+engine/skeleton.cpp:327:68: warning: use of old-style cast to ‘float**’ [-Wold-style-cast]
+  327 |     ptrContentOriginal  = (float**)malloc(sizeof(float*) * numBones);
+      |                                                                    ^
+      |                           ---------
+      |                           static_cast<float**> (                    )
+engine/skeleton.cpp:367:77: warning: use of old-style cast to ‘class hcAnimNode**’ [-Wold-style-cast]
+  367 |     channels        = (hcAnimNode**) malloc(sizeof(hcAnimNode) * numChannels);
+      |                                                                             ^
+      |                       -
+      |                       static_cast< -
+      |                                    > (                                       )
+engine/skeleton.cpp:368:81: warning: use of old-style cast to ‘struct aiMeshAnim**’ [-Wold-style-cast]
+  368 |     meshChannels    = (aiMeshAnim**) malloc(sizeof(aiMeshAnim) * numMeshChannels);
+      |                                                                                 ^
+      |                       -
+      |                       static_cast< -
+      |                                    > (                                           )
+engine/skeleton.cpp:467:69: warning: use of old-style cast to ‘double*’ [-Wold-style-cast]
+  467 |     timeTransKeys   = (double*) malloc(sizeof(double) * numTransKeys);
+      |                                                                     ^
+      |                       ---------
+      |                       static_cast<double*> (                         )
+engine/skeleton.cpp:468:67: warning: use of old-style cast to ‘double*’ [-Wold-style-cast]
+  468 |     timeRotKeys     = (double*) malloc(sizeof(double) * numRotKeys);
+      |                                                                   ^
+      |                       ---------
+      |                       static_cast<double*> (                       )
+engine/skeleton.cpp:469:69: warning: use of old-style cast to ‘double*’ [-Wold-style-cast]
+  469 |     timeScaleKeys   = (double*) malloc(sizeof(double) * numScaleKeys);
+      |                                                                     ^
+      |                       ---------
+      |                       static_cast<double*> (                         )
+engine/skeleton.cpp:484:35: warning: use of old-style cast to ‘class Vec4D*’ [-Wold-style-cast]
+  484 |         ((Vec4D*)(&valueRotKeys[i]))->set(node.mRotationKeys[i].mValue.x,
+      |                                   ^
+      |          --------
+      |          static_cast<Vec4D*> (     )
+engine/skeleton.cpp:652:36: warning: format ‘%s’ expects argument of type ‘char*’, but argument 2 has type ‘std::string’ {aka ‘std::__cxx11::basic_string<char>’} [-Wformat=]
+  652 |     printf("Transformation name:\t%s\n", tfNode->name);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+      |           |                        |
+      |           |                        char*
+      |           std::string {aka std::__cxx11::basic_string<char>}
+engine/skeleton.cpp:720:89: warning: declaration of ‘rootNode’ shadows a member of ‘hcSkeletalAnimator’ [-Wshadow]
+  720 | void hcSkeletalAnimator::init(uint numMaxBones, uint numVertices, hcTransformationNode *rootNode){
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+  165 |     hcTransformationNode *rootNode;
+      |                           ^~~~~~~~
+engine/skeleton.cpp:720:54: warning: declaration of ‘numVertices’ shadows a member of ‘hcSkeletalAnimator’ [-Wshadow]
+  720 | void hcSkeletalAnimator::init(uint numMaxBones, uint numVertices, hcTransformationNode *rootNode){
+      |                                                 ~~~~~^~~~~~~~~~~
+  168 |     uint numVertices;
+      |          ^~~~~~~~~~~
+engine/skeleton.cpp:730:91: warning: use of old-style cast to ‘uint*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  730 |     vertexBoneID        = (uint*) malloc(sizeof(uint) * numVertices * NUM_BONES_PER_VERTEX);
+      |                                                                                           ^
+      |                           -------
+      |                           static_cast<uint*> (                                             )
+engine/skeleton.cpp:731:91: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  731 |     vertexBoneWeight    = (float*)malloc(sizeof(float)* numVertices * NUM_BONES_PER_VERTEX);
+      |                                                                                           ^
+      |                           --------
+      |                           static_cast<float*> (                                            )
+engine/skeleton.cpp:744:24: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  744 |                 return i;
+      |                        ^
+engine/skeleton.cpp:784:20: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  784 |             return i;
+      |                    ^
+
+check: 24 warning(s), 0 error(s) in the target files; 1 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

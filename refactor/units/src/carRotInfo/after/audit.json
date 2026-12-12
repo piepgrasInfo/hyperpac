@@ -1,0 +1,210 @@
+{
+  "files": [
+    "src/carRotInfo.h",
+    "src/carRotInfo.cpp"
+  ],
+  "classes": [
+    "crInfo",
+    "crInfoList",
+    "crListElement"
+  ],
+  "score": 24,
+  "counts": {
+    "low": 12,
+    "medium": 6,
+    "info": 1
+  },
+  "documented": [
+    57,
+    57
+  ],
+  "tests": [
+    "tests/test_carRotInfo.cpp:11"
+  ],
+  "by_id": {
+    "S03": 1,
+    "S07": 3,
+    "S09": 3,
+    "C05": 3,
+    "D03": 2,
+    "S10": 1,
+    "C01": 2,
+    "D05": 1,
+    "L01": 1,
+    "M02": 1,
+    "M09": 1
+  },
+  "findings": [
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 50,
+      "subject": "crInfo",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 72,
+      "subject": "crInfo",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 34,
+      "subject": "crInfo",
+      "message": "3 public data member(s) (CRnum, timeStart, timeStop) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 64,
+      "subject": "crInfo",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D03",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 42,
+      "subject": "crInfo",
+      "message": "crInfo: \\param names ['crNum'] vs signature ['other'].",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 118,
+      "subject": "crInfoList",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 106,
+      "subject": "crInfoList",
+      "message": "2 public data member(s) (first, last) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 101,
+      "subject": "crInfoList",
+      "message": "mutable static data (numCRinList, listCRNum, listJulianDayNum, listJulianDayFrac, dateStart, crNumbers): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 126,
+      "subject": "crInfoList",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): getcrListElement (L126, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 134,
+      "subject": "crInfoList",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendObservation, initStaticMembers) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 227,
+      "subject": "crListElement",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 197,
+      "subject": "crListElement",
+      "message": "16 public data member(s) (prev, next, WSO_solution, KPVT_solution, MDI_solution, MDIDAILY_solution \u2026) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/carRotInfo.h",
+      "line": 240,
+      "subject": "crListElement",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): appendObservatory (L240, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 240,
+      "subject": "crListElement",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendObservatory) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 194,
+      "subject": "crListElement",
+      "message": "identical brief on several members ('the solutions the pointers view' \u00d77): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "D03",
+      "severity": "low",
+      "file": "src/carRotInfo.h",
+      "line": 220,
+      "subject": "crListElement",
+      "message": "crListElement: \\param names ['carRotNum'] vs signature ['other'].",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/carRotInfo.cpp",
+      "line": 17,
+      "subject": "carRotInfo.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/carRotInfo.cpp",
+      "line": 151,
+      "subject": "carRotInfo.cpp",
+      "message": "0 `new` and 1 `delete` expression(s) (L151): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/carRotInfo.cpp",
+      "line": 111,
+      "subject": "carRotInfo.cpp",
+      "message": "2 byte-reinterpreting cast(s) for binary I/O (L111, L120): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    }
+  ]
+}

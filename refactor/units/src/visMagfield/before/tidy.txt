@@ -1,0 +1,203 @@
+# src/visMagfield
+$ /usr/bin/clang-tidy src/visMagfield.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/visMagfield\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 151 diagnostic(s) in 24 check(s)
+
+## misc-const-correctness (36)
+- `src/visMagfield.cpp:116` variable 'numTheta' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:117` variable 'numPhi' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:130` variable 'fluxTubeCount' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:151` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:166` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:167` variable 'magL' of type 'Magline &' can be declared 'const'
+- `src/visMagfield.cpp:226` variable 'numTheta' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:227` variable 'numPhi' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:242` variable 'j2' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:279` variable 'j2' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:316` variable 'j2' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:356` variable 'numTheta' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:357` variable 'numPhi' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:381` variable 'j2' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:388` variable 'ind1' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:389` variable 'ind2' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:419` variable 'ftid0' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:420` variable 'ftid1' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:438` variable 'ftid1' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:445` variable 'ftid3' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:446` variable 'ftid4' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:451` variable 'ftid5' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:470` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:473` variable 'ftid0' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:474` variable 'ftid1' of type 'int' can be declared 'const'
+- `src/visMagfield.cpp:489` variable 'solver' of type 'LaplaceSolver &' can be declared 'const'
+- `src/visMagfield.cpp:490` variable 'relHeight' of type 'float' can be declared 'const'
+- `src/visMagfield.cpp:491` variable 'relWidth' of type 'float' can be declared 'const'
+- `src/visMagfield.cpp:525` variable 'ftNum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:531` variable 'tempID' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/visMagfield.cpp:588` variable 'relHeight' of type 'float' can be declared 'const'
+- `src/visMagfield.cpp:589` variable 'relWidth' of type 'float' can be declared 'const'
+- `src/visMagfield.cpp:590` variable 'textFluxtubeScreenPos' of type 'Vec2D' can be declared 'const'
+- `src/visMagfield.cpp:641` variable 'rollConstant' of type 'double' can be declared 'const'
+- `src/visMagfield.cpp:648` variable 'delta' of type 'double' can be declared 'const'
+- `src/visMagfield.cpp:649` variable 'rollang' of type 'double' can be declared 'const'
+
+## cppcoreguidelines-avoid-magic-numbers (18)
+- `src/visMagfield.h:22` 1000 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:85` 3.0 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:89` 13.5 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:89` 20.9 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:89` 15.0 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:90` 0.01 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:90` 0.01 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:90` 0.01 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:490` 0.07 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:491` 0.55 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:493` 100 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:532` 50 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:588` 0.1 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:590` 0.8 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:594` 100 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:618` 0.1 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:644` 10 is a magic number; consider replacing it with a named constant
+- `src/visMagfield.cpp:646` 10 is a magic number; consider replacing it with a named constant
+
+## modernize-use-nullptr (17)
+- `src/visMagfield.cpp:49` use nullptr
+- `src/visMagfield.cpp:64` use nullptr
+- `src/visMagfield.cpp:65` use nullptr
+- `src/visMagfield.cpp:66` use nullptr
+- `src/visMagfield.cpp:103` use nullptr
+- `src/visMagfield.cpp:138` use nullptr
+- `src/visMagfield.cpp:210` use nullptr
+- `src/visMagfield.cpp:560` use nullptr
+- `src/visMagfield.cpp:1069` use nullptr
+- `src/visMagfield.cpp:1088` use nullptr
+- `src/visMagfield.cpp:1107` use nullptr
+- `src/visMagfield.cpp:1126` use nullptr
+- `src/visMagfield.cpp:1144` use nullptr
+- `src/visMagfield.cpp:1162` use nullptr
+- `src/visMagfield.cpp:1180` use nullptr
+- `src/visMagfield.cpp:1198` use nullptr
+- `src/visMagfield.cpp:1216` use nullptr
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (14)
+- `src/visMagfield.cpp:82` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:495` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:497` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:500` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:502` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:505` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:507` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:510` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:512` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:515` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:517` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:573` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:598` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/visMagfield.cpp:599` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cppcoreguidelines-narrowing-conversions (14)
+- `src/visMagfield.cpp:245` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:247` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:282` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:284` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:296` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:297` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:319` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:321` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:384` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:386` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/visMagfield.cpp:648` narrowing conversion from 'int128' (aka '__int128') to 'double'
+- `src/visMagfield.cpp:649` narrowing conversion from 'int128' (aka '__int128') to 'double'
+- `src/visMagfield.cpp:652` narrowing conversion from 'double' to 'float'
+- `src/visMagfield.cpp:652` narrowing conversion from 'double' to 'float'
+
+## cppcoreguidelines-owning-memory (12)
+- `src/visMagfield.cpp:52` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/visMagfield.cpp:53` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/visMagfield.cpp:122` assigning newly created 'gsl::owner<>' to non-owner 'int *'
+- `src/visMagfield.cpp:141` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/visMagfield.cpp:143` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/visMagfield.cpp:157` assigning newly created 'gsl::owner<>' to non-owner 'Fluxtube **'
+- `src/visMagfield.cpp:159` assigning newly created 'gsl::owner<>' to non-owner 'Fluxtube *'
+- `src/visMagfield.cpp:169` initializing non-owner 'Magline3D *' with a newly created 'gsl::owner<>'
+- `src/visMagfield.cpp:352` initializing non-owner 'Vec2D *' with a newly created 'gsl::owner<>'
+- `src/visMagfield.cpp:353` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/visMagfield.cpp:483` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/visMagfield.cpp:484` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## cert-err33-c (7)
+- `src/visMagfield.cpp:82` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/visMagfield.cpp:495` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/visMagfield.cpp:500` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/visMagfield.cpp:505` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/visMagfield.cpp:510` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/visMagfield.cpp:515` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/visMagfield.cpp:598` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## clang-analyzer-security.ArrayBound (4)
+- `src/visMagfield.cpp:187` Out of bound access to memory around the heap area
+- `src/visMagfield.cpp:234` Out of bound access to memory after the end of the heap area
+- `src/visMagfield.cpp:393` Out of bound access to memory after the end of the heap area
+- `src/visMagfield.cpp:471` Out of bound access to memory after the end of the heap area
+
+## readability-simplify-boolean-expr (4)
+- `src/visMagfield.cpp:250` boolean expression can be simplified by DeMorgan's theorem
+- `src/visMagfield.cpp:287` boolean expression can be simplified by DeMorgan's theorem
+- `src/visMagfield.cpp:324` boolean expression can be simplified by DeMorgan's theorem
+- `src/visMagfield.cpp:391` boolean expression can be simplified by DeMorgan's theorem
+
+## modernize-avoid-c-arrays (3)
+- `src/visMagfield.h:22` do not declare C-style arrays, use 'std::array' instead
+- `src/visMagfield.cpp:493` do not declare C-style arrays, use 'std::array' instead
+- `src/visMagfield.cpp:594` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-no-malloc (3)
+- `src/visMagfield.cpp:53` do not manage memory manually; use RAII
+- `src/visMagfield.cpp:143` do not manage memory manually; use RAII
+- `src/visMagfield.cpp:157` do not manage memory manually; consider a container or a smart pointer
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (2)
+- `src/visMagfield.h:73` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/visMagfield.h:105` 'virtual' is redundant since the function is already declared 'override'
+
+## bugprone-multi-level-implicit-pointer-conversion (2)
+- `src/visMagfield.cpp:53` multilevel pointer conversion from 'Fluxtube **' to 'void *', please use explicit cast
+- `src/visMagfield.cpp:143` multilevel pointer conversion from 'Fluxtube **' to 'void *', please use explicit cast
+
+## modernize-use-auto (2)
+- `src/visMagfield.cpp:169` use auto when initializing with new to avoid duplicating the type name
+- `src/visMagfield.cpp:352` use auto when initializing with new to avoid duplicating the type name
+
+## readability-make-member-function-const (2)
+- `src/visMagfield.cpp:208` method 'initialFluxtubeGuess' can be made const
+- `src/visMagfield.cpp:348` method 'mergeFluxtubes' can be made const
+
+## cppcoreguidelines-init-variables (2)
+- `src/visMagfield.cpp:436` variable 'j' is not initialized
+- `src/visMagfield.cpp:699` variable 'key' is not initialized
+
+## misc-unused-parameters (2)
+- `src/visMagfield.cpp:615` parameter 'timediff' is unused
+- `src/visMagfield.cpp:633` parameter 'programID' is unused
+
+## cppcoreguidelines-special-member-functions (1)
+- `src/visMagfield.h:18` class 'VisMagfield' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (1)
+- `src/visMagfield.h:70` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## bugprone-derived-method-shadowing-base-method (1)
+- `src/visMagfield.h:77` 'VisMagfield::clear' shadows method with the same name in class 'hcScene3D'
+
+## cppcoreguidelines-pro-type-member-init (1)
+- `src/visMagfield.cpp:22` constructor does not initialize these fields: path, surfaceShape, surfaceShapeID, showSurfaceShape, surfShapeA, surfShapeB, surfShapeC, fluxTubeID, numFluxtubes, fluxtubes, fluxTubePointer, testTube, texID, primitiveID, maglineID, fluxtubeVisbilePointer, idConsideredFluxtube, fluxtubeActual, numTriangPoints, textNumRID, textNumThetaID, textNumPhiID, textNumGridPointsID, textAddThetaID, textAddPhiID, textGeoFacID, accumulatedTimediff, numFrames, maxNumFrames, showRadialGrid, fps_step, fps_radial, textFluxtubeID, tFluxtubeAnimPtr
+
+## bugprone-implicit-widening-of-multiplication-result (1)
+- `src/visMagfield.cpp:122` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## cppcoreguidelines-pro-type-cstyle-cast (1)
+- `src/visMagfield.cpp:157` do not use C-style cast to convert between unrelated types
+
+## readability-static-accessed-through-instance (1)
+- `src/visMagfield.cpp:728` static member accessed through instance

@@ -1,0 +1,135 @@
+{
+  "unit": "engine/textureContainer",
+  "files": [
+    "engine/textureContainer.h",
+    "engine/textureContainer.cpp"
+  ],
+  "classes": [
+    "hcTextureStruct",
+    "TextureContainer",
+    "SoilImageDeleter"
+  ],
+  "status": "done",
+  "created": "2026-09-28T13:56:05",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-28T13:55:59",
+      "label": "",
+      "head": "8dceedb",
+      "dirty_files": 0,
+      "audit": {
+        "score": 64,
+        "high": 1,
+        "medium": 16,
+        "low": 27,
+        "info": 0,
+        "documented": 25,
+        "public_total": 48,
+        "tests": [
+          "tests/support/globals.cpp:17"
+        ]
+      },
+      "warnings": {
+        "target": 50,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 18,
+          "-Wshadow": 15,
+          "-Wold-style-cast": 6,
+          "-Wsign-compare": 4,
+          "-Wfloat-conversion": 4,
+          "-Wunused-variable": 2,
+          "-Wunused-parameter": 1
+        }
+      },
+      "tidy": {
+        "total": 144,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 40,
+          "misc-const-correctness": 25,
+          "cppcoreguidelines-init-variables": 15,
+          "cppcoreguidelines-owning-memory": 13,
+          "modernize-use-auto": 10,
+          "cppcoreguidelines-narrowing-conversions": 9,
+          "cppcoreguidelines-pro-type-cstyle-cast": 4,
+          "clang-analyzer-cplusplus.NewDeleteLeaks": 4,
+          "readability-inconsistent-declaration-parameter-name": 3,
+          "bugprone-derived-method-shadowing-base-method": 3,
+          "modernize-deprecated-headers": 3,
+          "modernize-use-nullptr": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "clang-analyzer-deadcode.DeadStores": 2,
+          "google-explicit-constructor": 1,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+          "bugprone-implicit-widening-of-multiplication-result": 1,
+          "cppcoreguidelines-no-malloc": 1,
+          "readability-make-member-function-const": 1,
+          "misc-unused-parameters": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 48,
+        "by_category": {
+          "config": 2,
+          "undocumented": 19,
+          "incomplete": 26,
+          "param-mismatch": 1
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-28T15:41:53",
+      "label": "",
+      "head": "040b611",
+      "dirty_files": 4,
+      "audit": {
+        "score": 19,
+        "high": 0,
+        "medium": 4,
+        "low": 11,
+        "info": 0,
+        "documented": 38,
+        "public_total": 39,
+        "tests": [
+          "tests/test_textureContainer.cpp:15",
+          "tests/support/globals.cpp:17"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 64,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 36,
+          "misc-const-correctness": 21,
+          "modernize-use-auto": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "bugprone-unused-return-value": 1,
+          "modernize-avoid-c-arrays": 1,
+          "cppcoreguidelines-owning-memory": 1,
+          "clang-analyzer-cplusplus.NewDeleteLeaks": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "040b611"
+  ],
+  "notes": "",
+  "updated": "2026-09-28T15:43:28"
+}

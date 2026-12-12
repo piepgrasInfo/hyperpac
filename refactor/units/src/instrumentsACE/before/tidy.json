@@ -1,0 +1,2757 @@
+{
+  "command": "/usr/bin/clang-tidy src/instrumentsACE.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrumentsACE\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 17,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObsACE_SWEPAM_full' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 29,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 31,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 37,
+      "col": 30,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 40,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'clone' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 47,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 52,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObsACE_SWESWI' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 68,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 70,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 76,
+      "col": 25,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 79,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'clone' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 86,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 90,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'toString' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 93,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObsACE_MAG_4min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 96,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 98,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 104,
+      "col": 27,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 107,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'clone' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 111,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 126,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstACE_SWEPAM_full' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 129,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 129,
+      "col": 80,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 131,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 135,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getPos' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 138,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 146,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstACE_SWESWI' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 149,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 149,
+      "col": 75,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 151,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 155,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getPos' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 158,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 166,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstACE_MAG_4min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 169,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 169,
+      "col": 77,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 171,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.h",
+      "line": 175,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 11,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 12,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 24,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: speedProt, ACEepoch, ratioHE4toProt",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 31,
+      "col": 47,
+      "kind": "warning",
+      "message": "the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 33,
+      "col": 5,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 33,
+      "col": 27,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 33,
+      "col": 48,
+      "kind": "warning",
+      "message": "26 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 39,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 39,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 39,
+      "col": 44,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 40,
+      "col": 15,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 40,
+      "col": 41,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 41,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 41,
+      "col": 43,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 42,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 42,
+      "col": 43,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 43,
+      "col": 20,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 43,
+      "col": 46,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 44,
+      "col": 16,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 44,
+      "col": 42,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 45,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'xGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 45,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 45,
+      "col": 44,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 46,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 46,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 46,
+      "col": 44,
+      "kind": "warning",
+      "message": "13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 47,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 47,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 47,
+      "col": 44,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 48,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'xRTN' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 48,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 48,
+      "col": 44,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 49,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yRTN' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 49,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 49,
+      "col": 44,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 50,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zRTN' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 50,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 50,
+      "col": 44,
+      "kind": "warning",
+      "message": "17 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 51,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'xGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 51,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 51,
+      "col": 44,
+      "kind": "warning",
+      "message": "18 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 52,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 52,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 52,
+      "col": 44,
+      "kind": "warning",
+      "message": "19 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 53,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 53,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 53,
+      "col": 44,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 54,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posxGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 54,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 54,
+      "col": 47,
+      "kind": "warning",
+      "message": "21 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 55,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posyGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 55,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 55,
+      "col": 47,
+      "kind": "warning",
+      "message": "22 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 56,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'poszGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 56,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 56,
+      "col": 47,
+      "kind": "warning",
+      "message": "23 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 57,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posxGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 57,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 57,
+      "col": 47,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 58,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posyGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 58,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 58,
+      "col": 47,
+      "kind": "warning",
+      "message": "25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 59,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'poszGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 59,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 59,
+      "col": 47,
+      "kind": "warning",
+      "message": "26 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 61,
+      "col": 42,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 61,
+      "col": 68,
+      "kind": "warning",
+      "message": "1E6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 62,
+      "col": 42,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 63,
+      "col": 49,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 64,
+      "col": 41,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 64,
+      "col": 66,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 37,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 65,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 93,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 147,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 37,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 65,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 93,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 147,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 37,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 65,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 93,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 147,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 35,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 66,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 97,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 160,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 35,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 66,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 97,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 160,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 71,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_HAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 78,
+      "col": 21,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 102,
+      "col": 8,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 104,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zero' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 156,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObsACE_SWEPAM_full *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 156,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 205,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 208,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 209,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 210,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 211,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 212,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 213,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 214,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 215,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 216,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 229,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: speedProt, ACEepoch, ratioHE4toProt, n64, swicsflag, qualflag",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 236,
+      "col": 37,
+      "kind": "warning",
+      "message": "the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 238,
+      "col": 5,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 238,
+      "col": 27,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 238,
+      "col": 48,
+      "kind": "warning",
+      "message": "26 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 244,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 244,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 244,
+      "col": 44,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 245,
+      "col": 15,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 245,
+      "col": 41,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 246,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 246,
+      "col": 43,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 247,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 247,
+      "col": 43,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 248,
+      "col": 20,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 248,
+      "col": 46,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 249,
+      "col": 16,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 249,
+      "col": 42,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 250,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'xGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 250,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 250,
+      "col": 44,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 251,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 251,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 251,
+      "col": 44,
+      "kind": "warning",
+      "message": "13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 252,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 252,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 252,
+      "col": 44,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 253,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'xRTN' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 253,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 253,
+      "col": 44,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 254,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yRTN' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 254,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 254,
+      "col": 44,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 255,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zRTN' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 255,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 255,
+      "col": 44,
+      "kind": "warning",
+      "message": "17 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 256,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'xGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 256,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 256,
+      "col": 44,
+      "kind": "warning",
+      "message": "18 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 257,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'yGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 257,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 257,
+      "col": 44,
+      "kind": "warning",
+      "message": "19 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 258,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 258,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 258,
+      "col": 44,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 259,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posxGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 259,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 259,
+      "col": 47,
+      "kind": "warning",
+      "message": "21 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 260,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posyGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 260,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 260,
+      "col": 47,
+      "kind": "warning",
+      "message": "22 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 261,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'poszGSE' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 261,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 261,
+      "col": 47,
+      "kind": "warning",
+      "message": "23 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 262,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posxGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 262,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 262,
+      "col": 47,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 263,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posyGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 263,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 263,
+      "col": 47,
+      "kind": "warning",
+      "message": "25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 264,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'poszGSM' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 264,
+      "col": 21,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 264,
+      "col": 47,
+      "kind": "warning",
+      "message": "26 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 266,
+      "col": 8,
+      "kind": "warning",
+      "message": "variable 'end' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 267,
+      "col": 12,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long' to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 267,
+      "col": 40,
+      "kind": "warning",
+      "message": "27 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 267,
+      "col": 58,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 268,
+      "col": 44,
+      "kind": "warning",
+      "message": "28 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 268,
+      "col": 62,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 269,
+      "col": 43,
+      "kind": "warning",
+      "message": "29 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 269,
+      "col": 61,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 271,
+      "col": 42,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 271,
+      "col": 68,
+      "kind": "warning",
+      "message": "1E6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 272,
+      "col": 42,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 273,
+      "col": 49,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 274,
+      "col": 41,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 274,
+      "col": 66,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 37,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 65,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 93,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 147,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 37,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 65,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 93,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 147,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 37,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 65,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 93,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 147,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 35,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 66,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 97,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 160,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 35,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 66,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 97,
+      "kind": "warning",
+      "message": "9999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 160,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 281,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_HAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 288,
+      "col": 16,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 315,
+      "col": 8,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 317,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zero' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 375,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObsACE_SWESWI *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 375,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 431,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 434,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 435,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 436,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 437,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 438,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 439,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 440,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 441,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 442,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 443,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 444,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 445,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 453,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 454,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHGC' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 480,
+      "col": 41,
+      "kind": "warning",
+      "message": "the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 482,
+      "col": 5,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 482,
+      "col": 27,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 488,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 488,
+      "col": 18,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 488,
+      "col": 44,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 489,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'Br' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 489,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 489,
+      "col": 43,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 490,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'Bt' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 490,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 490,
+      "col": 43,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 491,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'Bn' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 491,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 491,
+      "col": 43,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'B_HGRTN' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 35,
+      "kind": "warning",
+      "message": "999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 60,
+      "kind": "warning",
+      "message": "999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 85,
+      "kind": "warning",
+      "message": "999.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 132,
+      "kind": "warning",
+      "message": "1E-9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 496,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'B_HAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 501,
+      "col": 18,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 526,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObsACE_MAG_4min *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 526,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 542,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 571,
+      "col": 22,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 590,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_start' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 591,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_end' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 596,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'regexFN' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 597,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 602,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'endC' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 603,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 603,
+      "col": 53,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 617,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'year' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 617,
+      "col": 20,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 617,
+      "col": 46,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 618,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 627,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 644,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 644,
+      "col": 96,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 646,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 655,
+      "col": 2,
+      "kind": "warning",
+      "message": "qualified name 'Instrument::dump' refers to a member overridden in subclasses; did you mean 'InstrumentXuBorovsky' or 'InstrumentVelocity'?",
+      "check": "bugprone-parent-virtual-call"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 668,
+      "col": 36,
+      "kind": "warning",
+      "message": "720.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 669,
+      "col": 39,
+      "kind": "warning",
+      "message": "720.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 670,
+      "col": 41,
+      "kind": "warning",
+      "message": "720.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 671,
+      "col": 41,
+      "kind": "warning",
+      "message": "720.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 683,
+      "col": 17,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 702,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_start' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 703,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_end' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 708,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'regexFN' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 709,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 714,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'endC' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 715,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 715,
+      "col": 53,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 729,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'year' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 729,
+      "col": 20,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 729,
+      "col": 46,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 730,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 739,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 756,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 756,
+      "col": 88,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 757,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 764,
+      "col": 2,
+      "kind": "warning",
+      "message": "qualified name 'Instrument::dump' refers to a member overridden in subclasses; did you mean 'InstrumentXuBorovsky' or 'InstrumentVelocity'?",
+      "check": "bugprone-parent-virtual-call"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 777,
+      "col": 35,
+      "kind": "warning",
+      "message": "240.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 778,
+      "col": 44,
+      "kind": "warning",
+      "message": "240.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 788,
+      "col": 19,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 808,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_start' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 809,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_end' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 814,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'regexFN' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 815,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 820,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'endC' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 821,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 821,
+      "col": 53,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 836,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'year' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 836,
+      "col": 20,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 836,
+      "col": 46,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 837,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 848,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'posSC' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 849,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 866,
+      "col": 2,
+      "kind": "warning",
+      "message": "qualified name 'Instrument::dump' refers to a member overridden in subclass; did you mean 'InstrumentMagnetometer'?",
+      "check": "bugprone-parent-virtual-call"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 148,
+    "misc-const-correctness": 66,
+    "bugprone-unchecked-string-to-number-conversion": 49,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 15,
+    "modernize-use-auto": 10,
+    "cppcoreguidelines-special-member-functions": 6,
+    "google-explicit-constructor": 6,
+    "modernize-use-nodiscard": 6,
+    "readability-container-size-empty": 6,
+    "modernize-use-equals-default": 6,
+    "modernize-use-nullptr": 5,
+    "cppcoreguidelines-init-variables": 4,
+    "performance-unnecessary-value-param": 3,
+    "cppcoreguidelines-owning-memory": 3,
+    "bugprone-parent-virtual-call": 3,
+    "cppcoreguidelines-pro-type-member-init": 2,
+    "google-build-using-namespace": 1,
+    "modernize-use-using": 1,
+    "cppcoreguidelines-narrowing-conversions": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

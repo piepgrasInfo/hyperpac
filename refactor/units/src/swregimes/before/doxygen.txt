@@ -1,0 +1,34 @@
+# doxygen warnings for src/swregimes.h, src/swregimes.cpp: 24 (config 2, stale-doc 2, undocumented 20)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (20)
+- `src/swregimes.h:12` Compound SWstream is not documented.
+- `src/swregimes.h:19` Member SWstream(std::string line="") (function) of class SWstream is not documented.
+- `src/swregimes.h:20` Member SWstream(const SWstream &other) (function) of class SWstream is not documented.
+- `src/swregimes.h:22` Member operator=(const SWstream &other) (function) of class SWstream is not documented.
+- `src/swregimes.h:23` Member operator==(const SWstream &other) (function) of class SWstream is not documented.
+- `src/swregimes.h:24` Member operator>(const SWstream &other) (function) of class SWstream is not documented.
+- `src/swregimes.h:25` Member operator>=(const SWstream &other) (function) of class SWstream is not documented.
+- `src/swregimes.h:26` Member operator<(const SWstream &other) (function) of class SWstream is not documented.
+- `src/swregimes.h:27` Member operator<=(const SWstream &other) (function) of class SWstream is not documented.
+- `src/swregimes.h:29` Member dump() (function) of class SWstream is not documented.
+- `src/swregimes.h:33` Compound SWregime is not documented.
+- `src/swregimes.h:36` Member spacecraft (variable) of class SWregime is not documented.
+- `src/swregimes.h:37` Member filename (variable) of class SWregime is not documented.
+- `src/swregimes.h:38` Member streams (variable) of class SWregime is not documented.
+- `src/swregimes.h:40` Member SWregime(std::string filename="", spacecraftID=SC_NONE) (function) of class SWregime is not documented.
+- `src/swregimes.h:41` Member SWregime(const SWregime &other) (function) of class SWregime is not documented.
+- `src/swregimes.h:44` Member operator=(const SWregime &other) (function) of class SWregime is not documented.
+- `src/swregimes.h:46` Member loadFile(std::string filename) (function) of class SWregime is not documented.
+- `src/swregimes.h:48` Member getStreamAt(const hcDate &date) (function) of class SWregime is not documented.
+- `src/swregimes.h:50` Member dump() (function) of class SWregime is not documented.
+
+## stale-doc (2)
+- `src/swregimes.cpp:21` no matching class member found for
+- `src/swregimes.cpp:230` no matching class member found for
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

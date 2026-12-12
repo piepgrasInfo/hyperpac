@@ -1,0 +1,133 @@
+{
+  "unit": "src/sourceSurfShape",
+  "files": [
+    "src/sourceSurfShape.h",
+    "src/sourceSurfShape.cpp"
+  ],
+  "classes": [
+    "PFSS_surfaceShape",
+    "PFSS_ellipsoidShape",
+    "PFSS_sphericalShape"
+  ],
+  "status": "done",
+  "created": "2026-10-04T14:28:42",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-04T14:28:08",
+      "label": "",
+      "head": "3219f75",
+      "dirty_files": 0,
+      "audit": {
+        "score": 78,
+        "high": 2,
+        "medium": 18,
+        "low": 32,
+        "info": 0,
+        "documented": 6,
+        "public_total": 36,
+        "tests": []
+      },
+      "warnings": {
+        "target": 20,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 9,
+          "-Wconversion": 4,
+          "-Wfloat-conversion": 3,
+          "-Wold-style-cast": 2,
+          "-Wextra": 1,
+          "-Wsign-conversion": 1
+        }
+      },
+      "tidy": {
+        "total": 1861,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 1745,
+          "bugprone-signed-bitwise": 20,
+          "cppcoreguidelines-init-variables": 18,
+          "cppcoreguidelines-owning-memory": 12,
+          "misc-const-correctness": 12,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 8,
+          "cppcoreguidelines-pro-type-member-init": 7,
+          "cppcoreguidelines-no-malloc": 5,
+          "modernize-use-nullptr": 4,
+          "modernize-use-auto": 4,
+          "cppcoreguidelines-special-member-functions": 3,
+          "cppcoreguidelines-prefer-member-initializer": 3,
+          "bugprone-derived-method-shadowing-base-method": 2,
+          "modernize-use-equals-default": 2,
+          "cppcoreguidelines-pro-type-cstyle-cast": 2,
+          "modernize-avoid-c-arrays": 2,
+          "cppcoreguidelines-narrowing-conversions": 2,
+          "clang-analyzer-cplusplus.NewDeleteLeaks": 2,
+          "readability-simplify-boolean-expr": 2,
+          "google-explicit-constructor": 1,
+          "bugprone-copy-constructor-init": 1,
+          "readability-make-member-function-const": 1,
+          "readability-non-const-parameter": 1,
+          "bugprone-implicit-widening-of-multiplication-result": 1,
+          "clang-analyzer-core.UndefinedBinaryOperatorResult": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 32,
+        "by_category": {
+          "config": 2,
+          "undocumented": 28,
+          "incomplete": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-04T16:45:46",
+      "label": "",
+      "head": "0b3b683",
+      "dirty_files": 1,
+      "audit": {
+        "score": 7,
+        "high": 0,
+        "medium": 0,
+        "low": 7,
+        "info": 1,
+        "documented": 21,
+        "public_total": 21,
+        "tests": [
+          "tests/test_sourceSurfShape.cpp:9"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 38,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 26,
+          "cppcoreguidelines-init-variables": 3,
+          "modernize-avoid-c-arrays": 3,
+          "bugprone-signed-bitwise": 2,
+          "readability-simplify-boolean-expr": 2,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "0b3b683"
+  ],
+  "notes": "",
+  "updated": "2026-10-04T16:50:23"
+}

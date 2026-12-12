@@ -1,0 +1,59 @@
+# engine/hcEngine
+$ /usr/bin/clang-tidy engine/hcEngine.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcEngine\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 29 diagnostic(s) in 13 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (7)
+- `engine/hcEngine.h:12` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcEngine.cpp:109` 1080 is a magic number; consider replacing it with a named constant
+- `engine/hcEngine.cpp:109` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcEngine.cpp:156` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcEngine.cpp:160` 0.2f is a magic number; consider replacing it with a named constant
+- `engine/hcEngine.cpp:160` 0.2f is a magic number; consider replacing it with a named constant
+- `engine/hcEngine.cpp:160` 0.2f is a magic number; consider replacing it with a named constant
+
+## modernize-use-nullptr (6)
+- `engine/hcEngine.cpp:42` use nullptr
+- `engine/hcEngine.cpp:102` use nullptr
+- `engine/hcEngine.cpp:102` use nullptr
+- `engine/hcEngine.cpp:119` use nullptr
+- `engine/hcEngine.cpp:178` use nullptr
+- `engine/hcEngine.cpp:187` use nullptr
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `engine/hcEngine.cpp:5` constructor does not initialize these fields: path, window, windowWidth, windowHeight, aspectRatio
+- `engine/hcEngine.cpp:13` constructor does not initialize these fields: path, window, windowWidth, windowHeight, aspectRatio
+- `engine/hcEngine.cpp:20` constructor does not initialize these fields: path, window, windowWidth, windowHeight, aspectRatio
+
+## cppcoreguidelines-narrowing-conversions (3)
+- `engine/hcEngine.cpp:23` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcEngine.cpp:23` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcEngine.cpp:117` narrowing conversion from 'double' to 'float'
+
+## readability-make-member-function-const (2)
+- `engine/hcEngine.cpp:176` method 'shutOff' can be made const
+- `engine/hcEngine.cpp:184` method 'dump' can be made const
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/hcEngine.h:9` class 'hcEngine' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## modernize-avoid-c-arrays (1)
+- `engine/hcEngine.h:12` do not declare C-style arrays, use 'std::array' instead
+
+## misc-unused-parameters (1)
+- `engine/hcEngine.cpp:13` parameter 'other' is unused
+
+## modernize-use-equals-default (1)
+- `engine/hcEngine.cpp:26` use '= default' to define a trivial destructor
+
+## cert-err33-c (1)
+- `engine/hcEngine.cpp:64` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (1)
+- `engine/hcEngine.cpp:64` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## clang-analyzer-deadcode.DeadStores (1)
+- `engine/hcEngine.cpp:100` Value stored to 'vidMode' during its initialization is never read
+
+## cppcoreguidelines-init-variables (1)
+- `engine/hcEngine.cpp:127` variable 'error' is not initialized

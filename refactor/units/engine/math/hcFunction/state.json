@@ -1,0 +1,123 @@
+{
+  "unit": "engine/math/hcFunction",
+  "files": [
+    "engine/math/hcFunction.h",
+    "engine/math/hcFunction.cpp"
+  ],
+  "classes": [
+    "Polynomial",
+    "LegendrePoly",
+    "AssocLegendrePoly",
+    "AssocLegendrePoly_sun"
+  ],
+  "status": "done",
+  "created": "2026-09-27T02:16:53",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-27T02:16:51",
+      "label": "",
+      "head": "3f682ef",
+      "dirty_files": 0,
+      "audit": {
+        "score": 68,
+        "high": 2,
+        "medium": 21,
+        "low": 16,
+        "info": 0,
+        "documented": 22,
+        "public_total": 41,
+        "tests": []
+      },
+      "warnings": {
+        "target": 31,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wold-style-cast": 16,
+          "-Wshadow": 9,
+          "-Wuseless-cast": 4,
+          "-Wfloat-conversion": 1,
+          "-Wuninitialized": 1
+        }
+      },
+      "tidy": {
+        "total": 75,
+        "by_check": {
+          "misc-const-correctness": 31,
+          "cppcoreguidelines-avoid-magic-numbers": 7,
+          "cppcoreguidelines-pro-type-member-init": 5,
+          "cppcoreguidelines-special-member-functions": 4,
+          "google-explicit-constructor": 4,
+          "bugprone-derived-method-shadowing-base-method": 3,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 3,
+          "modernize-deprecated-headers": 3,
+          "readability-make-member-function-const": 3,
+          "cppcoreguidelines-owning-memory": 3,
+          "readability-avoid-const-params-in-decls": 1,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "readability-non-const-parameter": 1,
+          "modernize-use-nullptr": 1,
+          "modernize-use-auto": 1,
+          "clang-analyzer-core.uninitialized.Assign": 1,
+          "clang-analyzer-security.ArrayBound": 1,
+          "modernize-use-equals-default": 1,
+          "bugprone-copy-constructor-init": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 46,
+        "by_category": {
+          "config": 2,
+          "undocumented": 19,
+          "incomplete": 25
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-27T02:50:45",
+      "label": "",
+      "head": "9cfba1a",
+      "dirty_files": 5,
+      "audit": {
+        "score": 6,
+        "high": 0,
+        "medium": 2,
+        "low": 2,
+        "info": 0,
+        "documented": 24,
+        "public_total": 24,
+        "tests": [
+          "tests/test_hcFunction.cpp:22"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 8,
+        "by_check": {
+          "misc-const-correctness": 4,
+          "cppcoreguidelines-avoid-magic-numbers": 3,
+          "bugprone-derived-method-shadowing-base-method": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "9cfba1a"
+  ],
+  "notes": "",
+  "updated": "2026-09-27T02:51:06"
+}

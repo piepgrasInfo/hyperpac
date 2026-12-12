@@ -1,0 +1,291 @@
+{
+  "files": [
+    "src/pfssSolutionInfo.h",
+    "src/pfssSolutionInfo.cpp"
+  ],
+  "classes": [
+    "PFSSsolutionInfo"
+  ],
+  "score": 34,
+  "counts": {
+    "medium": 9,
+    "low": 16,
+    "info": 2
+  },
+  "documented": [
+    25,
+    28
+  ],
+  "tests": [
+    "tests/test_XuBorovskyCompare.cpp:16",
+    "tests/test_euv.cpp:203",
+    "tests/test_filenames.cpp:11",
+    "tests/test_footpointData.cpp:9",
+    "tests/test_probePI.cpp:4"
+  ],
+  "by_id": {
+    "S01": 2,
+    "S03": 4,
+    "S04": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "D01": 2,
+    "D05": 1,
+    "D04": 1,
+    "L08": 1,
+    "L10": 4,
+    "L01": 2,
+    "M02": 1,
+    "M05": 1,
+    "M09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 10,
+      "subject": "PFSSsolutionInfo",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 43,
+      "subject": "PFSSsolutionInfo",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const PFSSsolutionInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 46,
+      "subject": "PFSSsolutionInfo",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const PFSSsolutionInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 49,
+      "subject": "PFSSsolutionInfo",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const PFSSsolutionInfo&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 43,
+      "subject": "PFSSsolutionInfo",
+      "message": "3 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 30,
+      "subject": "PFSSsolutionInfo",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 37,
+      "subject": "PFSSsolutionInfo",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 52,
+      "subject": "PFSSsolutionInfo",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 13,
+      "subject": "PFSSsolutionInfo",
+      "message": "9 fundamental/pointer member(s) without default member initializer (sizeofFloat, rss, ell, orderSHC, numR, numTheta, numPhi, computationTime \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 13,
+      "subject": "PFSSsolutionInfo",
+      "message": "13 public data member(s) (sizeofFloat, model, method, group, rss, ell \u2026) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 43,
+      "subject": "PFSSsolutionInfo",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): operator== (L43, body reads only), operator> (L46, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 33,
+      "subject": "PFSSsolutionInfo",
+      "message": "2 class-type parameter(s) passed by value (PFSSsolutionInfo(SynopticInfo synInf), init(SynopticInfo synInf)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 57,
+      "subject": "PFSSsolutionInfo",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary, toString) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 10,
+      "subject": "PFSSsolutionInfo",
+      "message": "class PFSSsolutionInfo has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 52,
+      "subject": "PFSSsolutionInfo",
+      "message": "3/28 public members undocumented: initNULL (L52), clear (L53), init (L54).",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 10,
+      "subject": "PFSSsolutionInfo",
+      "message": "identical brief on several members ('comparison operator' \u00d73): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 1,
+      "subject": "pfssSolutionInfo.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 8,
+      "subject": "pfssSolutionInfo.h",
+      "message": "1 typedef(s): `using X = ...;` (L8).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 33,
+      "subject": "PFSSsolutionInfo::PFSSsolutionInfo",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.h",
+      "line": 54,
+      "subject": "PFSSsolutionInfo::init",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 11,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 13,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "`using namespace boost` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 186,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "1 `new` and 1 `delete` expression(s) (L186, L200): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 63,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "3 C-style cast(s) (L63, L136, L147): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 163,
+      "subject": "pfssSolutionInfo.cpp",
+      "message": "25 byte-reinterpreting cast(s) for binary I/O (L163, L165, L166, L167 \u2026 (+21)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 38,
+      "subject": "PFSSsolutionInfo::PFSSsolutionInfo",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolutionInfo.cpp",
+      "line": 144,
+      "subject": "PFSSsolutionInfo::init",
+      "message": "11 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

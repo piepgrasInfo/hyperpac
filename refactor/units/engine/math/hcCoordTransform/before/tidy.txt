@@ -1,0 +1,143 @@
+# engine/math/hcCoordTransform
+$ /usr/bin/clang-tidy engine/math/hcCoordTransform.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcCoordTransform\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 399 diagnostic(s) in 7 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (203)
+- `engine/math/hcCoordTransform.cpp:26` 2451545.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:26` 3652500 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:27` 84381.448 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:27` 4680.93 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:27` 1.55 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:27` 1999.25 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:27` 51.38 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:28` 249.67 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:28` 39.05 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:28` 7.12 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:28` 27.87 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:28` 5.79 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:29` 2.45 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:31` 3600 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:73` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:82` 24 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:82` 360 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:83` 24 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:83` 360 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:83` 60 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:84` 24 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:84` 360 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:84` 60 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:84` 60 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:143` 192.85 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:143` 27.13 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:144` 266.4 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:144` 28.94 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:158` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:175` 286.13 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:175` 63.87 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:176` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:176` 286.13 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:179` 2451545 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:180` 84.1 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:180` 14.1844 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:199` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:225` 286.13 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:225` 63.87 is a magic number; consider replacing it with a named constant
+- `engine/math/hcCoordTransform.cpp:227` 75.76 is a magic number; consider replacing it with a named constant
+- … +163 more
+
+## misc-const-correctness (153)
+- `engine/math/hcCoordTransform.cpp:26` variable 't' of type 'long double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:34` variable 'test' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:50` variable 'alpha' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:51` variable 'delta' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:52` variable 'alphaO' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:53` variable 'deltaO' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:54` variable 'alphaP' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:55` variable 'deltaP' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:57` variable 'sbo' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:58` variable 'cbo' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:59` variable 'sbp' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:60` variable 'cbp' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:61` variable 'sb1' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:62` variable 'cb1' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:64` variable 'sb2' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:65` variable 'b2' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:66` variable 'cb2' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:67` variable 'saa' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:68` variable 'caa' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:69` variable 'cbb' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:70` variable 'sbb' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:72` variable 'ta202' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:99` variable 'epsilon' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:100` variable 'alpha' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:101` variable 'delta' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:122` variable 'epsilon' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:123` variable 'lambda' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:124` variable 'beta' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:143` variable 'pole' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:144` variable 'origin' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:158` variable 'pole' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:159` variable 'origin' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:174` variable 'coordsEQU' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:175` variable 'pole' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:176` variable 'origin' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:179` variable 'd0' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:180` variable 'w0' of type 'double' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:199` variable 'pole_ECL' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:200` variable 'origin_ECL' of type 'Vec2D' can be declared 'const'
+- `engine/math/hcCoordTransform.cpp:225` variable 'poleEQU' of type 'Vec2D' can be declared 'const'
+- … +113 more
+
+## cppcoreguidelines-narrowing-conversions (34)
+- `engine/math/hcCoordTransform.cpp:32` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:57` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:58` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:59` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:60` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:61` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:62` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:64` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:65` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:66` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:67` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:70` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:73` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:102` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:103` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:126` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:127` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:179` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:356` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:382` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:519` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:547` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:572` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:597` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:620` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:641` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:706` narrowing conversion from 'long' to 'double'
+- `engine/math/hcCoordTransform.cpp:709` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:710` narrowing conversion from 'long' to 'double'
+- `engine/math/hcCoordTransform.cpp:713` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:753` narrowing conversion from 'long' to 'double'
+- `engine/math/hcCoordTransform.cpp:756` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcCoordTransform.cpp:757` narrowing conversion from 'long' to 'double'
+- `engine/math/hcCoordTransform.cpp:760` narrowing conversion from 'long double' to 'double'
+
+## readability-inconsistent-declaration-parameter-name (5)
+- `engine/math/hcCoordTransform.h:50` function 'hcTFcelCoords' has a definition with different parameter names
+- `engine/math/hcCoordTransform.h:105` function 'HGC2GEI_c' has a definition with different parameter names
+- `engine/math/hcCoordTransform.h:122` function 'HGC2HAE_c2' has a definition with different parameter names
+- `engine/math/hcCoordTransform.h:139` function 'HAE2HGRTN' has a definition with different parameter names
+- `engine/math/hcCoordTransform.h:149` function 'HEEQ2HAE2' has a definition with different parameter names
+
+## readability-avoid-const-params-in-decls (2)
+- `engine/math/hcCoordTransform.h:96` parameter 'posGSE' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+- `engine/math/hcCoordTransform.h:99` parameter 'posHAE' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+
+## cppcoreguidelines-avoid-non-const-global-variables (1)
+- `engine/math/hcCoordTransform.cpp:8` variable 'spicer' is non-const and globally accessible, consider making it const
+
+## google-build-using-namespace (1)
+- `engine/math/hcCoordTransform.cpp:13` do not use namespace using-directives; use using-declarations instead

@@ -1,0 +1,138 @@
+{
+  "unit": "src/delaunayTriangulationSpherical",
+  "files": [
+    "src/delaunayTriangulationSpherical.h",
+    "src/delaunayTriangulationSpherical.cpp"
+  ],
+  "classes": [
+    "SphericalDelaunyTriangulation",
+    "MaglineTriangulation",
+    "LogCloser"
+  ],
+  "status": "done",
+  "created": "2026-10-09T21:46:36",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-09T21:46:22",
+      "label": "",
+      "head": "ac3843c",
+      "dirty_files": 0,
+      "audit": {
+        "score": 83,
+        "high": 3,
+        "medium": 18,
+        "low": 32,
+        "info": 0,
+        "documented": 18,
+        "public_total": 46,
+        "tests": []
+      },
+      "warnings": {
+        "target": 48,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wold-style-cast": 20,
+          "-Wfloat-conversion": 8,
+          "-Wunused-variable": 7,
+          "-Wshadow": 5,
+          "-Wunused-parameter": 2,
+          "-Wunused-value": 2,
+          "-Wsign-conversion": 1,
+          "-Wunused-but-set-variable=": 1,
+          "-Wreturn-type": 1,
+          "-Wconversion": 1
+        }
+      },
+      "tidy": {
+        "total": 374,
+        "by_check": {
+          "cppcoreguidelines-owning-memory": 76,
+          "cppcoreguidelines-avoid-magic-numbers": 75,
+          "cppcoreguidelines-no-malloc": 39,
+          "cert-err33-c": 36,
+          "modernize-use-nullptr": 35,
+          "misc-const-correctness": 22,
+          "bugprone-multi-level-implicit-pointer-conversion": 21,
+          "modernize-use-auto": 12,
+          "cppcoreguidelines-pro-type-cstyle-cast": 12,
+          "cppcoreguidelines-narrowing-conversions": 7,
+          "clang-analyzer-deadcode.DeadStores": 5,
+          "cppcoreguidelines-init-variables": 5,
+          "clang-analyzer-core.NonNullParamChecker": 4,
+          "performance-enum-size": 3,
+          "modernize-use-using": 3,
+          "bugprone-derived-method-shadowing-base-method": 3,
+          "bugprone-implicit-widening-of-multiplication-result": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "readability-inconsistent-declaration-parameter-name": 2,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "misc-unused-parameters": 2,
+          "google-explicit-constructor": 1,
+          "cppcoreguidelines-macro-usage": 1,
+          "cppcoreguidelines-prefer-member-initializer": 1,
+          "readability-convert-member-functions-to-static": 1,
+          "readability-simplify-boolean-expr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 38,
+        "by_category": {
+          "config": 2,
+          "undocumented": 28,
+          "incomplete": 8
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-10T13:21:48",
+      "label": "",
+      "head": "7b8ec8f",
+      "dirty_files": 5,
+      "audit": {
+        "score": 31,
+        "high": 0,
+        "medium": 6,
+        "low": 19,
+        "info": 0,
+        "documented": 41,
+        "public_total": 41,
+        "tests": [
+          "tests/test_delaunayTriangulationSpherical.cpp:10"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 150,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 73,
+          "cert-err33-c": 29,
+          "misc-const-correctness": 27,
+          "cppcoreguidelines-owning-memory": 16,
+          "performance-enum-size": 3,
+          "cppcoreguidelines-special-member-functions": 1,
+          "readability-simplify-boolean-expr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "7b8ec8f"
+  ],
+  "notes": "",
+  "updated": "2026-10-10T13:25:28"
+}

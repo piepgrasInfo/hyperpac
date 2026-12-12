@@ -1,0 +1,171 @@
+{
+  "unit": "src/instrument",
+  "files": [
+    "src/instrument.h",
+    "src/instrument.cpp"
+  ],
+  "classes": [
+    "Observation",
+    "ObservationMagnetometer",
+    "ObservationSpeed",
+    "ObservationXuBorovsky",
+    "ObservationVelocity",
+    "ObservationImage",
+    "Instrument",
+    "InstrumentMagnetometer",
+    "InstrumentSpeed",
+    "InstrumentVelocity",
+    "InstrumentXuBorovsky",
+    "Imager",
+    "Download",
+    "CoutFormat",
+    "LOSview"
+  ],
+  "status": "done",
+  "created": "2026-10-03T19:18:59",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-03T19:18:30",
+      "label": "",
+      "head": "5e017e3",
+      "dirty_files": 0,
+      "audit": {
+        "score": 227,
+        "high": 1,
+        "medium": 64,
+        "low": 94,
+        "info": 1,
+        "documented": 25,
+        "public_total": 161,
+        "tests": [
+          "tests/test_hcSpacecraft.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 110,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 66,
+          "-Wold-style-cast": 15,
+          "-Wconversion": 12,
+          "-Wfloat-conversion": 8,
+          "-Wsign-conversion": 3,
+          "-Wformat-overflow=": 3,
+          "-Wuseless-cast": 2,
+          "-Wunused-parameter": 1
+        }
+      },
+      "tidy": {
+        "total": 520,
+        "by_check": {
+          "misc-const-correctness": 165,
+          "cppcoreguidelines-avoid-magic-numbers": 102,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 46,
+          "modernize-use-nullptr": 22,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 18,
+          "modernize-use-auto": 17,
+          "cppcoreguidelines-narrowing-conversions": 14,
+          "google-explicit-constructor": 13,
+          "modernize-use-equals-default": 13,
+          "cert-err33-c": 13,
+          "cppcoreguidelines-special-member-functions": 12,
+          "cppcoreguidelines-owning-memory": 9,
+          "cppcoreguidelines-init-variables": 9,
+          "modernize-use-nodiscard": 8,
+          "cppcoreguidelines-pro-type-member-init": 8,
+          "modernize-avoid-c-arrays": 7,
+          "cppcoreguidelines-prefer-member-initializer": 6,
+          "readability-make-member-function-const": 5,
+          "performance-unnecessary-value-param": 4,
+          "modernize-raw-string-literal": 4,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 3,
+          "bugprone-command-processor": 3,
+          "readability-inconsistent-declaration-parameter-name": 2,
+          "modernize-use-using": 2,
+          "clang-analyzer-deadcode.DeadStores": 2,
+          "readability-container-size-empty": 2,
+          "cppcoreguidelines-pro-type-cstyle-cast": 2,
+          "modernize-deprecated-headers": 1,
+          "google-build-using-namespace": 1,
+          "bugprone-unused-local-non-trivial-variable": 1,
+          "misc-unused-parameters": 1,
+          "bugprone-integer-division": 1,
+          "readability-simplify-boolean-expr": 1,
+          "modernize-return-braced-init-list": 1,
+          "readability-redundant-string-init": 1,
+          "bugprone-unchecked-string-to-number-conversion": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 141,
+        "by_category": {
+          "config": 2,
+          "undocumented": 85,
+          "stale-doc": 7,
+          "incomplete": 47
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-03T22:20:15",
+      "label": "",
+      "head": "d965d8c",
+      "dirty_files": 5,
+      "audit": {
+        "score": 47,
+        "high": 0,
+        "medium": 2,
+        "low": 43,
+        "info": 1,
+        "documented": 117,
+        "public_total": 117,
+        "tests": [
+          "tests/test_hcSpacecraft.cpp:13",
+          "tests/test_instrument.cpp:9"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 115,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 46,
+          "misc-const-correctness": 31,
+          "performance-inefficient-string-concatenation": 9,
+          "cppcoreguidelines-owning-memory": 6,
+          "modernize-use-auto": 5,
+          "cppcoreguidelines-special-member-functions": 4,
+          "modernize-return-braced-init-list": 2,
+          "bugprone-integer-division": 2,
+          "performance-inefficient-vector-operation": 2,
+          "modernize-raw-string-literal": 2,
+          "modernize-use-nodiscard": 1,
+          "google-build-using-namespace": 1,
+          "bugprone-signed-bitwise": 1,
+          "modernize-pass-by-value": 1,
+          "clang-analyzer-deadcode.DeadStores": 1,
+          "performance-avoid-endl": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "d965d8c"
+  ],
+  "notes": "",
+  "updated": "2026-10-03T22:23:27"
+}

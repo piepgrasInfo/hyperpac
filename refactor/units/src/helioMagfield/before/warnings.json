@@ -1,0 +1,390 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/helioMagfield.cpp -o <tmp>/helioMagfield.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/magMapping.h",
+      "line": 38,
+      "col": 78,
+      "kind": "warning",
+      "message": "declaration of \u2018grid\u2019 shadows a member of \u2018threadParameterMagMapping\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 28,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 38,
+      "col": 48,
+      "kind": "warning",
+      "message": "declaration of \u2018threadRunning\u2019 shadows a member of \u2018threadParameterMagMapping\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 30,
+      "col": 28,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 37,
+      "col": 92,
+      "kind": "warning",
+      "message": "declaration of \u2018runningMutex\u2019 shadows a member of \u2018threadParameterMagMapping\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 27,
+      "col": 22,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 37,
+      "col": 55,
+      "kind": "warning",
+      "message": "declaration of \u2018numRunningThreads\u2019 shadows a member of \u2018threadParameterMagMapping\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 29,
+      "col": 28,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 37,
+      "col": 22,
+      "kind": "warning",
+      "message": "declaration of \u2018threadID\u2019 shadows a member of \u2018threadParameterMagMapping\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 26,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 47,
+      "col": 39,
+      "kind": "warning",
+      "message": "declaration of \u2018posStart\u2019 shadows a member of \u2018threadParameterMagMapping\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 33,
+      "col": 16,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 47,
+      "col": 23,
+      "kind": "warning",
+      "message": "declaration of \u2018magline\u2019 shadows a member of \u2018threadParameterMagMapping\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 32,
+      "col": 14,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/magMapping.h",
+      "line": 115,
+      "col": 18,
+      "kind": "warning",
+      "message": "\u2018virtual bool MagMapping::createAtHeight(const PFSSsolutionInfo&, LaplaceSolver&, double, uint, uint, double, bool, bool)\u2019 was hidden",
+      "flag": "-Woverloaded-virtual=",
+      "in_focus": false
+    },
+    {
+      "file": "src/DMagMapping.h",
+      "line": 27,
+      "col": 18,
+      "kind": "note",
+      "message": "  by \u2018virtual bool DMagMapping::createAtHeight(const PFSSsolutionInfo&, LaplaceSolver&, float, uint, uint, float, bool, bool)\u2019",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcDObjectND.h",
+      "line": 178,
+      "col": 18,
+      "kind": "warning",
+      "message": "\u2018void hcDObjectND<dim, vboDim>::update() [with unsigned int dim = 3; unsigned int vboDim = 9]\u2019 was hidden",
+      "flag": "-Woverloaded-virtual=",
+      "in_focus": false
+    },
+    {
+      "file": "src/helioMagfield.h",
+      "line": 54,
+      "col": 18,
+      "kind": "note",
+      "message": "  by \u2018virtual void HelioMagfield::update(const hcDate&, double, hcCamera3D*)\u2019",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 30,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class hcPlanet\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 30,
+      "col": 51,
+      "kind": "warning",
+      "message": "unused parameter \u2018other\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 37,
+      "col": 44,
+      "kind": "warning",
+      "message": "declaration of \u2018workDir\u2019 shadows a member of \u2018HelioMagfield\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.h",
+      "line": 17,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 70,
+      "col": 40,
+      "kind": "warning",
+      "message": "declaration of \u2018workDir\u2019 shadows a member of \u2018HelioMagfield\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.h",
+      "line": 17,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 149,
+      "col": 68,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 150,
+      "col": 73,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 151,
+      "col": 73,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 152,
+      "col": 72,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 153,
+      "col": 72,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 160,
+      "col": 90,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 203,
+      "col": 77,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 222,
+      "col": 79,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 236,
+      "col": 78,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 249,
+      "col": 158,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 250,
+      "col": 143,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 251,
+      "col": 143,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 252,
+      "col": 142,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 253,
+      "col": 142,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 426,
+      "col": 47,
+      "kind": "warning",
+      "message": "conversion from \u2018int128\u2019 {aka \u2018__int128\u2019} to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 427,
+      "col": 32,
+      "kind": "warning",
+      "message": "conversion from \u2018int128\u2019 {aka \u2018__int128\u2019} to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/helioMagfield.cpp",
+      "line": 451,
+      "col": 41,
+      "kind": "warning",
+      "message": "unused parameter \u2018window\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 21,
+    "errors_target": 0,
+    "warnings_other": 9,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wsign-conversion": 14,
+      "-Wunused-parameter": 2,
+      "-Wshadow": 2,
+      "-Wconversion": 2,
+      "-Wextra": 1
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

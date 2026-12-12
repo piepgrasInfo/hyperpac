@@ -1,0 +1,361 @@
+# src/delaunayTriangulationSpherical
+$ /usr/bin/clang-tidy src/delaunayTriangulationSpherical.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/delaunayTriangulationSpherical\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 374 diagnostic(s) in 26 check(s)
+
+## cppcoreguidelines-owning-memory (76)
+- `src/delaunayTriangulationSpherical.cpp:41` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:47` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:95` initializing non-owner 'FILE *' (aka 'struct _IO_FILE *') with a newly created 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:101` initializing non-owner 'FILE *' (aka 'struct _IO_FILE *') with a newly created 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:106` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:107` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:121` assigning newly created 'gsl::owner<>' to non-owner 'DelVert *'
+- `src/delaunayTriangulationSpherical.cpp:155` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/delaunayTriangulationSpherical.cpp:168` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:185` assigning newly created 'gsl::owner<>' to non-owner 'FILE *' (aka 'struct _IO_FILE *')
+- `src/delaunayTriangulationSpherical.cpp:207` initializing non-owner 'DelVert **' with a newly created 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:208` initializing non-owner 'DelVert **' with a newly created 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:241` initializing non-owner 'DelPoint **' with a newly created 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:242` initializing non-owner 'DelVert **' with a newly created 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:321` assigning newly created 'gsl::owner<>' to non-owner 'DelVert *'
+- `src/delaunayTriangulationSpherical.cpp:337` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:340` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/delaunayTriangulationSpherical.cpp:343` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/delaunayTriangulationSpherical.cpp:345` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:346` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:347` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:382` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/delaunayTriangulationSpherical.cpp:384` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:385` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:386` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:419` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:426` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/delaunayTriangulationSpherical.cpp:428` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:429` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:430` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:448` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:449` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:452` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:491` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:496` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:513` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:518` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:535` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:540` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/delaunayTriangulationSpherical.cpp:566` calling legacy resource function without passing a 'gsl::owner<>'
+- … +36 more
+
+## cppcoreguidelines-avoid-magic-numbers (75)
+- `src/delaunayTriangulationSpherical.h:69` 1000 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:206` 100 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:608` 6 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:666` 180 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:666` 150 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:666` 20 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:666` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:674` 200 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:674` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:680` 200 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:680` 100 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:680` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:689` 200 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:689` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:693` 200 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:693` 100 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:693` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:702` 200 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:702` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:706` 200 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:706` 100 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:706` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:733` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:733` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:742` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:742` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:748` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:748` 255 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:954` 0.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:959` 0.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:964` 0.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:990` 0.5 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:1242` 6 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:1252` 1E36 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:1253` 1E36 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:1279` 400 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:1337` 180 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:1337` 150 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:1337` 20 is a magic number; consider replacing it with a named constant
+- `src/delaunayTriangulationSpherical.cpp:1337` 255 is a magic number; consider replacing it with a named constant
+- … +35 more
+
+## cppcoreguidelines-no-malloc (39)
+- `src/delaunayTriangulationSpherical.cpp:41` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:47` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:207` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:208` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:241` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:242` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:345` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:346` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:347` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:384` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:385` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:386` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:428` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:429` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:430` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:448` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:449` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:452` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:496` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:518` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:540` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:571` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:580` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:607` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:608` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:609` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:751` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:752` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:753` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:1080` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:1082` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:1096` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:1098` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:1241` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:1242` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:1243` do not manage memory manually; consider a container or a smart pointer
+- `src/delaunayTriangulationSpherical.cpp:1497` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:1498` do not manage memory manually; use RAII
+- `src/delaunayTriangulationSpherical.cpp:1499` do not manage memory manually; use RAII
+
+## cert-err33-c (36)
+- `src/delaunayTriangulationSpherical.cpp:106` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:107` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:123` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:129` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:152` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:167` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:168` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:195` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:196` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:197` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:198` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:199` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:239` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:261` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:299` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:304` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:323` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:336` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:337` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:356` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:362` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:393` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:410` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:419` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:437` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:444` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:464` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:474` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:491` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:513` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:535` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:559` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:566` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:586` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:588` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/delaunayTriangulationSpherical.cpp:920` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## modernize-use-nullptr (35)
+- `src/delaunayTriangulationSpherical.cpp:39` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:45` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:57` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:58` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:81` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:114` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:116` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:182` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:211` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:246` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:247` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:271` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:275` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:279` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:366` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:368` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:369` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:371` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:372` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:374` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:550` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:554` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:837` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:838` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:839` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:860` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:860` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:860` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:943` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:1027` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:1079` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:1095` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:1105` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:1114` use nullptr
+- `src/delaunayTriangulationSpherical.cpp:1123` use nullptr
+
+## misc-const-correctness (22)
+- `src/delaunayTriangulationSpherical.cpp:79` pointee of variable 'vert' of type 'DelVert *' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:118` variable 'tester' of type 'bool' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:187` variable 'numMaxSlots' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:191` variable 'maxTriangleFlatness' of type 'float' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:206` variable 'numMaxNewVerts' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:263` pointee of variable 'vertex' of type 'DelVert *' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:597` variable 'numOccupiedSlots' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:623` variable 'radius' of type 'float' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:761` variable 'id' of type 'int' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:929` variable 'numLoop' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:932` variable 'radius' of type 'float' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:968` variable 'numTry' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1043` variable 'numMaxSlots' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1075` variable 'numMaxSlots' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1076` variable 'occupied' of type 'std::vector<bool> &' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1077` variable 'elements' of type 'std::vector<DelVert *> &' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1103` variable 'vertex' of type 'DelVert &' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1234` variable 'numOccupiedSlots' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1235` variable 'occupied' of type 'std::vector<bool> &' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1236` variable 'elements' of type 'std::vector<DelVert *> &' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1294` variable 'partOfFT' of type 'bool' can be declared 'const'
+- `src/delaunayTriangulationSpherical.cpp:1295` variable 'radius' of type 'float' can be declared 'const'
+
+## bugprone-multi-level-implicit-pointer-conversion (21)
+- `src/delaunayTriangulationSpherical.cpp:41` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:47` multilevel pointer conversion from 'DelPoint **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:345` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:346` multilevel pointer conversion from 'DelPoint **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:347` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:384` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:385` multilevel pointer conversion from 'DelPoint **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:386` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:428` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:429` multilevel pointer conversion from 'DelPoint **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:430` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:448` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:449` multilevel pointer conversion from 'DelPoint **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:452` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:496` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:518` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:540` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:571` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:580` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:1080` multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast
+- `src/delaunayTriangulationSpherical.cpp:1096` multilevel pointer conversion from 'DelPoint **' to 'void *', please use explicit cast
+
+## modernize-use-auto (12)
+- `src/delaunayTriangulationSpherical.cpp:207` use auto when initializing with a cast to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:208` use auto when initializing with a cast to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:241` use auto when initializing with a cast to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:242` use auto when initializing with a cast to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:605` use auto when initializing with new to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:606` use auto when initializing with new to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:807` use auto when initializing with new to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:869` use auto when initializing with new to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:1208` use auto when initializing with a cast to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:1238` use auto when initializing with new to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:1239` use auto when initializing with new to avoid duplicating the type name
+- `src/delaunayTriangulationSpherical.cpp:1240` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-pro-type-cstyle-cast (12)
+- `src/delaunayTriangulationSpherical.cpp:207` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:208` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:241` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:242` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:607` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:608` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:609` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:1082` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:1098` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:1241` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:1242` do not use C-style cast to convert between unrelated types
+- `src/delaunayTriangulationSpherical.cpp:1243` do not use C-style cast to convert between unrelated types
+
+## cppcoreguidelines-narrowing-conversions (7)
+- `src/delaunayTriangulationSpherical.cpp:990` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationSpherical.cpp:1013` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `src/delaunayTriangulationSpherical.cpp:1064` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationSpherical.cpp:1147` narrowing conversion from 'double' to 'float'
+- `src/delaunayTriangulationSpherical.cpp:1355` narrowing conversion from 'float' to 'unsigned char'
+- `src/delaunayTriangulationSpherical.cpp:1388` narrowing conversion from 'float' to 'unsigned char'
+- `src/delaunayTriangulationSpherical.cpp:1421` narrowing conversion from 'float' to 'unsigned char'
+
+## clang-analyzer-deadcode.DeadStores (5)
+- `src/delaunayTriangulationSpherical.cpp:233` Value stored to 'numVertOnDeletionListAbs' is never read
+- `src/delaunayTriangulationSpherical.cpp:505` Value stored to 'result' is never read
+- `src/delaunayTriangulationSpherical.cpp:527` Value stored to 'result' is never read
+- `src/delaunayTriangulationSpherical.cpp:990` Value stored to 'areaNormed' is never read
+- `src/delaunayTriangulationSpherical.cpp:1075` Value stored to 'numMaxSlots' during its initialization is never read
+
+## cppcoreguidelines-init-variables (5)
+- `src/delaunayTriangulationSpherical.cpp:311` variable 'newTriangle' is not initialized
+- `src/delaunayTriangulationSpherical.cpp:951` variable 'newInsertionPoint' is not initialized
+- `src/delaunayTriangulationSpherical.cpp:1298` variable 'payload' is not initialized
+- `src/delaunayTriangulationSpherical.cpp:1299` variable 'color' is not initialized
+- `src/delaunayTriangulationSpherical.cpp:1305` variable 'texValue' is not initialized
+
+## clang-analyzer-core.NonNullParamChecker (4)
+- `src/delaunayTriangulationSpherical.cpp:106` Null pointer passed to 1st parameter expecting 'nonnull'
+- `src/delaunayTriangulationSpherical.cpp:107` Null pointer passed to 1st parameter expecting 'nonnull'
+- `src/delaunayTriangulationSpherical.cpp:195` Null pointer passed to 1st parameter expecting 'nonnull'
+- `src/delaunayTriangulationSpherical.cpp:920` Null pointer passed to 1st parameter expecting 'nonnull'
+
+## performance-enum-size (3)
+- `src/delaunayTriangulationSpherical.h:13` enum 'textureIdentifier' uses a larger base type ('unsigned int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size
+- `src/delaunayTriangulationSpherical.h:16` enum 'primitiveIdentifier' uses a larger base type ('unsigned int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size
+- `src/delaunayTriangulationSpherical.h:19` enum 'maglineDrawer' uses a larger base type ('unsigned int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size
+
+## modernize-use-using (3)
+- `src/delaunayTriangulationSpherical.h:14` use 'using' instead of 'typedef'
+- `src/delaunayTriangulationSpherical.h:17` use 'using' instead of 'typedef'
+- `src/delaunayTriangulationSpherical.h:20` use 'using' instead of 'typedef'
+
+## bugprone-derived-method-shadowing-base-method (3)
+- `src/delaunayTriangulationSpherical.h:105` 'MaglineTriangulation::clear' shadows method with the same name in class 'SphericalDelaunyTriangulation'
+- `src/delaunayTriangulationSpherical.h:106` 'MaglineTriangulation::initNULL' shadows method with the same name in class 'SphericalDelaunyTriangulation'
+- `src/delaunayTriangulationSpherical.h:107` 'MaglineTriangulation::init' shadows method with the same name in class 'SphericalDelaunyTriangulation'
+
+## bugprone-implicit-widening-of-multiplication-result (3)
+- `src/delaunayTriangulationSpherical.cpp:605` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `src/delaunayTriangulationSpherical.cpp:1238` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `src/delaunayTriangulationSpherical.cpp:1239` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## cppcoreguidelines-special-member-functions (2)
+- `src/delaunayTriangulationSpherical.h:24` class 'SphericalDelaunyTriangulation' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `src/delaunayTriangulationSpherical.h:97` class 'MaglineTriangulation' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## readability-inconsistent-declaration-parameter-name (2)
+- `src/delaunayTriangulationSpherical.h:45` function 'SphericalDelaunyTriangulation::SphericalDelaunyTriangulation' has a definition with different parameter names
+- `src/delaunayTriangulationSpherical.h:50` function 'SphericalDelaunyTriangulation::init' has a definition with different parameter names
+
+## cppcoreguidelines-pro-type-member-init (2)
+- `src/delaunayTriangulationSpherical.cpp:20` constructor does not initialize these fields: area, numBoundaryVertices, boundaryVertices, numBoundaryPoints, boundaryPoints, numTooFlat
+- `src/delaunayTriangulationSpherical.cpp:1173` constructor does not initialize these fields: flux
+
+## misc-unused-parameters (2)
+- `src/delaunayTriangulationSpherical.cpp:112` parameter 'maxTriangleFlatness' is unused
+- `src/delaunayTriangulationSpherical.cpp:1195` parameter 'numMaxVerts' is unused
+
+## google-explicit-constructor (1)
+- `src/delaunayTriangulationSpherical.h:102` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## cppcoreguidelines-macro-usage (1)
+- `src/delaunayTriangulationSpherical.cpp:17` macro 'numMaxPointsInStorage' used to declare a constant; consider using a 'constexpr' constant
+
+## cppcoreguidelines-prefer-member-initializer (1)
+- `src/delaunayTriangulationSpherical.cpp:22` 'classID' should be initialized in a member initializer of the constructor
+
+## readability-convert-member-functions-to-static (1)
+- `src/delaunayTriangulationSpherical.cpp:72` method 'numOfVerticesContainingLine' can be made static
+
+## readability-simplify-boolean-expr (1)
+- `src/delaunayTriangulationSpherical.cpp:126` redundant boolean literal in if statement condition

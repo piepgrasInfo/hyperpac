@@ -1,0 +1,58 @@
+# doxygen warnings for src/synPhotMagfield.h, src/synPhotMagfield.cpp: 48 (config 2, incomplete 31, undocumented 15)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (15)
+- `src/synPhotMagfield.h:26` Member SynopticInfo(originID id, hcFloat maxSinLat, uint CRnum, uint dailyID=0) (function) of class SynopticInfo is not documented.
+- `src/synPhotMagfield.h:41` Member initNULL() (function) of class SynopticInfo is not documented.
+- `src/synPhotMagfield.h:42` Member clear() (function) of class SynopticInfo is not documented.
+- `src/synPhotMagfield.h:43` Member init(originID id, hcFloat maxSinLat, uint CRnum, uint dailyID) (function) of class SynopticInfo is not documented.
+- `src/synPhotMagfield.h:64` Member initNULL() (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:66` Member load(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:67` Member openKPVT(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:68` Member openWSO(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:69` Member openWSOconverted(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:70` Member openSOHOMDI(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:71` Member openSOHOMDI_DAILY(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:72` Member openNSOGONG(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:73` Member openSDOHMI(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:74` Member openVerDAILY(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+- `src/synPhotMagfield.h:75` Member openOwnFormat(const std::string &filename) (function) of class SynPhotMagfield is not documented.
+
+## incomplete (31)
+- `src/synPhotMagfield.cpp:715` parameters of member SynPhotMagfield::remeshImage are not documented
+- `src/synPhotMagfield.cpp:715` return type of member SynPhotMagfield::remeshImage is not documented
+- `src/synPhotMagfield.h:25` parameters of member SynopticInfo::SynopticInfo are not documented
+- `src/synPhotMagfield.h:29` parameters of member SynopticInfo::operator= are not documented
+- `src/synPhotMagfield.h:29` return type of member SynopticInfo::operator= is not documented
+- `src/synPhotMagfield.h:31` parameters of member SynopticInfo::operator== are not documented
+- `src/synPhotMagfield.h:31` return type of member SynopticInfo::operator== is not documented
+- `src/synPhotMagfield.h:33` parameters of member SynopticInfo::operator> are not documented
+- `src/synPhotMagfield.h:33` return type of member SynopticInfo::operator> is not documented
+- `src/synPhotMagfield.h:35` parameters of member SynopticInfo::operator< are not documented
+- `src/synPhotMagfield.h:35` return type of member SynopticInfo::operator< is not documented
+- `src/synPhotMagfield.h:37` parameters of member SynopticInfo::exportBinary are not documented
+- `src/synPhotMagfield.h:37` return type of member SynopticInfo::exportBinary is not documented
+- `src/synPhotMagfield.h:39` parameters of member SynopticInfo::importBinary are not documented
+- `src/synPhotMagfield.h:39` return type of member SynopticInfo::importBinary is not documented
+- `src/synPhotMagfield.h:46` parameters of member SynopticInfo::dump are not documented
+- `src/synPhotMagfield.h:59` parameters of member SynPhotMagfield::SynPhotMagfield are not documented
+- `src/synPhotMagfield.h:62` parameters of member SynPhotMagfield::operator= are not documented
+- `src/synPhotMagfield.h:62` return type of member SynPhotMagfield::operator= is not documented
+- `src/synPhotMagfield.h:78` parameters of member SynPhotMagfield::createLOSfromGrid are not documented
+- `src/synPhotMagfield.h:78` return type of member SynPhotMagfield::createLOSfromGrid is not documented
+- `src/synPhotMagfield.h:82` parameters of member SynPhotMagfield::loadDipole are not documented
+- `src/synPhotMagfield.h:82` return type of member SynPhotMagfield::loadDipole is not documented
+- `src/synPhotMagfield.h:91` parameters of member SynPhotMagfield::cropPolesFromImage are not documented
+- `src/synPhotMagfield.h:94` parameters of member SynPhotMagfield::convertWSOtxtToWSOfits are not documented
+- `src/synPhotMagfield.h:94` return type of member SynPhotMagfield::convertWSOtxtToWSOfits is not documented
+- `src/synPhotMagfield.h:97` parameters of member SynPhotMagfield::save are not documented
+- `src/synPhotMagfield.h:97` return type of member SynPhotMagfield::save is not documented
+- `src/synPhotMagfield.h:100` parameters of member SynPhotMagfield::addHomWhiteNoise are not documented
+- `src/synPhotMagfield.h:103` parameters of member SynPhotMagfield::addPixelNoise are not documented
+- `src/synPhotMagfield.h:106` parameters of member SynPhotMagfield::addSignedFractionNoise are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

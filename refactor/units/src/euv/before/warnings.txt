@@ -1,0 +1,118 @@
+# src/euv
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/euv.cpp -o <tmp>/euv.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./src/pfssSolution.h:7,
+                 from ./src/DPFSSsolution.h:6,
+                 from ./src/euv.h:11,
+                 from src/euv.cpp:1:
+src/euv.cpp:25:33: warning: unused parameter ‘other’ [-Wunused-parameter]
+   25 | EUVdata::EUVdata(const EUVdata &other)
+      |                  ~~~~~~~~~~~~~~~^~~~~
+src/euv.cpp:78:53: warning: format ‘%s’ expects argument of type ‘char*’, but argument 2 has type ‘const std::string’ {aka ‘const std::__cxx11::basic_string<char>’} [-Wformat=]
+   78 |                 printf("ERROR! EUVdata::init: File %s could not be opened!\n", filename);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                       |                             |
+      |                       |                             char*
+      |                       const std::string {aka const std::__cxx11::basic_string<char>}
+src/euv.cpp:90:67: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   90 |         crNum                           = boost::lexical_cast<int>(what[1]);
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+src/euv.cpp:91:67: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   91 |         wavelength                      = boost::lexical_cast<int>(what[2]);
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+src/euv.cpp:121:54: warning: unused parameter ‘other’ [-Wunused-parameter]
+  121 | EUVmapSolution::EUVmapSolution(const EUVmapSolution &other)
+      |                                ~~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/euv.cpp:127:66: warning: declaration of ‘euv’ shadows a member of ‘EUVmapSolution’ [-Wshadow]
+  127 | EUVmapSolution::EUVmapSolution(DPFSSsolution &solution, EUVdata &euv)
+      |                                                         ~~~~~~~~~^~~
+   58 |         EUVdata *euv;                                                           /*!< \brief not-owning pointer to EUV data                                                                                      */
+      |                  ^~~
+src/euv.cpp:127:47: warning: declaration of ‘solution’ shadows a member of ‘EUVmapSolution’ [-Wshadow]
+  127 | EUVmapSolution::EUVmapSolution(DPFSSsolution &solution, EUVdata &euv)
+      |                                ~~~~~~~~~~~~~~~^~~~~~~~
+   57 |         DPFSSsolution *solution;                                        /*!< \brief not-owning pointer to solution the EUV image is to be compared to           */
+      |                        ^~~~~~~~
+src/euv.cpp:159:61: warning: declaration of ‘euv’ shadows a member of ‘EUVmapSolution’ [-Wshadow]
+  159 | void EUVmapSolution::init(DPFSSsolution &solution, EUVdata &euv)
+      |                                                    ~~~~~~~~~^~~
+   58 |         EUVdata *euv;                                                           /*!< \brief not-owning pointer to EUV data                                                                                      */
+      |                  ^~~
+src/euv.cpp:159:42: warning: declaration of ‘solution’ shadows a member of ‘EUVmapSolution’ [-Wshadow]
+  159 | void EUVmapSolution::init(DPFSSsolution &solution, EUVdata &euv)
+      |                           ~~~~~~~~~~~~~~~^~~~~~~~
+   57 |         DPFSSsolution *solution;                                        /*!< \brief not-owning pointer to solution the EUV image is to be compared to           */
+      |                        ^~~~~~~~
+src/euv.cpp:180:67: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  180 |                 magmap.createAtHeight(info, solution.solver, r_sol+euv.height, nTheta, nPhi, 14.5/15.0, true, true);
+      |                                                              ~~~~~^~~~~~~~~~~
+src/euv.cpp:180:98: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.6666666666666667e-1’ to ‘9.66666639e-1f’ [-Wfloat-conversion]
+  180 |                 magmap.createAtHeight(info, solution.solver, r_sol+euv.height, nTheta, nPhi, 14.5/15.0, true, true);
+      |                                                                                              ~~~~^~~~~
+src/euv.cpp:204:1: warning: base class ‘class hcPlanet’ should be explicitly initialized in the copy constructor [-Wextra]
+  204 | DEUVdata::DEUVdata(const DEUVdata &other )
+      | ^~~~~~~~
+src/euv.cpp:204:36: warning: unused parameter ‘other’ [-Wunused-parameter]
+  204 | DEUVdata::DEUVdata(const DEUVdata &other )
+      |                    ~~~~~~~~~~~~~~~~^~~~~
+src/euv.cpp:307:54: warning: unused parameter ‘other’ [-Wunused-parameter]
+  307 | EITobservation::EITobservation(const EITobservation &other)
+      |                                ~~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/euv.cpp:313:46: warning: declaration of ‘starSystem’ shadows a member of ‘EITobservation’ [-Wshadow]
+  313 | EITobservation::EITobservation(hcStarSystem *starSystem, uint crNum)
+      |                                ~~~~~~~~~~~~~~^~~~~~~~~~
+  112 |         hcStarSystem *starSystem;                                       /*!< \brief not-owning pointer to star system this observation is to be drawn in        */
+      |                       ^~~~~~~~~~
+src/euv.cpp:382:41: warning: declaration of ‘starSystem’ shadows a member of ‘EITobservation’ [-Wshadow]
+  382 | void EITobservation::init(hcStarSystem *starSystem, uint crNum)
+      |                           ~~~~~~~~~~~~~~^~~~~~~~~~
+  112 |         hcStarSystem *starSystem;                                       /*!< \brief not-owning pointer to star system this observation is to be drawn in        */
+      |                       ^~~~~~~~~~
+src/euv.cpp:425:69: warning: unused parameter ‘numTheta’ [-Wunused-parameter]
+  425 | bool EITobservation::footpointAnalysis(PFSSsolution &solution, uint numTheta, uint numPhi)
+      |                                                                ~~~~~^~~~~~~~
+src/euv.cpp:425:84: warning: unused parameter ‘numPhi’ [-Wunused-parameter]
+  425 | bool EITobservation::footpointAnalysis(PFSSsolution &solution, uint numTheta, uint numPhi)
+      |                                                                               ~~~~~^~~~~~
+src/euv.cpp:452:1: warning: base class ‘class hcSortedListStorage<EITobservation>’ should be explicitly initialized in the copy constructor [-Wextra]
+  452 | EITcontainer::EITcontainer(const EITcontainer &other)
+      | ^~~~~~~~~~~~
+src/euv.cpp:452:48: warning: unused parameter ‘other’ [-Wunused-parameter]
+  452 | EITcontainer::EITcontainer(const EITcontainer &other)
+      |                            ~~~~~~~~~~~~~~~~~~~~^~~~~
+src/euv.cpp:458:42: warning: declaration of ‘starSystem’ shadows a member of ‘EITcontainer’ [-Wshadow]
+  458 | EITcontainer::EITcontainer(hcStarSystem *starSystem)
+      |                            ~~~~~~~~~~~~~~^~~~~~~~~~
+  148 |         hcStarSystem *starSystem;                                                       /*!< \brief not-owning pointer to starSystem in which EUV data is to be drawn   */
+      |                       ^~~~~~~~~~
+src/euv.cpp:485:39: warning: declaration of ‘starSystem’ shadows a member of ‘EITcontainer’ [-Wshadow]
+  485 | void EITcontainer::init(hcStarSystem *starSystem)
+      |                         ~~~~~~~~~~~~~~^~~~~~~~~~
+  148 |         hcStarSystem *starSystem;                                                       /*!< \brief not-owning pointer to starSystem in which EUV data is to be drawn   */
+      |                       ^~~~~~~~~~
+src/euv.cpp:508:56: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  508 |         int retval = hcSortedListStorage::insertElement(*obs);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/euv.cpp:388:27: warning: ‘CR’ directive writing 2 bytes into a region of size between 1 and 1000 [-Wformat-overflow=]
+  388 |         sprintf(fn171, "%sCR%u_171A_c.fits", directory, crNum);
+      |                           ^~
+  388 |         sprintf(fn171, "%sCR%u_171A_c.fits", directory, crNum);
+      |         ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/euv.cpp:389:27: warning: ‘CR’ directive writing 2 bytes into a region of size between 1 and 1000 [-Wformat-overflow=]
+  389 |         sprintf(fn195, "%sCR%u_195A_c.fits", directory, crNum);
+      |                           ^~
+  389 |         sprintf(fn195, "%sCR%u_195A_c.fits", directory, crNum);
+      |         ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/euv.cpp:390:27: warning: ‘CR’ directive writing 2 bytes into a region of size between 1 and 1000 [-Wformat-overflow=]
+  390 |         sprintf(fn284, "%sCR%u_284A_c.fits", directory, crNum);
+      |                           ^~
+  390 |         sprintf(fn284, "%sCR%u_284A_c.fits", directory, crNum);
+      |         ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/euv.cpp:391:27: warning: ‘CR’ directive writing 2 bytes into a region of size between 1 and 1000 [-Wformat-overflow=]
+  391 |         sprintf(fn304, "%sCR%u_304A_c.fits", directory, crNum);
+      |                           ^~
+  391 |         sprintf(fn304, "%sCR%u_304A_c.fits", directory, crNum);
+      |         ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+check: 27 warning(s), 0 error(s) in the target files; 21 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

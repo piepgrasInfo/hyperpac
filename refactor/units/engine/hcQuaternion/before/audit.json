@@ -1,0 +1,104 @@
+{
+  "files": [
+    "engine/hcQuaternion.h",
+    "engine/hcQuaternion.cpp"
+  ],
+  "classes": [
+    "hcQuaternion"
+  ],
+  "score": 12,
+  "counts": {
+    "medium": 4,
+    "low": 4
+  },
+  "documented": [
+    7,
+    13
+  ],
+  "tests": [
+    "tests/test_hcMatrix.cpp:21"
+  ],
+  "by_id": {
+    "S01": 2,
+    "S02": 1,
+    "S09": 1,
+    "C01": 1,
+    "D01": 1,
+    "D04": 1,
+    "L06": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcQuaternion.h",
+      "line": 16,
+      "subject": "hcQuaternion",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcQuaternion.h",
+      "line": 29,
+      "subject": "hcQuaternion",
+      "message": "constructor `hcQuaternion(const btQuaternion &other)` is callable with one argument and not `explicit`: `hcQuaternion x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcQuaternion.h",
+      "line": 34,
+      "subject": "hcQuaternion",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcQuaternion.h",
+      "line": 19,
+      "subject": "hcQuaternion",
+      "message": "4 public data member(s) (x, y, z, w) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcQuaternion.h",
+      "line": 38,
+      "subject": "hcQuaternion",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): set (L38, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcQuaternion.h",
+      "line": 19,
+      "subject": "hcQuaternion",
+      "message": "6/13 public members undocumented: x (L19), y (L20), z (L21), w (L22), set (L38), interpolate (L40).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcQuaternion.h",
+      "line": 1,
+      "subject": "hcQuaternion.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcQuaternion.cpp",
+      "line": 113,
+      "subject": "hcQuaternion.cpp",
+      "message": "marker: TODO: change var names etc.",
+      "verify": false
+    }
+  ]
+}

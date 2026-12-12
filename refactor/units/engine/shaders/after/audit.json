@@ -1,0 +1,32 @@
+{
+  "files": [
+    "engine/shaders.h",
+    "engine/shaders.cpp"
+  ],
+  "classes": [],
+  "score": 1,
+  "counts": {
+    "low": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [
+    "tests/test_shaders.cpp:14"
+  ],
+  "by_id": {
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/shaders.cpp",
+      "line": 42,
+      "subject": "shaders.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L42, L71, L73): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    }
+  ]
+}

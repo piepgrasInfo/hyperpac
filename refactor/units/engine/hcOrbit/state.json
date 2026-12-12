@@ -1,0 +1,118 @@
+{
+  "unit": "engine/hcOrbit",
+  "files": [
+    "engine/hcOrbit.h",
+    "engine/hcOrbit.cpp"
+  ],
+  "classes": [
+    "hcOrbit",
+    "hcObliquity"
+  ],
+  "status": "done",
+  "created": "2026-10-01T22:04:29",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-01T22:04:27",
+      "label": "",
+      "head": "e1f7d2e",
+      "dirty_files": 3,
+      "audit": {
+        "score": 35,
+        "high": 1,
+        "medium": 8,
+        "low": 14,
+        "info": 0,
+        "documented": 18,
+        "public_total": 40,
+        "tests": []
+      },
+      "warnings": {
+        "target": 37,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 17,
+          "-Wfloat-conversion": 11,
+          "-Wold-style-cast": 5,
+          "-Wuseless-cast": 2,
+          "-Wconversion": 1,
+          "-Wunused-variable": 1
+        }
+      },
+      "tidy": {
+        "total": 106,
+        "by_check": {
+          "misc-const-correctness": 31,
+          "cppcoreguidelines-avoid-magic-numbers": 19,
+          "cppcoreguidelines-prefer-member-initializer": 18,
+          "cppcoreguidelines-narrowing-conversions": 12,
+          "readability-make-member-function-const": 6,
+          "cppcoreguidelines-init-variables": 5,
+          "cppcoreguidelines-pro-type-member-init": 4,
+          "bugprone-integer-division": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "modernize-use-equals-default": 2,
+          "modernize-use-nodiscard": 2,
+          "bugprone-implicit-widening-of-multiplication-result": 1,
+          "modernize-use-auto": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 27,
+        "by_category": {
+          "config": 2,
+          "incomplete": 6,
+          "undocumented": 19
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-02T02:58:36",
+      "label": "",
+      "head": "8f94bfd",
+      "dirty_files": 14,
+      "audit": {
+        "score": 4,
+        "high": 0,
+        "medium": 0,
+        "low": 4,
+        "info": 0,
+        "documented": 31,
+        "public_total": 31,
+        "tests": [
+          "tests/test_hcOrbit.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 13,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 7,
+          "bugprone-integer-division": 2,
+          "misc-const-correctness": 2,
+          "modernize-return-braced-init-list": 2
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "1e4c830",
+    "3f0d74e"
+  ],
+  "notes": "",
+  "updated": "2026-10-02T03:05:15"
+}

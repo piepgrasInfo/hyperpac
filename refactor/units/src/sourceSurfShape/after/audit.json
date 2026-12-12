@@ -1,0 +1,105 @@
+{
+  "files": [
+    "src/sourceSurfShape.h",
+    "src/sourceSurfShape.cpp"
+  ],
+  "classes": [
+    "PFSS_surfaceShape",
+    "PFSS_ellipsoidShape",
+    "PFSS_sphericalShape"
+  ],
+  "score": 7,
+  "counts": {
+    "low": 7,
+    "info": 1
+  },
+  "documented": [
+    21,
+    21
+  ],
+  "tests": [
+    "tests/test_sourceSurfShape.cpp:9"
+  ],
+  "by_id": {
+    "S06": 1,
+    "S09": 3,
+    "M08": 1,
+    "L01": 1,
+    "L06": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 42,
+      "subject": "PFSS_surfaceShape",
+      "message": "2 virtual function(s) in a derived class without `override` (isInside, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 34,
+      "subject": "PFSS_surfaceShape",
+      "message": "3 public data member(s) (shapeID, surfaceShapeLookup, grid) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 62,
+      "subject": "PFSS_surfaceShape",
+      "message": "1 raw pointer parameter(s) in the public API (create3Dmodel(const uint *lu)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 88,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "3 public data member(s) (a2, b2, c2) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 115,
+      "subject": "PFSS_sphericalShape",
+      "message": "1 public data member(s) (radius) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 10,
+      "subject": "sourceSurfShape.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 492,
+      "subject": "sourceSurfShape.cpp",
+      "message": "marker: TODO!\" was all they printed",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 377,
+      "subject": "PFSS_surfaceShape::create3Dmodel",
+      "message": "109-line function.",
+      "verify": false
+    }
+  ]
+}

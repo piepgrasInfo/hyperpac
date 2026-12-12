@@ -1,0 +1,578 @@
+{
+  "files": [
+    "engine/hcDFragment2D.h",
+    "engine/hcDFragment2D.cpp"
+  ],
+  "classes": [
+    "hcDFragment2D",
+    "hcDPoint2D",
+    "hcDLineSeg2D",
+    "hcDCircle2D",
+    "hcDRectangle2D",
+    "hcDFrame2D",
+    "hcDHypLineSeg2D"
+  ],
+  "score": 95,
+  "counts": {
+    "medium": 32,
+    "low": 26,
+    "high": 1
+  },
+  "documented": [
+    14,
+    51
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 14,
+    "S02": 7,
+    "S06": 7,
+    "D01": 9,
+    "S07": 6,
+    "S08": 3,
+    "S09": 3,
+    "C01": 1,
+    "M08": 1,
+    "D04": 1,
+    "L06": 1,
+    "M02": 1,
+    "M05": 1,
+    "L04": 1,
+    "L13": 1,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 12,
+      "subject": "hcDFragment2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 16,
+      "subject": "hcDFragment2D",
+      "message": "constructor `hcDFragment2D(uint numVertices = 1, uint numIndices = 1)` is callable with one argument and not `explicit`: `hcDFragment2D x = numVertices;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 19,
+      "subject": "hcDFragment2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 25,
+      "subject": "hcDFragment2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 12,
+      "subject": "hcDFragment2D",
+      "message": "class hcDFragment2D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 19,
+      "subject": "hcDFragment2D",
+      "message": "4/6 public members undocumented: ~hcDFragment2D (L19), operator= (L21), init (L23), dump (L25).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 29,
+      "subject": "hcDPoint2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 34,
+      "subject": "hcDPoint2D",
+      "message": "constructor `hcDPoint2D(const Vec2D& vec)` is callable with one argument and not `explicit`: `hcDPoint2D x = vec;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 36,
+      "subject": "hcDPoint2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 42,
+      "subject": "hcDPoint2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 40,
+      "subject": "hcDPoint2D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 29,
+      "subject": "hcDPoint2D",
+      "message": "class hcDPoint2D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 34,
+      "subject": "hcDPoint2D",
+      "message": "5/7 public members undocumented: hcDPoint2D (L34), ~hcDPoint2D (L36), operator= (L38), init (L40), dump (L42).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 49,
+      "subject": "hcDLineSeg2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 55,
+      "subject": "hcDLineSeg2D",
+      "message": "constructor `hcDLineSeg2D(const hcLine<2>& line = hcLine(), float lambda_i = 0.0, float lambda_f = 1.0)` is callable with one argument and not `explicit`: `hcDLineSeg2D x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 60,
+      "subject": "hcDLineSeg2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 66,
+      "subject": "hcDLineSeg2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 64,
+      "subject": "hcDLineSeg2D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 52,
+      "subject": "hcDLineSeg2D",
+      "message": "2 fundamental/pointer member(s) without default member initializer (lambda_i, lambda_f): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 52,
+      "subject": "hcDLineSeg2D",
+      "message": "2 public data member(s) (lambda_i, lambda_f) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 52,
+      "subject": "hcDLineSeg2D",
+      "message": "6/8 public members undocumented: lambda_i (L52), lambda_f (L53), ~hcDLineSeg2D (L60), operator= (L62), init (L64), dump (L66).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 71,
+      "subject": "hcDCircle2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 74,
+      "subject": "hcDCircle2D",
+      "message": "constructor `hcDCircle2D(const Vec2D& pos = Vec2D(0.0, 0.0), float radius = 1.0)` is callable with one argument and not `explicit`: `hcDCircle2D x = pos;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 78,
+      "subject": "hcDCircle2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 84,
+      "subject": "hcDCircle2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 82,
+      "subject": "hcDCircle2D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 78,
+      "subject": "hcDCircle2D",
+      "message": "4/6 public members undocumented: ~hcDCircle2D (L78), operator= (L80), init (L82), dump (L84).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 89,
+      "subject": "hcDRectangle2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 92,
+      "subject": "hcDRectangle2D",
+      "message": "constructor `hcDRectangle2D(float width = 1.0, float height = 1.0)` is callable with one argument and not `explicit`: `hcDRectangle2D x = width;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 96,
+      "subject": "hcDRectangle2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 102,
+      "subject": "hcDRectangle2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 100,
+      "subject": "hcDRectangle2D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 96,
+      "subject": "hcDRectangle2D",
+      "message": "4/6 public members undocumented: ~hcDRectangle2D (L96), operator= (L98), init (L100), dump (L102).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 107,
+      "subject": "hcDFrame2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 112,
+      "subject": "hcDFrame2D",
+      "message": "constructor `hcDFrame2D(float width = 1.0, float height = 1.0, float borderWidth = 0.01)` is callable with one argument and not `explicit`: `hcDFrame2D x = width;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 117,
+      "subject": "hcDFrame2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 123,
+      "subject": "hcDFrame2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 121,
+      "subject": "hcDFrame2D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 110,
+      "subject": "hcDFrame2D",
+      "message": "1 fundamental/pointer member(s) without default member initializer (borderWidth): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 110,
+      "subject": "hcDFrame2D",
+      "message": "1 public data member(s) (borderWidth) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 110,
+      "subject": "hcDFrame2D",
+      "message": "5/7 public members undocumented: borderWidth (L110), ~hcDFrame2D (L117), operator= (L119), init (L121), dump (L123).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 134,
+      "subject": "hcDHypLineSeg2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 140,
+      "subject": "hcDHypLineSeg2D",
+      "message": "constructor `hcDHypLineSeg2D(const Vec2D &a = Vec2D(0.5, 0.0), const Vec2D &b = Vec2D(0.0, 0.5))` is callable with one argument and not `explicit`: `hcDHypLineSeg2D x = a;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 144,
+      "subject": "hcDHypLineSeg2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 157,
+      "subject": "hcDHypLineSeg2D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 149,
+      "subject": "hcDHypLineSeg2D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 137,
+      "subject": "hcDHypLineSeg2D",
+      "message": "2 fundamental/pointer member(s) without default member initializer (lambda_i, lambda_f): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 137,
+      "subject": "hcDHypLineSeg2D",
+      "message": "2 public data member(s) (lambda_i, lambda_f) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 155,
+      "subject": "hcDHypLineSeg2D",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): detNumberOfSegments (L155, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 151,
+      "subject": "hcDHypLineSeg2D",
+      "message": "2 raw pointer parameter(s) in the public API (getHypLine2DArrays(VecVertexData2D **vboArrayIn), getHypLine2DArrays(uint **iboArrayIn)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.h",
+      "line": 137,
+      "subject": "hcDHypLineSeg2D",
+      "message": "9/11 public members undocumented: lambda_i (L137), lambda_f (L138), ~hcDHypLineSeg2D (L144), operator= (L146), init (L149), getHypLine2DArrays (L151), orderLambda (L154), detNumberOfSegments (L155), dump (L157).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 1,
+      "subject": "hcDFragment2D.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.h",
+      "line": 47,
+      "subject": "hcDFragment2D.h",
+      "message": "marker: TODO: create LineSeg2D in order to stay consistent with other MyObject2D",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 82,
+      "subject": "hcDFragment2D.cpp",
+      "message": "14 `new` and 0 `delete` expression(s) (L82, L83, L188, L189, L268, L269 \u2026 (+8)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 89,
+      "subject": "hcDFragment2D.cpp",
+      "message": "2 C-style cast(s) (L89, L280): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 130,
+      "subject": "hcDFragment2D.cpp",
+      "message": "6 write(s) to std streams outside dump/print functions (L130, L216, L307, L393, L559, L660): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 131,
+      "subject": "hcDFragment2D.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (6, L131, L217, L308, L394 \u2026 (+2)).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 440,
+      "subject": "hcDFrame2D::init",
+      "message": "126-line function.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcDFragment2D.h",
+      "line": 1,
+      "subject": "hcDFragment2D, hcDPoint2D, hcDLineSeg2D, hcDCircle2D, hcDRectangle2D, hcDFrame2D, hcDHypLineSeg2D",
+      "message": "no test file references hcDFragment2D, hcDPoint2D, hcDLineSeg2D, hcDCircle2D, hcDRectangle2D, hcDFrame2D, hcDHypLineSeg2D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

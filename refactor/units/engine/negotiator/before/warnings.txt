@@ -1,0 +1,102 @@
+# engine/negotiator
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/negotiator.cpp -o <tmp>/negotiator.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/negotiator.cpp:18:33: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.585430146177809e-10’ to ‘9.58543023e-10f’ [-Wfloat-conversion]
+   18 | const float drawScale       = 1 / (1.5 * r_sol);      // scale factor for drawing the sun and surroundings
+      |                               ~~^~~~~~~~~~~~~~~
+engine/negotiator.cpp:117:46: warning: conversion to ‘GLuint’ {aka ‘unsigned int’} from ‘GLint’ {aka ‘int’} may change the sign of the result [-Wsign-conversion]
+  117 |                 glGetActiveUniform (program, i, 255, NULL, &size, &type, name);
+      |                                              ^
+engine/negotiator.cpp:179:62: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  179 |         contours = (float*)malloc(sizeof(float) * numContours);
+      |                                                              ^
+      |                    --------
+      |                    static_cast<float*> (                      )
+engine/negotiator.cpp:180:66: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  180 |         contourColors  = (uint*)malloc(sizeof(uint) * numContours);
+      |                                                                  ^
+      |                          -------
+      |                          static_cast<uint*> (                     )
+engine/negotiator.cpp:205:62: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  205 |         contours = (float*)malloc(sizeof(float) * numContours);
+      |                                                              ^
+      |                    --------
+      |                    static_cast<float*> (                      )
+engine/negotiator.cpp:206:66: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  206 |         contourColors  = (uint*)malloc(sizeof(uint) * numContours);
+      |                                                                  ^
+      |                          -------
+      |                          static_cast<uint*> (                     )
+engine/negotiator.cpp:239:67: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  239 |     contourMap      = (uint *)malloc(sizeof(uint) * width * height);
+      |                                                                   ^
+      |                       --------
+      |                       static_cast<uint *> (                        )
+engine/negotiator.cpp:240:67: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  240 |     contourMapOut   = (uint *)malloc(sizeof(uint) * width * height);
+      |                                                                   ^
+      |                       --------
+      |                       static_cast<uint *> (                        )
+engine/negotiator.cpp:266:72: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  266 |                     tester += ((img(x,y)        > contour ? 1 : 0) << 0);
+      |                                                                        ^
+engine/negotiator.cpp:267:72: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  267 |                     tester += ((img(x+1,y)      > contour ? 1 : 0) << 1);
+      |                                                                        ^
+engine/negotiator.cpp:268:72: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  268 |                     tester += ((img(x,y+1)      > contour ? 1 : 0) << 2);
+      |                                                                        ^
+engine/negotiator.cpp:269:72: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  269 |                     tester += ((img(x+1,y+1)    > contour ? 1 : 0) << 3);
+      |                                                                        ^
+engine/negotiator.cpp:281:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  281 |                     tester += ((img(x,y)       < contour ? 1 : 0) << 0);
+      |                                                                       ^
+engine/negotiator.cpp:282:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  282 |                     tester += ((img(x+1,y)     < contour ? 1 : 0) << 1);
+      |                                                                       ^
+engine/negotiator.cpp:283:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  283 |                     tester += ((img(x,y+1)     < contour ? 1 : 0) << 2);
+      |                                                                       ^
+engine/negotiator.cpp:284:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  284 |                     tester += ((img(x+1,y+1)   < contour ? 1 : 0) << 3);
+      |                                                                       ^
+engine/negotiator.cpp:302:61: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  302 |     SOIL_save_image(newfilename.data(), SOIL_SAVE_TYPE_BMP, width, height, 4, reinterpret_cast<unsigned char*>(contourMapOut));
+      |                                                             ^~~~~
+engine/negotiator.cpp:302:68: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  302 |     SOIL_save_image(newfilename.data(), SOIL_SAVE_TYPE_BMP, width, height, 4, reinterpret_cast<unsigned char*>(contourMapOut));
+      |                                                                    ^~~~~~
+engine/negotiator.cpp:312:40: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  312 |     widthPixelScale     = windowWidth  / 2.0;
+      |                           ~~~~~~~~~~~~~^~~~~
+engine/negotiator.cpp:313:40: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  313 |     heightPixelScale    = windowHeight / 2.0;
+      |                           ~~~~~~~~~~~~~^~~~~
+engine/negotiator.cpp:320:27: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-3’ to ‘1.00000005e-3f’ [-Wfloat-conversion]
+  320 |     mouseSensitivity    = 0.001;
+      |                           ^~~~~
+engine/negotiator.cpp:321:27: warning: conversion from ‘double’ to ‘float’ changes value from ‘-2.0e-2’ to ‘-1.99999996e-2f’ [-Wfloat-conversion]
+  321 |     zoomSensitivity     = -0.02;
+      |                           ^~~~~
+engine/negotiator.cpp:332:21: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  332 |     return relWidth * widthPixelScale;
+      |            ~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/negotiator.cpp:337:22: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  337 |     return relHeight * heightPixelScale;
+      |            ~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+engine/negotiator.cpp:347:12: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  347 |     return pixWidth / widthPixelScale;
+      |            ^~~~~~~~
+engine/negotiator.cpp:352:12: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  352 |     return pixHeight / heightPixelScale;
+      |            ^~~~~~~~~
+engine/negotiator.cpp:405:28: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  405 |     return(posTransform(0, maxPixPos, -1.0, 1.0, pixPos));
+      |                            ^~~~~~~~~
+engine/negotiator.cpp:405:50: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  405 |     return(posTransform(0, maxPixPos, -1.0, 1.0, pixPos));
+      |                                                  ^~~~~~
+
+check: 28 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

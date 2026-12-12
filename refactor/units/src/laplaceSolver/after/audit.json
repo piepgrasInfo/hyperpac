@@ -1,0 +1,118 @@
+{
+  "files": [
+    "src/laplaceSolver.h",
+    "src/laplaceSolver.cpp"
+  ],
+  "classes": [
+    "LaplaceSolver"
+  ],
+  "score": 15,
+  "counts": {
+    "medium": 3,
+    "low": 4,
+    "high": 1,
+    "info": 1
+  },
+  "documented": [
+    24,
+    24
+  ],
+  "tests": [
+    "tests/test_grids.cpp:20",
+    "tests/test_laplaceSolver.cpp:12"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S09": 1,
+    "C01": 1,
+    "C05": 1,
+    "M01": 1,
+    "L01": 1,
+    "M02": 1,
+    "L04": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 74,
+      "subject": "LaplaceSolver",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 44,
+      "subject": "LaplaceSolver",
+      "message": "7 public data member(s) (grid, solutionComputed, d_solver, d_grid, d_image, d_surfaceShapeLookup \u2026) next to 14 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 89,
+      "subject": "LaplaceSolver",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): iterateElliptic_ST (L89, body reads only), computeLowerBoundary_CPU (L158, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 74,
+      "subject": "LaplaceSolver",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/laplaceSolver.h",
+      "line": 44,
+      "subject": "LaplaceSolver",
+      "message": "owning raw pointer member(s): grid (SphericalGrid *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/laplaceSolver.cpp",
+      "line": 18,
+      "subject": "laplaceSolver.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/laplaceSolver.cpp",
+      "line": 93,
+      "subject": "laplaceSolver.cpp",
+      "message": "1 `new` and 1 `delete` expression(s) (L93, L77): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/laplaceSolver.cpp",
+      "line": 496,
+      "subject": "laplaceSolver.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L496, L497, L503): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/laplaceSolver.cpp",
+      "line": 97,
+      "subject": "SphericalGrid::iterateElliptic_gridPoint",
+      "message": "129-line function.",
+      "verify": false
+    }
+  ]
+}

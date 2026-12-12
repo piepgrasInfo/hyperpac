@@ -1,0 +1,28 @@
+# src/delaunayStereographic
+$ /usr/bin/clang-tidy src/delaunayStereographic.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/delaunayStereographic\.h$' --quiet -- -std=c++20 -I.
+
+clang-tidy: 19 diagnostic(s) in 1 check(s)
+
+## clang-diagnostic-error (19)
+- `engine/math/hcVec.h:48` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:592` use of undeclared identifier 'hcFloat'
+- `engine/math/hcVec.h:612` use of undeclared identifier 'hcFloat'
+- `engine/math/hcVec.h:621` use of undeclared identifier 'hcFloat'
+- `engine/math/hcVec.h:638` use of undeclared identifier 'content'
+- `engine/math/hcVec.h:638` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:639` use of undeclared identifier 'content'
+- `engine/math/hcVec.h:639` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:661` use of undeclared identifier 'hcFloat'
+- `engine/math/hcVec.h:671` use of undeclared identifier 'hcFloat'
+- `engine/math/hcVec.h:681` use of undeclared identifier 'content'
+- `engine/math/hcVec.h:681` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:682` use of undeclared identifier 'content'
+- `engine/math/hcVec.h:724` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:730` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:792` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:792` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:836` unknown type name 'hcFloat'
+- `engine/math/hcVec.h:842` unknown type name 'hcFloat'
+
+stderr:
+Error while processing src/delaunayStereographic.cpp.

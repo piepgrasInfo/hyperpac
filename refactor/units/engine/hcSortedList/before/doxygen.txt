@@ -1,0 +1,40 @@
+# doxygen warnings for engine/hcSortedList.h: 30 (config 2, incomplete 8, undocumented 20)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (20)
+- `engine/hcSortedList.h:21` Compound hcSortedListStorage is not documented.
+- `engine/hcSortedList.h:24` Compound hcSortedList is not documented.
+- `engine/hcSortedList.h:27` Member numElements (variable) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:28` Member numMaxSlots (variable) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:29` Member elements (variable) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:31` Member hcSortedList(uint numMaxSlots=128) (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:32` Member hcSortedList(const hcSortedList< T > &other) (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:35` Member operator=(const hcSortedList< T > &other) (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:36` Member operator=(const hcSortedListStorage< T > &other) (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:37` Member operator[](uint i) const (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:39` Member clear() (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:40` Member initNULL() (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:41` Member init(uint numMaxSlots=1024) (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:43` Member expand(uint numNewElements) (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:44` Member findElement(const T &object) (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:45` Member hasElement(const T &object) (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:53` Member sort() (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:55` Member dump() const (function) of class hcSortedList is not documented.
+- `engine/hcSortedList.h:319` Compound hcSortedListStorage is not documented.
+- `engine/hcSortedList.h:326` Member operator=(const hcSortedListStorage< T > &other) (function) of class hcSortedListStorage is not documented.
+
+## incomplete (8)
+- `engine/hcSortedList.h:202` parameters of member hcSortedList::insertElement are not documented
+- `engine/hcSortedList.h:253` parameters of member hcSortedList::removeElement are not documented
+- `engine/hcSortedList.h:322` parameters of member hcSortedListStorage::hcSortedListStorage are not documented
+- `engine/hcSortedList.h:323` parameters of member hcSortedListStorage::hcSortedListStorage are not documented
+- `engine/hcSortedList.h:328` parameters of member hcSortedListStorage::removeElement are not documented
+- `engine/hcSortedList.h:328` return type of member hcSortedListStorage::removeElement is not documented
+- `engine/hcSortedList.h:329` parameters of member hcSortedListStorage::extractElement are not documented
+- `engine/hcSortedList.h:329` return type of member hcSortedListStorage::extractElement is not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

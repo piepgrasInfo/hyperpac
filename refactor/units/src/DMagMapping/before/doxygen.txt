@@ -1,0 +1,29 @@
+# doxygen warnings for src/DMagMapping.h, src/DMagMapping.cpp: 17 (config 2, incomplete 1, param-mismatch 6, undocumented 8)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (8)
+- `src/DMagMapping.h:9` Compound DMagMapping is not documented.
+- `src/DMagMapping.h:13` Member DMagMapping(const DMagMapping &other) (function) of class DMagMapping is not documented.
+- `src/DMagMapping.h:14` Member DMagMapping(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height) (function) of class DMagMapping is not documented.
+- `src/DMagMapping.h:17` Member operator=(const DMagMapping &other) (function) of class DMagMapping is not documented.
+- `src/DMagMapping.h:19` Member init(const PFSSsolutionInfo &info, bool sinLatFormat, bool compCoords, hcFloat maxSinLat, uint numTheta, uint numPhi, hcFloat height) (function) of class DMagMapping is not documented.
+- `src/DMagMapping.h:21` Member create3Dobject() (function) of class DMagMapping is not documented.
+- `src/DMagMapping.h:23` Member initNULL() (function) of class DMagMapping is not documented.
+- `src/DMagMapping.h:25` Member clear() (function) of class DMagMapping is not documented.
+
+## incomplete (1)
+- `src/DMagMapping.h:32` parameters of member DMagMapping::setVisibility are not documented
+
+## param-mismatch (6)
+- `src/DMagMapping.cpp:58` argument 'numTheta' of command @param is not found in the argument list of DMagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, float height, uint numThetaIn, uint numPhiIn, float maxSinLatIn, bool sinLatGridIn, bool compCoords)
+- `src/DMagMapping.cpp:58` argument 'numPhi' of command @param is not found in the argument list of DMagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, float height, uint numThetaIn, uint numPhiIn, float maxSinLatIn, bool sinLatGridIn, bool compCoords)
+- `src/DMagMapping.cpp:58` argument 'maxSinLat' of command @param is not found in the argument list of DMagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, float height, uint numThetaIn, uint numPhiIn, float maxSinLatIn, bool sinLatGridIn, bool compCoords)
+- `src/DMagMapping.cpp:58` argument 'minSinLat' of command @param is not found in the argument list of DMagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, float height, uint numThetaIn, uint numPhiIn, float maxSinLatIn, bool sinLatGridIn, bool compCoords)
+- `src/DMagMapping.cpp:58` argument 'sinLatGrid' of command @param is not found in the argument list of DMagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, float height, uint numThetaIn, uint numPhiIn, float maxSinLatIn, bool sinLatGridIn, bool compCoords)
+- `src/DMagMapping.cpp:58` The following parameters of DMagMapping::createAtHeight(const PFSSsolutionInfo &info, LaplaceSolver &solver, float height, uint numThetaIn, uint numPhiIn, float maxSinLatIn, bool sinLatGridIn, bool compCoords) are not documented:
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

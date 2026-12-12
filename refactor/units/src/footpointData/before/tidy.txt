@@ -1,0 +1,103 @@
+# src/footpointData
+$ /usr/bin/clang-tidy src/footpointData.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/footpointData\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 77 diagnostic(s) in 11 check(s)
+
+## bugprone-unchecked-string-to-number-conversion (32)
+- `src/footpointData.cpp:260` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:260` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:260` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:265` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:265` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:265` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:270` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:270` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:270` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:275` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:275` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:275` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:280` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:280` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:280` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:282` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:282` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:284` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:284` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:284` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:285` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:285` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:285` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:287` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:288` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:289` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:290` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:291` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:292` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:293` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/footpointData.cpp:294` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/footpointData.cpp:295` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+
+## cppcoreguidelines-avoid-magic-numbers (19)
+- `src/footpointData.cpp:157` 1E-6 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:158` 1E-6 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:306` 6 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:307` 6 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:310` 6 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:311` 6 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:312` 6 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:331` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:332` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:333` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:334` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:335` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:336` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:337` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:338` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:339` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:340` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:341` 20 is a magic number; consider replacing it with a named constant
+- `src/footpointData.cpp:342` 20 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-prefer-member-initializer (16)
+- `src/footpointData.cpp:103` 'solutionInfo' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:104` 'statsEUVcopy' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:105` 'statsFoot' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:106` 'statsOpen' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:107` 'statsClosed' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:108` 'statsRandMean' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:109` 'mapNumTheta' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:110` 'mapNumPhi' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:111` 'mapMaxSinLat' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:112` 'latThresh' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:113` 'wavelength' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:114` 'euvNumTheta' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:115` 'euvNumPhi' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:116` 'euvNumInvalidPixels' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:117` 'ratioRand' should be initialized in a member initializer of the constructor
+- `src/footpointData.cpp:118` 'ratioOC' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `src/footpointData.cpp:66` constructor does not initialize these fields: mapNumTheta, mapNumPhi, mapMaxSinLat, latThresh, wavelength, euvNumTheta, euvNumPhi, euvNumInvalidPixels, ratioRand, ratioOC
+- `src/footpointData.cpp:72` constructor does not initialize these fields: mapNumTheta, mapNumPhi, mapMaxSinLat, latThresh, wavelength, euvNumTheta, euvNumPhi, euvNumInvalidPixels, ratioRand, ratioOC
+- `src/footpointData.cpp:121` constructor does not initialize these fields: mapNumTheta, mapNumPhi, mapMaxSinLat, latThresh, wavelength, euvNumTheta, euvNumPhi, euvNumInvalidPixels, ratioRand, ratioOC
+
+## modernize-use-using (1)
+- `src/footpointData.h:8` use 'using' instead of 'typedef'
+
+## cppcoreguidelines-special-member-functions (1)
+- `src/footpointData.h:13` class 'FootpointData' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+
+## google-explicit-constructor (1)
+- `src/footpointData.h:36` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## modernize-use-nodiscard (1)
+- `src/footpointData.h:61` function 'toString' should be marked [[nodiscard]]
+
+## google-build-using-namespace (1)
+- `src/footpointData.cpp:12` do not use namespace using-directives; use using-declarations instead
+
+## misc-const-correctness (1)
+- `src/footpointData.cpp:25` pointee of variable 'el' of type 'FootpointData *' can be declared 'const'
+
+## performance-unnecessary-value-param (1)
+- `src/footpointData.cpp:98` the parameter 'info' of type 'PFSSsolutionInfo' is copied for each invocation but only used as a const reference; consider making it a const reference

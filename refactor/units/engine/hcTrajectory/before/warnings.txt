@@ -1,0 +1,260 @@
+# engine/hcTrajectory
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcTrajectory.cpp -o <tmp>/hcTrajectory.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcTrajectory.cpp:41:37: warning: use of old-style cast to ‘class hcTrajectory*’ [-Wold-style-cast]
+   41 |         wrapped((hcTrajectory*)(this)),
+      |                                     ^
+      |                 -
+      |                 static_cast<  -
+      |                               > (    )
+engine/hcTrajectory.cpp:80:42: warning: declaration of ‘date’ shadows a member of ‘hcDTrajectory’ [-Wshadow]
+   80 | bool hcDTrajectory::update(const hcDate &date)
+      |                            ~~~~~~~~~~~~~~^~~~
+In file included from engine/hcTrajectory.cpp:2:
+   21 |         hcDate *date;                                           /*!< \brief time stamp                                                                  */
+      |                 ^~~~
+engine/hcTrajectory.cpp:97:83: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+   97 |         bool firstTooYoung      = (uint)((date - getDate(posFirst))/hcDate::facSec) + tolerance < tDist;
+      |                                                                                   ^
+      |                                   ------
+      |                                   static_cast<uint> (                              )
+engine/hcTrajectory.cpp:98:83: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+   98 |         bool firstTooOld        = (uint)((date - getDate(posFirst))/hcDate::facSec) - tolerance > tDist;
+      |                                                                                   ^
+      |                                   ------
+      |                                   static_cast<uint> (                              )
+engine/hcTrajectory.cpp:99:83: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+   99 |         bool lastTooYoung       = (uint)((getDate(posLast) - date )/hcDate::facSec) - tolerance > tDist;
+      |                                                                                   ^
+      |                                   ------
+      |                                   static_cast<uint> (                              )
+engine/hcTrajectory.cpp:100:83: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  100 |         bool lastTooOld         = (uint)((getDate(posLast) - date )/hcDate::facSec) + tolerance < tDist;
+      |                                                                                   ^
+      |                                   ------
+      |                                   static_cast<uint> (                              )
+engine/hcTrajectory.cpp:115:69: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  115 |                 while((uint)((date-getDate(posFirst))/hcDate::facSec) > tDist && posFirst < getNumDataPoints()-1 && date-getDate(posFirst) > 0)
+      |                                                                     ^
+      |                       ------
+      |                       static_cast<uint> (                            )
+engine/hcTrajectory.cpp:118:69: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  118 |                 while((uint)((date-getDate(posFirst))/hcDate::facSec) < tDist && posFirst > 0)
+      |                                                                     ^
+      |                       ------
+      |                       static_cast<uint> (                            )
+engine/hcTrajectory.cpp:121:70: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  121 |                 while((uint)((getDate(posLast) - date)/hcDate::facSec) > tDist && posLast > 0 && getDate(posLast) - date > 0)
+      |                                                                      ^
+      |                       ------
+      |                       static_cast<uint> (                             )
+engine/hcTrajectory.cpp:124:70: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  124 |                 while((uint)((getDate(posLast) - date)/hcDate::facSec) < tDist && posLast < getNumDataPoints()-1)
+      |                                                                      ^
+      |                       ------
+      |                       static_cast<uint> (                             )
+engine/hcTrajectory.cpp:188:47: warning: declaration of ‘date’ shadows a member of ‘hcDTrajectory’ [-Wshadow]
+  188 | Vec3D hcDTrajectory::evaluateAt(const hcDate &date)
+      |                                 ~~~~~~~~~~~~~~^~~~
+   21 |         hcDate *date;                                           /*!< \brief time stamp                                                                  */
+      |                 ^~~~
+engine/hcTrajectory.cpp:276:36: warning: declaration of ‘numDataPoints’ shadows a member of ‘hcTrajectory’ [-Wshadow]
+  276 | void hcTrajectory::initArrays(uint numDataPoints)
+      |                               ~~~~~^~~~~~~~~~~~~
+   20 |         uint numDataPoints;                                             /*!< \brief number of data points stored in arrays                                      */
+      |              ^~~~~~~~~~~~~
+engine/hcTrajectory.cpp:298:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  298 |                 uint year                       = strtol(strParser(line, string(" \t"), 0).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:299:109: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  299 |                 uint doy                        = strtol(strParser(line, string(" \t"), 1).data(), &end, 10)-1;
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+engine/hcTrajectory.cpp:350:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  350 |                         uint year               = strtol(what[1].str().data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:351:90: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  351 |                         uint month              = strtol(what[2].str().data(), &end, 10) - 1;
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+engine/hcTrajectory.cpp:352:90: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  352 |                         uint day                = strtol(what[3].str().data(), &end, 10) - 1;
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+engine/hcTrajectory.cpp:392:30: warning: declaration of ‘year’ shadows a previous local [-Wshadow]
+  392 |                         uint year                       = strtol(strParser(line, string(" "), 2).data(), &end, 10);
+      |                              ^~~~
+  378 |                 string year             = boost::str(boost::format("%1%") % dateEl->year);
+      |                        ^~~~
+engine/hcTrajectory.cpp:392:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  392 |                         uint year                       = strtol(strParser(line, string(" "), 2).data(), &end, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:393:115: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  393 |                         uint doy                        = strtol(strParser(line, string(" "), 3).data(), &end, 10)-1;
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+engine/hcTrajectory.cpp:394:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  394 |                         uint ms                         = strtol(strParser(line, string(" "), 4).data(), &end, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:372:14: warning: variable ‘count’ set but not used [-Wunused-but-set-variable=]
+  372 |         uint count = 0;
+      |              ^~~~~
+engine/hcTrajectory.cpp:512:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  512 |                 uint year                       = strtol(strParser(line, string(","), 0).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:513:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  513 |                 uint month                      = strtol(strParser(line, string(","), 1).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:514:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  514 |                 uint dom                        = strtol(strParser(line, string(","), 2).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:516:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  516 |                 uint doy                        = strtol(strParser(line, string(","), 4).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:518:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  518 |                 uint hour                       = strtol(strParser(line, string(","), 6).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:519:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  519 |                 uint minute                     = strtol(strParser(line, string(","), 7).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:520:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  520 |                 uint second                     = strtol(strParser(line, string(","), 8).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:513:22: warning: unused variable ‘month’ [-Wunused-variable]
+  513 |                 uint month                      = strtol(strParser(line, string(","), 1).data(), &end, 10);
+      |                      ^~~~~
+engine/hcTrajectory.cpp:514:22: warning: unused variable ‘dom’ [-Wunused-variable]
+  514 |                 uint dom                        = strtol(strParser(line, string(","), 2).data(), &end, 10);
+      |                      ^~~
+engine/hcTrajectory.cpp:518:22: warning: unused variable ‘hour’ [-Wunused-variable]
+  518 |                 uint hour                       = strtol(strParser(line, string(","), 6).data(), &end, 10);
+      |                      ^~~~
+engine/hcTrajectory.cpp:519:22: warning: unused variable ‘minute’ [-Wunused-variable]
+  519 |                 uint minute                     = strtol(strParser(line, string(","), 7).data(), &end, 10);
+      |                      ^~~~~~
+engine/hcTrajectory.cpp:520:22: warning: unused variable ‘second’ [-Wunused-variable]
+  520 |                 uint second                     = strtol(strParser(line, string(","), 8).data(), &end, 10);
+      |                      ^~~~~~
+engine/hcTrajectory.cpp:543:23: warning: variable ‘posHAED_c’ set but not used [-Wunused-but-set-variable=]
+  543 |                 Vec3D posHAED_c         = HAED2HAE(posHAE_c, date);
+      |                       ^~~~~~~~~
+engine/hcTrajectory.cpp:551:23: warning: variable ‘posHAE_s2’ set but not used [-Wunused-but-set-variable=]
+  551 |                 Vec3D posHAE_s2         = posHAE_c2.convCoordCart2Spher();
+      |                       ^~~~~~~~~
+engine/hcTrajectory.cpp:472:10: warning: unused variable ‘j’ [-Wunused-variable]
+  472 |     uint j=0;
+      |          ^
+engine/hcTrajectory.cpp:603:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  603 |                 uint year                       = strtol(strParser(line, string(" \t"), 0).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:604:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  604 |                 uint month                      = strtol(strParser(line, string(","), 1).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:605:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  605 |                 uint dom                        = strtol(strParser(line, string(","), 2).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:607:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  607 |                 uint doy                        = strtol(strParser(line, string(","), 4).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:609:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  609 |                 uint hour                       = strtol(strParser(line, string(","), 6).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:610:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  610 |                 uint minute                     = strtol(strParser(line, string(","), 7).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:611:57: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  611 |                 uint second                     = strtol(strParser(line, string(","), 8).data(), &end, 10);
+      |                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:617:24: warning: declaration of ‘date’ shadows a member of ‘hcTrajectory’ [-Wshadow]
+  617 |                 hcDate date             = hcDate(year, doy-1, 0, 0, 0, HC_UTC, HC_GREGORIAN);
+      |                        ^~~~
+   21 |         hcDate *date;                                           /*!< \brief time stamp                                                                  */
+      |                 ^~~~
+engine/hcTrajectory.cpp:624:25: warning: declaration of ‘hrange’ shadows a member of ‘hcTrajectory’ [-Wshadow]
+  624 |                 hcFloat hrange          = strtod(strParser(line, string(","), 13).data(), &end) * 1000;
+      |                         ^~~~~~
+   22 |         hcFloat *hrange;                                        /*!< \brief heliocentric range                          (meters)                        */
+      |                  ^~~~~~
+engine/hcTrajectory.cpp:645:25: warning: declaration of ‘heclat’ shadows a member of ‘hcTrajectory’ [-Wshadow]
+  645 |                 hcFloat heclat          = PI/2.0 - posHAE_s[1];
+      |                         ^~~~~~
+   23 |         hcFloat *heclat;                                        /*!< \brief heliocentric ecliptic latitude  (rad)                               */
+      |                  ^~~~~~
+engine/hcTrajectory.cpp:646:25: warning: declaration of ‘heclon’ shadows a member of ‘hcTrajectory’ [-Wshadow]
+  646 |                 hcFloat heclon          = posHAE_s[2];
+      |                         ^~~~~~
+   24 |         hcFloat *heclon;                                        /*!< \brief heliocentric ecliptic longitude (rad)                                       */
+      |                  ^~~~~~
+engine/hcTrajectory.cpp:604:22: warning: unused variable ‘month’ [-Wunused-variable]
+  604 |                 uint month                      = strtol(strParser(line, string(","), 1).data(), &end, 10);
+      |                      ^~~~~
+engine/hcTrajectory.cpp:605:22: warning: unused variable ‘dom’ [-Wunused-variable]
+  605 |                 uint dom                        = strtol(strParser(line, string(","), 2).data(), &end, 10);
+      |                      ^~~
+engine/hcTrajectory.cpp:609:22: warning: unused variable ‘hour’ [-Wunused-variable]
+  609 |                 uint hour                       = strtol(strParser(line, string(","), 6).data(), &end, 10);
+      |                      ^~~~
+engine/hcTrajectory.cpp:610:22: warning: unused variable ‘minute’ [-Wunused-variable]
+  610 |                 uint minute                     = strtol(strParser(line, string(","), 7).data(), &end, 10);
+      |                      ^~~~~~
+engine/hcTrajectory.cpp:611:22: warning: unused variable ‘second’ [-Wunused-variable]
+  611 |                 uint second                     = strtol(strParser(line, string(","), 8).data(), &end, 10);
+      |                      ^~~~~~
+engine/hcTrajectory.cpp:634:23: warning: variable ‘posHAED_c’ set but not used [-Wunused-but-set-variable=]
+  634 |                 Vec3D posHAED_c         = HAED2HAE(posHAE_c, date);
+      |                       ^~~~~~~~~
+engine/hcTrajectory.cpp:642:23: warning: variable ‘posHAE_s2’ set but not used [-Wunused-but-set-variable=]
+  642 |                 Vec3D posHAE_s2         = posHAE_c2.convCoordCart2Spher();
+      |                       ^~~~~~~~~
+engine/hcTrajectory.cpp:657:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  657 |                 uint year       = atoi(instrings[0]);
+      |                                   ~~~~^~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:658:60: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+  658 |                 uint doy        = (uint)(atof(instrings[1]))-1;
+      |                                                            ^
+      |                                   ------
+      |                                   static_cast<uint> (       )
+engine/hcTrajectory.cpp:659:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  659 |                 uint second     = atoi(instrings[2]);
+      |                                   ~~~~^~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:573:94: warning: unused parameter ‘cadance’ [-Wunused-parameter]
+  573 | bool hcTrajectory::convertStereo(const string &filename_in, const string &filename_out, uint cadance)
+      |                                                                                         ~~~~~^~~~~~~
+engine/hcTrajectory.cpp:1154:44: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                            ^~
+      |                                     ---------
+      |                                     static_cast<float> (PI)
+engine/hcTrajectory.cpp:1157:46: warning: declaration of ‘date’ shadows a member of ‘hcTrajectory’ [-Wshadow]
+      |                                ~~~~~~~~~~~~~~^~~~
+   21 |         hcDate *date;                                           /*!< \brief time stamp                                                                  */
+      |                 ^~~~
+engine/hcTrajectory.cpp:1187:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+      |                                                                              ^
+      |                   --------
+      |                   static_cast<double> (                                       )
+engine/hcTrajectory.cpp:1188:78: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+      |                                                                              ^
+      |                   --------
+      |                   static_cast<double> (                                       )
+engine/hcTrajectory.cpp:1191:44: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                            ^~
+      |                                     ---------
+      |                                     static_cast<float> (PI)
+engine/hcTrajectory.cpp:1192:44: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                            ^~
+      |                                     ---------
+      |                                     static_cast<float> (PI)
+engine/hcTrajectory.cpp:1240:59: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+      |                                                     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:1294:63: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                           ~~~~^~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:1295:84: warning: use of old-style cast to ‘using uint = unsigned int’ {aka ‘unsigned int’} [-Wold-style-cast]
+      |                                                                                    ^
+      |                                                           ------
+      |                                                           static_cast<uint> (       )
+engine/hcTrajectory.cpp:1296:63: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                           ~~~~^~~~~~~~~~~~~~
+engine/hcTrajectory.cpp:1361:14: warning: variable ‘j’ set but not used [-Wunused-but-set-variable=]
+      |              ^
+engine/hcTrajectory.cpp:680:1: warning: control reaches end of non-void function [-Wreturn-type]
+  680 | }
+      | ^
+
+check: 71 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

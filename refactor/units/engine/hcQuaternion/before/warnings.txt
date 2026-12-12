@@ -1,0 +1,23 @@
+# engine/hcQuaternion
+# from: Makefile dry run; nvcc command translated to g++ for the host compile
+$ g++ -g -O0 -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c engine/hcQuaternion.cpp -o <tmp>/hcQuaternion.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcQuaternion.cpp:23:69: warning: declaration of ‘w’ shadows a member of ‘hcQuaternion’ [-Wshadow]
+   23 | hcQuaternion::hcQuaternion(hcFloat x, hcFloat y, hcFloat z, hcFloat w) :
+In file included from engine/hcQuaternion.cpp:1:
+   22 |     hcFloat &w;
+      |              ^
+engine/hcQuaternion.cpp:23:58: warning: declaration of ‘z’ shadows a member of ‘hcQuaternion’ [-Wshadow]
+   23 | hcQuaternion::hcQuaternion(hcFloat x, hcFloat y, hcFloat z, hcFloat w) :
+   21 |     hcFloat &z;
+      |              ^
+engine/hcQuaternion.cpp:23:47: warning: declaration of ‘y’ shadows a member of ‘hcQuaternion’ [-Wshadow]
+   23 | hcQuaternion::hcQuaternion(hcFloat x, hcFloat y, hcFloat z, hcFloat w) :
+   20 |     hcFloat &y;
+      |              ^
+engine/hcQuaternion.cpp:23:36: warning: declaration of ‘x’ shadows a member of ‘hcQuaternion’ [-Wshadow]
+   23 | hcQuaternion::hcQuaternion(hcFloat x, hcFloat y, hcFloat z, hcFloat w) :
+   19 |     hcFloat &x;
+      |              ^
+
+check: 4 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

@@ -1,0 +1,21 @@
+# engine/hcSet
+# from: Makefile dry run (flags of engine/application.cpp; header compiled alone)
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include <tmp>/hcSet_tu.cpp -o <tmp>/hcSet.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./engine/hcTools.h:17,
+                 from ./engine/hcSet.h:4,
+                 from <tmp>/hcSet_tu.cpp:1:
+./engine/hcSet.h:71:22: warning: declaration of ‘numMaxSlots’ shadows a member of ‘hcSet<T>’ [-Wshadow]
+   71 | hcSet<T>::hcSet(uint numMaxSlots){
+      |                 ~~~~~^~~~~~~~~~~
+   26 |     uint numMaxSlots;
+      |          ^~~~~~~~~~~
+./engine/hcSet.h:154:26: warning: declaration of ‘numMaxSlots’ shadows a member of ‘hcSet<T>’ [-Wshadow]
+  154 | void hcSet<T>::init(uint numMaxSlots){
+      |                     ~~~~~^~~~~~~~~~~
+   26 |     uint numMaxSlots;
+      |          ^~~~~~~~~~~
+  928 | template class Vec<2, float>;
+      |                ^~~~~~~~~~~~~
+
+check: 2 warning(s), 0 error(s) in the target files; 17 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

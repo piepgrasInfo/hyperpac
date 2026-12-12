@@ -1,0 +1,602 @@
+{
+  "files": [
+    "engine/hcDObject3D.h",
+    "engine/hcDObject3D.cpp"
+  ],
+  "classes": [
+    "hcDObject3D",
+    "hcDCompoundFragment3D",
+    "hcDCompoundObject3D"
+  ],
+  "score": 89,
+  "counts": {
+    "medium": 20,
+    "low": 39,
+    "high": 2
+  },
+  "documented": [
+    24,
+    67
+  ],
+  "tests": [
+    "tests/test_flares.cpp:14"
+  ],
+  "by_id": {
+    "S01": 3,
+    "S02": 1,
+    "S04": 4,
+    "S07": 3,
+    "S08": 2,
+    "S09": 3,
+    "C01": 3,
+    "C05": 3,
+    "M01": 2,
+    "M08": 1,
+    "D01": 3,
+    "D02": 1,
+    "S06": 1,
+    "L02": 1,
+    "D04": 1,
+    "L06": 13,
+    "L03": 1,
+    "M03": 4,
+    "M02": 1,
+    "M04": 1,
+    "M07": 1,
+    "L04": 1,
+    "L05": 5,
+    "L13": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 13,
+      "subject": "hcDObject3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 32,
+      "subject": "hcDObject3D",
+      "message": "constructor `hcDObject3D(hcDFragment3D &fragment)` is callable with one argument and not `explicit`: `hcDObject3D x = fragment;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 35,
+      "subject": "hcDObject3D",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 37,
+      "subject": "hcDObject3D",
+      "message": "two-phase initialisation (init(), init(), init(), clear(), initNULL()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 24,
+      "subject": "hcDObject3D",
+      "message": "3 fundamental/pointer member(s) without default member initializer (numBones, numAnimations, animations): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 16,
+      "subject": "hcDObject3D",
+      "message": "9 public data member(s) (physObj, TFmodel, globalInverseTransformation, rootNode, skeleton, numBones \u2026) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 41,
+      "subject": "hcDObject3D",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): loadFragmentFromMesh (L41, body reads only), lastOccSlot (L47, body reads only), initNULL (L56, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 41,
+      "subject": "hcDObject3D",
+      "message": "5 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadFragmentFromMesh, loadMaterials, loadMesh, initFromScene, isOccupied) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcDObject3D.h",
+      "line": 27,
+      "subject": "hcDObject3D",
+      "message": "owning raw pointer member(s): animations (hcAnimation **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 41,
+      "subject": "hcDObject3D",
+      "message": "3 raw pointer parameter(s) in the public API (loadFragmentFromMesh(const aiMesh *paiMesh), loadMaterials(const aiScene *scene), initFromScene(const aiScene *scene)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 16,
+      "subject": "hcDObject3D",
+      "message": "24/27 public members undocumented: physObj (L16), TFmodel (L17), globalInverseTransformation (L18), rootNode (L22), skeleton (L23), numBones (L24), boneStorage (L25), numAnimations (L26), animations (L27), ~hcDObject3D (L33), operator= (L35), init (L37) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 56,
+      "subject": "hcDObject3D",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 79,
+      "subject": "hcDCompoundFragment3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 94,
+      "subject": "hcDCompoundFragment3D",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 90,
+      "subject": "hcDCompoundFragment3D",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 96,
+      "subject": "hcDCompoundFragment3D",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 82,
+      "subject": "hcDCompoundFragment3D",
+      "message": "6 fundamental/pointer member(s) without default member initializer (object, compound, numFragments, mapping, TFfrag_bu, isAppended): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 82,
+      "subject": "hcDCompoundFragment3D",
+      "message": "6 public data member(s) (object, compound, numFragments, mapping, TFfrag_bu, isAppended) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 102,
+      "subject": "hcDCompoundFragment3D",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): restoreTFfrag (L102, body reads only), bakeTF (L105, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 111,
+      "subject": "hcDCompoundFragment3D",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isVisible, appendToCompound, removeFromCompound) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcDObject3D.h",
+      "line": 82,
+      "subject": "hcDCompoundFragment3D",
+      "message": "owning raw pointer member(s): object (hcDObject3D *), mapping (int *), TFfrag_bu (MatrixNxN<4, float> *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 89,
+      "subject": "hcDCompoundFragment3D",
+      "message": "10/22 public members undocumented: hcDCompoundFragment3D (L89), hcDCompoundFragment3D (L90), hcDCompoundFragment3D (L91), ~hcDCompoundFragment3D (L92), operator= (L94), clear (L96), initNULL (L97), init (L98), update (L100), dump (L120).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 127,
+      "subject": "hcDCompoundObject3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 133,
+      "subject": "hcDCompoundObject3D",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 165,
+      "subject": "hcDCompoundObject3D",
+      "message": "1 virtual function(s) in a derived class without `override` (update): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 161,
+      "subject": "hcDCompoundObject3D",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 130,
+      "subject": "hcDCompoundObject3D",
+      "message": "1 public data member(s) (compoundFragments) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 162,
+      "subject": "hcDCompoundObject3D",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): initNULL (L162, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 144,
+      "subject": "hcDCompoundObject3D",
+      "message": "5 function(s) whose result is the point of calling them lack `[[nodiscard]]` (removeCompoundFrag, extractCompoundFrag, appendCompoundFragAtPos, appendCompoundFragAtPos, removeCompoundFragFromPos) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.h",
+      "line": 130,
+      "subject": "hcDCompoundObject3D",
+      "message": "9/18 public members undocumented: compoundFragments (L130), ~hcDCompoundObject3D (L134), operator= (L136), appendCompoundFragAtPos (L153), clear (L161), initNULL (L162), init (L163), update (L165), dump (L167).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 1,
+      "subject": "hcDObject3D.h",
+      "message": "include guard `OBJECTS3D_T_H` does not contain the file name `hcDObject3D`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 1,
+      "subject": "hcDObject3D.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 20,
+      "subject": "hcDObject3D.h",
+      "message": "marker: TODO!! these objects are not considered in assignment op!",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 28,
+      "subject": "hcDObject3D.h",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 41,
+      "subject": "hcDObject3D.h",
+      "message": "marker: TODO: const &aiMesh?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.h",
+      "line": 76,
+      "subject": "hcDObject3D.h",
+      "message": "marker: TODO: \tmanipulating drawOptions of an hcDFragment3D of an hcObject3D which is a fragment",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 10,
+      "subject": "hcDObject3D.cpp",
+      "message": "1 C / quoted standard header include(s) (L10): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 300,
+      "subject": "hcDObject3D.cpp",
+      "message": "1 call(s) to malloc (L300): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 578,
+      "subject": "hcDObject3D.cpp",
+      "message": "4 call(s) to free (L578, L579, L580, L581): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 573,
+      "subject": "hcDObject3D.cpp",
+      "message": "1 call(s) to strcpy (L573): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 180,
+      "subject": "hcDObject3D.cpp",
+      "message": "2 call(s) to strcat (L180, L574): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 205,
+      "subject": "hcDObject3D.cpp",
+      "message": "22 `new` and 14 `delete` expression(s) (L205, L206, L207, L305, L377, L378 \u2026 (+30)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 166,
+      "subject": "hcDObject3D.cpp",
+      "message": "11 use(s) of NULL: `nullptr` (L166, L276, L401, L413 \u2026 (+7)).",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 120,
+      "subject": "hcDObject3D.cpp",
+      "message": "3 fixed char buffer(s) (L120, L168, L572): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 102,
+      "subject": "hcDObject3D.cpp",
+      "message": "32 write(s) to std streams outside dump/print functions (L102, L118, L245, L266, L267, L277 \u2026 (+26)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 89,
+      "subject": "hcDObject3D.cpp",
+      "message": "commented-out code L89\u2013L90: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 95,
+      "subject": "hcDObject3D.cpp",
+      "message": "commented-out code L95\u2013L96: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 349,
+      "subject": "hcDObject3D.cpp",
+      "message": "commented-out code L349\u2013L350: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 789,
+      "subject": "hcDObject3D.cpp",
+      "message": "commented-out code L789\u2013L790: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 793,
+      "subject": "hcDObject3D.cpp",
+      "message": "commented-out code L793\u2013L794: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 234,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO: this only considers a fragment with constant rendering mode (which should be fine, though only",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 270,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 314,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO: bring this to top",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 356,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO: This functions has to be adapted according to the \"new\" template / fragment structure",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 500,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO!!! be really careful here when using 3D textures",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 507,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO: dive in here when using multiple textures per vertex",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 711,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 712,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO! appendToCompound\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 714,
+      "subject": "hcDObject3D.cpp",
+      "message": "marker: TODO: here a texture is copied from object, but it is never deleted",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 103,
+      "subject": "hcDObject3D.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (4, L103, L621, L719, L811).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "engine/hcDObject3D.cpp",
+      "line": 357,
+      "subject": "hcDObject3D::exportObj",
+      "message": "228-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    }
+  ]
+}

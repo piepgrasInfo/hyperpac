@@ -1,0 +1,123 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/pfssSolution · 2026-10-09}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} A mapping timed since the year 2000}\\[2pt]
+{\large pfssSolution, PS1: multiMapSolution's clock never starts, and its heights leak on the way out}
+
+\section{The mapping}
+
+\cmd{PFSSsolution::multiMapSolution} traces the solution's field lines for the magnetic mappings: from start points at
+the source surface and at the photosphere (in other than computational coordinates the source surface a second time),
+and, if asked, at two heights equally spaced between. Each height is one \cmd{mapHeightLevel}, which loads a stored
+mapping or computes and saves a new one. When all are done it reports how long that took:
+
+\begin{Verbatim}
+hcFloat *heights = new hcFloat[numLevels];             // numLevels = 2
+...
+hcDate start, stop;
+...
+if(!mapHeightLevel(upperR, ...)) return false;         // photosphere and source surface
+if(!mapHeightLevel(lowerR, ...)) return false;
+...
+delete [] heights;
+stop.setFromSystemTime();
+const uint seconds = (stop-start)/hcDate::facSec;
+PRINTMSG(0, "took " + to_string(seconds) + " s to compute all heights.");
+\end{Verbatim}
+
+It is parked: the program maps nothing; the batches and the GUI analyses that call it are not called.
+
+\section{What goes wrong, measured}
+
+\begin{itemize}
+\item \textbf{The clock never starts} (\cmd{pfssSolution.cpp}, \cmd{multiMapSolution}): \cmd{start} is a default
+  \cmd{hcDate}, and nothing sets it. A default \cmd{hcDate} is the J2000.0 epoch, 2000-01-01T12:00:00 TT. A mapping of
+  a few seconds in the tests reports \textbf{``took 844424792 s to compute all heights''} - 26.8 years, the time since
+  2000. Pinned by \cmd{AMappingIsTimedFromJ2000} (\cmd{tests/test\_pfssSolution.cpp}).
+\item \textbf{The heights leak} on each of the four early returns, when a mapping fails: two \cmd{hcFloat}s, 16 bytes.
+\end{itemize}
+
+\begin{note}
+\textbf{How it came about.} The line was right when it was written: \cmd{hcDate}'s default constructor read the system
+clock. That made every \cmd{hcDate} member of every struct expensive and non-deterministic, and level 1's hcTime unit
+made it the J2000 epoch, with \cmd{hcDate::now()} for the clock (\cmd{1c1525e}, refactor/BUGS.md). The declarations
+that relied on the old meaning kept compiling - a declaration cannot say which meaning it wanted.
+\end{note}
+
+\newpage
+\section{The proposed fix}
+
+\begin{Verbatim}
+const hcDate start = hcDate::now();                    // the clock, said
+const std::array<hcFloat, 2> heights = {lowerBound + dr, lowerBound + 2 * dr};
+...
+const auto seconds = static_cast<uint>((hcDate::now() - start) / hcDate::facSec);
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{The start from the clock}, at the top of the function, where it is declared.
+\item \textbf{The heights an array} of the two levels: nothing to free, so the early returns leak nothing. The two
+  parked alternatives beside the loop (the shells' own heights; levels 0.05 r\textsubscript{sol} apart) stay as they
+  are, commented out.
+\end{itemize}
+
+\textbf{Tests:} \cmd{AMappingIsTimedFromJ2000} turned around - the reported time is below a minute; the early returns
+under LeakSanitizer once the mapping runs there (it cannot today: the field lines' downcast of a spherical grid to
+EllipticalGrid, \cmd{magline.cpp:148}, stops UBSan - for magline's unit). \textbf{Cost:} three lines, no API.
+
+\section{The same change elsewhere}
+
+A search for default \cmd{hcDate}s that are read before anything sets them finds, beside this one:
+
+\begin{tabularx}{\linewidth}{@{}P{4.4cm}L@{}}
+\toprule
+\textbf{Where} & \textbf{What}\\
+\midrule
+\cmd{magMapping.cpp:555} & \cmd{timeStart} of a mapping's ``took ... s to map'' - the tests see ``took 8.44425e+08 s''
+too; for magMapping's unit\\
+\cmd{helioMagfield.cpp:83} & the date the sun is placed at when HelioMagfield is constructed - J2000 now, the
+construction's moment before; for helioMagfield's\\
+\bottomrule
+\end{tabularx}
+
+Each is for its own unit to read: the sun's date may want the epoch, the timing wants the clock. A timing is easiest kept honest
+by declaring it from \cmd{hcDate::now()}; a default \cmd{hcDate} then always means the epoch.
+
+\end{document}

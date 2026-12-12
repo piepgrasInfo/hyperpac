@@ -1,0 +1,158 @@
+{
+  "files": [
+    "src/magline.h",
+    "src/magline.cpp"
+  ],
+  "classes": [
+    "Magline"
+  ],
+  "score": 13,
+  "counts": {
+    "low": 11,
+    "medium": 1,
+    "info": 1
+  },
+  "documented": [
+    24,
+    24
+  ],
+  "tests": [
+    "tests/test_delaunayTriangulationSpherical.cpp:466",
+    "tests/test_delaunayTriangulationUtils.cpp:240",
+    "tests/test_instrument.cpp:12",
+    "tests/test_magline.cpp:7",
+    "tests/support/globals.cpp:22"
+  ],
+  "by_id": {
+    "S05": 1,
+    "S07": 1,
+    "S09": 1,
+    "S10": 1,
+    "C05": 1,
+    "M08": 1,
+    "L01": 1,
+    "M09": 1,
+    "L04": 1,
+    "L05": 3,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "src/magline.h",
+      "line": 67,
+      "subject": "Magline",
+      "message": "virtual destructor but no other virtual member and nothing derives from Magline in the project: the class is not polymorphic; drop `virtual` (keeps the type trivially destructible-friendly) or document the intended inheritance.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/magline.h",
+      "line": 81,
+      "subject": "Magline",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/magline.h",
+      "line": 47,
+      "subject": "Magline",
+      "message": "6 public data member(s) (numSamples, magdata, posdata, closed, valid, polarity) next to 12 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "src/magline.h",
+      "line": 42,
+      "subject": "Magline",
+      "message": "mutable static data (colorInvalid, colorClosed, colorPositive, colorNegative): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/magline.h",
+      "line": 103,
+      "subject": "Magline",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getValuesAtHeight, getAllValuesAtHeight, exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/magline.h",
+      "line": 112,
+      "subject": "Magline",
+      "message": "2 raw pointer parameter(s) in the public API (getAllValuesAtHeight(Vec3D *posData), getAllValuesAtHeight(Vec3D *magData)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/magline.cpp",
+      "line": 16,
+      "subject": "magline.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/magline.cpp",
+      "line": 728,
+      "subject": "magline.cpp",
+      "message": "14 byte-reinterpreting cast(s) for binary I/O (L728, L729, L730, L731 \u2026 (+10)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/magline.cpp",
+      "line": 590,
+      "subject": "magline.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L590, L598, L608): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magline.cpp",
+      "line": 109,
+      "subject": "magline.cpp",
+      "message": "commented-out code L109\u2013L110: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magline.cpp",
+      "line": 112,
+      "subject": "magline.cpp",
+      "message": "commented-out code L112\u2013L113: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magline.cpp",
+      "line": 803,
+      "subject": "magline.cpp",
+      "message": "commented-out code L803\u2013L804: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/magline.cpp",
+      "line": 542,
+      "subject": "Magline::createMaglineThroughPos",
+      "message": "132-line function.",
+      "verify": false
+    }
+  ]
+}

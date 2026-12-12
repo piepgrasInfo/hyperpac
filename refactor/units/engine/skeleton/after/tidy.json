@@ -1,0 +1,232 @@
+{
+  "command": "/usr/bin/clang-tidy engine/skeleton.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/skeleton\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/skeleton.h",
+      "line": 54,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcTransformationNode' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/skeleton.h",
+      "line": 138,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcBone' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/skeleton.h",
+      "line": 316,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcAnimation' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/skeleton.h",
+      "line": 379,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcSkeletalAnimator' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 7,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 36,
+      "col": 23,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 61,
+      "col": 5,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'hcNode *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 68,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcNode **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 72,
+      "col": 9,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcTransformationNode *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 84,
+      "col": 32,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 88,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcNode **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 92,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcNode *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 149,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 164,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 203,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 225,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 280,
+      "col": 33,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 294,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 353,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 413,
+      "col": 10,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 440,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 451,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 459,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 497,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 532,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 658,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/skeleton.cpp",
+      "line": 673,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 11,
+    "cppcoreguidelines-owning-memory": 5,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 5,
+    "cppcoreguidelines-special-member-functions": 4,
+    "google-build-using-namespace": 1,
+    "bugprone-copy-constructor-init": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

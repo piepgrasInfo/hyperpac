@@ -1,0 +1,292 @@
+{
+  "files": [
+    "src/euv.h",
+    "src/euv.cpp"
+  ],
+  "classes": [
+    "EUVdata",
+    "EUVmapSolution",
+    "DEUVdata",
+    "EITobservation",
+    "EITcontainer"
+  ],
+  "score": 34,
+  "counts": {
+    "medium": 7,
+    "low": 20,
+    "info": 1
+  },
+  "documented": [
+    58,
+    58
+  ],
+  "tests": [
+    "tests/test_euv.cpp:10"
+  ],
+  "by_id": {
+    "S07": 5,
+    "S09": 5,
+    "C05": 4,
+    "S01": 1,
+    "C01": 2,
+    "M08": 3,
+    "S03": 1,
+    "C03": 1,
+    "L06": 5,
+    "L01": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 53,
+      "subject": "EUVdata",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 40,
+      "subject": "EUVdata",
+      "message": "4 public data member(s) (crNum, data, wavelength, height) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 60,
+      "subject": "EUVdata",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 94,
+      "subject": "EUVmapSolution",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 74,
+      "subject": "EUVmapSolution",
+      "message": "3 public data member(s) (magmap, solution, euv) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 109,
+      "subject": "DEUVdata",
+      "message": "rule of zero possible: no owning resources, yet dtor are user-defined \u2014 `= default` them or remove them (verify they do nothing beyond memberwise copy).",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 129,
+      "subject": "DEUVdata",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 112,
+      "subject": "DEUVdata",
+      "message": "2 public data member(s) (euv, solutions) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 129,
+      "subject": "DEUVdata",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): initNULL (L129, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 136,
+      "subject": "DEUVdata",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init, loadEUV) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 155,
+      "subject": "DEUVdata",
+      "message": "1 raw pointer parameter(s) in the public API (update(hcCamera3D *cam=nullptr)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 195,
+      "subject": "EITobservation",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 205,
+      "subject": "EITobservation",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 169,
+      "subject": "EITobservation",
+      "message": "6 public data member(s) (rotInfo, starSystem, w171, w195, w284, w304) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 229,
+      "subject": "EITobservation",
+      "message": "1 member function(s) use no instance state (footpointAnalysis (L229)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 229,
+      "subject": "EITobservation",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (footpointAnalysis) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 213,
+      "subject": "EITobservation",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcStarSystem *system)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 258,
+      "subject": "EITcontainer",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 242,
+      "subject": "EITcontainer",
+      "message": "1 public data member(s) (starSystem) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/euv.h",
+      "line": 258,
+      "subject": "EITcontainer",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): initNULL (L258, body reads only), clear (L259, body reads only), setVisibility (L283, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 275,
+      "subject": "EITcontainer",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendObservation, setVisibility, footpointAnalysis) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 264,
+      "subject": "EITcontainer",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcStarSystem *system), appendObservedRotations(HelioMagfield *magfield)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.h",
+      "line": 44,
+      "subject": "euv.h",
+      "message": "marker: TODO: each its own)\t\t\t\t\t\t\t\t\t*/",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/euv.cpp",
+      "line": 8,
+      "subject": "euv.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 63,
+      "subject": "euv.cpp",
+      "message": "marker: TODO adjust for different wavelengths",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 116,
+      "subject": "euv.cpp",
+      "message": "marker: TODO: the solution's grid's",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 184,
+      "subject": "euv.cpp",
+      "message": "marker: TODO: the mapping is to be added to the EUV sphere",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/euv.cpp",
+      "line": 191,
+      "subject": "euv.cpp",
+      "message": "marker: TODO: only the first solution's field lines turn with the sphere",
+      "verify": false
+    }
+  ]
+}

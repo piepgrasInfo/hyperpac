@@ -1,0 +1,472 @@
+{
+  "command": "/usr/bin/clang-tidy engine/math/hcLine.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcLine\\.h$' --quiet -- -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -std=c++20",
+  "returncode": 1,
+  "diagnostics": [
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 20,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcLine' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 30,
+      "col": 20,
+      "kind": "warning",
+      "message": "function 'hcLine::hcLine<dim>' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 45,
+      "col": 20,
+      "kind": "warning",
+      "message": "function 'pointProjection' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 53,
+      "col": 20,
+      "kind": "warning",
+      "message": "function 'getPos' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 90,
+      "col": 5,
+      "kind": "warning",
+      "message": "'pos' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 91,
+      "col": 5,
+      "kind": "warning",
+      "message": "'dir' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 95,
+      "col": 14,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 113,
+      "col": 17,
+      "kind": "warning",
+      "message": "1E-7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 261,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcLine2D' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 264,
+      "col": 5,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 264,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'hcLine2D::hcLine2D' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 272,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcLine3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/math/hcLine.h",
+      "line": 275,
+      "col": 20,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 63,
+      "col": 11,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial copy constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 66,
+      "col": 11,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 97,
+      "col": 102,
+      "kind": "warning",
+      "message": "parameter 'getInsidePos' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 100,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'd' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 102,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dx' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 102,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 103,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dy' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 103,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 104,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dz' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 104,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 109,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'px' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 109,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 110,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'py' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 110,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 111,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pz' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 111,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 113,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'd2' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 113,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 114,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'r2' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 115,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'p2' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 115,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 118,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'first' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 121,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'root' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 121,
+      "col": 19,
+      "kind": "warning",
+      "message": "call to 'sqrt' promotes float to double",
+      "check": "performance-type-promotion-in-math-fn"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 121,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 126,
+      "col": 8,
+      "kind": "error",
+      "message": "use of undeclared identifier 'isnan'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 128,
+      "col": 12,
+      "kind": "error",
+      "message": "use of undeclared identifier 'isnan'",
+      "check": "clang-diagnostic-error"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 154,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 156,
+      "col": 16,
+      "kind": "warning",
+      "message": "1E-6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 157,
+      "col": 47,
+      "kind": "warning",
+      "message": "1E-6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 165,
+      "col": 11,
+      "kind": "warning",
+      "message": "avoid repeating the return type from the declaration; use a braced initializer list instead",
+      "check": "modernize-return-braced-init-list"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 168,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'p1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 169,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'n' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 170,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'p2' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 171,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 173,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'x' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 192,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'eps' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 192,
+      "col": 17,
+      "kind": "warning",
+      "message": "1E-6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 194,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'lambda0' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 194,
+      "col": 22,
+      "kind": "warning",
+      "message": "variable 'lambda1' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 195,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'result' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 229,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'pos0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcLine.cpp",
+      "line": 230,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'pos1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 22,
+    "cppcoreguidelines-narrowing-conversions": 9,
+    "cppcoreguidelines-avoid-magic-numbers": 4,
+    "cppcoreguidelines-special-member-functions": 3,
+    "modernize-use-equals-default": 3,
+    "readability-inconsistent-declaration-parameter-name": 2,
+    "modernize-use-nodiscard": 2,
+    "cppcoreguidelines-prefer-member-initializer": 2,
+    "google-explicit-constructor": 2,
+    "clang-diagnostic-error": 2,
+    "cppcoreguidelines-init-variables": 2,
+    "misc-unused-parameters": 1,
+    "performance-type-promotion-in-math-fn": 1,
+    "modernize-return-braced-init-list": 1
+  },
+  "skipped": "",
+  "stderr": "Error while processing engine/math/hcLine.cpp."
+}

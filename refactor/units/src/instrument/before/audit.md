@@ -1,0 +1,177 @@
+# Audit: src/instrument.h + src/instrument.cpp
+
+Score **227** (high 1 · medium 64 · low 94 · info 1) · classes: Observation, ObservationMagnetometer, ObservationSpeed, ObservationXuBorovsky, ObservationVelocity, ObservationImage, Instrument, InstrumentMagnetometer, InstrumentSpeed, InstrumentVelocity, InstrumentXuBorovsky, Imager, threadParameterLOS · public API documented 15% (25/161) · tests: tests/test_hcSpacecraft.cpp:13
+
+Project conventions: build `make` (+CUDA) · C++20 · docs `qt` · guards `ifndef` · null `mixed` · indent `mixed` · float alias `hcFloat` · errors `mixed (29 throw, 666 error returns)`
+
+## Structure (79)
+- **S01 medium** `src/instrument.h:23` Observation — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:29` Observation — constructor `Observation(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `Observation x = date;` compiles silently.
+- **S03 medium** `src/instrument.h:34` Observation — operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.
+- **S03 medium** `src/instrument.h:35` Observation — operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.
+- **S03 medium** `src/instrument.h:36` Observation — operator>= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.
+- **S03 medium** `src/instrument.h:37` Observation — operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.
+- **S03 medium** `src/instrument.h:38` Observation — operator<= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const Observation&) const = default;` / `auto operator<=>(...) const = default;`.
+- **S01 medium** `src/instrument.h:57` ObservationMagnetometer — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:62` ObservationMagnetometer — constructor `ObservationMagnetometer(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `ObservationMagnetometer x = date;` compiles silently.
+- **S01 medium** `src/instrument.h:83` ObservationSpeed — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:88` ObservationSpeed — constructor `ObservationSpeed(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `ObservationSpeed x = date;` compiles silently.
+- **S01 medium** `src/instrument.h:109` ObservationXuBorovsky — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:115` ObservationXuBorovsky — constructor `ObservationXuBorovsky(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `ObservationXuBorovsky x = date;` compiles silently.
+- **S01 medium** `src/instrument.h:138` ObservationVelocity — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:143` ObservationVelocity — constructor `ObservationVelocity(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE)` is callable with one argument and not `explicit`: `ObservationVelocity x = date;` compiles silently.
+- **S01 medium** `src/instrument.h:166` ObservationImage — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:171` ObservationImage — constructor `ObservationImage(hcDate date=hcDate(1977,0,0,12,0,0), instrumentID=INST_NONE, std::string filename="")` is callable with one argument and not `explicit`: `ObservationImage x = date;` compiles silently.
+- **S02 medium** `src/instrument.h:172` ObservationImage — constructor `ObservationImage(std::string line="")` is callable with one argument and not `explicit`: `ObservationImage x = line;` compiles silently.
+- **S01 medium** `src/instrument.h:189` Instrument — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:199` Instrument — constructor `Instrument(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory="", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `Instrument x = id;` compiles silently.
+- **S07 medium** `src/instrument.h:205` Instrument — two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.
+- **S01 medium** `src/instrument.h:236` InstrumentMagnetometer — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:239` InstrumentMagnetometer — constructor `InstrumentMagnetometer(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory="", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstrumentMagnetometer x = id;` compiles silently.
+- **S01 medium** `src/instrument.h:251` InstrumentSpeed — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:254` InstrumentSpeed — constructor `InstrumentSpeed(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory="", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstrumentSpeed x = id;` compiles silently.
+- **S01 medium** `src/instrument.h:265` InstrumentVelocity — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:268` InstrumentVelocity — constructor `InstrumentVelocity(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory="", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstrumentVelocity x = id;` compiles silently.
+- **S01 medium** `src/instrument.h:281` InstrumentXuBorovsky — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:284` InstrumentXuBorovsky — constructor `InstrumentXuBorovsky(instrumentID id=INST_NONE, hcFloat samplePeriod=0.0, const std::string &directory="", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstrumentXuBorovsky x = id;` compiles silently.
+- **S01 medium** `src/instrument.h:298` Imager — rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor — the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).
+- **S02 medium** `src/instrument.h:307` Imager — constructor `Imager(hcFloat fov=0.5*2*PI/360.0, const std::string &configFN="", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `Imager x = fov;` compiles silently.
+- **S07 medium** `src/instrument.h:315` Imager — two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.
+- **S08 low** `src/instrument.cpp:27` threadParameterLOS — 14 fundamental/pointer member(s) without default member initializer (threadID, workID, numRunningThreads, runningMutex, grid, threadRunning, width, height …): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.
+- **S09 low** `src/instrument.h:26` Observation — 2 public data member(s) (date, instrument) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors — or, if this is a plain value type, say so in the class doc and keep it a struct. *(verify)*
+- **S04 low** `src/instrument.h:30` Observation — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:31` Observation — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S03 low** `src/instrument.h:34` Observation — 5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.
+- **S09 low** `src/instrument.h:60` ObservationMagnetometer — 1 public data member(s) (B) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors — or, if this is a plain value type, say so in the class doc and keep it a struct. *(verify)*
+- **S04 low** `src/instrument.h:63` ObservationMagnetometer — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:64` ObservationMagnetometer — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:74` ObservationMagnetometer — 4 virtual function(s) in a derived class without `override` (getB, exportBinary, importBinary, dump): verify which ones override a base member and mark them.
+- **S08 low** `src/instrument.h:86` ObservationSpeed — 1 fundamental/pointer member(s) without default member initializer (speed): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.
+- **S09 low** `src/instrument.h:86` ObservationSpeed — 1 public data member(s) (speed) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors — or, if this is a plain value type, say so in the class doc and keep it a struct. *(verify)*
+- **S04 low** `src/instrument.h:89` ObservationSpeed — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:90` ObservationSpeed — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:100` ObservationSpeed — 4 virtual function(s) in a derived class without `override` (getSpeed, exportBinary, importBinary, dump): verify which ones override a base member and mark them.
+- **S08 low** `src/instrument.h:112` ObservationXuBorovsky — 2 fundamental/pointer member(s) without default member initializer (densProton, tempProton): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.
+- **S09 low** `src/instrument.h:112` ObservationXuBorovsky — 2 public data member(s) (densProton, tempProton) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors — or, if this is a plain value type, say so in the class doc and keep it a struct. *(verify)*
+- **S04 low** `src/instrument.h:116` ObservationXuBorovsky — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:117` ObservationXuBorovsky — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:127` ObservationXuBorovsky — 5 virtual function(s) in a derived class without `override` (getDensity, getTemperature, exportBinary, importBinary, dump): verify which ones override a base member and mark them.
+- **S09 low** `src/instrument.h:141` ObservationVelocity — 1 public data member(s) (velocity) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors — or, if this is a plain value type, say so in the class doc and keep it a struct. *(verify)*
+- **S04 low** `src/instrument.h:144` ObservationVelocity — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:145` ObservationVelocity — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:155` ObservationVelocity — 5 virtual function(s) in a derived class without `override` (getVelocity, getSpeed, exportBinary, importBinary, dump): verify which ones override a base member and mark them.
+- **S09 low** `src/instrument.h:169` ObservationImage — 1 public data member(s) (filename) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors — or, if this is a plain value type, say so in the class doc and keep it a struct. *(verify)*
+- **S01 low** `src/instrument.h:174` ObservationImage — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:184` ObservationImage — 2 virtual function(s) in a derived class without `override` (toString, dump): verify which ones override a base member and mark them.
+- **S09 low** `src/instrument.h:192` Instrument — 6 public data member(s) (id, samplePeriod, observationFiles, directory, observations, spacecraft) next to 9 member functions that maintain them: invariants cannot hold. Make them private with accessors — or, if this is a plain value type, say so in the class doc and keep it a struct. *(verify)*
+- **S08 low** `src/instrument.h:193` Instrument — 2 fundamental/pointer member(s) without default member initializer (samplePeriod, spacecraft): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.
+- **S04 low** `src/instrument.h:200` Instrument — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:203` Instrument — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S04 low** `src/instrument.h:240` InstrumentMagnetometer — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:241` InstrumentMagnetometer — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:245` InstrumentMagnetometer — 2 virtual function(s) in a derived class without `override` (getB, dump): verify which ones override a base member and mark them.
+- **S04 low** `src/instrument.h:255` InstrumentSpeed — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:256` InstrumentSpeed — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:260` InstrumentSpeed — 2 virtual function(s) in a derived class without `override` (getSpeed, dump): verify which ones override a base member and mark them.
+- **S04 low** `src/instrument.h:269` InstrumentVelocity — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:270` InstrumentVelocity — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:274` InstrumentVelocity — 3 virtual function(s) in a derived class without `override` (getSpeed, getVelocity, dump): verify which ones override a base member and mark them.
+- **S04 low** `src/instrument.h:285` InstrumentXuBorovsky — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:286` InstrumentXuBorovsky — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:290` InstrumentXuBorovsky — 3 virtual function(s) in a derived class without `override` (getDensity, getTemperature, dump): verify which ones override a base member and mark them.
+- **S08 low** `src/instrument.h:305` Imager — 1 fundamental/pointer member(s) without default member initializer (fov): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.
+- **S09 low** `src/instrument.h:305` Imager — 1 public data member(s) (fov) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors — or, if this is a plain value type, say so in the class doc and keep it a struct. *(verify)*
+- **S04 low** `src/instrument.h:308` Imager — copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.
+- **S01 low** `src/instrument.h:311` Imager — empty user-provided destructor: it suppresses implicit move operations — `= default` or remove it.
+- **S06 low** `src/instrument.h:315` Imager — 2 virtual function(s) in a derived class without `override` (init, loadObservationsVirtual): verify which ones override a base member and mark them.
+
+## Memory (12)
+- **M02 medium** `src/instrument.cpp:151` instrument.cpp — 18 `new` and 1 `delete` expression(s) (L151, L237, L320, L417, L519, L614 … (+13)): each is an ownership decision made by hand — std::vector / std::make_unique / std::array.
+- **M05 medium** `src/instrument.cpp:1354` instrument.cpp — 7 C-style cast(s) (L1354, L1421, L1452, L1535 … (+3)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice. *(verify)*
+- **M03 medium** `src/instrument.cpp:1856` instrument.cpp — 5 call(s) to sprintf (L1856, L1857, L1913, L1914 … (+1)): std::format / std::ostringstream / snprintf.
+- **M08 low** `src/instrument.cpp:48` threadParameterLOS — 7 raw pointer parameter(s) in the public API (init(uint *numRunningThreads), init(pthread_mutex_t *runningMutex), init(volatile _Atomic_word *threadRunning), init(SphericalGrid *grid), init(Imager *imager) …): document ownership and nullability, or use references / std::span / std::vector&.
+- **M09 low** `src/instrument.cpp:166` instrument.cpp — 20 byte-reinterpreting cast(s) for binary I/O (L166, L174, L333, L347 … (+16)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.
+- **M04 low** `src/instrument.cpp:669` instrument.cpp — 15 use(s) of NULL: `nullptr` (L669, L743, L778, L783 … (+11)).
+- **M07 low** `src/instrument.cpp:827` instrument.cpp — 4 fixed char buffer(s) (L827, L856, L1855, L1912): std::string / std::array<char, N>.
+- **M03 low** `src/instrument.cpp:828` instrument.cpp — 1 call(s) to strncpy (L828): std::string.
+- **M04 low** `src/instrument.h:199` instrument.h — 7 use(s) of NULL: `nullptr` (L199, L239, L254, L268 … (+3)).
+- **M08 low** `src/instrument.h:205` Instrument — 2 raw pointer parameter(s) in the public API (init(hcSpacecraft *spacecraft), importBinary(hcSpacecraft *mount)): document ownership and nullability, or use references / std::span / std::vector&.
+- **M08 low** `src/instrument.h:315` Imager — 2 raw pointer parameter(s) in the public API (init(hcSpacecraft *spacecraft), createMagneticLOS_threadEntryPoint(void *parameter)): document ownership and nullability, or use references / std::span / std::vector&.
+- **M05 low** `src/instrument.h:396` instrument.h — 2 C-style cast(s) (L396, L408): static_cast / narrowing made visible; a cast in numeric code often hides a type choice. *(verify)*
+
+## Const-correctness (14)
+- **C01 medium** `src/instrument.h:34` Observation — 5 member function(s) look const-correct but are not declared const (verify each): operator== (L34, body reads only), operator> (L35, body reads only), operator>= (L36, body reads only), operator< (L37, body reads only), operator<= (L38, body reads only).
+- **C02 low** `src/instrument.cpp:48` threadParameterLOS — 1 class-type parameter(s) passed by value (init(Vec3D pos)): `const T&` unless the function stores/moves it (verify: enums are fine by value).
+- **C05 low** `src/instrument.h:50` Observation — 2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:76` ObservationMagnetometer — 2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:102` ObservationSpeed — 2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:131` ObservationXuBorovsky — 2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:159` ObservationVelocity — 2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (exportBinary, importBinary) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C02 low** `src/instrument.h:171` ObservationImage — 2 class-type parameter(s) passed by value (ObservationImage(std::string filename), ObservationImage(std::string line)): `const T&` unless the function stores/moves it (verify: enums are fine by value).
+- **C05 low** `src/instrument.h:214` Instrument — 5 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadObservations, getObservation, exportBinary, importBinary, resample) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:245` InstrumentMagnetometer — 1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getB) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:260` InstrumentSpeed — 1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getSpeed) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:274` InstrumentVelocity — 2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getSpeed, getVelocity) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:290` InstrumentXuBorovsky — 2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (getDensity, getTemperature) — e.g. a dropped `bool` from an I/O function is a silent failure.
+- **C05 low** `src/instrument.h:319` Imager — 6 function(s) whose result is the point of calling them lack `[[nodiscard]]` (renameObservations, createConfigFile, getObservation, drawImage, drawMagneticLOS, drawMagneticLOS_MP) — e.g. a dropped `bool` from an I/O function is a silent failure.
+
+## Cleanup (27)
+- **L13 high** `src/instrument.cpp:1860` instrument.cpp — system(): shell injection surface and untestable; use the library API or std::filesystem (3, L1860, L1918, L1943).
+- **L13 medium** `src/instrument.cpp:1628` instrument.cpp — exit() inside library code: return an error / throw so callers (and tests) can react (2, L1628, L1638).
+- **L03 low** `src/instrument.cpp:15` instrument.cpp — 1 C / quoted standard header include(s) (L15): `<cstdio>`, `<cmath>` … in angle brackets.
+- **L04 low** `src/instrument.cpp:342` instrument.cpp — 26 write(s) to std streams outside dump/print functions (L342, L445, L547, L588, L684, L723 … (+20)): route errors through one logging function or return/throw them; library code should not decide where messages go.
+- **L06 low** `src/instrument.cpp:1273` instrument.cpp — marker: TODO LASCO C2?
+- **L06 low** `src/instrument.cpp:1308` instrument.cpp — marker: TODO", spacecraft);
+- **L06 low** `src/instrument.cpp:1412` instrument.cpp — marker: TODO: employ Instrument::getObservation
+- **L06 low** `src/instrument.cpp:1434` instrument.cpp — marker: TODO: let the user decide, how far off the image is allowed to be
+- **L06 low** `src/instrument.cpp:1435` instrument.cpp — marker: TODO: this has to be remedied
+- **L05 low** `src/instrument.cpp:1476` instrument.cpp — commented-out code L1476–L1478: delete it (git remembers).
+- **L10 low** `src/instrument.cpp:1480` Imager::drawMagneticLOS — 7 parameters: group them in a struct (options object).
+- **L06 low** `src/instrument.cpp:1539` instrument.cpp — marker: TODO: elliptical
+- **L05 low** `src/instrument.cpp:1543` instrument.cpp — commented-out code L1543–L1544: delete it (git remembers).
+- **L09 low** `src/instrument.cpp:1558` Imager::drawMagneticLOS_MP — 108-line function.
+- **L10 low** `src/instrument.cpp:1558` Imager::drawMagneticLOS_MP — 7 parameters: group them in a struct (options object).
+- **L05 low** `src/instrument.cpp:1621` instrument.cpp — commented-out code L1621–L1622: delete it (git remembers).
+- **L13 low** `src/instrument.cpp:1657` instrument.cpp — sleep() (1, L1657).
+- **L09 low** `src/instrument.cpp:1671` Imager::createMagneticLOS_threadEntryPoint — 113-line function.
+- **L05 low** `src/instrument.cpp:1761` instrument.cpp — commented-out code L1761–L1762: delete it (git remembers).
+- **L05 low** `src/instrument.cpp:1770` instrument.cpp — commented-out code L1770–L1771: delete it (git remembers).
+- **L05 low** `src/instrument.cpp:1773` instrument.cpp — commented-out code L1773–L1774: delete it (git remembers).
+- **L10 low** `src/instrument.h:331` Imager::drawImage — 7 parameters: group them in a struct (options object).
+- **L10 low** `src/instrument.h:335` Imager::drawMagneticLOS — 7 parameters: group them in a struct (options object).
+- **L10 low** `src/instrument.h:338` Imager::drawMagneticLOS_MP — 7 parameters: group them in a struct (options object).
+- **L10 low** `src/instrument.h:345` Imager::drawImage — 7 parameters: group them in a struct (options object).
+- **L04 low** `src/instrument.h:430` instrument.h — 1 write(s) to std streams outside dump/print functions (L430): route errors through one logging function or return/throw them; library code should not decide where messages go.
+- **L01 info** `src/instrument.cpp:21` instrument.cpp — `using namespace std` at file scope in a source file (acceptable; keep it out of headers).
+
+## Documentation (28)
+- **D01 medium** `src/instrument.cpp:25` threadParameterLOS — class threadParameterLOS has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.cpp:27` threadParameterLOS — 20/20 public members undocumented: threadID (L27), workID (L28), numRunningThreads (L29), runningMutex (L30), grid (L31), threadRunning (L33), width (L34), height (L35), imager (L36), canvas (L37), occ (L38), date (L39) ….
+- **D04 medium** `src/instrument.h:1` instrument.h — no `\file` block although the header declares 2 free function(s) (downloadLASCOimages, downloadEITimages): without it Doxygen documents none of the file's free functions.
+- **D01 medium** `src/instrument.h:23` Observation — class Observation has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:29` Observation — 14/18 public members undocumented: Observation (L29), Observation (L30), ~Observation (L31), operator= (L33), operator== (L34), operator> (L35), operator>= (L36), operator< (L37), operator<= (L38), clone (L46), toString (L48), exportBinary (L50) ….
+- **D01 medium** `src/instrument.h:57` ObservationMagnetometer — class ObservationMagnetometer has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:62` ObservationMagnetometer — 10/12 public members undocumented: ObservationMagnetometer (L62), ObservationMagnetometer (L63), ~ObservationMagnetometer (L64), operator= (L66), operator+= (L68), clone (L70), operator/= (L72), exportBinary (L76), importBinary (L78), dump (L80).
+- **D01 medium** `src/instrument.h:83` ObservationSpeed — class ObservationSpeed has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:86` ObservationSpeed — 11/12 public members undocumented: speed (L86), ObservationSpeed (L88), ObservationSpeed (L89), ~ObservationSpeed (L90), operator= (L92), operator+= (L94), operator/= (L96), clone (L98), exportBinary (L102), importBinary (L104), dump (L106).
+- **D01 medium** `src/instrument.h:109` ObservationXuBorovsky — class ObservationXuBorovsky has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:115` ObservationXuBorovsky — 12/14 public members undocumented: ObservationXuBorovsky (L115), ObservationXuBorovsky (L116), ~ObservationXuBorovsky (L117), operator= (L119), operator+= (L121), operator/= (L123), clone (L125), getDensity (L127), getTemperature (L129), exportBinary (L131), importBinary (L133), dump (L135).
+- **D01 medium** `src/instrument.h:138` ObservationVelocity — class ObservationVelocity has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:141` ObservationVelocity — 12/13 public members undocumented: velocity (L141), ObservationVelocity (L143), ObservationVelocity (L144), ~ObservationVelocity (L145), operator= (L147), operator+= (L149), operator/= (L151), clone (L153), getSpeed (L157), exportBinary (L159), importBinary (L161), dump (L163).
+- **D01 medium** `src/instrument.h:166` ObservationImage — class ObservationImage has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:169` ObservationImage — 11/11 public members undocumented: filename (L169), ObservationImage (L171), ObservationImage (L172), ObservationImage (L173), ~ObservationImage (L174), operator= (L176), operator+= (L178), operator/= (L180), clone (L182), toString (L184), dump (L186).
+- **D01 medium** `src/instrument.h:189` Instrument — class Instrument has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:199` Instrument — 6/19 public members undocumented: Instrument (L199), Instrument (L200), operator= (L201), ~Instrument (L203), init (L205), dump (L232).
+- **D01 medium** `src/instrument.h:236` InstrumentMagnetometer — class InstrumentMagnetometer has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:239` InstrumentMagnetometer — 5/6 public members undocumented: InstrumentMagnetometer (L239), InstrumentMagnetometer (L240), ~InstrumentMagnetometer (L241), operator= (L243), dump (L248).
+- **D01 medium** `src/instrument.h:251` InstrumentSpeed — class InstrumentSpeed has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:254` InstrumentSpeed — 6/6 public members undocumented: InstrumentSpeed (L254), InstrumentSpeed (L255), ~InstrumentSpeed (L256), operator= (L258), getSpeed (L260), dump (L262).
+- **D01 medium** `src/instrument.h:265` InstrumentVelocity — class InstrumentVelocity has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:268` InstrumentVelocity — 7/7 public members undocumented: InstrumentVelocity (L268), InstrumentVelocity (L269), ~InstrumentVelocity (L270), operator= (L272), getSpeed (L274), getVelocity (L276), dump (L278).
+- **D01 medium** `src/instrument.h:281` InstrumentXuBorovsky — class InstrumentXuBorovsky has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:284` InstrumentXuBorovsky — 7/7 public members undocumented: InstrumentXuBorovsky (L284), InstrumentXuBorovsky (L285), ~InstrumentXuBorovsky (L286), operator= (L288), getDensity (L290), getTemperature (L292), dump (L294).
+- **D01 medium** `src/instrument.h:298` Imager — class Imager has no Doxygen block: say what it models, its invariants, ownership and thread-safety.
+- **D01 medium** `src/instrument.h:307` Imager — 15/16 public members undocumented: Imager (L307), Imager (L308), operator= (L310), ~Imager (L311), init (L315), loadObservationsVirtual (L317), renameObservations (L319), createConfigFile (L321), getObservation (L323), getView (L325), getBaseVectors (L327), drawImage (L331) ….
+- **D02 low** `src/instrument.h:300` Imager — 2 non-public member(s) undocumented.
+
+Next: `tu.py check` (compiler warnings), `tu.py tidy` (misc-const-correctness for locals, modernize-*), `doxy_check.py` (the real Doxygen warnings), `usages.py` before any signature change.

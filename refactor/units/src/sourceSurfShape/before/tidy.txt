@@ -1,0 +1,211 @@
+# src/sourceSurfShape
+$ /usr/bin/clang-tidy src/sourceSurfShape.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/sourceSurfShape\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 1861 diagnostic(s) in 25 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (1745)
+- `src/sourceSurfShape.cpp:85` 1.5 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:87` 0.5 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:88` 0.5 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:89` 0.5 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:125` 256 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:126` 0x109 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:126` 0x203 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:126` 0x30a is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:126` 0x406 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:126` 0x50f is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:126` 0x605 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:126` 0x70c is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:127` 0x80c is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:127` 0x905 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:127` 0xa0f is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:127` 0xb06 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:127` 0xc0a is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:127` 0xd03 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:127` 0xe09 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:127` 0xf00 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:128` 0x190 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:128` 0x99 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:128` 0x393 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:128` 0x29a is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:128` 0x596 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:128` 0x49f is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:128` 0x795 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:128` 0x69c is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:129` 0x99c is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:129` 0x895 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:129` 0xb9f is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:129` 0xa96 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:129` 0xd9a is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:129` 0xc93 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:129` 0xf99 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:129` 0xe90 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:130` 0x230 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:130` 0x339 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:130` 0x33 is a magic number; consider replacing it with a named constant
+- `src/sourceSurfShape.cpp:130` 0x13a is a magic number; consider replacing it with a named constant
+- … +1705 more
+
+## bugprone-signed-bitwise (20)
+- `src/sourceSurfShape.cpp:453` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:453` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:454` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:454` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:455` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:455` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:456` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:456` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:462` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:467` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:472` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:477` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:482` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:487` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:492` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:497` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:502` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:507` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:512` use of a signed integer operand with a binary bitwise operator
+- `src/sourceSurfShape.cpp:517` use of a signed integer operand with a binary bitwise operator
+
+## cppcoreguidelines-init-variables (18)
+- `src/sourceSurfShape.cpp:97` variable 'i' is not initialized
+- `src/sourceSurfShape.cpp:97` variable 'j' is not initialized
+- `src/sourceSurfShape.cpp:97` variable 'k' is not initialized
+- `src/sourceSurfShape.cpp:121` variable 'r' is not initialized
+- `src/sourceSurfShape.cpp:121` variable 't' is not initialized
+- `src/sourceSurfShape.cpp:121` variable 'p' is not initialized
+- `src/sourceSurfShape.cpp:121` variable 'rp' is not initialized
+- `src/sourceSurfShape.cpp:121` variable 'tp' is not initialized
+- `src/sourceSurfShape.cpp:121` variable 'pp' is not initialized
+- `src/sourceSurfShape.cpp:123` variable 'iv0' is not initialized
+- `src/sourceSurfShape.cpp:123` variable 'iv1' is not initialized
+- `src/sourceSurfShape.cpp:123` variable 'iv2' is not initialized
+- `src/sourceSurfShape.cpp:123` variable 'iv3' is not initialized
+- `src/sourceSurfShape.cpp:123` variable 'iv4' is not initialized
+- `src/sourceSurfShape.cpp:123` variable 'iv5' is not initialized
+- `src/sourceSurfShape.cpp:123` variable 'iv6' is not initialized
+- `src/sourceSurfShape.cpp:123` variable 'iv7' is not initialized
+- `src/sourceSurfShape.cpp:418` variable 'cubeindex' is not initialized
+
+## cppcoreguidelines-owning-memory (12)
+- `src/sourceSurfShape.cpp:78` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:99` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:101` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `src/sourceSurfShape.cpp:419` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:420` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:421` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:573` initializing non-owner 'VecVertexData3D *' with a newly created 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:574` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:587` initializing non-owner 'hcDFragment3D *' with a newly created 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:598` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/sourceSurfShape.cpp:599` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/sourceSurfShape.cpp:600` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## misc-const-correctness (12)
+- `src/sourceSurfShape.cpp:85` variable 'drawScale' of type 'float' can be declared 'const'
+- `src/sourceSurfShape.cpp:86` pointee of variable 'gr' of type 'SphericalGrid *' can be declared 'const'
+- `src/sourceSurfShape.cpp:125` variable 'edgeTable' of type 'int[256]' can be declared 'const'
+- `src/sourceSurfShape.cpp:159` variable 'triTable' of type 'int[256][16]' can be declared 'const'
+- `src/sourceSurfShape.cpp:422` variable 'zeroVec' of type 'Vec3D' can be declared 'const'
+- `src/sourceSurfShape.cpp:460` variable 'edgeIntersections' of type 'int' can be declared 'const'
+- `src/sourceSurfShape.cpp:570` variable 'numVert' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/sourceSurfShape.cpp:571` variable 'numInd' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/sourceSurfShape.cpp:670` variable 'x' of type 'double' can be declared 'const'
+- `src/sourceSurfShape.cpp:671` variable 'y' of type 'double' can be declared 'const'
+- `src/sourceSurfShape.cpp:672` variable 'z' of type 'double' can be declared 'const'
+- `src/sourceSurfShape.cpp:674` variable 'eval' of type 'double' can be declared 'const'
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (8)
+- `src/sourceSurfShape.h:21` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/sourceSurfShape.h:37` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/sourceSurfShape.h:52` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/sourceSurfShape.h:57` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/sourceSurfShape.h:59` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/sourceSurfShape.h:74` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/sourceSurfShape.h:79` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/sourceSurfShape.h:81` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## cppcoreguidelines-pro-type-member-init (7)
+- `src/sourceSurfShape.cpp:13` constructor does not initialize these fields: shapeID, surfaceShapeLookup, grid
+- `src/sourceSurfShape.cpp:18` constructor does not initialize these fields: shapeID, surfaceShapeLookup, grid
+- `src/sourceSurfShape.cpp:32` constructor does not initialize these fields: shapeID, surfaceShapeLookup, grid
+- `src/sourceSurfShape.cpp:619` constructor does not initialize these fields: a2, b2, c2
+- `src/sourceSurfShape.cpp:633` constructor does not initialize these fields: a2, b2, c2
+- `src/sourceSurfShape.cpp:695` constructor does not initialize these fields: radius
+- `src/sourceSurfShape.cpp:707` constructor does not initialize these fields: radius
+
+## cppcoreguidelines-no-malloc (5)
+- `src/sourceSurfShape.cpp:78` do not manage memory manually; use RAII
+- `src/sourceSurfShape.cpp:99` do not manage memory manually; use RAII
+- `src/sourceSurfShape.cpp:101` do not manage memory manually; consider a container or a smart pointer
+- `src/sourceSurfShape.cpp:420` do not manage memory manually; consider a container or a smart pointer
+- `src/sourceSurfShape.cpp:599` do not manage memory manually; use RAII
+
+## modernize-use-nullptr (4)
+- `src/sourceSurfShape.cpp:69` use nullptr
+- `src/sourceSurfShape.cpp:70` use nullptr
+- `src/sourceSurfShape.cpp:77` use nullptr
+- `src/sourceSurfShape.cpp:98` use nullptr
+
+## modernize-use-auto (4)
+- `src/sourceSurfShape.cpp:419` use auto when initializing with new to avoid duplicating the type name
+- `src/sourceSurfShape.cpp:421` use auto when initializing with new to avoid duplicating the type name
+- `src/sourceSurfShape.cpp:573` use auto when initializing with new to avoid duplicating the type name
+- `src/sourceSurfShape.cpp:587` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-special-member-functions (3)
+- `src/sourceSurfShape.h:9` class 'PFSS_surfaceShape' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/sourceSurfShape.h:44` class 'PFSS_ellipsoidShape' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/sourceSurfShape.h:66` class 'PFSS_sphericalShape' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## cppcoreguidelines-prefer-member-initializer (3)
+- `src/sourceSurfShape.cpp:628` 'a2' should be initialized in a member initializer of the constructor
+- `src/sourceSurfShape.cpp:629` 'b2' should be initialized in a member initializer of the constructor
+- `src/sourceSurfShape.cpp:630` 'c2' should be initialized in a member initializer of the constructor
+
+## bugprone-derived-method-shadowing-base-method (2)
+- `src/sourceSurfShape.h:25` 'PFSS_surfaceShape::initNULL' shadows method with the same name in class 'hcSet<hcDFragmentND<3, 9>>'
+- `src/sourceSurfShape.h:26` 'PFSS_surfaceShape::clear' shadows method with the same name in class 'hcDObjectND<3, 9>'
+
+## modernize-use-equals-default (2)
+- `src/sourceSurfShape.h:52` use '= default' to define a trivial destructor
+- `src/sourceSurfShape.h:74` use '= default' to define a trivial destructor
+
+## cppcoreguidelines-pro-type-cstyle-cast (2)
+- `src/sourceSurfShape.cpp:101` do not use C-style cast to convert between unrelated types
+- `src/sourceSurfShape.cpp:420` do not use C-style cast to convert between unrelated types
+
+## modernize-avoid-c-arrays (2)
+- `src/sourceSurfShape.cpp:125` do not declare C-style arrays, use 'std::array' instead
+- `src/sourceSurfShape.cpp:159` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-narrowing-conversions (2)
+- `src/sourceSurfShape.cpp:525` narrowing conversion from 'double' to 'float'
+- `src/sourceSurfShape.cpp:525` narrowing conversion from 'double' to 'float'
+
+## clang-analyzer-cplusplus.NewDeleteLeaks (2)
+- `src/sourceSurfShape.cpp:596` Potential leak of memory pointed to by 'ibo_temp_data'
+- `src/sourceSurfShape.cpp:596` Potential leak of memory pointed to by 'vbo_temp_data'
+
+## readability-simplify-boolean-expr (2)
+- `src/sourceSurfShape.cpp:676` redundant boolean literal in ternary expression result
+- `src/sourceSurfShape.cpp:737` redundant boolean literal in ternary expression result
+
+## google-explicit-constructor (1)
+- `src/sourceSurfShape.h:20` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## bugprone-copy-constructor-init (1)
+- `src/sourceSurfShape.cpp:18` calling a base constructor other than the copy constructor
+
+## readability-make-member-function-const (1)
+- `src/sourceSurfShape.cpp:83` method 'interpolateVertexPositionOnEdge' can be made const
+
+## readability-non-const-parameter (1)
+- `src/sourceSurfShape.cpp:118` pointer parameter 'lu' can be pointer to const
+
+## bugprone-implicit-widening-of-multiplication-result (1)
+- `src/sourceSurfShape.cpp:419` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## clang-analyzer-core.UndefinedBinaryOperatorResult (1)
+- `src/sourceSurfShape.cpp:453` The left operand of '<<' is a garbage value

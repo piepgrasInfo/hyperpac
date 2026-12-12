@@ -1,0 +1,272 @@
+{
+  "files": [
+    "engine/fonthandler.h",
+    "engine/fonthandler.cpp"
+  ],
+  "classes": [
+    "Fonthandler"
+  ],
+  "score": 33,
+  "counts": {
+    "medium": 9,
+    "low": 15,
+    "info": 1
+  },
+  "documented": [
+    3,
+    15
+  ],
+  "tests": [
+    "tests/test_hcMenu.cpp:83",
+    "tests/support/globals.cpp:15"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "M08": 1,
+    "D01": 2,
+    "D04": 1,
+    "L10": 4,
+    "L01": 1,
+    "C04": 2,
+    "L03": 1,
+    "M03": 1,
+    "M04": 1,
+    "M05": 1,
+    "M07": 1,
+    "L04": 1,
+    "L06": 1,
+    "L13": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/fonthandler.h",
+      "line": 9,
+      "subject": "Fonthandler",
+      "message": "rule of five incomplete: user-defined copy_ctor/dtor; missing copy_assign/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/fonthandler.h",
+      "line": 23,
+      "subject": "Fonthandler",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 15,
+      "subject": "Fonthandler",
+      "message": "1 fundamental/pointer member(s) without default member initializer (size): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 12,
+      "subject": "Fonthandler",
+      "message": "5 public data member(s) (library, face, slot, size, filename) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/fonthandler.h",
+      "line": 24,
+      "subject": "Fonthandler",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): clear (L24, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 28,
+      "subject": "Fonthandler",
+      "message": "4 class-type parameter(s) passed by value (drawBitmap(FT_Int xStart), drawBitmap(FT_Int yStart), drawBitmap(FT_Int imgWidth), drawBitmap(FT_Int imgHeight)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 28,
+      "subject": "Fonthandler",
+      "message": "1 raw pointer parameter(s) in the public API (drawBitmap(FT_Bitmap* bitmap)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/fonthandler.h",
+      "line": 9,
+      "subject": "Fonthandler",
+      "message": "class Fonthandler has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/fonthandler.h",
+      "line": 14,
+      "subject": "Fonthandler",
+      "message": "12/15 public members undocumented: slot (L14), size (L15), filename (L16), Fonthandler (L18), Fonthandler (L19), Fonthandler (L20), ~Fonthandler (L21), init (L23), clear (L24), setCharSize (L26), drawBitmap (L28), printTextToImage (L36).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 1,
+      "subject": "fonthandler.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 28,
+      "subject": "Fonthandler::drawBitmap",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 36,
+      "subject": "Fonthandler::printTextToImage",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/fonthandler.cpp",
+      "line": 8,
+      "subject": "fonthandler.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/fonthandler.cpp",
+      "line": 10,
+      "subject": "fonthandler.cpp",
+      "message": "`#define WIDTH 640`: an untyped macro \u2014 `inline constexpr <type> WIDTH = 640;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/fonthandler.cpp",
+      "line": 11,
+      "subject": "fonthandler.cpp",
+      "message": "`#define HEIGHT 480`: an untyped macro \u2014 `inline constexpr <type> HEIGHT = 480;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 3,
+      "subject": "fonthandler.cpp",
+      "message": "1 C / quoted standard header include(s) (L3): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 193,
+      "subject": "fonthandler.cpp",
+      "message": "1 call(s) to strncpy (L193): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 15,
+      "subject": "fonthandler.cpp",
+      "message": "8 use(s) of NULL: `nullptr` (L15, L16, L21, L22 \u2026 (+4)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "engine/fonthandler.cpp",
+      "line": 121,
+      "subject": "fonthandler.cpp",
+      "message": "8 C-style cast(s) (L121, L122, L123, L124 \u2026 (+4)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 191,
+      "subject": "fonthandler.cpp",
+      "message": "1 fixed char buffer(s) (L191): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 49,
+      "subject": "fonthandler.cpp",
+      "message": "5 write(s) to std streams outside dump/print functions (L49, L53, L57, L101, L136): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 150,
+      "subject": "fonthandler.cpp",
+      "message": "marker: TODO: +1 might be wrong, but printing an f would otherwise throw an error",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/fonthandler.cpp",
+      "line": 60,
+      "subject": "fonthandler.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L60).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 72,
+      "subject": "Fonthandler::drawBitmap",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 166,
+      "subject": "Fonthandler::printTextToImage",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

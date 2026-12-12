@@ -1,0 +1,34 @@
+{
+  "files": [
+    "engine/glDebug.h",
+    "engine/glDebug.cpp"
+  ],
+  "classes": [
+    "glsl_type_set"
+  ],
+  "score": 1,
+  "counts": {
+    "low": 1
+  },
+  "documented": [
+    2,
+    2
+  ],
+  "tests": [
+    "tests/test_glDebug.cpp:8"
+  ],
+  "by_id": {
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/glDebug.cpp",
+      "line": 119,
+      "subject": "glDebug.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L119, L121, L128): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    }
+  ]
+}

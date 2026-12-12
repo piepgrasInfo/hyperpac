@@ -1,0 +1,275 @@
+{
+  "files": [
+    "engine/math/hcLine.h",
+    "engine/math/hcLine.cpp"
+  ],
+  "classes": [
+    "hcLine",
+    "hcLine2D",
+    "hcLine3D"
+  ],
+  "score": 40,
+  "counts": {
+    "medium": 10,
+    "low": 15,
+    "high": 1
+  },
+  "documented": [
+    17,
+    28
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 5,
+    "S05": 1,
+    "S09": 1,
+    "C05": 1,
+    "D01": 5,
+    "S02": 2,
+    "S04": 1,
+    "S07": 1,
+    "C01": 1,
+    "L02": 1,
+    "D04": 1,
+    "L03": 1,
+    "L04": 2,
+    "L06": 2,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 19,
+      "subject": "hcLine",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 32,
+      "subject": "hcLine",
+      "message": "4 class(es) derive from hcLine but nothing is virtual: fine for value-type inheritance as long as nothing is deleted through a base pointer \u2014 say so in the class doc, or make the destructor protected.",
+      "verify": true
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 32,
+      "subject": "hcLine",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 23,
+      "subject": "hcLine",
+      "message": "2 public data member(s) (pos, dir) next to 9 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 36,
+      "subject": "hcLine",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (intersectsL, intersectsP, pointProjection, getPos) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 23,
+      "subject": "hcLine",
+      "message": "8/16 public members undocumented: pos (L23), dir (L24), pointProjection (L45), set (L47), setV1 (L49), setV2 (L51), getPos (L53), dump (L55).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 261,
+      "subject": "hcLine2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 264,
+      "subject": "hcLine2D",
+      "message": "constructor `hcLine2D(const Vec2D &pos = Vec2D(0.0, 0.0), const Vec2D &dir = Vec2D(1.0, 1.0))` is callable with one argument and not `explicit`: `hcLine2D x = pos;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 266,
+      "subject": "hcLine2D",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 261,
+      "subject": "hcLine2D",
+      "message": "class hcLine2D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 267,
+      "subject": "hcLine2D",
+      "message": "2/4 public members undocumented: hcLine2D (L267), operator= (L269).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 272,
+      "subject": "hcLine3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 275,
+      "subject": "hcLine3D",
+      "message": "constructor `hcLine3D(const Vec3D &pos0 = Vec3D(0.0, 0.0, 0.0), const Vec3D &pos1 = Vec3D(1.0, 1.0, 1.0))` is callable with one argument and not `explicit`: `hcLine3D x = pos0;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 280,
+      "subject": "hcLine3D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 284,
+      "subject": "hcLine3D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 286,
+      "subject": "hcLine3D",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): intersectsSphere3D (L286, body reads only), intersectsPlane3D (L289, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcLine.h",
+      "line": 272,
+      "subject": "hcLine3D",
+      "message": "class hcLine3D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 284,
+      "subject": "hcLine3D",
+      "message": "1/8 public members undocumented: init (L284).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 1,
+      "subject": "hcLine.h",
+      "message": "include guard `lines_h` does not contain the file name `hcLine`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 1,
+      "subject": "hcLine.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 9,
+      "subject": "hcLine.h",
+      "message": "2 C / quoted standard header include(s) (L9, L10): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 71,
+      "subject": "hcLine.h",
+      "message": "2 write(s) to std streams outside dump/print functions (L71, L211): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcLine.h",
+      "line": 174,
+      "subject": "hcLine.h",
+      "message": "marker: TODO: actually, we don't need the entire result-vector, the first entry would suffice -> make more e",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/math/hcLine.cpp",
+      "line": 132,
+      "subject": "hcLine.cpp",
+      "message": "6 write(s) to std streams outside dump/print functions (L132, L236, L242, L251, L257, L275): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcLine.cpp",
+      "line": 268,
+      "subject": "hcLine.cpp",
+      "message": "marker: TODO: has to be amended in accordance with getInsidePos parameter",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/math/hcLine.h",
+      "line": 1,
+      "subject": "hcLine, hcLine2D, hcLine3D",
+      "message": "no test file references hcLine, hcLine2D, hcLine3D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+# src/instrument
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/instrument.cpp -o <tmp>/instrument.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from src/instrument.cpp:1:
+./src/instrument.h:396:91: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  396 |                         Vec4D posPixHom = Vec4D(posPix[0], posPix[1], posPix[2], (hcFloat)1.0);
+      |                                                                                           ^~~
+./src/instrument.h:408:80: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  408 |                                 uint col                        = min((hcFloat)255.0, (max((hcFloat)(val-minV), (hcFloat)0.0))*colorScale);
+      |                                                                                ^~~~~
+./src/instrument.h:408:110: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  408 |                                 uint col                        = min((hcFloat)255.0, (max((hcFloat)(val-minV), (hcFloat)0.0))*colorScale);
+      |                                                                                                              ^
+./src/instrument.h:408:122: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  408 |                                 uint col                        = min((hcFloat)255.0, (max((hcFloat)(val-minV), (hcFloat)0.0))*colorScale);
+      |                                                                                                                          ^~~
+In file included from ./engine/hcDObject3D.h:6,
+                 from ./engine/hcSSObjects.h:14,
+                 from ./engine/hcSpacecraft.h:78,
+                 from src/instrument.cpp:2:
+src/instrument.cpp:51:76: warning: declaration of ‘pos’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   51 |                   hcFloat sizeHor, hcFloat sizeVert, hcCamera3D cam, Vec3D pos)
+      |                                                                      ~~~~~~^~~
+   44 |         Vec3D pos;
+      |               ^~~
+src/instrument.cpp:51:65: warning: declaration of ‘cam’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   51 |                   hcFloat sizeHor, hcFloat sizeVert, hcCamera3D cam, Vec3D pos)
+      |                                                      ~~~~~~~~~~~^~~
+   43 |         hcCamera3D cam;
+      |                    ^~~
+src/instrument.cpp:51:44: warning: declaration of ‘sizeVert’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   51 |                   hcFloat sizeHor, hcFloat sizeVert, hcCamera3D cam, Vec3D pos)
+   42 |         hcFloat sizeVert;
+      |                 ^~~~~~~~
+src/instrument.cpp:51:27: warning: declaration of ‘sizeHor’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   51 |                   hcFloat sizeHor, hcFloat sizeVert, hcCamera3D cam, Vec3D pos)
+   41 |         hcFloat sizeHor;
+      |                 ^~~~~~~
+src/instrument.cpp:50:95: warning: declaration of ‘radiusAroundTarget’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   50 |                   Imager *imager, hcImageFITS *canvas, hcImageBool *occ, hcDate date, hcFloat radiusAroundTarget,
+   40 |         hcFloat radiusAroundTarget;
+      |                 ^~~~~~~~~~~~~~~~~~
+src/instrument.cpp:50:81: warning: declaration of ‘date’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   50 |                   Imager *imager, hcImageFITS *canvas, hcImageBool *occ, hcDate date, hcFloat radiusAroundTarget,
+      |                                                                          ~~~~~~~^~~~
+   39 |         hcDate date;
+      |                ^~~~
+src/instrument.cpp:50:69: warning: declaration of ‘occ’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   50 |                   Imager *imager, hcImageFITS *canvas, hcImageBool *occ, hcDate date, hcFloat radiusAroundTarget,
+      |                                                        ~~~~~~~~~~~~~^~~
+   38 |         hcImageBool *occ;
+      |                      ^~~
+src/instrument.cpp:50:48: warning: declaration of ‘canvas’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   50 |                   Imager *imager, hcImageFITS *canvas, hcImageBool *occ, hcDate date, hcFloat radiusAroundTarget,
+      |                                   ~~~~~~~~~~~~~^~~~~~
+   37 |         hcImageFITS *canvas;
+      |                      ^~~~~~
+src/instrument.cpp:50:27: warning: declaration of ‘imager’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   50 |                   Imager *imager, hcImageFITS *canvas, hcImageBool *occ, hcDate date, hcFloat radiusAroundTarget,
+      |                   ~~~~~~~~^~~~~~
+   36 |         Imager *imager;
+      |                 ^~~~~~
+src/instrument.cpp:49:95: warning: declaration of ‘height’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   49 |                   volatile _Atomic_word *threadRunning, SphericalGrid *grid, uint width, uint height,
+      |                                                                                          ~~~~~^~~~~~
+   35 |         uint height;
+      |              ^~~~~~
+src/instrument.cpp:49:83: warning: declaration of ‘width’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   49 |                   volatile _Atomic_word *threadRunning, SphericalGrid *grid, uint width, uint height,
+      |                                                                              ~~~~~^~~~~
+   34 |     uint width;
+      |          ^~~~~
+src/instrument.cpp:49:72: warning: declaration of ‘grid’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   49 |                   volatile _Atomic_word *threadRunning, SphericalGrid *grid, uint width, uint height,
+      |                                                         ~~~~~~~~~~~~~~~^~~~
+   31 |     SphericalGrid *grid;
+      |                    ^~~~
+src/instrument.cpp:49:42: warning: declaration of ‘threadRunning’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   49 |                   volatile _Atomic_word *threadRunning, SphericalGrid *grid, uint width, uint height,
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+   33 |     volatile _Atomic_word *threadRunning;
+      |                            ^~~~~~~~~~~~~
+src/instrument.cpp:48:85: warning: declaration of ‘runningMutex’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   48 |     void init(uint threadID, uint workID, uint *numRunningThreads, pthread_mutex_t *runningMutex,
+      |                                                                    ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+   30 |     pthread_mutex_t *runningMutex;
+      |                      ^~~~~~~~~~~~
+src/instrument.cpp:48:49: warning: declaration of ‘numRunningThreads’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   48 |     void init(uint threadID, uint workID, uint *numRunningThreads, pthread_mutex_t *runningMutex,
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~
+   29 |     uint *numRunningThreads;
+      |           ^~~~~~~~~~~~~~~~~
+src/instrument.cpp:48:35: warning: declaration of ‘workID’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   48 |     void init(uint threadID, uint workID, uint *numRunningThreads, pthread_mutex_t *runningMutex,
+      |                              ~~~~~^~~~~~
+   28 |     uint workID;
+      |          ^~~~~~
+src/instrument.cpp:48:20: warning: declaration of ‘threadID’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   48 |     void init(uint threadID, uint workID, uint *numRunningThreads, pthread_mutex_t *runningMutex,
+      |               ~~~~~^~~~~~~~
+   27 |     uint threadID;
+      |          ^~~~~~~~
+src/instrument.cpp:72:19: warning: declaration of ‘workID’ shadows a member of ‘threadParameterLOS’ [-Wshadow]
+   72 |     void set(uint workID)
+      |              ~~~~~^~~~~~
+   28 |     uint workID;
+      |          ^~~~~~
+src/instrument.cpp:102:52: warning: declaration of ‘instrument’ shadows a member of ‘Observation’ [-Wshadow]
+  102 | Observation::Observation(hcDate date, instrumentID instrument)
+      |                                       ~~~~~~~~~~~~~^~~~~~~~~~
+   27 |         instrumentID instrument;        /*!< \brief instrument identifier                                                                                                                                               */
+      |                      ^~~~~~~~~~
+src/instrument.cpp:102:33: warning: declaration of ‘date’ shadows a member of ‘Observation’ [-Wshadow]
+  102 | Observation::Observation(hcDate date, instrumentID instrument)
+      |                          ~~~~~~~^~~~
+   26 |         hcDate date;                            /*!< \brief time of measurement                                                                                                                                                 */
+      |                ^~~~
+src/instrument.cpp:170:60: warning: unused parameter ‘sizeofFloat’ [-Wunused-parameter]
+  170 | bool Observation::importBinary(std::ifstream &stream, uint sizeofFloat)
+      |                                                       ~~~~~^~~~~~~~~~~
+src/instrument.cpp:195:76: warning: declaration of ‘instrument’ shadows a member of ‘ObservationMagnetometer’ [-Wshadow]
+  195 | ObservationMagnetometer::ObservationMagnetometer(hcDate date, instrumentID instrument) :
+      |                                                               ~~~~~~~~~~~~~^~~~~~~~~~
+   27 |         instrumentID instrument;        /*!< \brief instrument identifier                                                                                                                                               */
+      |                      ^~~~~~~~~~
+src/instrument.cpp:195:57: warning: declaration of ‘date’ shadows a member of ‘ObservationMagnetometer’ [-Wshadow]
+  195 | ObservationMagnetometer::ObservationMagnetometer(hcDate date, instrumentID instrument) :
+      |                                                  ~~~~~~~^~~~
+   26 |         hcDate date;                            /*!< \brief time of measurement                                                                                                                                                 */
+      |                ^~~~
+src/instrument.cpp:279:62: warning: declaration of ‘instrument’ shadows a member of ‘ObservationSpeed’ [-Wshadow]
+  279 | ObservationSpeed::ObservationSpeed(hcDate date, instrumentID instrument) :
+      |                                                 ~~~~~~~~~~~~~^~~~~~~~~~
+   27 |         instrumentID instrument;        /*!< \brief instrument identifier                                                                                                                                               */
+      |                      ^~~~~~~~~~
+src/instrument.cpp:279:43: warning: declaration of ‘date’ shadows a member of ‘ObservationSpeed’ [-Wshadow]
+  279 | ObservationSpeed::ObservationSpeed(hcDate date, instrumentID instrument) :
+      |                                    ~~~~~~~^~~~
+   26 |         hcDate date;                            /*!< \brief time of measurement                                                                                                                                                 */
+      |                ^~~~
+src/instrument.cpp:368:72: warning: declaration of ‘instrument’ shadows a member of ‘ObservationXuBorovsky’ [-Wshadow]
+  368 | ObservationXuBorovsky::ObservationXuBorovsky(hcDate date, instrumentID instrument) :
+      |                                                           ~~~~~~~~~~~~~^~~~~~~~~~
+   27 |         instrumentID instrument;        /*!< \brief instrument identifier                                                                                                                                               */
+      |                      ^~~~~~~~~~
+src/instrument.cpp:368:53: warning: declaration of ‘date’ shadows a member of ‘ObservationXuBorovsky’ [-Wshadow]
+  368 | ObservationXuBorovsky::ObservationXuBorovsky(hcDate date, instrumentID instrument) :
+      |                                              ~~~~~~~^~~~
+   26 |         hcDate date;                            /*!< \brief time of measurement                                                                                                                                                 */
+      |                ^~~~
+src/instrument.cpp:473:68: warning: declaration of ‘instrument’ shadows a member of ‘ObservationVelocity’ [-Wshadow]
+  473 | ObservationVelocity::ObservationVelocity(hcDate date, instrumentID instrument) :
+      |                                                       ~~~~~~~~~~~~~^~~~~~~~~~
+   27 |         instrumentID instrument;        /*!< \brief instrument identifier                                                                                                                                               */
+      |                      ^~~~~~~~~~
+src/instrument.cpp:473:49: warning: declaration of ‘date’ shadows a member of ‘ObservationVelocity’ [-Wshadow]
+  473 | ObservationVelocity::ObservationVelocity(hcDate date, instrumentID instrument) :
+      |                                          ~~~~~~~^~~~
+   26 |         hcDate date;                            /*!< \brief time of measurement                                                                                                                                                 */
+      |                ^~~~
+src/instrument.cpp:574:81: warning: declaration of ‘filename’ shadows a member of ‘ObservationImage’ [-Wshadow]
+  574 | ObservationImage::ObservationImage(hcDate date, instrumentID instrument, string filename)
+      |                                                                          ~~~~~~~^~~~~~~~
+  169 |         std::string filename;
+      |                     ^~~~~~~~
+src/instrument.cpp:574:62: warning: declaration of ‘instrument’ shadows a member of ‘ObservationImage’ [-Wshadow]
+  574 | ObservationImage::ObservationImage(hcDate date, instrumentID instrument, string filename)
+      |                                                 ~~~~~~~~~~~~~^~~~~~~~~~
+   27 |         instrumentID instrument;        /*!< \brief instrument identifier                                                                                                                                               */
+      |                      ^~~~~~~~~~
+src/instrument.cpp:574:43: warning: declaration of ‘date’ shadows a member of ‘ObservationImage’ [-Wshadow]
+  574 | ObservationImage::ObservationImage(hcDate date, instrumentID instrument, string filename)
+      |                                    ~~~~~~~^~~~
+   26 |         hcDate date;                            /*!< \brief time of measurement                                                                                                                                                 */
+      |                ^~~~
+src/instrument.cpp:593:16: warning: declaration of ‘filename’ shadows a member of ‘ObservationImage’ [-Wshadow]
+  593 |         string filename = strParser(line, "\t", 1);
+      |                ^~~~~~~~
+  169 |         std::string filename;
+      |                     ^~~~~~~~
+src/instrument.cpp:644:102: warning: declaration of ‘spacecraft’ shadows a member of ‘Instrument’ [-Wshadow]
+  644 | Instrument::Instrument(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft)
+      |                                                                                        ~~~~~~~~~~~~~~^~~~~~~~~~
+  197 |         hcSpacecraft *spacecraft;                                               /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrument.cpp:644:77: warning: declaration of ‘directory’ shadows a member of ‘Instrument’ [-Wshadow]
+  644 | Instrument::Instrument(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft)
+      |                                                               ~~~~~~~~~~~~~~^~~~~~~~~
+  195 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrument.cpp:644:49: warning: declaration of ‘samplePeriod’ shadows a member of ‘Instrument’ [-Wshadow]
+  644 | Instrument::Instrument(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft)
+  193 |         hcFloat samplePeriod;                                                   /*!< \brief sample period of instrument, 0 if not constant      (s)                                             */
+      |                 ^~~~~~~~~~~~
+src/instrument.cpp:644:37: warning: declaration of ‘id’ shadows a member of ‘Instrument’ [-Wshadow]
+  644 | Instrument::Instrument(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft)
+      |                        ~~~~~~~~~~~~~^~
+  192 |         instrumentID id;                                                                /*!< \brief identifier of instrument                                                                                            */
+      |                      ^~
+src/instrument.cpp:667:101: warning: declaration of ‘spacecraft’ shadows a member of ‘Instrument’ [-Wshadow]
+  667 | void Instrument::init(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft)
+      |                                                                                       ~~~~~~~~~~~~~~^~~~~~~~~~
+  197 |         hcSpacecraft *spacecraft;                                               /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrument.cpp:667:76: warning: declaration of ‘directory’ shadows a member of ‘Instrument’ [-Wshadow]
+  667 | void Instrument::init(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft)
+      |                                                              ~~~~~~~~~~~~~~^~~~~~~~~
+  195 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrument.cpp:667:48: warning: declaration of ‘samplePeriod’ shadows a member of ‘Instrument’ [-Wshadow]
+  667 | void Instrument::init(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft)
+  193 |         hcFloat samplePeriod;                                                   /*!< \brief sample period of instrument, 0 if not constant      (s)                                             */
+      |                 ^~~~~~~~~~~~
+src/instrument.cpp:667:36: warning: declaration of ‘id’ shadows a member of ‘Instrument’ [-Wshadow]
+  667 | void Instrument::init(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft)
+      |                       ~~~~~~~~~~~~~^~
+  192 |         instrumentID id;                                                                /*!< \brief identifier of instrument                                                                                            */
+      |                      ^~
+src/instrument.cpp:777:49: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  777 |     if(fabs((int)((obs.date-date)/hcDate::facSec)) > within)    // ignore data that is older than within seconds
+      |                                                 ^
+      |             -----
+      |             static_cast<int> (                   )
+src/instrument.cpp:825:59: warning: conversion from ‘std::__cxx11::basic_string<char>::size_type’ {aka ‘long unsigned int’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  825 |         uint len                        = directory.length();
+      |                                           ~~~~~~~~~~~~~~~~^~
+src/instrument.cpp:900:35: warning: declaration of ‘samplePeriod’ shadows a member of ‘Instrument’ [-Wshadow]
+  900 | bool Instrument::resample(hcFloat samplePeriod)
+  193 |         hcFloat samplePeriod;                                                   /*!< \brief sample period of instrument, 0 if not constant      (s)                                             */
+      |                 ^~~~~~~~~~~~
+src/instrument.cpp:942:73: warning: conversion from ‘double’ to ‘int128’ {aka ‘__int128’} may change value [-Wfloat-conversion]
+  942 |                 sampleEndTime           = sampleStartTime + samplePeriod*hcDate::facSec;
+      |                                                             ~~~~~~~~~~~~^~~~~~~~~~~~~~~
+src/instrument.cpp:961:18: warning: declaration of ‘i’ shadows a previous local [-Wshadow]
+  961 |         for(uint i=0; i<newList.numElements; ++i)
+      |                  ^
+  933 |         uint i                                  = 0;
+      |              ^
+src/instrument.cpp:991:126: warning: declaration of ‘spacecraft’ shadows a member of ‘InstrumentMagnetometer’ [-Wshadow]
+  991 | InstrumentMagnetometer::InstrumentMagnetometer(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft) :
+      |                                                                                                                ~~~~~~~~~~~~~~^~~~~~~~~~
+  197 |         hcSpacecraft *spacecraft;                                               /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrument.cpp:991:101: warning: declaration of ‘directory’ shadows a member of ‘InstrumentMagnetometer’ [-Wshadow]
+  991 | InstrumentMagnetometer::InstrumentMagnetometer(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft) :
+      |                                                                                       ~~~~~~~~~~~~~~^~~~~~~~~
+  195 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrument.cpp:991:73: warning: declaration of ‘samplePeriod’ shadows a member of ‘InstrumentMagnetometer’ [-Wshadow]
+  991 | InstrumentMagnetometer::InstrumentMagnetometer(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft) :
+  193 |         hcFloat samplePeriod;                                                   /*!< \brief sample period of instrument, 0 if not constant      (s)                                             */
+      |                 ^~~~~~~~~~~~
+src/instrument.cpp:991:61: warning: declaration of ‘id’ shadows a member of ‘InstrumentMagnetometer’ [-Wshadow]
+  991 | InstrumentMagnetometer::InstrumentMagnetometer(instrumentID id, hcFloat samplePeriod, const string &directory, hcSpacecraft *spacecraft) :
+      |                                                ~~~~~~~~~~~~~^~
+  192 |         instrumentID id;                                                                /*!< \brief identifier of instrument                                                                                            */
+      |                      ^~
+src/instrument.cpp:1038:112: warning: declaration of ‘spacecraft’ shadows a member of ‘InstrumentSpeed’ [-Wshadow]
+      |                                                                                                  ~~~~~~~~~~~~~~^~~~~~~~~~
+  197 |         hcSpacecraft *spacecraft;                                               /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrument.cpp:1038:87: warning: declaration of ‘directory’ shadows a member of ‘InstrumentSpeed’ [-Wshadow]
+      |                                                                         ~~~~~~~~~~~~~~^~~~~~~~~
+  195 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrument.cpp:1038:59: warning: declaration of ‘samplePeriod’ shadows a member of ‘InstrumentSpeed’ [-Wshadow]
+  193 |         hcFloat samplePeriod;                                                   /*!< \brief sample period of instrument, 0 if not constant      (s)                                             */
+      |                 ^~~~~~~~~~~~
+src/instrument.cpp:1038:47: warning: declaration of ‘id’ shadows a member of ‘InstrumentSpeed’ [-Wshadow]
+      |                                  ~~~~~~~~~~~~~^~
+  192 |         instrumentID id;                                                                /*!< \brief identifier of instrument                                                                                            */
+      |                      ^~
+src/instrument.cpp:1087:118: warning: declaration of ‘spacecraft’ shadows a member of ‘InstrumentVelocity’ [-Wshadow]
+      |                                                                                                        ~~~~~~~~~~~~~~^~~~~~~~~~
+  197 |         hcSpacecraft *spacecraft;                                               /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrument.cpp:1087:93: warning: declaration of ‘directory’ shadows a member of ‘InstrumentVelocity’ [-Wshadow]
+      |                                                                               ~~~~~~~~~~~~~~^~~~~~~~~
+  195 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrument.cpp:1087:65: warning: declaration of ‘samplePeriod’ shadows a member of ‘InstrumentVelocity’ [-Wshadow]
+  193 |         hcFloat samplePeriod;                                                   /*!< \brief sample period of instrument, 0 if not constant      (s)                                             */
+      |                 ^~~~~~~~~~~~
+src/instrument.cpp:1087:53: warning: declaration of ‘id’ shadows a member of ‘InstrumentVelocity’ [-Wshadow]
+      |                                        ~~~~~~~~~~~~~^~
+  192 |         instrumentID id;                                                                /*!< \brief identifier of instrument                                                                                            */
+      |                      ^~
+src/instrument.cpp:1151:123: warning: declaration of ‘spacecraft’ shadows a member of ‘InstrumentXuBorovsky’ [-Wshadow]
+      |                                                                                                             ~~~~~~~~~~~~~~^~~~~~~~~~
+  197 |         hcSpacecraft *spacecraft;                                               /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrument.cpp:1151:98: warning: declaration of ‘directory’ shadows a member of ‘InstrumentXuBorovsky’ [-Wshadow]
+      |                                                                                    ~~~~~~~~~~~~~~^~~~~~~~~
+  195 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrument.cpp:1151:69: warning: declaration of ‘samplePeriod’ shadows a member of ‘InstrumentXuBorovsky’ [-Wshadow]
+  193 |         hcFloat samplePeriod;                                                   /*!< \brief sample period of instrument, 0 if not constant      (s)                                             */
+      |                 ^~~~~~~~~~~~
+src/instrument.cpp:1151:57: warning: declaration of ‘id’ shadows a member of ‘InstrumentXuBorovsky’ [-Wshadow]
+      |                                            ~~~~~~~~~~~~~^~
+  192 |         instrumentID id;                                                                /*!< \brief identifier of instrument                                                                                            */
+      |                      ^~
+src/instrument.cpp:1213:67: warning: declaration of ‘spacecraft’ shadows a member of ‘Imager’ [-Wshadow]
+… 124 more lines
+
+check: 110 warning(s), 0 error(s) in the target files; 1 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

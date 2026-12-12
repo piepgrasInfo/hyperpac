@@ -1,0 +1,82 @@
+# engine/hcDObjectND
+$ /usr/bin/clang-tidy engine/hcDObjectND.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDObjectND\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 48 diagnostic(s) in 15 check(s)
+
+## cppcoreguidelines-owning-memory (16)
+- `engine/hcDObjectND.h:46` assigning newly created 'gsl::owner<>' to non-owner 'Vec<dim, double> *'
+- `engine/hcDObjectND.h:47` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcDObjectND.h:91` initializing non-owner 'Vec<dim - (dim > 1 ? 1 : 0), double> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:109` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcDObjectND.h:271` initializing non-owner 'hcDFragmentND<2U, 5U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:271` initializing non-owner 'hcDFragmentND<3U, 9U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:271` initializing non-owner 'hcDFragmentND<4U, 7U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:271` initializing non-owner 'hcDFragmentND<dim, vboDim> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:287` initializing non-owner 'hcDFragmentND<2U, 5U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:287` initializing non-owner 'hcDFragmentND<3U, 9U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:287` initializing non-owner 'hcDFragmentND<4U, 7U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:287` initializing non-owner 'hcDFragmentND<dim, vboDim> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:328` initializing non-owner 'hcDFragmentND<2U, 5U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:328` initializing non-owner 'hcDFragmentND<3U, 9U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:328` initializing non-owner 'hcDFragmentND<4U, 7U> *' with a newly created 'gsl::owner<>'
+- `engine/hcDObjectND.h:328` initializing non-owner 'hcDFragmentND<dim, vboDim> *' with a newly created 'gsl::owner<>'
+
+## cppcoreguidelines-avoid-magic-numbers (11)
+- `engine/hcDObjectND.h:34` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:54` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:245` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:246` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:256` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:257` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:265` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:356` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:357` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.h:358` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcDObjectND.cpp:10` 32 is a magic number; consider replacing it with a named constant
+
+## modernize-use-auto (4)
+- `engine/hcDObjectND.h:91` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDObjectND.h:271` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDObjectND.h:287` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcDObjectND.h:328` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-prefer-member-initializer (4)
+- `engine/hcDObjectND.h:188` 'containingScene' should be initialized in a member initializer of the constructor
+- `engine/hcDObjectND.h:189` 'myIDInScene' should be initialized in a member initializer of the constructor
+- `engine/hcDObjectND.h:190` 'actual' should be initialized in a member initializer of the constructor
+- `engine/hcDObjectND.h:191` 'visible' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-pro-type-member-init (2)
+- `engine/hcDObjectND.h:176` constructor does not initialize these fields: myIDInScene, actual, visible
+- `engine/hcDObjectND.h:194` constructor does not initialize these fields: myIDInScene, actual, visible
+
+## modernize-use-nullptr (2)
+- `engine/hcDObjectND.h:188` use nullptr
+- `engine/hcDObjectND.h:226` use nullptr
+
+## modernize-use-using (1)
+- `engine/hcDObjectND.h:13` use 'using' instead of 'typedef'
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/hcDObjectND.h:121` class 'hcDObjectND' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/hcDObjectND.h:135` function 'hcDObjectND::hcDObjectND<dim, vboDim>' has a definition with different parameter names
+
+## google-explicit-constructor (1)
+- `engine/hcDObjectND.h:136` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (1)
+- `engine/hcDObjectND.h:137` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-use-nodiscard (1)
+- `engine/hcDObjectND.h:165` function 'isVisible' should be marked [[nodiscard]]
+
+## misc-const-correctness (1)
+- `engine/hcDObjectND.h:285` variable 'newTexID' of type 'int' can be declared 'const'
+
+## cert-err33-c (1)
+- `engine/hcDObjectND.h:353` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## modernize-deprecated-headers (1)
+- `engine/hcDObjectND.cpp:4` inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead

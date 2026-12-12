@@ -1,0 +1,63 @@
+# doxygen warnings for engine/hcSSObjects.h, engine/hcSSObjects.cpp: 51 (config 2, incomplete 25, stale-doc 1, undocumented 23)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (23)
+- `engine/hcSSObjects.h:34` Member hcSSobject(const hcOrbit &orbit, double mass, double radius, const char *name) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:38` Member operator=(const hcSSobject &other) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:40` Member initNULL() (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:41` Member clear() (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:42` Member init(const hcOrbit &orbit, double mass, double radius, const char *name) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:50` Member update(const hcDate &time, double scaler=1.0, hcCamera3D *cam=NULL) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:51` Member appendModel() (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:52` Member appendCoordinateSystem() (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:53` Member plotTrajectory(const hcDate &date) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:57` Member setName(const char *name) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:58` Member setOrbit(const hcOrbit &orbit) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:59` Member setMass(double mass) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:60` Member setRadius(double size) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:62` Member getOrbit() (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:63` Member getMass() (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:64` Member getRadius() (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:66` Member setVisible_coordinateSystem(bool visible) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:68` Member setVisibility(bool visible) (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:70` Member dump() const (function) of class hcSSobject is not documented.
+- `engine/hcSSObjects.h:73` Compound hcPlanet is not documented.
+- `engine/hcSSObjects.h:88` Member initNULL() (function) of class hcPlanet is not documented.
+- `engine/hcSSObjects.h:89` Member clear() (function) of class hcPlanet is not documented.
+- `engine/hcSSObjects.h:90` Member init(const hcOrbit &orbit, double mass, double radius, const hcObliquity &rotAxis_in, const char *name) (function) of class hcPlanet is not documented.
+
+## incomplete (25)
+- `engine/hcSSObjects.h:33` parameters of member hcSSobject::hcSSobject are not documented
+- `engine/hcSSObjects.h:45` parameters of member hcSSobject::getPos are not documented
+- `engine/hcSSObjects.h:45` return type of member hcSSobject::getPos is not documented
+- `engine/hcSSObjects.h:48` parameters of member hcSSobject::getOrientation are not documented
+- `engine/hcSSObjects.h:48` return type of member hcSSobject::getOrientation is not documented
+- `engine/hcSSObjects.h:79` parameters of member hcPlanet::hcPlanet are not documented
+- `engine/hcSSObjects.h:84` parameters of member hcPlanet::hcPlanet are not documented
+- `engine/hcSSObjects.h:86` parameters of member hcPlanet::operator= are not documented
+- `engine/hcSSObjects.h:86` return type of member hcPlanet::operator= is not documented
+- `engine/hcSSObjects.h:97` parameters of member hcPlanet::setActiveTexture are not documented
+- `engine/hcSSObjects.h:97` return type of member hcPlanet::setActiveTexture is not documented
+- `engine/hcSSObjects.h:100` parameters of member hcPlanet::addTexture are not documented
+- `engine/hcSSObjects.h:100` return type of member hcPlanet::addTexture is not documented
+- `engine/hcSSObjects.h:103` parameters of member hcPlanet::addTexture are not documented
+- `engine/hcSSObjects.h:103` return type of member hcPlanet::addTexture is not documented
+- `engine/hcSSObjects.h:106` parameters of member hcPlanet::addTexture are not documented
+- `engine/hcSSObjects.h:106` return type of member hcPlanet::addTexture is not documented
+- `engine/hcSSObjects.h:109` parameters of member hcPlanet::addFITSTexture are not documented
+- `engine/hcSSObjects.h:109` return type of member hcPlanet::addFITSTexture is not documented
+- `engine/hcSSObjects.h:112` parameters of member hcPlanet::getPos are not documented
+- `engine/hcSSObjects.h:112` return type of member hcPlanet::getPos is not documented
+- `engine/hcSSObjects.h:115` parameters of member hcPlanet::getOrientation are not documented
+- `engine/hcSSObjects.h:115` return type of member hcPlanet::getOrientation is not documented
+- `engine/hcSSObjects.h:118` parameters of member hcPlanet::update are not documented
+- `engine/hcSSObjects.h:127` parameters of member hcPlanet::plotTrajectory are not documented
+
+## stale-doc (1)
+- `engine/hcSSObjects.cpp:394` no matching class member found for
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

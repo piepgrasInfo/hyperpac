@@ -1,0 +1,167 @@
+{
+  "unit": "engine/negotiator",
+  "files": [
+    "engine/negotiator.h",
+    "engine/negotiator.cpp"
+  ],
+  "classes": [
+    "glsl_type_set"
+  ],
+  "status": "done",
+  "created": "2026-09-24T17:33:58",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-12T13:53:29",
+      "label": "",
+      "head": "4f7b769",
+      "dirty_files": 20,
+      "audit": {
+        "score": 16,
+        "high": 0,
+        "medium": 4,
+        "low": 8,
+        "info": 1,
+        "documented": 0,
+        "public_total": 2,
+        "tests": [
+          "tests/test_DMagline.cpp:12",
+          "tests/test_DPFSSsolution.cpp:14",
+          "tests/test_delaunayVertex.cpp:10",
+          "tests/test_hcCamera.cpp:14",
+          "tests/test_hcDFragment2D.cpp:19",
+          "tests/test_hcDFragment5D.cpp:16",
+          "tests/test_hcMenu.cpp:19",
+          "tests/test_hcProjection.cpp:15",
+          "tests/test_interpMagField.cpp:16",
+          "tests/test_negotiator.cpp:13",
+          "tests/test_overlay.cpp:16",
+          "tests/test_textureContainer.cpp:16",
+          "tests/test_visMagfield.cpp:15",
+          "tests/support/globals.cpp:7"
+        ]
+      },
+      "warnings": {
+        "target": 28,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 11,
+          "-Wfloat-conversion": 7,
+          "-Wold-style-cast": 6,
+          "-Wconversion": 4
+        }
+      },
+      "tidy": {
+        "total": 270,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 132,
+          "cppcoreguidelines-avoid-non-const-global-variables": 40,
+          "bugprone-signed-bitwise": 14,
+          "cppcoreguidelines-init-variables": 13,
+          "cppcoreguidelines-owning-memory": 12,
+          "cppcoreguidelines-no-malloc": 10,
+          "cppcoreguidelines-narrowing-conversions": 10,
+          "misc-const-correctness": 9,
+          "cppcoreguidelines-pro-type-cstyle-cast": 6,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 5,
+          "bugprone-throwing-static-initialization": 4,
+          "modernize-avoid-c-arrays": 3,
+          "modernize-use-using": 2,
+          "readability-redundant-declaration": 2,
+          "readability-non-const-parameter": 2,
+          "performance-enum-size": 1,
+          "google-build-using-namespace": 1,
+          "modernize-use-nullptr": 1,
+          "modernize-loop-convert": 1,
+          "cert-err33-c": 1,
+          "clang-analyzer-core.CallAndMessage": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    },
+    "round1-after": {
+      "time": "2026-09-25T16:27:10",
+      "label": "after negotiator bugs and dead code",
+      "head": "0a2c7e9",
+      "dirty_files": 13,
+      "audit": {
+        "score": 16,
+        "high": 0,
+        "medium": 4,
+        "low": 8,
+        "info": 1,
+        "documented": 0,
+        "public_total": 2,
+        "tests": [
+          "tests/test_negotiator.cpp:13",
+          "tests/support/globals.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 28,
+        "other": 36,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 11,
+          "-Wfloat-conversion": 7,
+          "-Wold-style-cast": 6,
+          "-Wconversion": 4
+        }
+      },
+      "tidy": {
+        "total": 257,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 132,
+          "cppcoreguidelines-avoid-non-const-global-variables": 37,
+          "cppcoreguidelines-init-variables": 13,
+          "cppcoreguidelines-owning-memory": 12,
+          "cppcoreguidelines-no-malloc": 10,
+          "cppcoreguidelines-narrowing-conversions": 10,
+          "bugprone-throwing-static-initialization": 9,
+          "misc-const-correctness": 6,
+          "cppcoreguidelines-pro-type-cstyle-cast": 6,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 5,
+          "readability-redundant-declaration": 4,
+          "modernize-avoid-c-arrays": 3,
+          "modernize-use-using": 2,
+          "readability-non-const-parameter": 2,
+          "performance-enum-size": 1,
+          "google-build-using-namespace": 1,
+          "modernize-use-nullptr": 1,
+          "modernize-loop-convert": 1,
+          "cert-err33-c": 1,
+          "clang-analyzer-core.CallAndMessage": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "1e61533",
+    "943da56",
+    "0a2c7e9",
+    "2730cce",
+    "8459569",
+    "2d5a0ad",
+    "41502d8",
+    "fffefc5",
+    "67bf8e0",
+    "74cf253",
+    "5fea1d2"
+  ],
+  "notes": "2026-09-25: bugs and dead code fixed by decision (3 commits); the restructuring \u2014 globals into an engine-state object, contour dedupe, docs \u2014 is deferred | 2026-10-12: round two - dissolved: the window state engine/hcWindowState (windowState()), the engine made in main(), each 3D scene its own light, the rest to its homes (glDebug, hcTools, solarRotation, hcImageFITS, textureContainer, hcConstants, hcCamera, the Delaunay unit); negotiator.{h,cpp} deleted",
+  "updated": "2026-10-12T16:13:03"
+}

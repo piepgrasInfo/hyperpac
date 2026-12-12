@@ -1,0 +1,129 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/instrumentsSTEREO · 2026-10-04}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} STEREO's averages count a gap as zero}\\[2pt]
+{\large instrumentsSTEREO, ST2 and ST5: what a missing sample does to a longer sample}
+
+\section{How the instruments average}
+
+An Instrument averages its records into longer samples (\cmd{resample}): it adds a bin's records with \cmd{+=} and
+divides by their number with \cmd{/=}. A record keeps a missing value as zero - STEREO's files mark one with a fill
+value (\cmd{-1E31} for PLASTIC's plasma, \cmd{-1E30} for MAG's field), which the records read as 0.
+
+The bases and ACE's records add with a \textbf{missing rule}: a sum with a missing value is missing. STEREO's two
+records do not call them; their \cmd{+=} sums plainly:
+
+\begin{Verbatim}
+this->velocity   += oth->velocity;     // ObsSTEREO_PLASTIC_1min::operator+=, instrumentsSTEREO.cpp:93
+this->speed      += oth->speed;        // :94
+this->densProton += oth->densProton;   // :95 (and the temperature, the position)
+this->B          += oth->B;            // ObsSTEREO_MAG_1min::operator+=, :417 (and |B|, the position)
+\end{Verbatim}
+
+A missing sample is counted as a measured zero: the bin's sum lacks it, its count does not.
+
+\section{How far off, measured}
+
+The probe before the gate, two records of which one is missing:
+
+\begin{tabularx}{\linewidth}{@{}LP{3.2cm}P{3.2cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Present} & \textbf{Averaged with a gap}\\
+\midrule
+PLASTIC's proton density & $5\cdot10^{6}$\,m$^{-3}$ & $2.5\cdot10^{6}$\,m$^{-3}$\\
+MAG's field $|B|$ & $3\cdot10^{-9}$\,T & $1.5\cdot10^{-9}$\,T\\
+\bottomrule
+\end{tabularx}
+
+In general a bin of $n$ samples with $k$ missing comes out low by $k/n$ - a 60-sample bin (an hour of one-minute
+data):
+
+\begin{tabularx}{\linewidth}{@{}LP{4cm}@{}}
+\toprule
+\textbf{Missing samples} & \textbf{The bin's mean}\\
+\midrule
+1 of 60 & 1.7\,\% low\\
+6 of 60 & 10\,\% low\\
+15 of 60 & 25\,\% low\\
+30 of 60 & 50\,\% low\\
+\bottomrule
+\end{tabularx}
+
+\begin{note}
+Every averaged value is pulled towards zero by the gaps in its bin: density, temperature, speed, velocity, $|B|$,
+the field and even the craft's position. A bin that is entirely gaps averages to zero - which the rest of the
+program reads as missing, correctly; one partly gaps reads as a measurement, wrongly.
+\end{note}
+
+\newpage
+\section{Who reads it}
+
+\begin{itemize}
+\item \textbf{Nothing live.} STEREO's crafts are commented out in scene 2.
+\item \textbf{XuBorovskyCompare}, the batch analysis that would use STEREO, classifies the solar wind by its speed,
+  density, temperature and field - the averaged values. Its batch calls \cmd{resample} only when the sample period it
+  is given differs from the instruments': today it passes 0, which takes the instruments' own (60\,s each), so
+  nothing is averaged. Its alternative, \cmd{samplePeriod = 3600.0}, is commented out - with it, every hour with a gap
+  would feed the classification values too low.
+\item The compilations of resampled data keep the diluted values.
+\end{itemize}
+
+\section{The proposed fix - two ways}
+
+\begin{itemize}
+\item \textbf{The missing rule, as the bases and ACE} (ACE's \cmd{sumOrNone}): a bin with a gap is missing. Consistent
+  across the instruments, and a test is two lines. It loses the bin's present samples: with one-minute data and
+  hourly bins, a single gap empties the hour.
+\item \textbf{The mean of the present samples:} each value counts its own present samples and divides by them. Right
+  for sparse gaps; it needs a count per value in the record (or a sum and a count in \cmd{resample}), and it would be
+  the only instruments to average so - the bases and ACE would want the same, a change in src/instrument.
+\item \textbf{Tests:} a bin with a gap is missing (first way) or the mean of the rest (second); a bin without gaps
+  averages as before.
+\end{itemize}
+
+\textbf{Cost:} the first way, the two \cmd{+=} rewritten with a missing-rule sum like ACE's. The second, a field per value
+and a change in the bases. No API change for either; the record layout changes only with the second.
+
+\section{Status}
+
+Confirmed by a probe before instrumentsSTEREO's gate (2026-10-04); \textbf{deferred} at the gate, as asked; recorded in
+BUGS.md as ST2 and ST5.
+
+\end{document}

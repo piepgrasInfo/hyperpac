@@ -1,0 +1,136 @@
+{
+  "unit": "engine/skeleton",
+  "files": [
+    "engine/skeleton.h",
+    "engine/skeleton.cpp"
+  ],
+  "classes": [
+    "hcTransformationNode",
+    "hcVertexBoneData",
+    "hcBone",
+    "hcShaderBoneStructure",
+    "hcAnimNode",
+    "hcAnimation",
+    "hcSkeletalAnimator"
+  ],
+  "status": "done",
+  "created": "2026-09-27T13:39:30",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-27T13:38:48",
+      "label": "",
+      "head": "d05ea08",
+      "dirty_files": 0,
+      "audit": {
+        "score": 152,
+        "high": 10,
+        "medium": 29,
+        "low": 44,
+        "info": 1,
+        "documented": 11,
+        "public_total": 95,
+        "tests": []
+      },
+      "warnings": {
+        "target": 24,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {
+          "-Wold-style-cast": 14,
+          "-Wshadow": 6,
+          "-Wsign-conversion": 2,
+          "-Wunused-parameter": 1,
+          "-Wformat=": 1
+        }
+      },
+      "tidy": {
+        "total": 210,
+        "by_check": {
+          "cppcoreguidelines-owning-memory": 37,
+          "modernize-use-nullptr": 30,
+          "cppcoreguidelines-no-malloc": 26,
+          "cppcoreguidelines-prefer-member-initializer": 20,
+          "misc-const-correctness": 20,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 18,
+          "cppcoreguidelines-pro-type-cstyle-cast": 13,
+          "cppcoreguidelines-pro-type-member-init": 11,
+          "modernize-avoid-c-arrays": 5,
+          "cppcoreguidelines-avoid-magic-numbers": 5,
+          "cppcoreguidelines-special-member-functions": 4,
+          "bugprone-multi-level-implicit-pointer-conversion": 3,
+          "bugprone-derived-method-shadowing-base-method": 2,
+          "readability-make-member-function-const": 2,
+          "bugprone-implicit-widening-of-multiplication-result": 2,
+          "cppcoreguidelines-narrowing-conversions": 2,
+          "cppcoreguidelines-macro-usage": 1,
+          "google-explicit-constructor": 1,
+          "readability-avoid-const-params-in-decls": 1,
+          "google-build-using-namespace": 1,
+          "misc-unused-parameters": 1,
+          "bugprone-suspicious-string-compare": 1,
+          "readability-convert-member-functions-to-static": 1,
+          "readability-non-const-parameter": 1,
+          "clang-diagnostic-non-pod-varargs": 1,
+          "modernize-use-auto": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 87,
+        "by_category": {
+          "config": 2,
+          "undocumented": 84,
+          "incomplete": 1
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-27T14:14:13",
+      "label": "",
+      "head": "763f74d",
+      "dirty_files": 4,
+      "audit": {
+        "score": 18,
+        "high": 0,
+        "medium": 5,
+        "low": 8,
+        "info": 1,
+        "documented": 74,
+        "public_total": 74,
+        "tests": [
+          "tests/test_skeleton.cpp:18"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 27,
+        "by_check": {
+          "misc-const-correctness": 11,
+          "cppcoreguidelines-owning-memory": 5,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 5,
+          "cppcoreguidelines-special-member-functions": 4,
+          "google-build-using-namespace": 1,
+          "bugprone-copy-constructor-init": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "763f74d"
+  ],
+  "notes": "",
+  "updated": "2026-09-27T14:14:45"
+}

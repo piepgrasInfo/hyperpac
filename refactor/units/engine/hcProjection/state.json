@@ -1,0 +1,115 @@
+{
+  "unit": "engine/hcProjection",
+  "files": [
+    "engine/hcProjection.h",
+    "engine/hcProjection.cpp"
+  ],
+  "classes": [
+    "hcProjection",
+    "hcProjectionStereo",
+    "hcOrthographicProjection3D",
+    "hcPerspectiveProjection3D",
+    "hcPerspectiveProjection4D"
+  ],
+  "status": "done",
+  "created": "2026-09-28T00:07:50",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-28T00:07:10",
+      "label": "",
+      "head": "cd5cbde",
+      "dirty_files": 0,
+      "audit": {
+        "score": 75,
+        "high": 1,
+        "medium": 21,
+        "low": 28,
+        "info": 0,
+        "documented": 18,
+        "public_total": 60,
+        "tests": []
+      },
+      "warnings": {
+        "target": 59,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 30,
+          "-Wshadow": 24,
+          "-Wold-style-cast": 4,
+          "-Wunused-parameter": 1
+        }
+      },
+      "tidy": {
+        "total": 130,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 61,
+          "misc-const-correctness": 19,
+          "cppcoreguidelines-narrowing-conversions": 16,
+          "cppcoreguidelines-pro-type-member-init": 9,
+          "cppcoreguidelines-prefer-member-initializer": 8,
+          "modernize-use-equals-default": 6,
+          "cppcoreguidelines-special-member-functions": 5,
+          "modernize-deprecated-headers": 2,
+          "cppcoreguidelines-init-variables": 2,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "misc-unused-parameters": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 67,
+        "by_category": {
+          "config": 2,
+          "undocumented": 52,
+          "incomplete": 13
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-28T10:06:50",
+      "label": "",
+      "head": "fe04169",
+      "dirty_files": 6,
+      "audit": {
+        "score": 13,
+        "high": 0,
+        "medium": 1,
+        "low": 11,
+        "info": 0,
+        "documented": 42,
+        "public_total": 42,
+        "tests": [
+          "tests/test_hcProjection.cpp:14"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 65,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 61,
+          "bugprone-derived-method-shadowing-base-method": 2,
+          "misc-const-correctness": 2
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "fe04169"
+  ],
+  "notes": "",
+  "updated": "2026-09-28T10:07:01"
+}

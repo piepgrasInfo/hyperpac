@@ -1,0 +1,102 @@
+{
+  "unit": "engine/hcLightSource",
+  "files": [
+    "engine/hcLightSource.h",
+    "engine/hcLightSource.cpp"
+  ],
+  "classes": [
+    "hcLS",
+    "hcDirectionalLS"
+  ],
+  "status": "done",
+  "created": "2026-09-28T10:56:15",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-28T10:56:07",
+      "label": "",
+      "head": "44ba8a3",
+      "dirty_files": 0,
+      "audit": {
+        "score": 20,
+        "high": 1,
+        "medium": 4,
+        "low": 7,
+        "info": 0,
+        "documented": 0,
+        "public_total": 11,
+        "tests": []
+      },
+      "warnings": {
+        "target": 7,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 5,
+          "-Wunused-parameter": 1,
+          "-Wshadow": 1
+        }
+      },
+      "tidy": {
+        "total": 11,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 6,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "bugprone-copy-constructor-init": 1,
+          "misc-unused-parameters": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 14,
+        "by_category": {
+          "config": 2,
+          "undocumented": 12
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-28T11:26:34",
+      "label": "",
+      "head": "7b7b5e0",
+      "dirty_files": 1,
+      "audit": {
+        "score": 2,
+        "high": 0,
+        "medium": 0,
+        "low": 2,
+        "info": 0,
+        "documented": 9,
+        "public_total": 9,
+        "tests": [
+          "tests/test_hcLightSource.cpp:9"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 6,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 6
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "7b7b5e0"
+  ],
+  "notes": "",
+  "updated": "2026-09-28T11:26:54"
+}

@@ -1,0 +1,181 @@
+{
+  "files": [
+    "engine/hcScene2D.h",
+    "engine/hcScene2D.cpp"
+  ],
+  "classes": [
+    "hcScene2D"
+  ],
+  "score": 23,
+  "counts": {
+    "medium": 3,
+    "low": 12,
+    "high": 1
+  },
+  "documented": [
+    11,
+    11
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 2,
+    "S06": 1,
+    "S07": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "M08": 1,
+    "D04": 1,
+    "L06": 3,
+    "L03": 1,
+    "L04": 1,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcScene2D.h",
+      "line": 14,
+      "subject": "hcScene2D",
+      "message": "rule of five incomplete: user-defined dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 23,
+      "subject": "hcScene2D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 50,
+      "subject": "hcScene2D",
+      "message": "3 virtual function(s) in a derived class without `override` (draw, dump, prepareDraw): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcScene2D.h",
+      "line": 32,
+      "subject": "hcScene2D",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcScene2D.h",
+      "line": 44,
+      "subject": "hcScene2D",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): lastOccSlot (L44, body reads only), clear (L58, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 50,
+      "subject": "hcScene2D",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 38,
+      "subject": "hcScene2D",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (objectClicked, isOccupied) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 38,
+      "subject": "hcScene2D",
+      "message": "1 raw pointer parameter(s) in the public API (objectClicked(hcDObject2D *objectHit)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 1,
+      "subject": "hcScene2D.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 35,
+      "subject": "hcScene2D.h",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcScene2D.cpp",
+      "line": 7,
+      "subject": "hcScene2D.cpp",
+      "message": "1 C / quoted standard header include(s) (L7): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcScene2D.cpp",
+      "line": 48,
+      "subject": "hcScene2D.cpp",
+      "message": "2 write(s) to std streams outside dump/print functions (L48, L193): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene2D.cpp",
+      "line": 20,
+      "subject": "hcScene2D.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcScene2D.cpp",
+      "line": 73,
+      "subject": "hcScene2D.cpp",
+      "message": "marker: TODO: belongs to the init procedure",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcScene2D.cpp",
+      "line": 67,
+      "subject": "hcScene2D::draw",
+      "message": "104-line function.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcScene2D.h",
+      "line": 1,
+      "subject": "hcScene2D",
+      "message": "no test file references hcScene2D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+{
+  "command": "/usr/bin/clang-tidy src/synPhotMagfield.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/synPhotMagfield\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/pfssSolutionInfo.h",
+      "line": 110,
+      "col": 5,
+      "kind": "warning",
+      "message": "'PFSSsolutionInfo::importBinary' shadows method with the same name in class 'SynopticInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/pfssSolutionInfo.h",
+      "line": 121,
+      "col": 5,
+      "kind": "warning",
+      "message": "'PFSSsolutionInfo::dump' shadows method with the same name in class 'SynopticInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 61,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::exportBinary' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 67,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::importBinary' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 69,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::clear' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 82,
+      "col": 2,
+      "kind": "warning",
+      "message": "'SynopticInfo::dump' shadows method with the same name in class 'crInfo'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 99,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'SynPhotMagfield' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/synPhotMagfield.h",
+      "line": 223,
+      "col": 5,
+      "kind": "warning",
+      "message": "'SynPhotMagfield::dump' shadows method with the same name in class 'hcImageFloat'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 18,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 45,
+      "col": 30,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 66,
+      "col": 40,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 114,
+      "col": 28,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 115,
+      "col": 28,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 116,
+      "col": 28,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 117,
+      "col": 28,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 136,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 153,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 173,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 181,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 199,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 207,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 221,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 228,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 235,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 272,
+      "col": 17,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 276,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 284,
+      "col": 27,
+      "kind": "warning",
+      "message": "14.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 284,
+      "col": 32,
+      "kind": "warning",
+      "message": "15.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 295,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 302,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 311,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 316,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 331,
+      "col": 21,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 342,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 349,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 356,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 363,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 381,
+      "col": 21,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 392,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 399,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 418,
+      "col": 17,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 422,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 433,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 441,
+      "col": 21,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 452,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 478,
+      "col": 21,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 497,
+      "col": 24,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 518,
+      "col": 39,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 519,
+      "col": 18,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 519,
+      "col": 39,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 521,
+      "col": 18,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 521,
+      "col": 39,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 522,
+      "col": 18,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 522,
+      "col": 39,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 523,
+      "col": 18,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 523,
+      "col": 39,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 541,
+      "col": 38,
+      "kind": "warning",
+      "message": "1600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 557,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 564,
+      "col": 24,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 587,
+      "col": 38,
+      "kind": "warning",
+      "message": "1600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 631,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 637,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 652,
+      "col": 25,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 653,
+      "col": 25,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 654,
+      "col": 25,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 658,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 677,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 682,
+      "col": 37,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 704,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 761,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 778,
+      "col": 25,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 780,
+      "col": 130,
+      "kind": "warning",
+      "message": "1E-2 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 783,
+      "col": 131,
+      "kind": "warning",
+      "message": "1E-2 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 784,
+      "col": 123,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 799,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 804,
+      "col": 18,
+      "kind": "warning",
+      "message": "100000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/synPhotMagfield.cpp",
+      "line": 813,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 32,
+    "cppcoreguidelines-avoid-magic-numbers": 31,
+    "bugprone-derived-method-shadowing-base-method": 7,
+    "modernize-raw-string-literal": 2,
+    "cppcoreguidelines-special-member-functions": 1,
+    "google-build-using-namespace": 1,
+    "modernize-use-nullptr": 1,
+    "modernize-avoid-c-arrays": 1,
+    "bugprone-unchecked-string-to-number-conversion": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

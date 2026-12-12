@@ -1,0 +1,121 @@
+{
+  "unit": "engine/hcCamera",
+  "files": [
+    "engine/hcCamera.h",
+    "engine/hcCamera.cpp"
+  ],
+  "classes": [
+    "hcCameraND",
+    "hcCamera3D",
+    "hcCamera4D"
+  ],
+  "status": "done",
+  "created": "2026-09-28T10:16:47",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-28T10:16:37",
+      "label": "",
+      "head": "8739816",
+      "dirty_files": 0,
+      "audit": {
+        "score": 49,
+        "high": 1,
+        "medium": 10,
+        "low": 24,
+        "info": 0,
+        "documented": 29,
+        "public_total": 38,
+        "tests": []
+      },
+      "warnings": {
+        "target": 26,
+        "other": 3,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 14,
+          "-Wshadow": 5,
+          "-Wold-style-cast": 4,
+          "-Wcomment": 1,
+          "-Wextra": 1,
+          "-Wunused-parameter": 1
+        }
+      },
+      "tidy": {
+        "total": 44,
+        "by_check": {
+          "cppcoreguidelines-narrowing-conversions": 14,
+          "misc-const-correctness": 5,
+          "cppcoreguidelines-avoid-non-const-global-variables": 3,
+          "cppcoreguidelines-special-member-functions": 3,
+          "google-explicit-constructor": 3,
+          "readability-redundant-declaration": 3,
+          "cppcoreguidelines-avoid-magic-numbers": 3,
+          "bugprone-derived-method-shadowing-base-method": 2,
+          "cppcoreguidelines-init-variables": 2,
+          "modernize-use-using": 1,
+          "modernize-deprecated-headers": 1,
+          "bugprone-copy-constructor-init": 1,
+          "misc-unused-parameters": 1,
+          "modernize-use-equals-default": 1,
+          "cppcoreguidelines-slicing": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 33,
+        "by_category": {
+          "config": 2,
+          "other": 1,
+          "undocumented": 14,
+          "incomplete": 16
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-28T10:53:32",
+      "label": "",
+      "head": "80a0cd1",
+      "dirty_files": 5,
+      "audit": {
+        "score": 15,
+        "high": 0,
+        "medium": 3,
+        "low": 9,
+        "info": 0,
+        "documented": 30,
+        "public_total": 30,
+        "tests": [
+          "tests/test_hcCamera.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 3,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 6,
+        "by_check": {
+          "bugprone-derived-method-shadowing-base-method": 3,
+          "cppcoreguidelines-avoid-non-const-global-variables": 1,
+          "readability-redundant-declaration": 1,
+          "cppcoreguidelines-avoid-magic-numbers": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "80a0cd1"
+  ],
+  "notes": "",
+  "updated": "2026-09-28T10:53:57"
+}

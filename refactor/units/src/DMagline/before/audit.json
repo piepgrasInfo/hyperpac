@@ -1,0 +1,126 @@
+{
+  "files": [
+    "src/DMagline.h",
+    "src/DMagline.cpp"
+  ],
+  "classes": [
+    "Magline3D"
+  ],
+  "score": 14,
+  "counts": {
+    "medium": 4,
+    "low": 6
+  },
+  "documented": [
+    9,
+    11
+  ],
+  "tests": [
+    "tests/test_delaunayTriangulationSpherical.cpp:11",
+    "tests/test_delaunayTriangulationUtils.cpp:8",
+    "tests/support/globals.cpp:20"
+  ],
+  "by_id": {
+    "S01": 2,
+    "S02": 1,
+    "S07": 1,
+    "S10": 1,
+    "M08": 1,
+    "D01": 1,
+    "D04": 1,
+    "M02": 1,
+    "L06": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/DMagline.h",
+      "line": 24,
+      "subject": "Magline3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/DMagline.h",
+      "line": 31,
+      "subject": "Magline3D",
+      "message": "constructor `Magline3D(const Magline &other)` is callable with one argument and not `explicit`: `Magline3D x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/DMagline.h",
+      "line": 34,
+      "subject": "Magline3D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/DMagline.h",
+      "line": 38,
+      "subject": "Magline3D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "src/DMagline.h",
+      "line": 27,
+      "subject": "Magline3D",
+      "message": "mutable static data (textureContainer): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/DMagline.h",
+      "line": 38,
+      "subject": "Magline3D",
+      "message": "2 raw pointer parameter(s) in the public API (init(Vec3D *magdata), init(Vec3D *posdata)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "src/DMagline.h",
+      "line": 27,
+      "subject": "Magline3D",
+      "message": "2/11 public members undocumented: textureContainer (L27), createMaglineThroughPos (L44).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/DMagline.h",
+      "line": 1,
+      "subject": "DMagline.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/DMagline.cpp",
+      "line": 65,
+      "subject": "DMagline.cpp",
+      "message": "1 `new` and 1 `delete` expression(s) (L65, L92): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/DMagline.cpp",
+      "line": 102,
+      "subject": "DMagline.cpp",
+      "message": "marker: TODO: valid",
+      "verify": false
+    }
+  ]
+}

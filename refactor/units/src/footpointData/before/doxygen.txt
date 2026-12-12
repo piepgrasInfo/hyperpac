@@ -1,0 +1,43 @@
+# doxygen warnings for src/footpointData.h, src/footpointData.cpp: 33 (config 2, stale-doc 1, undocumented 30)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (30)
+- `src/footpointData.h:13` Compound FootpointData is not documented.
+- `src/footpointData.h:17` Member solutionInfo (variable) of class FootpointData is not documented.
+- `src/footpointData.h:18` Member statsEUVcopy (variable) of class FootpointData is not documented.
+- `src/footpointData.h:19` Member statsFoot (variable) of class FootpointData is not documented.
+- `src/footpointData.h:20` Member statsOpen (variable) of class FootpointData is not documented.
+- `src/footpointData.h:21` Member statsClosed (variable) of class FootpointData is not documented.
+- `src/footpointData.h:22` Member statsRandMean (variable) of class FootpointData is not documented.
+- `src/footpointData.h:23` Member mapNumTheta (variable) of class FootpointData is not documented.
+- `src/footpointData.h:24` Member mapNumPhi (variable) of class FootpointData is not documented.
+- `src/footpointData.h:25` Member mapMaxSinLat (variable) of class FootpointData is not documented.
+- `src/footpointData.h:26` Member latThresh (variable) of class FootpointData is not documented.
+- `src/footpointData.h:27` Member wavelength (variable) of class FootpointData is not documented.
+- `src/footpointData.h:28` Member euvNumTheta (variable) of class FootpointData is not documented.
+- `src/footpointData.h:29` Member euvNumPhi (variable) of class FootpointData is not documented.
+- `src/footpointData.h:30` Member euvNumInvalidPixels (variable) of class FootpointData is not documented.
+- `src/footpointData.h:31` Member ratioRand (variable) of class FootpointData is not documented.
+- `src/footpointData.h:32` Member ratioOC (variable) of class FootpointData is not documented.
+- `src/footpointData.h:36` Member FootpointData(const std::string &line) (function) of class FootpointData is not documented.
+- `src/footpointData.h:38` Member FootpointData(PFSSsolutionInfo info, ImageStatistics statsEUV, ImageStatistics statsFoot, ImageStatistics statsOpen, ImageStatistics statsClosed, ImageStatistics statsRandMean, uint mapNumTheta, uint mapNumPhi, hcFloat mapMaxSinLat, hcFloat latThresh, euvID wavelength, uint euvNumTheta, uint euvNumPhi, uint euvNumInvalidPixels, hcFloat ratioRand, hcFloat ratioOC) (function) of class FootpointData is not documented.
+- `src/footpointData.h:43` Member FootpointData(const FootpointData &other) (function) of class FootpointData is not documented.
+- `src/footpointData.h:45` Member operator=(const FootpointData &other) (function) of class FootpointData is not documented.
+- `src/footpointData.h:47` Member operator==(const FootpointData &other) (function) of class FootpointData is not documented.
+- `src/footpointData.h:49` Member operator>(const FootpointData &other) (function) of class FootpointData is not documented.
+- `src/footpointData.h:51` Member operator<(const FootpointData &other) (function) of class FootpointData is not documented.
+- `src/footpointData.h:53` Member operator>=(const FootpointData &other) (function) of class FootpointData is not documented.
+- `src/footpointData.h:55` Member operator<=(const FootpointData &other) (function) of class FootpointData is not documented.
+- `src/footpointData.h:57` Member initNULL() (function) of class FootpointData is not documented.
+- `src/footpointData.h:59` Member fromString(const std::string &line) (function) of class FootpointData is not documented.
+- `src/footpointData.h:61` Member toString() const (function) of class FootpointData is not documented.
+- `src/footpointData.h:63` Member dump() const (function) of class FootpointData is not documented.
+
+## stale-doc (1)
+- `src/footpointData.cpp:72` no matching class member found for
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

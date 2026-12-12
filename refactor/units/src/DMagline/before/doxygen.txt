@@ -1,0 +1,21 @@
+# doxygen warnings for src/DMagline.h, src/DMagline.cpp: 11 (config 2, incomplete 7, undocumented 2)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (2)
+- `src/DMagline.cpp:95` The following parameter of Magline3D::createMaglineThroughPos(SphericalGrid &grid, const Vec3D &posParam) is not documented:
+- `src/DMagline.h:27` Member textureContainer (variable) of class Magline3D is not documented.
+
+## incomplete (7)
+- `src/DMagline.cpp:95` return type of member Magline3D::createMaglineThroughPos is not documented
+- `src/DMagline.h:30` parameters of member Magline3D::Magline3D are not documented
+- `src/DMagline.h:31` parameters of member Magline3D::Magline3D are not documented
+- `src/DMagline.h:33` parameters of member Magline3D::Magline3D are not documented
+- `src/DMagline.h:36` parameters of member Magline3D::operator= are not documented
+- `src/DMagline.h:36` return type of member Magline3D::operator= is not documented
+- `src/DMagline.h:39` parameters of member Magline3D::init are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

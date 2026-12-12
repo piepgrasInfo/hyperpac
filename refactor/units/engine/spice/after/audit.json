@@ -1,0 +1,80 @@
+{
+  "files": [
+    "engine/spice.h",
+    "engine/spice.cpp"
+  ],
+  "classes": [
+    "Spicer"
+  ],
+  "score": 4,
+  "counts": {
+    "low": 4,
+    "info": 1
+  },
+  "documented": [
+    11,
+    11
+  ],
+  "tests": [
+    "tests/test_hcCoordTransform.cpp:22",
+    "tests/test_hcOrbit.cpp:15",
+    "tests/test_hcStarSystem.cpp:15",
+    "tests/test_hcTrajectory.cpp:19",
+    "tests/test_spice.cpp:10",
+    "tests/support/globals.cpp:23"
+  ],
+  "by_id": {
+    "C05": 1,
+    "L01": 1,
+    "M05": 1,
+    "L04": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/spice.h",
+      "line": 97,
+      "subject": "Spicer",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (testfunc, loadKernel) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/spice.cpp",
+      "line": 10,
+      "subject": "spice.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/spice.cpp",
+      "line": 287,
+      "subject": "spice.cpp",
+      "message": "1 C-style cast(s) (L287): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/spice.cpp",
+      "line": 295,
+      "subject": "spice.cpp",
+      "message": "14 write(s) to std streams outside dump/print functions (L295, L328, L329, L331, L333, L334 \u2026 (+8)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/spice.cpp",
+      "line": 223,
+      "subject": "Spicer::testfunc",
+      "message": "143-line function.",
+      "verify": false
+    }
+  ]
+}

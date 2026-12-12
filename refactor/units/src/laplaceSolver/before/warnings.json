@@ -1,0 +1,771 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/laplaceSolver.cpp -o <tmp>/laplaceSolver.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 27,
+      "col": 83,
+      "kind": "warning",
+      "message": "declaration of \u2018grid\u2019 shadows a member of \u2018threadParameterLaplace\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 17,
+      "col": 20,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 27,
+      "col": 48,
+      "kind": "warning",
+      "message": "declaration of \u2018threadRunning\u2019 shadows a member of \u2018threadParameterLaplace\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 19,
+      "col": 28,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "col": 98,
+      "kind": "warning",
+      "message": "declaration of \u2018runningMutex\u2019 shadows a member of \u2018threadParameterLaplace\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 16,
+      "col": 22,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "col": 57,
+      "kind": "warning",
+      "message": "declaration of \u2018numRunningThreads\u2019 shadows a member of \u2018threadParameterLaplace\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 18,
+      "col": 28,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "col": 22,
+      "kind": "warning",
+      "message": "declaration of \u2018threadID\u2019 shadows a member of \u2018threadParameterLaplace\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 15,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 38,
+      "col": 43,
+      "kind": "warning",
+      "message": "declaration of \u2018gppt\u2019 shadows a member of \u2018threadParameterLaplace\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 22,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 38,
+      "col": 26,
+      "kind": "warning",
+      "message": "declaration of \u2018idx\u2019 shadows a member of \u2018threadParameterLaplace\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.h",
+      "line": 21,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.h",
+      "line": 82,
+      "col": 7,
+      "kind": "warning",
+      "message": "\u2018class DelPointPayload\u2019 has virtual functions and accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": false
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.h",
+      "line": 95,
+      "col": 7,
+      "kind": "warning",
+      "message": "base class \u2018class DelPointPayload\u2019 has accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": false
+    },
+    {
+      "file": "src/delaunayTriangulationUtils.h",
+      "line": 95,
+      "col": 7,
+      "kind": "warning",
+      "message": "\u2018class DelPointPayloadMag\u2019 has virtual functions and accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": false
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 122,
+      "col": 7,
+      "kind": "warning",
+      "message": "\u2018class DelVertPayload\u2019 has virtual functions and accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": false
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 133,
+      "col": 7,
+      "kind": "warning",
+      "message": "base class \u2018class DelVertPayload\u2019 has accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": false
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 133,
+      "col": 7,
+      "kind": "warning",
+      "message": "\u2018class DelVertPayloadMag\u2019 has virtual functions and accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 25,
+      "col": 91,
+      "kind": "warning",
+      "message": "declaration of \u2018fluxtube\u2019 shadows a member of \u2018threadParameter\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 20,
+      "col": 15,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 25,
+      "col": 66,
+      "kind": "warning",
+      "message": "declaration of \u2018threadRunning\u2019 shadows a member of \u2018threadParameter\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 21,
+      "col": 28,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 25,
+      "col": 35,
+      "kind": "warning",
+      "message": "declaration of \u2018workID\u2019 shadows a member of \u2018threadParameter\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 19,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 25,
+      "col": 20,
+      "kind": "warning",
+      "message": "declaration of \u2018threadID\u2019 shadows a member of \u2018threadParameter\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 18,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 33,
+      "col": 19,
+      "kind": "warning",
+      "message": "declaration of \u2018workID\u2019 shadows a member of \u2018threadParameter\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 19,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 36,
+      "col": 51,
+      "kind": "warning",
+      "message": "unused parameter \u2018solver\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 105,
+      "col": 14,
+      "kind": "warning",
+      "message": "declaration of \u2018numR\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 65,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 109,
+      "col": 18,
+      "kind": "warning",
+      "message": "declaration of \u2018psi\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 350,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 186,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 364,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 187,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_imjk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 365,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 188,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ipjk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 366,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 190,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijmk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 368,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 191,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijpk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 369,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 193,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijkm\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 371,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 194,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijkp\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 372,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 196,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_imjmk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 374,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 197,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_imjpk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 375,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 198,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ipjmk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 376,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 199,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ipjpk\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 377,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 201,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_imjkm\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 379,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 202,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_imjkp\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 380,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 203,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ipjkm\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 381,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 204,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ipjkp\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 382,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 206,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijmkm\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 384,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 207,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijmkp\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 385,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 208,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijpkm\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 386,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 209,
+      "col": 25,
+      "kind": "warning",
+      "message": "declaration of \u2018s_ijpkp\u2019 shadows a member of \u2018SphericalGrid\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/grids.h",
+      "line": 387,
+      "col": 18,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 224,
+      "col": 78,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 238,
+      "col": 64,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018threadParamLaplace*\u2019 {aka \u2018struct threadParameterLaplace*\u2019}",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 270,
+      "col": 12,
+      "kind": "warning",
+      "message": "\u2018--\u2019 expression of \u2018volatile\u2019-qualified type is deprecated",
+      "flag": "-Wvolatile",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 326,
+      "col": 59,
+      "kind": "warning",
+      "message": "\u2018++\u2019 expression of \u2018volatile\u2019-qualified type is deprecated",
+      "flag": "-Wvolatile",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 331,
+      "col": 163,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018void*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 500,
+      "col": 53,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class EllipticalGrid*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 558,
+      "col": 52,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 563,
+      "col": 39,
+      "kind": "warning",
+      "message": "conversion from \u2018int128\u2019 {aka \u2018__int128\u2019} to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 629,
+      "col": 23,
+      "kind": "warning",
+      "message": "variable \u2018pos\u2019 set but not used",
+      "flag": "-Wunused-but-set-variable=",
+      "in_focus": true
+    },
+    {
+      "file": "src/laplaceSolver.cpp",
+      "line": 635,
+      "col": 12,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 39,
+    "errors_target": 0,
+    "warnings_other": 11,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wshadow": 28,
+      "-Wold-style-cast": 3,
+      "-Wfloat-conversion": 2,
+      "-Wvolatile": 2,
+      "-Wunused-parameter": 1,
+      "-Wconversion": 1,
+      "-Wunused-but-set-variable=": 1,
+      "-Wsign-conversion": 1
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

@@ -1,0 +1,172 @@
+{
+  "files": [
+    "src/pfssSolution_batches.cpp"
+  ],
+  "classes": [],
+  "score": 12,
+  "counts": {
+    "info": 1,
+    "low": 10,
+    "medium": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [
+    "tests/test_XuBorovskyCompare.cpp:20",
+    "tests/test_carRotInfo.cpp:16",
+    "tests/test_euv.cpp:14",
+    "tests/test_filenames.cpp:14",
+    "tests/test_flares.cpp:23",
+    "tests/test_fonthandler.cpp:14",
+    "tests/test_footpointData.cpp:13",
+    "tests/test_grids.cpp:29",
+    "tests/test_hcCoordTransform.cpp:16",
+    "tests/test_hcCraftingRecipe.cpp",
+    "tests/test_hcDObject3D.cpp:29",
+    "tests/test_hcEngine.cpp:21",
+    "tests/test_hcImage.cpp:19",
+    "tests/test_hcImageFITS.cpp:21",
+    "tests/test_hcItem.cpp",
+    "tests/test_hcOrbit.cpp:21",
+    "tests/test_hcSSObjects.cpp:19",
+    "tests/test_hcSpacecraft.cpp:16",
+    "tests/test_hcStarSystem.cpp:18",
+    "tests/test_hcTime.cpp:19",
+    "tests/test_hcTimetable.cpp",
+    "tests/test_hcTools.cpp:9",
+    "tests/test_hcTrajectory.cpp:23",
+    "tests/test_hcVec.cpp:16",
+    "tests/test_instrument.cpp:18",
+    "tests/test_instrumentsACE.cpp:17",
+    "tests/test_instrumentsSTEREO.cpp:15",
+    "tests/test_instrumentsUlysses.cpp:13",
+    "tests/test_laplaceSolver.cpp:300",
+    "tests/test_pfss.cpp:12",
+    "tests/test_pfssSolution.cpp:16",
+    "tests/test_pfssSolutionInfo.cpp:17",
+    "tests/test_shaders.cpp:16",
+    "tests/test_spice.cpp:15",
+    "tests/test_swregimes.cpp:12",
+    "tests/test_textureContainer.cpp:18"
+  ],
+  "by_id": {
+    "L01": 1,
+    "M07": 1,
+    "L04": 1,
+    "L05": 1,
+    "L13": 1,
+    "L10": 7
+  },
+  "findings": [
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 19,
+      "subject": "pfssSolution_batches.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 413,
+      "subject": "pfssSolution_batches.cpp",
+      "message": "1 fixed char buffer(s) (L413): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 511,
+      "subject": "pfssSolution_batches.cpp",
+      "message": "1 write(s) to std streams outside dump/print functions (L511): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 504,
+      "subject": "pfssSolution_batches.cpp",
+      "message": "commented-out code L504\u2013L506: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 512,
+      "subject": "pfssSolution_batches.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L512).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 23,
+      "subject": "PFSSsolution::batchKielSHC",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 130,
+      "subject": "PFSSsolution::batchFootpointAnalysis",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 343,
+      "subject": "PFSSsolution::compare2Stanford",
+      "message": "10 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 371,
+      "subject": "PFSSsolution::compareSHCorders",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 393,
+      "subject": "PFSSsolution::compareRdist",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 550,
+      "subject": "PFSSsolution::paramStudyThresh",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/pfssSolution_batches.cpp",
+      "line": 586,
+      "subject": "PFSSsolution::paramStudyRss",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

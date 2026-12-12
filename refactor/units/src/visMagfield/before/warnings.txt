@@ -1,0 +1,307 @@
+# src/visMagfield
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/visMagfield.cpp -o <tmp>/visMagfield.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./engine/hcDObject2D.h:4,
+                 from ./engine/hcScene2D.h:4,
+                 from ./engine/overlay.h:12,
+                 from ./src/visMagfield.h:4,
+                 from src/visMagfield.cpp:5:
+src/visMagfield.cpp:22:38: warning: declaration of ‘path’ shadows a member of ‘VisMagfield’ [-Wshadow]
+   22 | VisMagfield::VisMagfield(const char *path) :
+      |                          ~~~~~~~~~~~~^~~~
+   22 |     char path[1000];
+      |          ^~~~
+src/visMagfield.cpp:71:36: warning: declaration of ‘path’ shadows a member of ‘VisMagfield’ [-Wshadow]
+   71 | void VisMagfield::init(const char *path){
+      |                        ~~~~~~~~~~~~^~~~
+   22 |     char path[1000];
+      |          ^~~~
+src/visMagfield.cpp:87:26: warning: conversion from ‘double’ to ‘float’ changes value from ‘-1.5707963267948966e+0’ to ‘-1.57079637e+0f’ [-Wfloat-conversion]
+   87 |     this->camera.roll(-PI/2);
+      |                       ~~~^~
+src/visMagfield.cpp:90:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+   90 |     testlight.setColor(0.01, 0.01, 0.01);
+      |                        ^~~~
+src/visMagfield.cpp:90:30: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+   90 |     testlight.setColor(0.01, 0.01, 0.01);
+      |                              ^~~~
+src/visMagfield.cpp:90:36: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+   90 |     testlight.setColor(0.01, 0.01, 0.01);
+      |                                    ^~~~
+src/visMagfield.cpp:152:44: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  152 |             if(fluxTubeID[ind]+1 > (signed)numFluxtubes)
+      |                                            ^~~~~~~~~~~~
+      |                                    --------------------
+      |                                    static_cast<signed> (numFluxtubes)
+src/visMagfield.cpp:153:47: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  153 |                 numFluxtubes = fluxTubeID[ind]+1;
+      |                                ~~~~~~~~~~~~~~~^~
+src/visMagfield.cpp:157:74: warning: use of old-style cast to ‘class Fluxtube**’ [-Wold-style-cast]
+  157 |     fluxtubes = (Fluxtube**)malloc(sizeof(Fluxtube*) * (numFluxtubes + 1));
+      |                                                                          ^
+      |                 ------------
+      |                 static_cast<Fluxtube**> (                                 )
+src/visMagfield.cpp:242:42: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  242 |                         int j2 = (signed)j + jj;
+      |                                          ^
+      |                                  ---------
+      |                                  static_cast<signed> (j)
+src/visMagfield.cpp:243:42: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  243 |                         int k2 = (signed)k + kk;
+      |                                          ^
+      |                                  ---------
+      |                                  static_cast<signed> (k)
+src/visMagfield.cpp:245:35: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  245 |                             k2 += numPhi;
+      |                                   ^~~~~~
+src/visMagfield.cpp:245:32: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  245 |                             k2 += numPhi;
+      |                             ~~~^~~~~~~~~
+src/visMagfield.cpp:246:42: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  246 |                         if(k2 >= (signed)numPhi)
+      |                                          ^~~~~~
+      |                                  --------------
+      |                                  static_cast<signed> (numPhi)
+src/visMagfield.cpp:247:35: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  247 |                             k2 -= numPhi;
+      |                                   ^~~~~~
+src/visMagfield.cpp:247:32: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  247 |                             k2 -= numPhi;
+      |                             ~~~^~~~~~~~~
+src/visMagfield.cpp:250:44: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  250 |                         if(!(j2 == (signed)j && k2 == (signed)k) \
+      |                                            ^
+      |                                    ---------
+      |                                    static_cast<signed> (j)
+src/visMagfield.cpp:250:63: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  250 |                         if(!(j2 == (signed)j && k2 == (signed)k) \
+      |                                                               ^
+      |                                                       ---------
+      |                                                       static_cast<signed> (k)
+src/visMagfield.cpp:251:60: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  251 |                                 && j2 >= 0 && j2 < (signed)numTheta)
+      |                                                            ^~~~~~~~
+      |                                                    ----------------
+      |                                                    static_cast<signed> (numTheta)
+src/visMagfield.cpp:253:43: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  253 |                             if(fluxTubeID[j2 * numPhi + k2] > -1)
+      |                                           ^~
+src/visMagfield.cpp:253:57: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  253 |                             if(fluxTubeID[j2 * numPhi + k2] > -1)
+      |                                                         ^~
+src/visMagfield.cpp:256:74: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  256 |                                 if(invMap(j,k).isInSameFluxtubeAs(invMap(j2, k2))) // TODO: marker
+      |                                                                          ^~
+src/visMagfield.cpp:256:78: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  256 |                                 if(invMap(j,k).isInSameFluxtubeAs(invMap(j2, k2))) // TODO: marker
+      |                                                                              ^~
+src/visMagfield.cpp:258:77: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  258 |                                     fluxTubeID[j * numPhi + k] = fluxTubeID[j2 * numPhi + k2];
+      |                                                                             ^~
+src/visMagfield.cpp:258:91: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  258 |                                     fluxTubeID[j * numPhi + k] = fluxTubeID[j2 * numPhi + k2];
+      |                                                                                           ^~
+src/visMagfield.cpp:279:42: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  279 |                         int j2 = (signed)j + jj;
+      |                                          ^
+      |                                  ---------
+      |                                  static_cast<signed> (j)
+src/visMagfield.cpp:280:42: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  280 |                         int k2 = (signed)k + kk;
+      |                                          ^
+      |                                  ---------
+      |                                  static_cast<signed> (k)
+src/visMagfield.cpp:282:35: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  282 |                             k2 += numPhi;
+      |                                   ^~~~~~
+src/visMagfield.cpp:282:32: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  282 |                             k2 += numPhi;
+      |                             ~~~^~~~~~~~~
+src/visMagfield.cpp:283:42: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  283 |                         if(k2 >= (signed)numPhi)
+      |                                          ^~~~~~
+      |                                  --------------
+      |                                  static_cast<signed> (numPhi)
+src/visMagfield.cpp:284:35: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  284 |                             k2 -= numPhi;
+      |                                   ^~~~~~
+src/visMagfield.cpp:284:32: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  284 |                             k2 -= numPhi;
+      |                             ~~~^~~~~~~~~
+src/visMagfield.cpp:287:44: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  287 |                         if(!(j2 == (signed)j && k2 == (signed)k) \
+      |                                            ^
+      |                                    ---------
+      |                                    static_cast<signed> (j)
+src/visMagfield.cpp:287:63: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  287 |                         if(!(j2 == (signed)j && k2 == (signed)k) \
+      |                                                               ^
+      |                                                       ---------
+      |                                                       static_cast<signed> (k)
+src/visMagfield.cpp:288:60: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  288 |                                 && j2 >= 0 && j2 < (signed)numTheta)
+      |                                                            ^~~~~~~~
+      |                                                    ----------------
+      |                                                    static_cast<signed> (numTheta)
+src/visMagfield.cpp:291:43: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  291 |                             if(fluxTubeID[j2 * numPhi + k2] == -1 && invMap(j, k).valid)
+      |                                           ^~
+src/visMagfield.cpp:291:57: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  291 |                             if(fluxTubeID[j2 * numPhi + k2] == -1 && invMap(j, k).valid)
+      |                                                         ^~
+src/visMagfield.cpp:294:74: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  294 |                                 if(invMap(j,k).isInSameFluxtubeAs(invMap(j2, k2)))
+      |                                                                          ^~
+src/visMagfield.cpp:294:78: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  294 |                                 if(invMap(j,k).isInSameFluxtubeAs(invMap(j2, k2)))
+      |                                                                              ^~
+src/visMagfield.cpp:296:69: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  296 |                                     fluxTubeID[j * numPhi + k]    = fluxTubeCount;
+      |                                                                     ^~~~~~~~~~~~~
+src/visMagfield.cpp:297:48: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  297 |                                     fluxTubeID[j2 * numPhi + k2]  = fluxTubeCount;
+      |                                                ^~
+src/visMagfield.cpp:297:62: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  297 |                                     fluxTubeID[j2 * numPhi + k2]  = fluxTubeCount;
+      |                                                              ^~
+src/visMagfield.cpp:297:69: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  297 |                                     fluxTubeID[j2 * numPhi + k2]  = fluxTubeCount;
+      |                                                                     ^~~~~~~~~~~~~
+src/visMagfield.cpp:316:46: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  316 |                             int j2 = (signed)j + jj;
+      |                                              ^
+      |                                      ---------
+      |                                      static_cast<signed> (j)
+src/visMagfield.cpp:317:46: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  317 |                             int k2 = (signed)k + kk;
+      |                                              ^
+      |                                      ---------
+      |                                      static_cast<signed> (k)
+src/visMagfield.cpp:319:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  319 |                                 k2 += numPhi;
+      |                                       ^~~~~~
+src/visMagfield.cpp:319:36: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  319 |                                 k2 += numPhi;
+      |                                 ~~~^~~~~~~~~
+src/visMagfield.cpp:320:46: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  320 |                             if(k2 >= (signed)numPhi)
+      |                                              ^~~~~~
+      |                                      --------------
+      |                                      static_cast<signed> (numPhi)
+src/visMagfield.cpp:321:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  321 |                                 k2 -= numPhi;
+      |                                       ^~~~~~
+src/visMagfield.cpp:321:36: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  321 |                                 k2 -= numPhi;
+      |                                 ~~~^~~~~~~~~
+src/visMagfield.cpp:324:48: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  324 |                             if(!(j2 == (signed)j && k2 == (signed)k) \
+      |                                                ^
+      |                                        ---------
+      |                                        static_cast<signed> (j)
+src/visMagfield.cpp:324:67: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  324 |                             if(!(j2 == (signed)j && k2 == (signed)k) \
+      |                                                                   ^
+      |                                                           ---------
+      |                                                           static_cast<signed> (k)
+src/visMagfield.cpp:325:64: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  325 |                                     && j2 >= 0 && j2 < (signed)numTheta)
+      |                                                                ^~~~~~~~
+      |                                                        ----------------
+      |                                                        static_cast<signed> (numTheta)
+src/visMagfield.cpp:328:47: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  328 |                                 if(fluxTubeID[j2 * numPhi + k2] == -1 && invMap(j2, k2).valid)
+      |                                               ^~
+src/visMagfield.cpp:328:61: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  328 |                                 if(fluxTubeID[j2 * numPhi + k2] == -1 && invMap(j2, k2).valid)
+      |                                                             ^~
+src/visMagfield.cpp:328:81: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  328 |                                 if(fluxTubeID[j2 * numPhi + k2] == -1 && invMap(j2, k2).valid)
+      |                                                                                 ^~
+src/visMagfield.cpp:328:85: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  328 |                                 if(fluxTubeID[j2 * numPhi + k2] == -1 && invMap(j2, k2).valid)
+      |                                                                                     ^~
+src/visMagfield.cpp:331:79: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  331 |                                     if(invMap(j, k).isInSameFluxtubeAs(invMap(j2, k2)))
+      |                                                                               ^~
+src/visMagfield.cpp:331:83: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  331 |                                     if(invMap(j, k).isInSameFluxtubeAs(invMap(j2, k2)))
+      |                                                                                   ^~
+src/visMagfield.cpp:333:52: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  333 |                                         fluxTubeID[j2 * numPhi + k2] = fluxTubeID[j * numPhi + k];
+      |                                                    ^~
+src/visMagfield.cpp:333:66: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  333 |                                         fluxTubeID[j2 * numPhi + k2] = fluxTubeID[j * numPhi + k];
+      |                                                                  ^~
+src/visMagfield.cpp:381:46: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  381 |                             int j2 = (signed)j + jj;
+      |                                              ^
+      |                                      ---------
+      |                                      static_cast<signed> (j)
+src/visMagfield.cpp:382:46: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  382 |                             int k2 = (signed)k + kk;
+      |                                              ^
+      |                                      ---------
+      |                                      static_cast<signed> (k)
+src/visMagfield.cpp:384:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  384 |                                 k2 += numPhi;
+      |                                       ^~~~~~
+src/visMagfield.cpp:384:36: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  384 |                                 k2 += numPhi;
+      |                                 ~~~^~~~~~~~~
+src/visMagfield.cpp:385:46: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  385 |                             if(k2 >= (signed)numPhi)
+      |                                              ^~~~~~
+      |                                      --------------
+      |                                      static_cast<signed> (numPhi)
+src/visMagfield.cpp:386:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  386 |                                 k2 -= numPhi;
+      |                                       ^~~~~~
+src/visMagfield.cpp:386:36: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  386 |                                 k2 -= numPhi;
+      |                                 ~~~^~~~~~~~~
+src/visMagfield.cpp:389:41: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  389 |                             uint ind2 = j2 * numPhi + k2;
+      |                                         ^~
+src/visMagfield.cpp:389:55: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  389 |                             uint ind2 = j2 * numPhi + k2;
+      |                                                       ^~
+src/visMagfield.cpp:391:48: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  391 |                             if(!(j2 == (signed)j && k2 == (signed)k) \
+      |                                                ^
+      |                                        ---------
+      |                                        static_cast<signed> (j)
+src/visMagfield.cpp:391:67: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  391 |                             if(!(j2 == (signed)j && k2 == (signed)k) \
+      |                                                                   ^
+      |                                                           ---------
+      |                                                           static_cast<signed> (k)
+src/visMagfield.cpp:392:68: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  392 |                                         && j2 >= 0 && j2 < (signed)numTheta && invMap(j2, k2).valid \
+      |                                                                    ^~~~~~~~
+      |                                                            ----------------
+      |                                                            static_cast<signed> (numTheta)
+src/visMagfield.cpp:392:87: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  392 |                                         && j2 >= 0 && j2 < (signed)numTheta && invMap(j2, k2).valid \
+      |                                                                                       ^~
+src/visMagfield.cpp:392:91: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  392 |                                         && j2 >= 0 && j2 < (signed)numTheta && invMap(j2, k2).valid \
+      |                                                                                           ^~
+src/visMagfield.cpp:395:75: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  395 |                                 if(invMap(j, k).isInSameFluxtubeAs(invMap(j2, k2))
+      |                                                                           ^~
+src/visMagfield.cpp:395:79: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  395 |                                 if(invMap(j, k).isInSameFluxtubeAs(invMap(j2, k2))
+      |                                                                               ^~
+src/visMagfield.cpp:351:10: warning: variable ‘resortcounter’ set but not used [-Wunused-but-set-variable=]
+  351 |     uint resortcounter = 0;
+      |          ^~~~~~~~~~~~~
+src/visMagfield.cpp:490:31: warning: conversion from ‘double’ to ‘float’ changes value from ‘7.0000000000000007e-2’ to ‘7.00000003e-2f’ [-Wfloat-conversion]
+  490 |     float relHeight         = 0.07;
+      |                               ^~~~
+src/visMagfield.cpp:491:31: warning: conversion from ‘double’ to ‘float’ changes value from ‘5.5000000000000004e-1’ to ‘5.50000012e-1f’ [-Wfloat-conversion]
+  491 |     float relWidth          = 0.55;
+… 45 more lines
+
+check: 92 warning(s), 0 error(s) in the target files; 1 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

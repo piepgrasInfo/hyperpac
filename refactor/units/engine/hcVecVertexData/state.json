@@ -1,0 +1,109 @@
+{
+  "unit": "engine/hcVecVertexData",
+  "files": [
+    "engine/hcVecVertexData.h",
+    "engine/hcVecVertexData.cpp"
+  ],
+  "classes": [
+    "VecVertexData",
+    "VecVertexData2D",
+    "VecVertexData3D",
+    "VecVertexData4D"
+  ],
+  "status": "done",
+  "created": "2026-09-28T22:50:46",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-28T22:50:43",
+      "label": "",
+      "head": "2a52bbd",
+      "dirty_files": 0,
+      "audit": {
+        "score": 35,
+        "high": 1,
+        "medium": 10,
+        "low": 10,
+        "info": 0,
+        "documented": 11,
+        "public_total": 48,
+        "tests": []
+      },
+      "warnings": {
+        "target": 21,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wconversion": 12,
+          "-Wfloat-conversion": 9
+        }
+      },
+      "tidy": {
+        "total": 81,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 32,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 21,
+          "modernize-use-equals-default": 11,
+          "cppcoreguidelines-narrowing-conversions": 9,
+          "cppcoreguidelines-special-member-functions": 4,
+          "readability-inconsistent-declaration-parameter-name": 2,
+          "bugprone-derived-method-shadowing-base-method": 1,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 50,
+        "by_category": {
+          "config": 2,
+          "undocumented": 44,
+          "incomplete": 4
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-28T23:28:01",
+      "label": "",
+      "head": "ae63293",
+      "dirty_files": 1,
+      "audit": {
+        "score": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "documented": 26,
+        "public_total": 26,
+        "tests": [
+          "tests/test_hcVecVertexData.cpp:10"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 30,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 27,
+          "readability-inconsistent-declaration-parameter-name": 2,
+          "bugprone-derived-method-shadowing-base-method": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "dfe9112"
+  ],
+  "notes": "",
+  "updated": "2026-09-28T23:50:43"
+}

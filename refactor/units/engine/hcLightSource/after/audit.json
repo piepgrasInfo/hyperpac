@@ -1,0 +1,44 @@
+{
+  "files": [
+    "engine/hcLightSource.h",
+    "engine/hcLightSource.cpp"
+  ],
+  "classes": [
+    "hcLS",
+    "hcDirectionalLS"
+  ],
+  "score": 2,
+  "counts": {
+    "low": 2
+  },
+  "documented": [
+    9,
+    9
+  ],
+  "tests": [
+    "tests/test_hcLightSource.cpp:9"
+  ],
+  "by_id": {
+    "S09": 2
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcLightSource.h",
+      "line": 15,
+      "subject": "hcLS",
+      "message": "1 public data member(s) (pos) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcLightSource.h",
+      "line": 34,
+      "subject": "hcDirectionalLS",
+      "message": "4 public data member(s) (color, ambientIntensity, diffuseIntensity, shadowCam) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    }
+  ]
+}

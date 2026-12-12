@@ -1,0 +1,54 @@
+{
+  "files": [
+    "engine/hcEngine.h",
+    "engine/hcEngine.cpp"
+  ],
+  "classes": [
+    "hcEngine"
+  ],
+  "score": 3,
+  "counts": {
+    "low": 3
+  },
+  "documented": [
+    9,
+    9
+  ],
+  "tests": [
+    "tests/test_hcEngine.cpp:12"
+  ],
+  "by_id": {
+    "S09": 1,
+    "D02": 1,
+    "M09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 30,
+      "subject": "hcEngine",
+      "message": "5 public data member(s) (path, window, windowWidth, windowHeight, aspectRatio) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcEngine.h",
+      "line": 68,
+      "subject": "hcEngine",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "engine/hcEngine.cpp",
+      "line": 98,
+      "subject": "hcEngine.cpp",
+      "message": "2 byte-reinterpreting cast(s) for binary I/O (L98, L121): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    }
+  ]
+}

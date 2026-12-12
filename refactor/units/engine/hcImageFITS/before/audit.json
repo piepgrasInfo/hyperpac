@@ -1,0 +1,283 @@
+{
+  "files": [
+    "engine/hcImageFITS.h",
+    "engine/hcImageFITS.cpp"
+  ],
+  "classes": [
+    "hcImageFITS"
+  ],
+  "score": 32,
+  "counts": {
+    "medium": 7,
+    "low": 18,
+    "info": 1
+  },
+  "documented": [
+    15,
+    28
+  ],
+  "tests": [
+    "tests/support/globals.cpp:19"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S02": 1,
+    "S04": 1,
+    "S06": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "S10": 1,
+    "C05": 1,
+    "D01": 1,
+    "D05": 1,
+    "D04": 1,
+    "L08": 1,
+    "L01": 1,
+    "M03": 1,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "M07": 1,
+    "L04": 1,
+    "L05": 4,
+    "L06": 1,
+    "L13": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImageFITS.h",
+      "line": 21,
+      "subject": "hcImageFITS",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcImageFITS.h",
+      "line": 31,
+      "subject": "hcImageFITS",
+      "message": "constructor `hcImageFITS(const std::string &filename)` is callable with one argument and not `explicit`: `hcImageFITS x = filename;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 29,
+      "subject": "hcImageFITS",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 39,
+      "subject": "hcImageFITS",
+      "message": "2 virtual function(s) in a derived class without `override` (load, save): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImageFITS.h",
+      "line": 36,
+      "subject": "hcImageFITS",
+      "message": "two-phase initialisation (clear(), initNULL()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 26,
+      "subject": "hcImageFITS",
+      "message": "1 fundamental/pointer member(s) without default member initializer (filePtr): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 25,
+      "subject": "hcImageFITS",
+      "message": "2 public data member(s) (filename, filePtr) next to 19 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 24,
+      "subject": "hcImageFITS",
+      "message": "mutable static data (mutexFits): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 39,
+      "subject": "hcImageFITS",
+      "message": "11 function(s) whose result is the point of calling them lack `[[nodiscard]]` (load, save, dumpAllKeys, readKeyString, readKeyFloat, writeKeyFloat, writeKeyString, writeKeyComment \u2026) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImageFITS.h",
+      "line": 24,
+      "subject": "hcImageFITS",
+      "message": "13/28 public members undocumented: mutexFits (L24), clear (L36), initNULL (L37), writeKeyComment (L60), getHistogramMaximum (L63), getImageStatistics (L65), getPercentiles (L67), normalize (L69), rescale (L71), crosscor (L73), fft (L75), fft_inv (L77) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 25,
+      "subject": "hcImageFITS",
+      "message": "8 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (filename, filePtr, hcImageFITS, hcImageFITS, hcImageFITS, hcImageFITS).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/hcImageFITS.h",
+      "line": 1,
+      "subject": "hcImageFITS.h",
+      "message": "no `\\file` block although the header declares 6 free function(s) (printerror, rescaleImage, rescaleSinLatGrid, getMean, getMean): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/hcImageFITS.h",
+      "line": 15,
+      "subject": "hcImageFITS.h",
+      "message": "1 typedef(s): `using X = ...;` (L15).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 12,
+      "subject": "hcImageFITS.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 703,
+      "subject": "hcImageFITS.cpp",
+      "message": "2 call(s) to memcpy (L703, L712): std::copy / assignment (memcpy on non-trivial types is UB).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 109,
+      "subject": "hcImageFITS.cpp",
+      "message": "12 `new` and 11 `delete` expression(s) (L109, L166, L229, L230, L257, L399 \u2026 (+17)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 68,
+      "subject": "hcImageFITS.cpp",
+      "message": "11 use(s) of NULL: `nullptr` (L68, L85, L193, L202 \u2026 (+7)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 573,
+      "subject": "hcImageFITS.cpp",
+      "message": "3 C-style cast(s) (L573, L576, L1014): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 198,
+      "subject": "hcImageFITS.cpp",
+      "message": "2 fixed char buffer(s) (L198, L307): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 18,
+      "subject": "hcImageFITS.cpp",
+      "message": "23 write(s) to std streams outside dump/print functions (L18, L73, L123, L135, L146, L155 \u2026 (+17)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 235,
+      "subject": "hcImageFITS.cpp",
+      "message": "commented-out code L235\u2013L236: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 632,
+      "subject": "hcImageFITS.cpp",
+      "message": "commented-out code L632\u2013L633: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 771,
+      "subject": "hcImageFITS.cpp",
+      "message": "commented-out code L771\u2013L772: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 774,
+      "subject": "hcImageFITS.cpp",
+      "message": "commented-out code L774\u2013L775: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 725,
+      "subject": "hcImageFITS.cpp",
+      "message": "marker: TODO:\tthis implementation works like a box filter which seems to be quite bad for",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcImageFITS.cpp",
+      "line": 186,
+      "subject": "hcImageFITS.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (3, L186, L893, L939).",
+      "verify": false
+    }
+  ]
+}

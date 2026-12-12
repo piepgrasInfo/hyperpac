@@ -1,0 +1,114 @@
+{
+  "unit": "src/DMagline",
+  "files": [
+    "src/DMagline.h",
+    "src/DMagline.cpp"
+  ],
+  "classes": [
+    "Magline3D"
+  ],
+  "status": "done",
+  "created": "2026-10-10T21:48:07",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-10T21:48:01",
+      "label": "",
+      "head": "9daed76",
+      "dirty_files": 0,
+      "audit": {
+        "score": 14,
+        "high": 0,
+        "medium": 4,
+        "low": 6,
+        "info": 0,
+        "documented": 9,
+        "public_total": 11,
+        "tests": [
+          "tests/test_delaunayTriangulationSpherical.cpp:11",
+          "tests/test_delaunayTriangulationUtils.cpp:8",
+          "tests/support/globals.cpp:20"
+        ]
+      },
+      "warnings": {
+        "target": 7,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 6,
+          "-Wextra": 1
+        }
+      },
+      "tidy": {
+        "total": 10,
+        "by_check": {
+          "modernize-use-equals-default": 2,
+          "cppcoreguidelines-owning-memory": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-explicit-constructor": 1,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+          "bugprone-copy-constructor-init": 1,
+          "modernize-use-auto": 1,
+          "misc-const-correctness": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 11,
+        "by_category": {
+          "config": 2,
+          "incomplete": 7,
+          "undocumented": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-10T22:12:45",
+      "label": "",
+      "head": "ebde2ac",
+      "dirty_files": 3,
+      "audit": {
+        "score": 7,
+        "high": 0,
+        "medium": 2,
+        "low": 3,
+        "info": 0,
+        "documented": 9,
+        "public_total": 9,
+        "tests": [
+          "tests/test_DMagline.cpp:9",
+          "tests/test_delaunayTriangulationSpherical.cpp:11",
+          "tests/test_delaunayTriangulationUtils.cpp:8",
+          "tests/support/globals.cpp:20"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 4,
+        "by_check": {
+          "cppcoreguidelines-special-member-functions": 1,
+          "bugprone-throwing-static-initialization": 1,
+          "bugprone-copy-constructor-init": 1,
+          "misc-const-correctness": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "ebde2ac"
+  ],
+  "notes": "",
+  "updated": "2026-10-10T22:48:35"
+}

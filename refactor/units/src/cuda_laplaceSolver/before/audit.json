@@ -1,0 +1,62 @@
+{
+  "files": [
+    "src/cuda_laplaceSolver.cu"
+  ],
+  "classes": [],
+  "score": 5,
+  "counts": {
+    "medium": 1,
+    "low": 3
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [
+    "tests/test_grids.cpp:1121"
+  ],
+  "by_id": {
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L06": 1
+  },
+  "findings": [
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 459,
+      "subject": "cuda_laplaceSolver.cu",
+      "message": "1 `new` and 0 `delete` expression(s) (L459): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 436,
+      "subject": "cuda_laplaceSolver.cu",
+      "message": "5 use(s) of NULL: `nullptr` (L436, L437, L442, L443 \u2026 (+1)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 418,
+      "subject": "cuda_laplaceSolver.cu",
+      "message": "4 write(s) to std streams outside dump/print functions (L418, L557, L558, L564): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/cuda_laplaceSolver.cu",
+      "line": 453,
+      "subject": "cuda_laplaceSolver.cu",
+      "message": "marker: TODO test if there is enough memory available",
+      "verify": false
+    }
+  ]
+}

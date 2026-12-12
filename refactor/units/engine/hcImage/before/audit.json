@@ -1,0 +1,888 @@
+{
+  "files": [
+    "engine/hcImage.h",
+    "engine/hcImage.cpp"
+  ],
+  "classes": [
+    "hcImage",
+    "hcImageRGBA",
+    "hcImageFloat",
+    "hcImageVec3D",
+    "hcImageInt",
+    "hcImageBool",
+    "hcScribble",
+    "hcScribbleVertLine",
+    "hcScribbleDot"
+  ],
+  "score": 138,
+  "counts": {
+    "medium": 43,
+    "low": 47,
+    "high": 1,
+    "info": 1
+  },
+  "documented": [
+    63,
+    123
+  ],
+  "tests": [
+    "tests/support/globals.cpp:18"
+  ],
+  "by_id": {
+    "S01": 9,
+    "S04": 10,
+    "S07": 9,
+    "S08": 2,
+    "S09": 2,
+    "C01": 2,
+    "C05": 4,
+    "M01": 1,
+    "M08": 6,
+    "D01": 18,
+    "D02": 1,
+    "S06": 5,
+    "C03": 2,
+    "D04": 1,
+    "L08": 1,
+    "L03": 1,
+    "M03": 2,
+    "M02": 2,
+    "M04": 2,
+    "M05": 2,
+    "L04": 2,
+    "L06": 5,
+    "L01": 1,
+    "L05": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 30,
+      "subject": "hcImage",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 45,
+      "subject": "hcImage",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 41,
+      "subject": "hcImage",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 51,
+      "subject": "hcImage",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 33,
+      "subject": "hcImage",
+      "message": "3 fundamental/pointer member(s) without default member initializer (data, width, height): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 37,
+      "subject": "hcImage",
+      "message": "2 public data member(s) (width, height) next to 12 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 75,
+      "subject": "hcImage",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): getData (L75, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 49,
+      "subject": "hcImage",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (content, extractSubimage, load, save) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcImage.h",
+      "line": 33,
+      "subject": "hcImage",
+      "message": "owning raw pointer member(s): data (T *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 72,
+      "subject": "hcImage",
+      "message": "1 raw pointer parameter(s) in the public API (pushToArray(T **array)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 30,
+      "subject": "hcImage",
+      "message": "class hcImage has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 37,
+      "subject": "hcImage",
+      "message": "8/20 public members undocumented: width (L37), height (L38), hcImage (L42), ~hcImage (L43), initNULL (L51), clear (L52), getData (L75), dump (L77).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 33,
+      "subject": "hcImage",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 90,
+      "subject": "hcImageRGBA",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 94,
+      "subject": "hcImageRGBA",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 106,
+      "subject": "hcImageRGBA",
+      "message": "2 virtual function(s) in a derived class without `override` (save, load): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 101,
+      "subject": "hcImageRGBA",
+      "message": "two-phase initialisation (init(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 106,
+      "subject": "hcImageRGBA",
+      "message": "6 function(s) whose result is the point of calling them lack `[[nodiscard]]` (save, load, numNotBlackPixels, insertSubimage, loadFromArray, interpolateRectangularImage) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 124,
+      "subject": "hcImageRGBA",
+      "message": "1 raw pointer parameter(s) in the public API (loadFromArray(uint *array)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 90,
+      "subject": "hcImageRGBA",
+      "message": "class hcImageRGBA has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 95,
+      "subject": "hcImageRGBA",
+      "message": "8/17 public members undocumented: hcImageRGBA (L95), hcImageRGBA (L96), ~hcImageRGBA (L97), operator= (L99), init (L101), numNotBlackPixels (L114), magDiff (L116), dump (L130).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 143,
+      "subject": "hcImageFloat",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 147,
+      "subject": "hcImageFloat",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 159,
+      "subject": "hcImageFloat",
+      "message": "5 virtual function(s) in a derived class without `override` (load, save, addHomWhiteNoise, addPixelNoise, addSignedFractionNoise): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 154,
+      "subject": "hcImageFloat",
+      "message": "two-phase initialisation (init(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 171,
+      "subject": "hcImageFloat",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): absMean (L171, body reads only), meanFilter (L194, body reads only), medianFilter (L197, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 159,
+      "subject": "hcImageFloat",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (load, save, insertSubimage, loadFromArray) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 180,
+      "subject": "hcImageFloat",
+      "message": "1 raw pointer parameter(s) in the public API (loadFromArray(float *array)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 143,
+      "subject": "hcImageFloat",
+      "message": "class hcImageFloat has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 148,
+      "subject": "hcImageFloat",
+      "message": "7/23 public members undocumented: hcImageFloat (L148), hcImageFloat (L149), ~hcImageFloat (L150), operator= (L152), init (L154), meanSquaredDiff (L192), dump (L203).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 217,
+      "subject": "hcImageVec3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 221,
+      "subject": "hcImageVec3D",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 227,
+      "subject": "hcImageVec3D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 217,
+      "subject": "hcImageVec3D",
+      "message": "class hcImageVec3D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 222,
+      "subject": "hcImageVec3D",
+      "message": "5/7 public members undocumented: hcImageVec3D (L222), ~hcImageVec3D (L223), operator= (L225), init (L227), dump (L229).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 242,
+      "subject": "hcImageInt",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 246,
+      "subject": "hcImageInt",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 252,
+      "subject": "hcImageInt",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 242,
+      "subject": "hcImageInt",
+      "message": "class hcImageInt has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 247,
+      "subject": "hcImageInt",
+      "message": "5/7 public members undocumented: hcImageInt (L247), ~hcImageInt (L248), operator= (L250), init (L252), dump (L254).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 267,
+      "subject": "hcImageBool",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 271,
+      "subject": "hcImageBool",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 277,
+      "subject": "hcImageBool",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 267,
+      "subject": "hcImageBool",
+      "message": "class hcImageBool has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 272,
+      "subject": "hcImageBool",
+      "message": "5/7 public members undocumented: hcImageBool (L272), ~hcImageBool (L273), operator= (L275), init (L277), dump (L279).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 466,
+      "subject": "hcScribble",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 485,
+      "subject": "hcScribble",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 491,
+      "subject": "hcScribble",
+      "message": "1 virtual function(s) in a derived class without `override` (clear): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 490,
+      "subject": "hcScribble",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 469,
+      "subject": "hcScribble",
+      "message": "8 fundamental/pointer member(s) without default member initializer (canvas, insertPosX, insertPosY, relPosX, relPosY, newRelPosX, newRelPosY, relWidth): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 469,
+      "subject": "hcScribble",
+      "message": "10 public data member(s) (canvas, canvasOrig, original, insertPosX, insertPosY, relPosX \u2026) next to 10 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 500,
+      "subject": "hcScribble",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (updateScaledScribble, updatePosition, draw, redrawOrig) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 492,
+      "subject": "hcScribble",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcImageRGBA *canvas), setCanvas(hcImageRGBA *canvas)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 466,
+      "subject": "hcScribble",
+      "message": "class hcScribble has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 484,
+      "subject": "hcScribble",
+      "message": "8/24 public members undocumented: hcScribble (L484), hcScribble (L485), ~hcScribble (L486), operator= (L488), initNULL (L490), clear (L491), init (L492), dump (L512).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 526,
+      "subject": "hcScribbleVertLine",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 530,
+      "subject": "hcScribbleVertLine",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 537,
+      "subject": "hcScribbleVertLine",
+      "message": "1 virtual function(s) in a derived class without `override` (clear): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 536,
+      "subject": "hcScribbleVertLine",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 536,
+      "subject": "hcScribbleVertLine",
+      "message": "1 member function(s) use no instance state (initNULL (L536)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 538,
+      "subject": "hcScribbleVertLine",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcImageRGBA *canvas)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 526,
+      "subject": "hcScribbleVertLine",
+      "message": "class hcScribbleVertLine has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 531,
+      "subject": "hcScribbleVertLine",
+      "message": "7/9 public members undocumented: hcScribbleVertLine (L531), ~hcScribbleVertLine (L532), operator= (L534), initNULL (L536), clear (L537), init (L538), dump (L540).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 554,
+      "subject": "hcScribbleDot",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 558,
+      "subject": "hcScribbleDot",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 565,
+      "subject": "hcScribbleDot",
+      "message": "1 virtual function(s) in a derived class without `override` (clear): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 564,
+      "subject": "hcScribbleDot",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 564,
+      "subject": "hcScribbleDot",
+      "message": "1 member function(s) use no instance state (initNULL (L564)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 566,
+      "subject": "hcScribbleDot",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcImageRGBA *canvas)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 554,
+      "subject": "hcScribbleDot",
+      "message": "class hcScribbleDot has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 559,
+      "subject": "hcScribbleDot",
+      "message": "7/9 public members undocumented: hcScribbleDot (L559), ~hcScribbleDot (L560), operator= (L562), initNULL (L564), clear (L565), init (L566), dump (L568).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 1,
+      "subject": "hcImage.h",
+      "message": "no `\\file` block although the header declares 7 free function(s) (getMaxSinLat, bordertest, setBackgroundColor, insertSubimage, interpolateRectangularImage_orig): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 16,
+      "subject": "hcImage.h",
+      "message": "1 typedef(s): `using X = ...;` (L16).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 12,
+      "subject": "hcImage.h",
+      "message": "1 C / quoted standard header include(s) (L12): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 326,
+      "subject": "hcImage.h",
+      "message": "1 call(s) to memcpy (L326): std::copy / assignment (memcpy on non-trivial types is UB).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 380,
+      "subject": "hcImage.h",
+      "message": "3 `new` and 2 `delete` expression(s) (L380, L418, L439, L368, L430): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 360,
+      "subject": "hcImage.h",
+      "message": "1 use(s) of NULL: `nullptr` (L360).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 423,
+      "subject": "hcImage.h",
+      "message": "2 C-style cast(s) (L423, L425): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 336,
+      "subject": "hcImage.h",
+      "message": "4 write(s) to std streams outside dump/print functions (L336, L337, L349, L350): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 56,
+      "subject": "hcImage.h",
+      "message": "marker: TODO: following not working? return value that will be destroyed at end of function?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 75,
+      "subject": "hcImage.h",
+      "message": "marker: TODO get rid of this",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 470,
+      "subject": "hcImage.h",
+      "message": "marker: TODO: this allows scribbles to think other scribbles are the original image) */",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcImage.cpp",
+      "line": 9,
+      "subject": "hcImage.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcImage.cpp",
+      "line": 840,
+      "subject": "hcImage.cpp",
+      "message": "2 call(s) to free (L840, L862): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcImage.cpp",
+      "line": 199,
+      "subject": "hcImage.cpp",
+      "message": "5 `new` and 5 `delete` expression(s) (L199, L206, L615, L622, L623, L351 \u2026 (+4)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcImage.cpp",
+      "line": 185,
+      "subject": "hcImage.cpp",
+      "message": "10 use(s) of NULL: `nullptr` (L185, L186, L349, L608 \u2026 (+6)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "engine/hcImage.cpp",
+      "line": 188,
+      "subject": "hcImage.cpp",
+      "message": "14 C-style cast(s) (L188, L189, L203, L204 \u2026 (+10)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcImage.cpp",
+      "line": 55,
+      "subject": "hcImage.cpp",
+      "message": "29 write(s) to std streams outside dump/print functions (L55, L56, L57, L59, L60, L68 \u2026 (+23)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcImage.cpp",
+      "line": 1530,
+      "subject": "hcImage.cpp",
+      "message": "commented-out code L1530\u2013L1533: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcImage.cpp",
+      "line": 603,
+      "subject": "hcImage.cpp",
+      "message": "marker: TODO: redo this function!",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcImage.cpp",
+      "line": 824,
+      "subject": "hcImage.cpp",
+      "message": "marker: TODO get rid of SOIL and use FreeImage",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcImage.cpp",
+      "line": 606,
+      "subject": "hcImageRGBA::interpolateRectangularImage",
+      "message": "191-line function.",
+      "verify": false
+    }
+  ]
+}

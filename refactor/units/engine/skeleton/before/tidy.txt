@@ -1,0 +1,269 @@
+# engine/skeleton
+$ /usr/bin/clang-tidy engine/skeleton.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/skeleton\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 210 diagnostic(s) in 26 check(s)
+
+## cppcoreguidelines-owning-memory (37)
+- `engine/skeleton.cpp:46` assigning newly created 'gsl::owner<>' to non-owner 'hcNode **'
+- `engine/skeleton.cpp:54` assigning newly created 'gsl::owner<>' to non-owner 'hcNode *'
+- `engine/skeleton.cpp:177` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/skeleton.cpp:178` assigning newly created 'gsl::owner<>' to non-owner 'float *'
+- `engine/skeleton.cpp:219` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:220` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:251` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/skeleton.cpp:252` assigning newly created 'gsl::owner<>' to non-owner 'float *'
+- `engine/skeleton.cpp:266` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:267` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:305` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:306` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:325` assigning newly created 'gsl::owner<>' to non-owner 'MatrixNxN<4, float> *'
+- `engine/skeleton.cpp:326` assigning newly created 'gsl::owner<>' to non-owner 'float *'
+- `engine/skeleton.cpp:327` assigning newly created 'gsl::owner<>' to non-owner 'float **'
+- `engine/skeleton.cpp:367` assigning newly created 'gsl::owner<>' to non-owner 'hcAnimNode **'
+- `engine/skeleton.cpp:368` assigning newly created 'gsl::owner<>' to non-owner 'aiMeshAnim **'
+- `engine/skeleton.cpp:372` assigning newly created 'gsl::owner<>' to non-owner 'hcAnimNode *'
+- `engine/skeleton.cpp:378` assigning newly created 'gsl::owner<>' to non-owner 'aiMeshAnim *'
+- `engine/skeleton.cpp:392` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/skeleton.cpp:393` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:399` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/skeleton.cpp:400` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:467` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `engine/skeleton.cpp:468` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `engine/skeleton.cpp:469` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `engine/skeleton.cpp:471` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `engine/skeleton.cpp:472` assigning newly created 'gsl::owner<>' to non-owner 'hcQuaternion *'
+- `engine/skeleton.cpp:473` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `engine/skeleton.cpp:510` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:516` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:522` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:705` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:706` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/skeleton.cpp:730` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/skeleton.cpp:731` assigning newly created 'gsl::owner<>' to non-owner 'float *'
+- `engine/skeleton.cpp:747` initializing non-owner 'hcBone *' with a newly created 'gsl::owner<>'
+
+## modernize-use-nullptr (30)
+- `engine/skeleton.cpp:35` use nullptr
+- `engine/skeleton.cpp:65` use nullptr
+- `engine/skeleton.cpp:85` use nullptr
+- `engine/skeleton.cpp:217` use nullptr
+- `engine/skeleton.cpp:228` use nullptr
+- `engine/skeleton.cpp:229` use nullptr
+- `engine/skeleton.cpp:230` use nullptr
+- `engine/skeleton.cpp:298` use nullptr
+- `engine/skeleton.cpp:314` use nullptr
+- `engine/skeleton.cpp:315` use nullptr
+- `engine/skeleton.cpp:316` use nullptr
+- `engine/skeleton.cpp:389` use nullptr
+- `engine/skeleton.cpp:396` use nullptr
+- `engine/skeleton.cpp:408` use nullptr
+- `engine/skeleton.cpp:409` use nullptr
+- `engine/skeleton.cpp:410` use nullptr
+- `engine/skeleton.cpp:508` use nullptr
+- `engine/skeleton.cpp:514` use nullptr
+- `engine/skeleton.cpp:520` use nullptr
+- `engine/skeleton.cpp:535` use nullptr
+- `engine/skeleton.cpp:536` use nullptr
+- `engine/skeleton.cpp:537` use nullptr
+- `engine/skeleton.cpp:538` use nullptr
+- `engine/skeleton.cpp:539` use nullptr
+- `engine/skeleton.cpp:540` use nullptr
+- `engine/skeleton.cpp:542` use nullptr
+- `engine/skeleton.cpp:703` use nullptr
+- `engine/skeleton.cpp:714` use nullptr
+- `engine/skeleton.cpp:715` use nullptr
+- `engine/skeleton.cpp:716` use nullptr
+
+## cppcoreguidelines-no-malloc (26)
+- `engine/skeleton.cpp:177` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:178` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:219` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:220` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:251` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:252` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:266` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:267` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:305` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:306` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:326` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:327` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:367` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:368` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:393` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:400` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:467` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:468` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:469` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:510` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:516` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:522` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:705` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:706` do not manage memory manually; use RAII
+- `engine/skeleton.cpp:730` do not manage memory manually; consider a container or a smart pointer
+- `engine/skeleton.cpp:731` do not manage memory manually; consider a container or a smart pointer
+
+## cppcoreguidelines-prefer-member-initializer (20)
+- `engine/skeleton.cpp:175` 'numWeights' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:177` 'vertexIDs' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:178` 'weights' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:361` 'rootNode' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:362` 'duration' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:363` 'ticksPerSecond' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:364` 'numChannels' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:365` 'numMeshChannels' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:367` 'channels' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:368` 'meshChannels' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:463` 'numTransKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:464` 'numRotKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:465` 'numScaleKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:467` 'timeTransKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:468` 'timeRotKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:469` 'timeScaleKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:471` 'valueTransKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:472` 'valueRotKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:473` 'valueScaleKeys' should be initialized in a member initializer of the constructor
+- `engine/skeleton.cpp:692` 'active' should be initialized in a member initializer of the constructor
+
+## misc-const-correctness (20)
+- `engine/skeleton.cpp:191` variable 'sName' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/skeleton.cpp:249` variable 'newNumWeights' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/skeleton.cpp:423` variable 'timeInTicks' of type 'double' can be declared 'const'
+- `engine/skeleton.cpp:424` variable 'animTime' of type 'double' can be declared 'const'
+- `engine/skeleton.cpp:502` variable 'sName' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/skeleton.cpp:579` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/skeleton.cpp:580` variable 'ind_p' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/skeleton.cpp:582` variable 'deltaT' of type 'double' can be declared 'const'
+- `engine/skeleton.cpp:583` variable 'factor' of type 'double' can be declared 'const'
+- `engine/skeleton.cpp:607` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/skeleton.cpp:608` variable 'ind_p' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/skeleton.cpp:610` variable 'deltaT' of type 'double' can be declared 'const'
+- `engine/skeleton.cpp:611` variable 'factor' of type 'double' can be declared 'const'
+- `engine/skeleton.cpp:633` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/skeleton.cpp:634` variable 'ind_p' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/skeleton.cpp:636` variable 'deltaT' of type 'double' can be declared 'const'
+- `engine/skeleton.cpp:637` variable 'factor' of type 'double' can be declared 'const'
+- `engine/skeleton.cpp:757` variable 'vertexID' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/skeleton.cpp:758` variable 'weight' of type 'float' can be declared 'const'
+- `engine/skeleton.cpp:778` variable 'index' of type 'uint' (aka 'unsigned int') can be declared 'const'
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (18)
+- `engine/skeleton.cpp:42` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:170` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:170` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:191` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:241` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:241` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:243` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:243` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:332` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:358` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:358` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:431` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:460` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:460` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:502` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:651` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:741` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/skeleton.cpp:741` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cppcoreguidelines-pro-type-cstyle-cast (13)
+- `engine/skeleton.cpp:177` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:178` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:251` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:252` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:326` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:327` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:367` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:368` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:467` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:468` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:469` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:730` do not use C-style cast to convert between unrelated types
+- `engine/skeleton.cpp:731` do not use C-style cast to convert between unrelated types
+
+## cppcoreguidelines-pro-type-member-init (11)
+- `engine/skeleton.cpp:15` constructor does not initialize these fields: bonePtr
+- `engine/skeleton.cpp:20` constructor does not initialize these fields: bonePtr
+- `engine/skeleton.cpp:119` constructor does not initialize these fields: IDs, weights
+- `engine/skeleton.cpp:154` constructor does not initialize these fields: name, tfNode, numWeights, vertexIDs, weights
+- `engine/skeleton.cpp:159` constructor does not initialize these fields: name, tfNode, numWeights, vertexIDs, weights
+- `engine/skeleton.cpp:164` constructor does not initialize these fields: name
+- `engine/skeleton.cpp:285` constructor does not initialize these fields: numBones, tfContentData, ptrContentOriginal, finalTFs
+- `engine/skeleton.cpp:347` constructor does not initialize these fields: name, rootNode, duration, ticksPerSecond, numChannels, channels, numMeshChannels, meshChannels
+- `engine/skeleton.cpp:353` constructor does not initialize these fields: name
+- `engine/skeleton.cpp:455` constructor does not initialize these fields: name, mPreState, mPostState
+- `engine/skeleton.cpp:690` constructor does not initialize these fields: rootNode, numVertices, vertexBoneID, vertexBoneWeight
+
+## modernize-avoid-c-arrays (5)
+- `engine/skeleton.h:42` do not declare C-style arrays, use 'std::array' instead
+- `engine/skeleton.h:43` do not declare C-style arrays, use 'std::array' instead
+- `engine/skeleton.h:59` do not declare C-style arrays, use 'std::array' instead
+- `engine/skeleton.h:103` do not declare C-style arrays, use 'std::array' instead
+- `engine/skeleton.h:138` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-avoid-magic-numbers (5)
+- `engine/skeleton.h:59` 100 is a magic number; consider replacing it with a named constant
+- `engine/skeleton.h:103` 100 is a magic number; consider replacing it with a named constant
+- `engine/skeleton.h:138` 100 is a magic number; consider replacing it with a named constant
+- `engine/skeleton.cpp:184` 9977 is a magic number; consider replacing it with a named constant
+- `engine/skeleton.cpp:326` 16 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-special-member-functions (4)
+- `engine/skeleton.h:56` class 'hcBone' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/skeleton.h:83` class 'hcShaderBoneStructure' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/skeleton.h:135` class 'hcAnimation' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/skeleton.h:160` class 'hcSkeletalAnimator' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## bugprone-multi-level-implicit-pointer-conversion (3)
+- `engine/skeleton.cpp:305` multilevel pointer conversion from 'float **' to 'void *', please use explicit cast
+- `engine/skeleton.cpp:393` multilevel pointer conversion from 'hcAnimNode **' to 'void *', please use explicit cast
+- `engine/skeleton.cpp:400` multilevel pointer conversion from 'aiMeshAnim **' to 'void *', please use explicit cast
+
+## bugprone-derived-method-shadowing-base-method (2)
+- `engine/skeleton.h:25` 'hcTransformationNode::clear' shadows method with the same name in class 'hcNode'
+- `engine/skeleton.h:26` 'hcTransformationNode::initNULL' shadows method with the same name in class 'hcNode'
+
+## readability-make-member-function-const (2)
+- `engine/skeleton.cpp:418` method 'boneTransform' can be made const
+- `engine/skeleton.cpp:774` method 'appendVertexBoneData' can be made const
+
+## bugprone-implicit-widening-of-multiplication-result (2)
+- `engine/skeleton.cpp:733` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/skeleton.cpp:734` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## cppcoreguidelines-narrowing-conversions (2)
+- `engine/skeleton.cpp:744` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/skeleton.cpp:784` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+
+## cppcoreguidelines-macro-usage (1)
+- `engine/skeleton.h:33` macro 'NUM_BONES_PER_VERTEX' used to declare a constant; consider using a 'constexpr' constant
+
+## google-explicit-constructor (1)
+- `engine/skeleton.h:92` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## readability-avoid-const-params-in-decls (1)
+- `engine/skeleton.h:156` parameter 'globalInverseTF' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+
+## google-build-using-namespace (1)
+- `engine/skeleton.cpp:3` do not use namespace using-directives; use using-declarations instead
+
+## misc-unused-parameters (1)
+- `engine/skeleton.cpp:159` parameter 'other' is unused
+
+## bugprone-suspicious-string-compare (1)
+- `engine/skeleton.cpp:241` function 'strcmp' is called without explicitly comparing result
+
+## readability-convert-member-functions-to-static (1)
+- `engine/skeleton.cpp:550` method 'findIndex' can be made static
+
+## readability-non-const-parameter (1)
+- `engine/skeleton.cpp:550` pointer parameter 'timeArray' can be pointer to const
+
+## clang-diagnostic-non-pod-varargs (1)
+- `engine/skeleton.cpp:652` cannot pass non-trivial object of type 'std::string' (aka 'basic_string<char>') to variadic function; expected type from format string was 'char *'
+
+## modernize-use-auto (1)
+- `engine/skeleton.cpp:747` use auto when initializing with new to avoid duplicating the type name
+
+stderr:
+Error while processing engine/skeleton.cpp.

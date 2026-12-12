@@ -1,0 +1,232 @@
+{
+  "files": [
+    "engine/hcImage.h",
+    "engine/hcImage.cpp"
+  ],
+  "classes": [
+    "hcImage",
+    "hcImageRGBA",
+    "hcImageFloat",
+    "hcImageVec3D",
+    "hcImageInt",
+    "hcImageBool",
+    "hcScribble",
+    "hcScribbleVertLine",
+    "hcScribbleDot"
+  ],
+  "score": 27,
+  "counts": {
+    "medium": 7,
+    "low": 13,
+    "info": 1
+  },
+  "documented": [
+    78,
+    78
+  ],
+  "tests": [
+    "tests/test_hcImage.cpp:13",
+    "tests/support/globals.cpp:18"
+  ],
+  "by_id": {
+    "S07": 5,
+    "S09": 2,
+    "C01": 2,
+    "C05": 4,
+    "M08": 5,
+    "S06": 1,
+    "L01": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 121,
+      "subject": "hcImage",
+      "message": "two-phase initialisation (clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 64,
+      "subject": "hcImage",
+      "message": "2 public data member(s) (width, height) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 170,
+      "subject": "hcImage",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): getData (L170, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 144,
+      "subject": "hcImage",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (extractSubimage, load, save) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 219,
+      "subject": "hcImageRGBA",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 268,
+      "subject": "hcImageRGBA",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): insertSubimage (L268, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 225,
+      "subject": "hcImageRGBA",
+      "message": "5 function(s) whose result is the point of calling them lack `[[nodiscard]]` (save, load, insertSubimage, loadFromArray, interpolateRectangularImage) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 276,
+      "subject": "hcImageRGBA",
+      "message": "1 raw pointer parameter(s) in the public API (loadFromArray(const uint *array)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 384,
+      "subject": "hcImageFloat",
+      "message": "3 virtual function(s) in a derived class without `override` (addHomWhiteNoise, addPixelNoise, addSignedFractionNoise): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 324,
+      "subject": "hcImageFloat",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 330,
+      "subject": "hcImageFloat",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (load, save, insertSubimage, loadFromArray) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 378,
+      "subject": "hcImageFloat",
+      "message": "1 raw pointer parameter(s) in the public API (loadFromArray(const float *array)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 640,
+      "subject": "hcScribble",
+      "message": "10 public data member(s) (canvas, canvasOrig, original, insertPosX, insertPosY, relPosX \u2026) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 683,
+      "subject": "hcScribble",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (updateScaledScribble, updatePosition, draw, redrawOrig) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 671,
+      "subject": "hcScribble",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcImageRGBA *target), setCanvas(hcImageRGBA *target)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 743,
+      "subject": "hcScribbleVertLine",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 743,
+      "subject": "hcScribbleVertLine",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcImageRGBA *target)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcImage.h",
+      "line": 781,
+      "subject": "hcScribbleDot",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcImage.h",
+      "line": 781,
+      "subject": "hcScribbleDot",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcImageRGBA *target)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcImage.cpp",
+      "line": 18,
+      "subject": "hcImage.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcImage.cpp",
+      "line": 124,
+      "subject": "hcImage.cpp",
+      "message": "17 write(s) to std streams outside dump/print functions (L124, L125, L126, L128, L129, L134 \u2026 (+11)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    }
+  ]
+}

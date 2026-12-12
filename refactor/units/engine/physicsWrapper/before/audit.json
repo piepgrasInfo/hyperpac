@@ -1,0 +1,370 @@
+{
+  "files": [
+    "engine/physicsWrapper.h",
+    "engine/physicsWrapper.cpp"
+  ],
+  "classes": [
+    "ThreeUints",
+    "PhysicalObject",
+    "PhysicalWorld"
+  ],
+  "score": 69,
+  "counts": {
+    "low": 18,
+    "medium": 13,
+    "high": 5
+  },
+  "documented": [
+    0,
+    41
+  ],
+  "tests": [],
+  "by_id": {
+    "S08": 3,
+    "D01": 6,
+    "S01": 2,
+    "S02": 1,
+    "S07": 2,
+    "S09": 2,
+    "M01": 2,
+    "C01": 1,
+    "M08": 1,
+    "L02": 1,
+    "D04": 1,
+    "L08": 1,
+    "L10": 2,
+    "M03": 2,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "L04": 1,
+    "L06": 4,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 17,
+      "subject": "ThreeUints",
+      "message": "3 fundamental/pointer member(s) without default member initializer (i, j, k): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 14,
+      "subject": "ThreeUints",
+      "message": "class ThreeUints has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 17,
+      "subject": "ThreeUints",
+      "message": "4/4 public members undocumented: i (L17), j (L17), k (L17), ThreeUints (L18).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/physicsWrapper.h",
+      "line": 21,
+      "subject": "PhysicalObject",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 34,
+      "subject": "PhysicalObject",
+      "message": "constructor `PhysicalObject(uint numFrags)` is callable with one argument and not `explicit`: `PhysicalObject x = numFrags;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 37,
+      "subject": "PhysicalObject",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 24,
+      "subject": "PhysicalObject",
+      "message": "7 fundamental/pointer member(s) without default member initializer (numFrags, collisionShapes, mass, restitution, friction, linDamping, angDamping): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 24,
+      "subject": "PhysicalObject",
+      "message": "7 public data member(s) (numFrags, collisionShapes, mass, restitution, friction, linDamping \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/physicsWrapper.h",
+      "line": 25,
+      "subject": "PhysicalObject",
+      "message": "owning raw pointer member(s): collisionShapes (btCollisionShape **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 21,
+      "subject": "PhysicalObject",
+      "message": "class PhysicalObject has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 24,
+      "subject": "PhysicalObject",
+      "message": "14/14 public members undocumented: numFrags (L24), collisionShapes (L25), mass (L27), restitution (L28), friction (L29), linDamping (L30), angDamping (L31), PhysicalObject (L33), PhysicalObject (L34), ~PhysicalObject (L35), init (L37), clear (L38) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/physicsWrapper.h",
+      "line": 45,
+      "subject": "PhysicalWorld",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 69,
+      "subject": "PhysicalWorld",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 48,
+      "subject": "PhysicalWorld",
+      "message": "14 fundamental/pointer member(s) without default member initializer (broadphase, collisionConfiguration, dispatcher, solver, dynamicsWorld, collisionShapes, motionStates, rigidBodies \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 48,
+      "subject": "PhysicalWorld",
+      "message": "14 public data member(s) (broadphase, collisionConfiguration, dispatcher, solver, dynamicsWorld, collisionShapes \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 76,
+      "subject": "PhysicalWorld",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): getWorldTransformation (L76, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/physicsWrapper.h",
+      "line": 48,
+      "subject": "PhysicalWorld",
+      "message": "owning raw pointer member(s): broadphase (btBroadphaseInterface*), collisionConfiguration (btDefaultCollisionConfiguration*), dispatcher (btCollisionDispatcher*), solver (btSequentialImpulseConstraintSolver*), dynamicsWorld (btDiscreteDynamicsWorld*), collisionShapes (btCollisionShape ****), motionStates (btMotionState ****), rigidBodies (btRigidBody ****), numRigidBodyInstances (uint *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 69,
+      "subject": "PhysicalWorld",
+      "message": "6 raw pointer parameter(s) in the public API (init(uint *numSlots), init(hcDObject3D **objects), init(const std::vector<bool> *occupied), init(\\ uint *numInstances), init(bool **instanceOccupied) \u2026): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 45,
+      "subject": "PhysicalWorld",
+      "message": "class PhysicalWorld has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.h",
+      "line": 48,
+      "subject": "PhysicalWorld",
+      "message": "23/23 public members undocumented: broadphase (L48), collisionConfiguration (L49), dispatcher (L50), solver (L51), dynamicsWorld (L52), collisionShapes (L54), motionStates (L55), rigidBodies (L56), numRigidBodyInstances (L57), objects (L59), numSlots (L60), occupied (L61) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 1,
+      "subject": "physicsWrapper.h",
+      "message": "include guard `PHYSICALOBJECT_H` does not contain the file name `physicsWrapper`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 1,
+      "subject": "physicsWrapper.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 10,
+      "subject": "physicsWrapper.h",
+      "message": "1 typedef(s): `using X = ...;` (L10).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/physicsWrapper.h",
+      "line": 69,
+      "subject": "PhysicalWorld::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 32,
+      "subject": "physicsWrapper.cpp",
+      "message": "16 call(s) to malloc (L32, L58, L70, L117 \u2026 (+12)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 46,
+      "subject": "physicsWrapper.cpp",
+      "message": "16 call(s) to free (L46, L56, L68, L171 \u2026 (+12)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 34,
+      "subject": "physicsWrapper.cpp",
+      "message": "11 `new` and 11 `delete` expression(s) (L34, L59, L71, L109, L111, L112 \u2026 (+16)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 7,
+      "subject": "physicsWrapper.cpp",
+      "message": "28 use(s) of NULL: `nullptr` (L7, L12, L42, L47 \u2026 (+24)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 167,
+      "subject": "physicsWrapper.cpp",
+      "message": "1 C-style cast(s) (L167): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 205,
+      "subject": "physicsWrapper.cpp",
+      "message": "1 write(s) to std streams outside dump/print functions (L205): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 34,
+      "subject": "physicsWrapper.cpp",
+      "message": "marker: TODO: delete this later",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 67,
+      "subject": "physicsWrapper.cpp",
+      "message": "marker: TODO: wech",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 295,
+      "subject": "physicsWrapper.cpp",
+      "message": "marker: TODO: weg",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 318,
+      "subject": "physicsWrapper.cpp",
+      "message": "marker: TODO: conversion from bt to hc quaternion propably very inefficient. Try using bt classes!!",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/physicsWrapper.cpp",
+      "line": 103,
+      "subject": "PhysicalWorld::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/physicsWrapper.h",
+      "line": 1,
+      "subject": "ThreeUints, PhysicalObject, PhysicalWorld",
+      "message": "no test file references ThreeUints, PhysicalObject, PhysicalWorld (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

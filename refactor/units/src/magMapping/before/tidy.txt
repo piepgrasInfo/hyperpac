@@ -1,0 +1,325 @@
+# src/magMapping
+$ /usr/bin/clang-tidy src/magMapping.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/magMapping\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 383 diagnostic(s) in 27 check(s)
+
+## misc-const-correctness (135)
+- `src/magMapping.cpp:34` variable 're2' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/magMapping.cpp:35` variable 're3' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/magMapping.cpp:50` variable 'second' of type 'float' can be declared 'const'
+- `src/magMapping.cpp:104` variable 'cr' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:105` variable 'cg' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:106` variable 'cb' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:107` variable 'd' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:108` variable 'dSinLat' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:109` variable 'dLat' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:115` variable 'phi' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:116` variable 'carrTime' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:122` variable 'theta' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:123` variable 'posHGC' of type 'Vec2D' can be declared 'const'
+- `src/magMapping.cpp:124` variable 'posECL' of type 'Vec2D' can be declared 'const'
+- `src/magMapping.cpp:128` variable 'factor' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:129` variable 'mask_r' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:130` variable 'mask_g' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:131` variable 'mask_b' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:132` variable 'color_img' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:133` variable 'img_r' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:134` variable 'img_g' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:135` variable 'img_b' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:136` variable 'r' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:137` variable 'g' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:138` variable 'b' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:234` variable 'dLat' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:243` variable 'dSinLat' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:248` variable 'theta' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:249` variable 'phi' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:269` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magMapping.cpp:280` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magMapping.cpp:286` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magMapping.cpp:312` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magMapping.cpp:329` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magMapping.cpp:424` variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magMapping.cpp:431` variable 'theta0' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:432` variable 'theta1' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:433` variable 'phi0' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:434` variable 'phi1' of type 'double' can be declared 'const'
+- `src/magMapping.cpp:442` variable 't0' of type 'double' can be declared 'const'
+- … +95 more
+
+## cppcoreguidelines-avoid-magic-numbers (54)
+- `src/magMapping.cpp:32` 10000 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:43` 10000 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:68` 10000 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:79` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:80` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:80` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:81` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:81` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:82` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:82` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:93` 1000 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:116` 360 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:123` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:129` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:130` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:130` 8 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:131` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:131` 16 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:134` 8 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:135` 16 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:139` 255 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:373` 8 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:464` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:474` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:474` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:475` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:475` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:500` 1E-4 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:500` 1E-4 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:510` 1E-4 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:510` 1E-4 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:751` 1000 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:752` 1000 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:856` 360 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:856` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:857` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:858` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:859` 180 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:896` 1E-3 is a magic number; consider replacing it with a named constant
+- `src/magMapping.cpp:973` 255 is a magic number; consider replacing it with a named constant
+- … +14 more
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (50)
+- `src/magMapping.cpp:43` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:45` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:49` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:68` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:76` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:94` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:95` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:763` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:764` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:774` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:775` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:776` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:777` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:780` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:781` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:784` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:785` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:788` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:789` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:792` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:793` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:798` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:799` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:803` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:804` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:805` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:809` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:810` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1021` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1022` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1034` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1036` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1041` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1044` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1045` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1047` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1047` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1049` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1050` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/magMapping.cpp:1050` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- … +10 more
+
+## cert-err33-c (25)
+- `src/magMapping.cpp:94` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:516` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:738` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:758` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:763` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:774` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:776` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:780` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:784` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:788` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:792` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:798` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:803` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:809` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1022` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1034` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1041` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1044` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1045` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1049` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1058` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1061` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1065` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1073` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/magMapping.cpp:1076` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## clang-analyzer-security.insecureAPI.strcpy (25)
+- `src/magMapping.cpp:759` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:764` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:766` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:767` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:768` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:769` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:770` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:771` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:772` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:775` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:777` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:781` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:785` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:789` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:793` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:799` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:804` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:805` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:810` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:812` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:1036` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:1047` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:1050` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:1066` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/magMapping.cpp:1070` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+
+## cppcoreguidelines-owning-memory (15)
+- `src/magMapping.cpp:219` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magMapping.cpp:240` assigning newly created 'gsl::owner<>' to non-owner 'Magline **'
+- `src/magMapping.cpp:241` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/magMapping.cpp:251` assigning newly created 'gsl::owner<>' to non-owner 'Magline *'
+- `src/magMapping.cpp:399` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magMapping.cpp:482` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `src/magMapping.cpp:483` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `src/magMapping.cpp:524` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magMapping.cpp:525` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magMapping.cpp:613` initializing non-owner 'bool *' with a newly created 'gsl::owner<>'
+- `src/magMapping.cpp:614` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `src/magMapping.cpp:717` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magMapping.cpp:718` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magMapping.cpp:1016` initializing non-owner 'FILE *' (aka 'struct _IO_FILE *') with a newly created 'gsl::owner<>'
+- `src/magMapping.cpp:1076` calling legacy resource function without passing a 'gsl::owner<>'
+
+## cppcoreguidelines-init-variables (13)
+- `src/magMapping.cpp:74` variable 'id' is not initialized
+- `src/magMapping.cpp:493` variable 'dT' is not initialized
+- `src/magMapping.cpp:493` variable 'dP' is not initialized
+- `src/magMapping.cpp:868` variable 'height' is not initialized
+- `src/magMapping.cpp:869` variable 'sinLatFormat' is not initialized
+- `src/magMapping.cpp:869` variable 'compCoords' is not initialized
+- `src/magMapping.cpp:870` variable 'resTheta' is not initialized
+- `src/magMapping.cpp:870` variable 'resPhi' is not initialized
+- `src/magMapping.cpp:1142` variable 'height' is not initialized
+- `src/magMapping.cpp:1143` variable 'sinLatFormat' is not initialized
+- `src/magMapping.cpp:1143` variable 'compCoords' is not initialized
+- `src/magMapping.cpp:1144` variable 'resTheta' is not initialized
+- `src/magMapping.cpp:1144` variable 'resPhi' is not initialized
+
+## modernize-avoid-c-arrays (11)
+- `src/magMapping.cpp:32` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:93` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:636` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:637` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:638` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:751` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:752` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:1018` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:1019` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:1055` do not declare C-style arrays, use 'std::array' instead
+- `src/magMapping.cpp:1062` do not declare C-style arrays, use 'std::array' instead
+
+## modernize-use-auto (7)
+- `src/magMapping.cpp:50` use auto when initializing with a template cast to avoid duplicating the type name
+- `src/magMapping.cpp:482` use auto when initializing with new to avoid duplicating the type name
+- `src/magMapping.cpp:483` use auto when initializing with new to avoid duplicating the type name
+- `src/magMapping.cpp:571` use auto when initializing with a cast to avoid duplicating the type name
+- `src/magMapping.cpp:614` use auto when initializing with new to avoid duplicating the type name
+- `src/magMapping.cpp:617` use auto when initializing with a cast to avoid duplicating the type name
+- `src/magMapping.cpp:727` use auto when initializing with a cast to avoid duplicating the type name
+
+## modernize-use-nullptr (7)
+- `src/magMapping.cpp:185` use nullptr
+- `src/magMapping.cpp:204` use nullptr
+- `src/magMapping.cpp:205` use nullptr
+- `src/magMapping.cpp:215` use nullptr
+- `src/magMapping.cpp:262` use nullptr
+- `src/magMapping.cpp:678` use nullptr
+- `src/magMapping.cpp:746` use nullptr
+
+## bugprone-signed-bitwise (6)
+- `src/magMapping.cpp:129` use of a signed integer operand with a binary bitwise operator
+- `src/magMapping.cpp:130` use of a signed integer operand with a binary bitwise operator
+- `src/magMapping.cpp:131` use of a signed integer operand with a binary bitwise operator
+- `src/magMapping.cpp:133` use of a signed integer operand with a binary bitwise operator
+- `src/magMapping.cpp:134` use of a signed integer operand with a binary bitwise operator
+- `src/magMapping.cpp:135` use of a signed integer operand with a binary bitwise operator
+
+## cppcoreguidelines-narrowing-conversions (6)
+- `src/magMapping.cpp:136` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/magMapping.cpp:137` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/magMapping.cpp:138` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/magMapping.cpp:576` narrowing conversion from 'int128' (aka '__int128') to 'double'
+- `src/magMapping.cpp:985` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/magMapping.cpp:1188` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+
+## cppcoreguidelines-pro-type-member-init (4)
+- `src/magMapping.h:35` constructor does not initialize these fields: threadID, runningMutex, grid, numRunningThreads, threadRunning, magline, posStart
+- `src/magMapping.cpp:146` constructor does not initialize these fields: sinLatFormat, maxSinLat, compCoords, numTheta, numPhi, maglines, coords, height
+- `src/magMapping.cpp:151` constructor does not initialize these fields: sinLatFormat, maxSinLat, compCoords, numTheta, numPhi, maglines, coords, height
+- `src/magMapping.cpp:157` constructor does not initialize these fields: sinLatFormat, maxSinLat, compCoords, numTheta, numPhi, maglines, coords, height
+
+## modernize-use-nodiscard (4)
+- `src/magMapping.h:88` function 'isComputed' should be marked [[nodiscard]]
+- `src/magMapping.h:100` function 'getHeight' should be marked [[nodiscard]]
+- `src/magMapping.h:168` function 'checkComputed' should be marked [[nodiscard]]
+- `src/magMapping.h:171` function 'checkExportedFile' should be marked [[nodiscard]]
+
+## readability-make-member-function-const (4)
+- `src/magMapping.cpp:255` method 'index' can be made const
+- `src/magMapping.cpp:293` method 'getNumTheta' can be made const
+- `src/magMapping.cpp:298` method 'getNumPhi' can be made const
+- `src/magMapping.cpp:749` method 'createMappingHeader' can be made const
+
+## modernize-use-using (2)
+- `src/magMapping.h:16` use 'using' instead of 'typedef'
+- `src/magMapping.h:53` use 'using' instead of 'typedef'
+
+## readability-inconsistent-declaration-parameter-name (2)
+- `src/magMapping.h:139` function 'MagMapping::exportImageFootpoint' has a definition with different parameter names
+- `src/magMapping.h:142` function 'MagMapping::exportASCII' has a definition with different parameter names
+
+## bugprone-implicit-widening-of-multiplication-result (2)
+- `src/magMapping.cpp:240` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `src/magMapping.cpp:241` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## cppcoreguidelines-pro-type-cstyle-cast (2)
+- `src/magMapping.cpp:571` do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead
+- `src/magMapping.cpp:727` do not use C-style cast to convert between unrelated types
+
+## performance-unnecessary-value-param (2)
+- `src/magMapping.cpp:959` the parameter 'fn' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+- `src/magMapping.cpp:1006` the parameter 'filename' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+
+## modernize-use-equals-default (1)
+- `src/magMapping.h:35` use '= default' to define a trivial default constructor
+
+## cppcoreguidelines-special-member-functions (1)
+- `src/magMapping.h:55` class 'MagMapping' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## readability-avoid-const-params-in-decls (1)
+- `src/magMapping.h:155` parameter 'fn' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+
+## google-build-using-namespace (1)
+- `src/magMapping.cpp:18` do not use namespace using-directives; use using-declarations instead
+
+## readability-convert-member-functions-to-static (1)
+- `src/magMapping.cpp:276` method 'checkExportedFile' can be made static
+
+## bugprone-integer-division (1)
+- `src/magMapping.cpp:576` result of integer division used in a floating point context; possible loss of precision
+
+## clang-analyzer-core.NonNullParamChecker (1)
+- `src/magMapping.cpp:1022` Null pointer passed to 1st parameter expecting 'nonnull'

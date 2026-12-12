@@ -1,0 +1,105 @@
+{
+  "unit": "engine/hcQuaternion",
+  "files": [
+    "engine/hcQuaternion.h",
+    "engine/hcQuaternion.cpp"
+  ],
+  "classes": [
+    "hcQuaternion"
+  ],
+  "status": "done",
+  "created": "2026-09-27T01:22:18",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-27T01:22:16",
+      "label": "",
+      "head": "9a35e1f",
+      "dirty_files": 0,
+      "audit": {
+        "score": 12,
+        "high": 0,
+        "medium": 4,
+        "low": 4,
+        "info": 0,
+        "documented": 7,
+        "public_total": 13,
+        "tests": [
+          "tests/test_hcMatrix.cpp:21"
+        ]
+      },
+      "warnings": {
+        "target": 4,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 4
+        }
+      },
+      "tidy": {
+        "total": 17,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 6,
+          "cppcoreguidelines-init-variables": 4,
+          "misc-const-correctness": 4,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-explicit-constructor": 1,
+          "modernize-use-equals-default": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 14,
+        "by_category": {
+          "config": 2,
+          "stale-doc": 1,
+          "incomplete": 5,
+          "undocumented": 6
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-27T01:49:33",
+      "label": "",
+      "head": "ee5fc40",
+      "dirty_files": 4,
+      "audit": {
+        "score": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "documented": 6,
+        "public_total": 6,
+        "tests": [
+          "tests/test_hcMatrix.cpp:21",
+          "tests/test_hcQuaternion.cpp:16"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 5,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 5
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "ee5fc40"
+  ],
+  "notes": "",
+  "updated": "2026-09-27T01:49:50"
+}

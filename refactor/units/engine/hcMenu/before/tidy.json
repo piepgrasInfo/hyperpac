@@ -1,0 +1,3688 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcMenu.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcMenu\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcMenu.h",
+      "line": 16,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenuSizeStruct' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 25,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'hcMenuSizeStruct::hcMenuSizeStruct' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 32,
+      "col": 10,
+      "kind": "warning",
+      "message": "function 'hcMenuSizeStruct::init' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 47,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenuPayload' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 52,
+      "col": 24,
+      "kind": "warning",
+      "message": "redundant void argument list",
+      "check": "modernize-redundant-void-arg"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 53,
+      "col": 24,
+      "kind": "warning",
+      "message": "redundant void argument list",
+      "check": "modernize-redundant-void-arg"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 107,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcSlider' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 112,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 114,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 118,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 119,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcSlider::initNULL' shadows method with the same name in class 'hcMenuPayload'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 122,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 123,
+      "col": 19,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 125,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 128,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenuLabel' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 137,
+      "col": 5,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 138,
+      "col": 43,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 138,
+      "col": 48,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 138,
+      "col": 53,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 138,
+      "col": 58,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 142,
+      "col": 5,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 143,
+      "col": 43,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 143,
+      "col": 48,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 143,
+      "col": 53,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 143,
+      "col": 58,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 145,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 149,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 150,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuLabel::initNULL' shadows method with the same name in class 'hcMenuPayload'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 153,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 154,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 155,
+      "col": 19,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 160,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 165,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenuImage' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 173,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 177,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuImage::initNULL' shadows method with the same name in class 'hcMenuPayload'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 178,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 179,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuImage::init' shadows method with the same name in class 'hcMenuPayload'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 181,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 184,
+      "col": 19,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 193,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 196,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenuScribbleImage' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 203,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 207,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuScribbleImage::initNULL' shadows method with the same name in class 'hcMenuImage'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 208,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 209,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuScribbleImage::init' shadows method with the same name in class 'hcMenuImage'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 211,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuScribbleImage::loadFromFile' shadows method with the same name in class 'hcMenuImage'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 212,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuScribbleImage::loadSingleColor' shadows method with the same name in class 'hcMenuImage'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 222,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 223,
+      "col": 19,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 225,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 228,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcCheckbox' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 248,
+      "col": 50,
+      "kind": "warning",
+      "message": "redundant void argument list",
+      "check": "modernize-redundant-void-arg"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 248,
+      "col": 92,
+      "kind": "warning",
+      "message": "redundant void argument list",
+      "check": "modernize-redundant-void-arg"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 249,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 253,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 254,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcCheckbox::initNULL' shadows method with the same name in class 'hcMenuPayload'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 257,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 259,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 260,
+      "col": 19,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 262,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 267,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenuEntry' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 287,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 290,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuEntry::initNULL' shadows method with the same name in class 'hcMenuPayload'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 291,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 302,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 303,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 307,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 310,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenuLooseCollection' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 317,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 319,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 323,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 324,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuLooseCollection::initNULL' shadows method with the same name in class 'hcMenuEntry'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 325,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenuLooseCollection::init' shadows method with the same name in class 'hcMenuEntry'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 327,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 329,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 331,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 333,
+      "col": 19,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 339,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 343,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcTable' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 362,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 363,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 366,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcTable::initNULL' shadows method with the same name in class 'hcMenuEntry'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 367,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 369,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 370,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 371,
+      "col": 19,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 372,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 374,
+      "col": 28,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 379,
+      "col": 18,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 382,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenu' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 388,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 388,
+      "col": 30,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 400,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcMenu2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 417,
+      "col": 13,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 421,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenu2D::initNULL' shadows method with the same name in class 'hcMenu'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 422,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcMenu2D::clear' shadows method with the same name in class 'hcMenu'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcMenu.h",
+      "line": 426,
+      "col": 18,
+      "kind": "warning",
+      "message": "'virtual' is redundant since the function is already declared 'override'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 10,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 22,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: aspectRatio, maxRelWidth, minRelWidth",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 28,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: aspectRatio, maxRelWidth, minRelWidth",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 34,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: aspectRatio, maxRelWidth, minRelWidth",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 77,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'getMinPixWidth' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 79,
+      "col": 26,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 95,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'getMinPixHeight' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 97,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 100,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'getMaxPixWidth' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 105,
+      "col": 26,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 108,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'getMaxPixHeight' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 113,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 150,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 151,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 197,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 197,
+      "col": 21,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 208,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 208,
+      "col": 21,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 218,
+      "col": 41,
+      "kind": "warning",
+      "message": "parameter 'width' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 218,
+      "col": 53,
+      "kind": "warning",
+      "message": "parameter 'height' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 242,
+      "col": 50,
+      "kind": "warning",
+      "message": "parameter 'pixDelta' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 247,
+      "col": 51,
+      "kind": "warning",
+      "message": "parameter 'pixDelta' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 253,
+      "col": 32,
+      "kind": "warning",
+      "message": "parameter 'width' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 253,
+      "col": 44,
+      "kind": "warning",
+      "message": "parameter 'height' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 255,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 279,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: bgColor, textColor, text",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 285,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: bgColor, textColor, text",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 285,
+      "col": 14,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 291,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: bgColor, textColor, text",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 311,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 320,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 327,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'char *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 338,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'pixWidth' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 339,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'pixHeight' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 341,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'aspectRatio' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 342,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'minRelWidth' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 356,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 368,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'oldsize' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 370,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'scaleFactorWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 371,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'scaleFactorHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 371,
+      "col": 42,
+      "kind": "warning",
+      "message": "Division by zero",
+      "check": "clang-analyzer-core.DivideZero"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 372,
+      "col": 42,
+      "kind": "warning",
+      "message": "Division by zero",
+      "check": "clang-analyzer-core.DivideZero"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 377,
+      "col": 13,
+      "kind": "warning",
+      "message": "Value stored to 'residualPixels' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 393,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 401,
+      "col": 40,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 425,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: pos",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 425,
+      "col": 11,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 425,
+      "col": 36,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 432,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: pos",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 458,
+      "col": 15,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 458,
+      "col": 20,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 458,
+      "col": 25,
+      "kind": "warning",
+      "message": "3.33 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 476,
+      "col": 27,
+      "kind": "warning",
+      "message": "parameter 'width' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 476,
+      "col": 39,
+      "kind": "warning",
+      "message": "parameter 'height' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 478,
+      "col": 9,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 497,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: actual",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 503,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: actual",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 503,
+      "col": 14,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 503,
+      "col": 45,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 549,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'aspectRatio' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 559,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'aspectRatio' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 566,
+      "col": 72,
+      "kind": "warning",
+      "message": "redundant boolean literal supplied to boolean operator",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 607,
+      "col": 22,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 607,
+      "col": 69,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 678,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 685,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 707,
+      "col": 72,
+      "kind": "warning",
+      "message": "redundant boolean literal supplied to boolean operator",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 740,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: active, checked, checked_last",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 747,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: active, checked, checked_last",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 747,
+      "col": 13,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 747,
+      "col": 42,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 754,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: checked, checked_last",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 754,
+      "col": 53,
+      "kind": "warning",
+      "message": "redundant void argument list",
+      "check": "modernize-redundant-void-arg"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 754,
+      "col": 90,
+      "kind": "warning",
+      "message": "redundant void argument list",
+      "check": "modernize-redundant-void-arg"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 760,
+      "col": 5,
+      "kind": "warning",
+      "message": "'active' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 763,
+      "col": 13,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 765,
+      "col": 25,
+      "kind": "warning",
+      "message": "operator=() does not handle self-assignment properly",
+      "check": "bugprone-unhandled-self-assignment"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 765,
+      "col": 53,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 776,
+      "col": 15,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 776,
+      "col": 21,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 795,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'oldValue' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 809,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 809,
+      "col": 28,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 811,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 811,
+      "col": 13,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 812,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 812,
+      "col": 26,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 814,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 814,
+      "col": 13,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 816,
+      "col": 35,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 817,
+      "col": 37,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 824,
+      "col": 18,
+      "kind": "warning",
+      "message": "method 'redrawImages' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 855,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'insertPosX' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 855,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'insertPosY' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 856,
+      "col": 22,
+      "kind": "warning",
+      "message": "variable 'subImage' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 863,
+      "col": 72,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 864,
+      "col": 72,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 869,
+      "col": 74,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 870,
+      "col": 74,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 874,
+      "col": 43,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 874,
+      "col": 55,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 884,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 906,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: activeCursor, scrollVert, scrollHorz, relPosSBVert, relPosSBHor, relPosSBVertLast, relPosSBHorLast, pixWidthSBVert, pixHeightSBHor",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 930,
+      "col": 27,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 931,
+      "col": 27,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 948,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 948,
+      "col": 23,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 958,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 958,
+      "col": 24,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 964,
+      "col": 22,
+      "kind": "warning",
+      "message": "redundant boolean literal in conditional assignment",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 969,
+      "col": 22,
+      "kind": "warning",
+      "message": "redundant boolean literal in conditional assignment",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 976,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'relDelta' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 977,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'scrollerVertHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 977,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 977,
+      "col": 80,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1004,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1004,
+      "col": 21,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1009,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'relDelta' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1010,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'scrollerHorWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1010,
+      "col": 29,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1010,
+      "col": 77,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1027,
+      "col": 72,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1029,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'scrollerVertHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1029,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1029,
+      "col": 80,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1030,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'insertPosY' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1030,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1030,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1031,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'scrollbarImage' of type 'hcImageRGBA' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1031,
+      "col": 79,
+      "kind": "warning",
+      "message": "155 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1031,
+      "col": 90,
+      "kind": "warning",
+      "message": "155 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1032,
+      "col": 49,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1037,
+      "col": 89,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1039,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'scrollerHorWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1039,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1039,
+      "col": 79,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1040,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'insertPosX' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1040,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1040,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1042,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'scrollbarImage' of type 'hcImageRGBA' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1042,
+      "col": 77,
+      "kind": "warning",
+      "message": "155 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1042,
+      "col": 88,
+      "kind": "warning",
+      "message": "155 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1043,
+      "col": 45,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1062,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: relLabelHeight",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1067,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: relLabelHeight",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1067,
+      "col": 24,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1067,
+      "col": 75,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1074,
+      "col": 24,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1098,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.07 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1122,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'posX' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1123,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'posY' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1149,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'leftBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1149,
+      "col": 32,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1150,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'rightBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1150,
+      "col": 32,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1152,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'lowerBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1152,
+      "col": 32,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1153,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'upperBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1153,
+      "col": 32,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1168,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relWidth' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1169,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'aspectRatio' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1189,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'leftBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1189,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1190,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'rightBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1190,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1191,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'widthMaxBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1192,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'widthMinBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1194,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'lowerBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1194,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1195,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'upperBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1195,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1196,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'heightMaxBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1197,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'heightMinBound' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1214,
+      "col": 13,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1216,
+      "col": 25,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1218,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'pixLabelHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1218,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1218,
+      "col": 65,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1219,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'pixLabelWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1219,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1237,
+      "col": 75,
+      "kind": "warning",
+      "message": "redundant boolean literal supplied to boolean operator",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1240,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'insertPosX' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1240,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1240,
+      "col": 76,
+      "kind": "warning",
+      "message": "result of integer division used in a floating point context; possible loss of precision",
+      "check": "bugprone-integer-division"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1241,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'insertPosY' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1241,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1241,
+      "col": 76,
+      "kind": "warning",
+      "message": "result of integer division used in a floating point context; possible loss of precision",
+      "check": "bugprone-integer-division"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1242,
+      "col": 68,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1242,
+      "col": 80,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1245,
+      "col": 50,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1245,
+      "col": 62,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1295,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: padding, numRows, numCols, pixWidthCellsReq, pixHeightCellsReq, pixWidthColsReq, pixHeightRowsReq, pixWidthColsActual, pixHeightRowsActual, colspan, rowspan, commonCheckboxSize",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1301,
+      "col": 16,
+      "kind": "warning",
+      "message": "redundant void argument list",
+      "check": "modernize-redundant-void-arg"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1338,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: padding, numRows, numCols, pixWidthCellsReq, pixHeightCellsReq, pixWidthColsReq, pixHeightRowsReq, pixWidthColsActual, pixHeightRowsActual, colspan, rowspan, commonCheckboxSize",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1340,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'numRows' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1340,
+      "col": 20,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1341,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'numCols' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1341,
+      "col": 20,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1344,
+      "col": 27,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1359,
+      "col": 13,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1359,
+      "col": 23,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1367,
+      "col": 17,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1367,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1382,
+      "col": 17,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1382,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1389,
+      "col": 17,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1389,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1399,
+      "col": 13,
+      "kind": "warning",
+      "message": "repeated branch body in conditional chain",
+      "check": "bugprone-branch-clone"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1400,
+      "col": 70,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1413,
+      "col": 73,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1442,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1443,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1444,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1445,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1446,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1447,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1448,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1449,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1453,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1454,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1455,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1456,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1481,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1482,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1483,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1484,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1485,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1486,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1487,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1488,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1494,
+      "col": 28,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1498,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1499,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1500,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1501,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1564,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'rspan' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1571,
+      "col": 21,
+      "kind": "warning",
+      "message": "variable 'addHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1571,
+      "col": 43,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1579,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'cspan' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1586,
+      "col": 21,
+      "kind": "warning",
+      "message": "variable 'addWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1586,
+      "col": 42,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1609,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'aspectRatio' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1610,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'minRelWidth' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1633,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'posX' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1634,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'posY' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1715,
+      "col": 28,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1718,
+      "col": 28,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1738,
+      "col": 60,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1738,
+      "col": 64,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1738,
+      "col": 68,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1738,
+      "col": 72,
+      "kind": "warning",
+      "message": "155 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1742,
+      "col": 15,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1760,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'subber' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1765,
+      "col": 50,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1765,
+      "col": 62,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1777,
+      "col": 64,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1777,
+      "col": 67,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1777,
+      "col": 70,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1777,
+      "col": 73,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1779,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'startPosY' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1779,
+      "col": 26,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1779,
+      "col": 49,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1780,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'startPosX' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1780,
+      "col": 33,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1780,
+      "col": 49,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1791,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'insertPosX' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1792,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'insertPosY' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1794,
+      "col": 47,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1794,
+      "col": 59,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1799,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'insertPosX' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1800,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'insertPosY' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1802,
+      "col": 46,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1802,
+      "col": 58,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1839,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'oldMinValue' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1840,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'oldMaxValue' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1841,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'newMinValue' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1842,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'newMaxValue' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1846,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1847,
+      "col": 38,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1847,
+      "col": 52,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1848,
+      "col": 38,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1848,
+      "col": 38,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1848,
+      "col": 74,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1849,
+      "col": 88,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1851,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1853,
+      "col": 38,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1853,
+      "col": 59,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1854,
+      "col": 38,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1854,
+      "col": 38,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1854,
+      "col": 70,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1855,
+      "col": 88,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1865,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'payload' of type 'hcMenuPayload &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1866,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'cellPosX' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1866,
+      "col": 30,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1867,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'cellPosY' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1867,
+      "col": 30,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1877,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'relPosLeft' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1878,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'relPosRight' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1879,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'relPosBottom' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1880,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'relPosTop' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1899,
+      "col": 92,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1900,
+      "col": 92,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1905,
+      "col": 28,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1913,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1956,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: root, activeCursor",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1962,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: root, activeCursor",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1962,
+      "col": 30,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1987,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 1988,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2014,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, window, frameID, canvasID",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2021,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, window, frameID, canvasID",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2021,
+      "col": 11,
+      "kind": "warning",
+      "message": "calling a base constructor other than the copy constructor",
+      "check": "bugprone-copy-constructor-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2021,
+      "col": 36,
+      "kind": "warning",
+      "message": "parameter 'other' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2028,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, window, frameID, canvasID",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2075,
+      "col": 41,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2078,
+      "col": 144,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2086,
+      "col": 42,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2089,
+      "col": 146,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2094,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relW' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2095,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relH' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2115,
+      "col": 28,
+      "kind": "warning",
+      "message": "parameter 'programID' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2130,
+      "col": 12,
+      "kind": "warning",
+      "message": "variable 'mouseAbsX' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2130,
+      "col": 23,
+      "kind": "warning",
+      "message": "variable 'mouseAbsY' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2131,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'mouseRelX' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2131,
+      "col": 22,
+      "kind": "warning",
+      "message": "variable 'mouseRelY' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2135,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2135,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'int' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2135,
+      "col": 54,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2135,
+      "col": 61,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2136,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2136,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'int' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2136,
+      "col": 54,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2136,
+      "col": 61,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2138,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'payloadPosX' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2138,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2139,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'payloadPosY' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2139,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2140,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'payloadRelWidth' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2141,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'payloadRelHeight' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2143,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relPosLeft' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2144,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relPosRight' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2145,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relPosBottom' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2146,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relPosTop' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2152,
+      "col": 16,
+      "kind": "warning",
+      "message": "method 'getAbsPosMouse' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2154,
+      "col": 12,
+      "kind": "warning",
+      "message": "variable 'mouseAbsX' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2154,
+      "col": 23,
+      "kind": "warning",
+      "message": "variable 'mouseAbsY' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2168,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relPosMouseDrag' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2170,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'relPosMouseRelease' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2195,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'relPosChangeY' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2195,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2196,
+      "col": 58,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'int'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2202,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'relPosChangeX' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2202,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2203,
+      "col": 59,
+      "kind": "warning",
+      "message": "narrowing conversion from 'float' to 'int'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2210,
+      "col": 33,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2211,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'dummy0' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2211,
+      "col": 22,
+      "kind": "warning",
+      "message": "variable 'dummy1' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2221,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/hcMenu.cpp",
+      "line": 2221,
+      "col": 48,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-narrowing-conversions": 88,
+    "misc-const-correctness": 75,
+    "cppcoreguidelines-avoid-magic-numbers": 50,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 49,
+    "modernize-use-nullptr": 27,
+    "cppcoreguidelines-pro-type-member-init": 23,
+    "cppcoreguidelines-init-variables": 19,
+    "cppcoreguidelines-owning-memory": 18,
+    "misc-unused-parameters": 17,
+    "bugprone-derived-method-shadowing-base-method": 15,
+    "cppcoreguidelines-special-member-functions": 12,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 9,
+    "modernize-redundant-void-arg": 7,
+    "bugprone-copy-constructor-init": 7,
+    "google-explicit-constructor": 6,
+    "cert-err33-c": 6,
+    "readability-make-member-function-const": 5,
+    "readability-simplify-boolean-expr": 5,
+    "modernize-avoid-c-arrays": 3,
+    "readability-inconsistent-declaration-parameter-name": 2,
+    "clang-analyzer-core.DivideZero": 2,
+    "modernize-use-equals-default": 2,
+    "bugprone-integer-division": 2,
+    "google-build-using-namespace": 1,
+    "clang-analyzer-deadcode.DeadStores": 1,
+    "cppcoreguidelines-prefer-member-initializer": 1,
+    "bugprone-unhandled-self-assignment": 1,
+    "readability-convert-member-functions-to-static": 1,
+    "modernize-use-auto": 1,
+    "bugprone-branch-clone": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

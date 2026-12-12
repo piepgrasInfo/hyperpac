@@ -1,0 +1,247 @@
+# src/fluxtube
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/fluxtube.cpp -o <tmp>/fluxtube.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from src/fluxtube.cpp:1:
+./src/fluxtube.h:25:91: warning: declaration of ‘fluxtube’ shadows a member of ‘threadParameter’ [-Wshadow]
+   25 |     void init(uint threadID, uint workID, volatile _Atomic_word *threadRunning, Fluxtube *fluxtube)
+      |                                                                                 ~~~~~~~~~~^~~~~~~~
+   20 |     Fluxtube *fluxtube;
+      |               ^~~~~~~~
+./src/fluxtube.h:25:66: warning: declaration of ‘threadRunning’ shadows a member of ‘threadParameter’ [-Wshadow]
+   25 |     void init(uint threadID, uint workID, volatile _Atomic_word *threadRunning, Fluxtube *fluxtube)
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+   21 |     volatile _Atomic_word *threadRunning;
+      |                            ^~~~~~~~~~~~~
+./src/fluxtube.h:25:35: warning: declaration of ‘workID’ shadows a member of ‘threadParameter’ [-Wshadow]
+   25 |     void init(uint threadID, uint workID, volatile _Atomic_word *threadRunning, Fluxtube *fluxtube)
+      |                              ~~~~~^~~~~~
+   19 |     uint workID;
+      |          ^~~~~~
+./src/fluxtube.h:25:20: warning: declaration of ‘threadID’ shadows a member of ‘threadParameter’ [-Wshadow]
+   25 |     void init(uint threadID, uint workID, volatile _Atomic_word *threadRunning, Fluxtube *fluxtube)
+      |               ~~~~~^~~~~~~~
+   18 |     uint threadID;
+      |          ^~~~~~~~
+./src/fluxtube.h:33:19: warning: declaration of ‘workID’ shadows a member of ‘threadParameter’ [-Wshadow]
+   33 |     void set(uint workID)
+      |              ~~~~~^~~~~~
+   19 |     uint workID;
+      |          ^~~~~~
+src/fluxtube.cpp:19:35: warning: declaration of ‘grid’ shadows a member of ‘Fluxtube’ [-Wshadow]
+   19 | Fluxtube::Fluxtube(SphericalGrid &grid) :
+      |                    ~~~~~~~~~~~~~~~^~~~
+   48 |     SphericalGrid &grid;            /*!< \brief this instance is strongly connected to an instance of a spherical grid                                  */
+      |                    ^~~~
+./src/fluxtube.h:48:20: warning: ‘Fluxtube::grid’ will be initialized after [-Wreorder]
+./src/fluxtube.h:47:11: warning:   ‘uint& Fluxtube::numMaglines’ [-Wreorder]
+   47 |     uint &numMaglines;              /*!< \brief number of elements in Container actually occupied                                                                               */
+      |           ^~~~~~~~~~~
+src/fluxtube.cpp:19:1: warning:   when initialized here [-Wreorder]
+   19 | Fluxtube::Fluxtube(SphericalGrid &grid) :
+      | ^~~~~~~~
+./src/fluxtube.h:47:11: warning: ‘Fluxtube::numMaglines’ will be initialized after [-Wreorder]
+   47 |     uint &numMaglines;              /*!< \brief number of elements in Container actually occupied                                                                               */
+      |           ^~~~~~~~~~~
+./src/fluxtube.h:46:11: warning:   ‘uint& Fluxtube::numMaxMaglines’ [-Wreorder]
+   46 |     uint &numMaxMaglines;           /*!< \brief number of maglines this fluxtube may contain (MyContainer<>::numMaxElements)                    */
+      |           ^~~~~~~~~~~~~~
+src/fluxtube.cpp:19:1: warning:   when initialized here [-Wreorder]
+   19 | Fluxtube::Fluxtube(SphericalGrid &grid) :
+      | ^~~~~~~~
+./src/fluxtube.h:46:11: warning: ‘Fluxtube::numMaxMaglines’ will be initialized after [-Wreorder]
+   46 |     uint &numMaxMaglines;           /*!< \brief number of maglines this fluxtube may contain (MyContainer<>::numMaxElements)                    */
+      |           ^~~~~~~~~~~~~~
+./src/fluxtube.h:45:11: warning:   ‘uint& Fluxtube::numHeightLevels’ [-Wreorder]
+   45 |     uint &numHeightLevels;          /*!< \brief number of sample points throughout the corona and IPS (height levels of underlying grid)*/
+      |           ^~~~~~~~~~~~~~~
+src/fluxtube.cpp:19:1: warning:   when initialized here [-Wreorder]
+   19 | Fluxtube::Fluxtube(SphericalGrid &grid) :
+      | ^~~~~~~~
+src/fluxtube.cpp:30:107: warning: declaration of ‘grid’ shadows a member of ‘Fluxtube’ [-Wshadow]
+   30 | Fluxtube::Fluxtube(Vec3D **poslines, Vec3D **maglines, uint *numSamples, uint numMaglines, SphericalGrid &grid, \
+      |                                                                                            ~~~~~~~~~~~~~~~^~~~
+   48 |     SphericalGrid &grid;            /*!< \brief this instance is strongly connected to an instance of a spherical grid                                  */
+      |                    ^~~~
+src/fluxtube.cpp:30:79: warning: declaration of ‘numMaglines’ shadows a member of ‘Fluxtube’ [-Wshadow]
+   30 | Fluxtube::Fluxtube(Vec3D **poslines, Vec3D **maglines, uint *numSamples, uint numMaglines, SphericalGrid &grid, \
+      |                                                                          ~~~~~^~~~~~~~~~~
+   47 |     uint &numMaglines;              /*!< \brief number of elements in Container actually occupied                                                                               */
+      |           ^~~~~~~~~~~
+./src/fluxtube.h:48:20: warning: ‘Fluxtube::grid’ will be initialized after [-Wreorder]
+   48 |     SphericalGrid &grid;            /*!< \brief this instance is strongly connected to an instance of a spherical grid                                  */
+      |                    ^~~~
+./src/fluxtube.h:47:11: warning:   ‘uint& Fluxtube::numMaglines’ [-Wreorder]
+   47 |     uint &numMaglines;              /*!< \brief number of elements in Container actually occupied                                                                               */
+      |           ^~~~~~~~~~~
+src/fluxtube.cpp:30:1: warning:   when initialized here [-Wreorder]
+   30 | Fluxtube::Fluxtube(Vec3D **poslines, Vec3D **maglines, uint *numSamples, uint numMaglines, SphericalGrid &grid, \
+      | ^~~~~~~~
+./src/fluxtube.h:47:11: warning: ‘Fluxtube::numMaglines’ will be initialized after [-Wreorder]
+   47 |     uint &numMaglines;              /*!< \brief number of elements in Container actually occupied                                                                               */
+      |           ^~~~~~~~~~~
+./src/fluxtube.h:46:11: warning:   ‘uint& Fluxtube::numMaxMaglines’ [-Wreorder]
+   46 |     uint &numMaxMaglines;           /*!< \brief number of maglines this fluxtube may contain (MyContainer<>::numMaxElements)                    */
+      |           ^~~~~~~~~~~~~~
+src/fluxtube.cpp:30:1: warning:   when initialized here [-Wreorder]
+   30 | Fluxtube::Fluxtube(Vec3D **poslines, Vec3D **maglines, uint *numSamples, uint numMaglines, SphericalGrid &grid, \
+      | ^~~~~~~~
+./src/fluxtube.h:46:11: warning: ‘Fluxtube::numMaxMaglines’ will be initialized after [-Wreorder]
+   46 |     uint &numMaxMaglines;           /*!< \brief number of maglines this fluxtube may contain (MyContainer<>::numMaxElements)                    */
+      |           ^~~~~~~~~~~~~~
+./src/fluxtube.h:45:11: warning:   ‘uint& Fluxtube::numHeightLevels’ [-Wreorder]
+   45 |     uint &numHeightLevels;          /*!< \brief number of sample points throughout the corona and IPS (height levels of underlying grid)*/
+      |           ^~~~~~~~~~~~~~~
+src/fluxtube.cpp:30:1: warning:   when initialized here [-Wreorder]
+   30 | Fluxtube::Fluxtube(Vec3D **poslines, Vec3D **maglines, uint *numSamples, uint numMaglines, SphericalGrid &grid, \
+      | ^~~~~~~~
+src/fluxtube.cpp:104:85: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  104 |     area                    = (float*)    malloc(sizeof(float)     * numHeightLevels);
+      |                                                                                     ^
+      |                               --------
+      |                               static_cast<float*> (                                  )
+src/fluxtube.cpp:105:85: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  105 |     flux                    = (float*)    malloc(sizeof(float)     * numHeightLevels);
+      |                                                                                     ^
+      |                               --------
+      |                               static_cast<float*> (                                  )
+src/fluxtube.cpp:108:109: warning: use of old-style cast to ‘class MaglineTriangulation**’ [-Wold-style-cast]
+  108 |     triangulations          = (MaglineTriangulation**)malloc(sizeof(MaglineTriangulation*) * numHeightLevels);
+      |                                                                                                             ^
+      |                               -
+      |                               static_cast<           -
+      |                                                      > (                                                     )
+src/fluxtube.cpp:109:75: warning: use of old-style cast to ‘bool*’ [-Wold-style-cast]
+  109 |     triangulationsValid     = (bool*)malloc(sizeof(bool) * numHeightLevels);
+      |                                                                           ^
+      |                               -------
+      |                               static_cast<bool*> (                         )
+src/fluxtube.cpp:110:75: warning: use of old-style cast to ‘bool*’ [-Wold-style-cast]
+  110 |     triangulationsVisible   = (bool*)malloc(sizeof(bool) * numHeightLevels);
+      |                                                                           ^
+      |                               -------
+      |                               static_cast<bool*> (                         )
+src/fluxtube.cpp:127:80: warning: declaration of ‘numMaglines’ shadows a member of ‘Fluxtube’ [-Wshadow]
+  127 | void Fluxtube::init(Vec3D **poslines, Vec3D **maglines, uint *numSamples, uint numMaglines, \
+      |                                                                           ~~~~~^~~~~~~~~~~
+   47 |     uint &numMaglines;              /*!< \brief number of elements in Container actually occupied                                                                               */
+      |           ^~~~~~~~~~~
+src/fluxtube.cpp:150:85: warning: use of old-style cast to ‘class Vec3D**’ [-Wold-style-cast]
+  150 |     Vec3D **posDataCloud    = (Vec3D**)   malloc(sizeof(Vec3D*)    * numHeightLevels);
+      |                                                                                     ^
+      |                               ---------
+      |                               static_cast<Vec3D**> (                                 )
+src/fluxtube.cpp:151:85: warning: use of old-style cast to ‘class Vec3D**’ [-Wold-style-cast]
+  151 |     Vec3D **magDataCloud    = (Vec3D**)   malloc(sizeof(Vec3D*)    * numHeightLevels);
+      |                                                                                     ^
+      |                               ---------
+      |                               static_cast<Vec3D**> (                                 )
+src/fluxtube.cpp:152:85: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  152 |     area                    = (float*)    malloc(sizeof(float)     * numHeightLevels);
+      |                                                                                     ^
+      |                               --------
+      |                               static_cast<float*> (                                  )
+src/fluxtube.cpp:153:85: warning: use of old-style cast to ‘float*’ [-Wold-style-cast]
+  153 |     flux                    = (float*)    malloc(sizeof(float)     * numHeightLevels);
+      |                                                                                     ^
+      |                               --------
+      |                               static_cast<float*> (                                  )
+src/fluxtube.cpp:156:85: warning: use of old-style cast to ‘class Magline3D**’ [-Wold-style-cast]
+  156 |     Magline3D **maglinePtrs = (Magline3D**) malloc(sizeof(Magline3D**) * numMaglines);
+      |                                                                                     ^
+      |                               -
+      |                               static_cast<-
+      |                                           > (                                        )
+src/fluxtube.cpp:168:74: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  168 |                 float height = grid.getPos(grid.getIndex(i,0,0), false)[0];
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+src/fluxtube.cpp:177:109: warning: use of old-style cast to ‘class MaglineTriangulation**’ [-Wold-style-cast]
+  177 |     triangulations          = (MaglineTriangulation**)malloc(sizeof(MaglineTriangulation*) * numHeightLevels);
+      |                                                                                                             ^
+      |                               -
+      |                               static_cast<           -
+      |                                                      > (                                                     )
+src/fluxtube.cpp:178:75: warning: use of old-style cast to ‘bool*’ [-Wold-style-cast]
+  178 |     triangulationsValid     = (bool*)malloc(sizeof(bool) * numHeightLevels);
+      |                                                                           ^
+      |                               -------
+      |                               static_cast<bool*> (                         )
+src/fluxtube.cpp:179:75: warning: use of old-style cast to ‘bool*’ [-Wold-style-cast]
+  179 |     triangulationsVisible   = (bool*)malloc(sizeof(bool) * numHeightLevels);
+      |                                                                           ^
+      |                               -------
+      |                               static_cast<bool*> (                         )
+src/fluxtube.cpp:228:29: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  228 |     float scaleFacLower = 1 / magline.posdata[0][0];
+      |                           ~~^~~~~~~~~~~~~~~~~~~~~~~
+src/fluxtube.cpp:229:29: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  229 |     float scaleFacUpper = 1 / magline.posdata[magline.numSamples-1][0];
+      |                           ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/fluxtube.cpp:254:47: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  254 |             float distUpper = distOnUnitSphere(magline.posdata[magline.numSamples-1], maglineContainer.elements[i]->posdata[maglineContainer.elements[i]->numSamples-1]);
+      |                               ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/fluxtube.cpp:283:39: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  283 |     float distLower = distOnUnitSphere(magline.posdata[0], distLine1->posdata[0]);
+      |                       ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/fluxtube.cpp:284:39: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  284 |     float distUpper = distOnUnitSphere(magline.posdata[magline.numSamples-1], distLine1->posdata[distLine1->numSamples-1]);
+      |                       ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/fluxtube.cpp:293:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  293 |     distLower = distOnUnitSphere(magline.posdata[0], distLine2->posdata[0]);
+      |                 ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/fluxtube.cpp:294:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  294 |     distUpper = distOnUnitSphere(magline.posdata[magline.numSamples-1], distLine2->posdata[distLine2->numSamples-1]);
+      |                 ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/fluxtube.cpp:331:82: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  331 |                         float height = grid.getPos(grid.getIndex(j,0,0), false)[0];
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+src/fluxtube.cpp:364:70: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  364 |             float height = grid.getPos(grid.getIndex(j,0,0), false)[0];
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+src/fluxtube.cpp:405:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+  405 |     float angStepSize = 0.01;
+      |                         ^~~~
+src/fluxtube.cpp:418:95: warning: use of old-style cast to ‘class DelVert**’ [-Wold-style-cast]
+  418 |         DelVert **vertexList = (DelVert**)malloc(sizeof(DelVert*) * triang.numBoundaryVertices);
+      |                                                                                               ^
+      |                                -----------
+      |                                static_cast<DelVert**> (                                        )
+src/fluxtube.cpp:553:65: warning: unused parameter ‘edge0inFT’ [-Wunused-parameter]
+  553 | bool Fluxtube::checkBoundaryVertex(const DelVert &vertex, bool &edge0inFT, bool &edge1inFT, bool &edge2inFT)
+      |                                                           ~~~~~~^~~~~~~~~
+src/fluxtube.cpp:553:82: warning: unused parameter ‘edge1inFT’ [-Wunused-parameter]
+  553 | bool Fluxtube::checkBoundaryVertex(const DelVert &vertex, bool &edge0inFT, bool &edge1inFT, bool &edge2inFT)
+      |                                                                            ~~~~~~^~~~~~~~~
+src/fluxtube.cpp:553:99: warning: unused parameter ‘edge2inFT’ [-Wunused-parameter]
+  553 | bool Fluxtube::checkBoundaryVertex(const DelVert &vertex, bool &edge0inFT, bool &edge1inFT, bool &edge2inFT)
+      |                                                                                             ~~~~~~^~~~~~~~~
+src/fluxtube.cpp:634:40: warning: use of old-style cast to ‘threadParam*’ {aka ‘struct threadParameter*’} [-Wold-style-cast]
+  634 |     threadParam *param = (threadParam*)parameter;
+      |                                        ^~~~~~~~~
+      |                          -
+      |                          static_cast< -
+      |                                       > (       )
+src/fluxtube.cpp:780:15: warning: ISO C++ forbids variable length array ‘threads’ [-Wvla]
+  780 |     pthread_t threads[numThreads];
+      |               ^~~~~~~
+src/fluxtube.cpp:781:27: warning: ISO C++ forbids variable length array ‘threadRunning’ [-Wvla]
+  781 |     volatile _Atomic_word threadRunning[numThreads];
+      |                           ^~~~~~~~~~~~~
+src/fluxtube.cpp:782:17: warning: ISO C++ forbids variable length array ‘tParams’ [-Wvla]
+  782 |     threadParam tParams[numThreads];
+      |                 ^~~~~~~
+src/fluxtube.cpp:791:68: warning: use of old-style cast to ‘bool*’ [-Wold-style-cast]
+  791 |     bool *workedUpon = (bool*)malloc(sizeof(bool) * numHeightLevels);
+      |                                                                    ^
+      |                        -------
+      |                        static_cast<bool*> (                         )
+src/fluxtube.cpp:821:123: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  821 |                                 int rc = pthread_create(&threads[j], NULL, Fluxtube::threadEntryPoint, (void*)(&tParams[j]));
+      |                                                                                                                           ^
+      |                                                                                                        -------
+      |                                                                                                        static_cast<void*> ()
+src/fluxtube.cpp:860:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.585430146177809e-10’ to ‘9.58543023e-10f’ [-Wfloat-conversion]
+  860 |     float drawscale = 1 / (1.5 * r_sol);
+      |                       ~~^~~~~~~~~~~~~~~
+
+check: 62 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

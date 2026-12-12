@@ -1,0 +1,446 @@
+{
+  "files": [
+    "engine/textureContainer.h",
+    "engine/textureContainer.cpp"
+  ],
+  "classes": [
+    "hcTextureStruct",
+    "TextureContainer"
+  ],
+  "score": 64,
+  "counts": {
+    "medium": 16,
+    "low": 27,
+    "high": 1
+  },
+  "documented": [
+    25,
+    48
+  ],
+  "tests": [
+    "tests/support/globals.cpp:17"
+  ],
+  "by_id": {
+    "S01": 2,
+    "S04": 2,
+    "S07": 2,
+    "S08": 1,
+    "S09": 1,
+    "C01": 2,
+    "C05": 1,
+    "M01": 1,
+    "D01": 3,
+    "D05": 1,
+    "S02": 1,
+    "D04": 1,
+    "M02": 2,
+    "M05": 2,
+    "L04": 2,
+    "L05": 7,
+    "L10": 2,
+    "L11": 4,
+    "L03": 1,
+    "M03": 1,
+    "M04": 1,
+    "L06": 3,
+    "L13": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 18,
+      "subject": "hcTextureStruct",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 38,
+      "subject": "hcTextureStruct",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 35,
+      "subject": "hcTextureStruct",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 40,
+      "subject": "hcTextureStruct",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 21,
+      "subject": "hcTextureStruct",
+      "message": "9 fundamental/pointer member(s) without default member initializer (glID, dimension, width, height, depth, numTexels, mipmap, scienceData \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 21,
+      "subject": "hcTextureStruct",
+      "message": "9 public data member(s) (glID, dimension, width, height, depth, numTexels \u2026) next to 14 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 66,
+      "subject": "hcTextureStruct",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): sphericalPadding (L66, body reads only), pushToGPU (L72, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 42,
+      "subject": "hcTextureStruct",
+      "message": "7 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init, transformGreyscale2color, sphericalPadding, sphericalPadding, setAlpha, pushToGPU, rmFromGPU) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/textureContainer.h",
+      "line": 32,
+      "subject": "hcTextureStruct",
+      "message": "owning raw pointer member(s): texture_data (uint *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 36,
+      "subject": "hcTextureStruct",
+      "message": "6/27 public members undocumented: ~hcTextureStruct (L36), operator= (L38), clear (L40), initNULL (L41), init (L42), initTexture2D (L50).",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 63,
+      "subject": "hcTextureStruct",
+      "message": "2 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (sphericalPadding, sphericalPadding).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 160,
+      "subject": "TextureContainer",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 163,
+      "subject": "TextureContainer",
+      "message": "constructor `TextureContainer(uint num=8)` is callable with one argument and not `explicit`: `TextureContainer x = num;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 169,
+      "subject": "TextureContainer",
+      "message": "two-phase initialisation (clear(), initNULL(), init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 170,
+      "subject": "TextureContainer",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): initNULL (L170, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 160,
+      "subject": "TextureContainer",
+      "message": "class TextureContainer has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 163,
+      "subject": "TextureContainer",
+      "message": "17/21 public members undocumented: TextureContainer (L163), TextureContainer (L164), ~TextureContainer (L165), operator= (L167), clear (L169), initNULL (L170), init (L171), clear (L172), initArrays (L173), freeArrays (L174), addMonoTexture (L179), rmTexture (L191) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 1,
+      "subject": "textureContainer.h",
+      "message": "no `\\file` block although the header declares 1 free function(s) (getTextureFromGPU): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/textureContainer.h",
+      "line": 104,
+      "subject": "textureContainer.h",
+      "message": "1 `new` and 1 `delete` expression(s) (L104, L147): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 143,
+      "subject": "textureContainer.h",
+      "message": "1 C-style cast(s) (L143): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 88,
+      "subject": "textureContainer.h",
+      "message": "2 write(s) to std streams outside dump/print functions (L88, L152): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 95,
+      "subject": "textureContainer.h",
+      "message": "commented-out code L95\u2013L96: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 42,
+      "subject": "hcTextureStruct::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 42,
+      "subject": "hcTextureStruct::init",
+      "message": "2 bool parameters (mipmap, scienceData).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/textureContainer.h",
+      "line": 44,
+      "subject": "hcTextureStruct::load",
+      "message": "3 bool parameters (FITSfile, convertFITS, mipmap).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 7,
+      "subject": "textureContainer.cpp",
+      "message": "2 C / quoted standard header include(s) (L7, L8): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/textureContainer.cpp",
+      "line": 191,
+      "subject": "textureContainer.cpp",
+      "message": "1 call(s) to free (L191): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/textureContainer.cpp",
+      "line": 23,
+      "subject": "textureContainer.cpp",
+      "message": "10 `new` and 1 `delete` expression(s) (L23, L139, L317, L545, L559, L566 \u2026 (+5)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 108,
+      "subject": "textureContainer.cpp",
+      "message": "3 use(s) of NULL: `nullptr` (L108, L307, L369).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "engine/textureContainer.cpp",
+      "line": 25,
+      "subject": "textureContainer.cpp",
+      "message": "5 C-style cast(s) (L25, L362, L418, L423 \u2026 (+1)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 15,
+      "subject": "textureContainer.cpp",
+      "message": "20 write(s) to std streams outside dump/print functions (L15, L123, L157, L187, L213, L222 \u2026 (+14)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 244,
+      "subject": "textureContainer.cpp",
+      "message": "commented-out code L244\u2013L245: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 268,
+      "subject": "textureContainer.cpp",
+      "message": "commented-out code L268\u2013L269: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 295,
+      "subject": "textureContainer.cpp",
+      "message": "commented-out code L295\u2013L297: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 325,
+      "subject": "textureContainer.cpp",
+      "message": "commented-out code L325\u2013L327: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 341,
+      "subject": "textureContainer.cpp",
+      "message": "commented-out code L341\u2013L342: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 600,
+      "subject": "textureContainer.cpp",
+      "message": "commented-out code L600\u2013L602: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 387,
+      "subject": "textureContainer.cpp",
+      "message": "marker: TODO everything above 2 makes this texture opaque",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 391,
+      "subject": "textureContainer.cpp",
+      "message": "marker: TODO: make textureStruct inherit from hcImageRGBA",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 430,
+      "subject": "textureContainer.cpp",
+      "message": "marker: TODO: this is trilinear - implement other options",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/textureContainer.cpp",
+      "line": 551,
+      "subject": "textureContainer.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L551).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 114,
+      "subject": "hcTextureStruct::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 114,
+      "subject": "hcTextureStruct::init",
+      "message": "2 bool parameters (mipmap, scienceData): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/textureContainer.cpp",
+      "line": 153,
+      "subject": "hcTextureStruct::load",
+      "message": "3 bool parameters (FITSfile, convertFITS, mipmap): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    }
+  ]
+}

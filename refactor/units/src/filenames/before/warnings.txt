@@ -1,0 +1,30 @@
+# src/filenames
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/filenames.cpp -o <tmp>/filenames.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/filenames.cpp:431:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  431 |                         uint cr                         = strtol(what[1].str().data(), &endC, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/filenames.cpp:438:89: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  438 |                         if(method == METH_SHC)                  orderSHC        = strtol(what[7].str().data(), &endC, 10);
+      |                                                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/filenames.cpp:439:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  439 |                         uint numR                       = strtol(what[8].str().data(), &endC, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/filenames.cpp:440:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  440 |                         uint numT                       = strtol(what[9].str().data(), &endC, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/filenames.cpp:441:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  441 |                         uint numP                       = strtol(what[10].str().data(), &endC, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/filenames.cpp:455:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  455 |                                 dailyID                 = strtol(wha[2].str().data(), &endC, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/filenames.cpp:493:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  493 |                 resTheta                = strtol(what[4].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/filenames.cpp:494:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  494 |                 resPhi                  = strtol(what[5].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+check: 8 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

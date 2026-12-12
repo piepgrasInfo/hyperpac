@@ -1,0 +1,153 @@
+{
+  "files": [
+    "engine/negotiator.h",
+    "engine/negotiator.cpp"
+  ],
+  "classes": [
+    "glsl_type_set"
+  ],
+  "score": 16,
+  "counts": {
+    "medium": 4,
+    "low": 8,
+    "info": 1
+  },
+  "documented": [
+    0,
+    2
+  ],
+  "tests": [
+    "tests/test_negotiator.cpp:13",
+    "tests/support/globals.cpp:13"
+  ],
+  "by_id": {
+    "D01": 2,
+    "D04": 1,
+    "L07": 2,
+    "L08": 1,
+    "L01": 1,
+    "M03": 3,
+    "M04": 1,
+    "L04": 1,
+    "L05": 1
+  },
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/negotiator.h",
+      "line": 7,
+      "subject": "glsl_type_set",
+      "message": "class glsl_type_set has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/negotiator.h",
+      "line": 8,
+      "subject": "glsl_type_set",
+      "message": "2/2 public members undocumented: type (L8), name (L9).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/negotiator.h",
+      "line": 1,
+      "subject": "negotiator.h",
+      "message": "no `\\file` block although the header declares 17 free function(s) (checkOGLError, parkerBackmapping, printAllUniforms, changeEndian, getInt): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "engine/negotiator.h",
+      "line": 61,
+      "subject": "negotiator.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L07",
+      "severity": "low",
+      "file": "engine/negotiator.h",
+      "line": 68,
+      "subject": "negotiator.h",
+      "message": "unscoped enum: enumerators leak into the enclosing scope and convert to int silently; `enum class`.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/negotiator.h",
+      "line": 28,
+      "subject": "negotiator.h",
+      "message": "1 typedef(s): `using X = ...;` (L28).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/negotiator.cpp",
+      "line": 12,
+      "subject": "negotiator.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/negotiator.cpp",
+      "line": 178,
+      "subject": "negotiator.cpp",
+      "message": "6 call(s) to malloc (L178, L179, L204, L205 \u2026 (+2)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/negotiator.cpp",
+      "line": 303,
+      "subject": "negotiator.cpp",
+      "message": "4 call(s) to free (L303, L304, L305, L306): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/negotiator.cpp",
+      "line": 112,
+      "subject": "negotiator.cpp",
+      "message": "1 call(s) to memset (L112): value-initialisation `T x{}` / std::fill.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/negotiator.cpp",
+      "line": 116,
+      "subject": "negotiator.cpp",
+      "message": "1 use(s) of NULL: `nullptr` (L116).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/negotiator.cpp",
+      "line": 128,
+      "subject": "negotiator.cpp",
+      "message": "4 write(s) to std streams outside dump/print functions (L128, L130, L137, L163): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/negotiator.cpp",
+      "line": 387,
+      "subject": "negotiator.cpp",
+      "message": "commented-out code L387\u2013L388: delete it (git remembers).",
+      "verify": false
+    }
+  ]
+}

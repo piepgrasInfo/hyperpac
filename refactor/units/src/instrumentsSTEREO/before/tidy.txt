@@ -1,0 +1,195 @@
+# src/instrumentsSTEREO
+$ /usr/bin/clang-tidy src/instrumentsSTEREO.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrumentsSTEREO\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 201 diagnostic(s) in 20 check(s)
+
+## misc-const-correctness (67)
+- `src/instrumentsSTEREO.cpp:37` variable 'inv' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:38` variable 'zero' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:40` variable 'time' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:41` variable 'time_oy' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:42` variable 'time_od' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:43` variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:44` variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:45` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:46` variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:47` variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:48` variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:50` variable 'vr' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:51` variable 'vt' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:52` variable 'vn' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:53` variable 'dens' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:54` variable 'temp' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:55` variable 'r' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:56` variable 'longHEEQ' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:57` variable 'latHEEQ' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:64` variable 'pos_HEEQ_s' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:65` variable 'pos_HEEQ_c' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:67` variable 'velRTN' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:344` variable 'inv' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:345` variable 'zero' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:347` variable 'time_oy' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:348` variable 'time_od' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:350` variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:351` variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:352` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:359` variable 'regexTime' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:360` variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/instrumentsSTEREO.cpp:378` variable 'babs' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:379` variable 'br' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:380` variable 'bt' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:381` variable 'bn' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:382` variable 'x' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:383` variable 'y' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:384` variable 'z' of type 'double' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:387` variable 'B_HGRTN' of type 'Vec3D' can be declared 'const'
+- `src/instrumentsSTEREO.cpp:388` variable 'B_HAE' of type 'Vec3D' can be declared 'const'
+- … +27 more
+
+## cppcoreguidelines-avoid-magic-numbers (65)
+- `src/instrumentsSTEREO.cpp:32` 17 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:37` 1E31 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:40` 6 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:43` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:44` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:45` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:46` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:47` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:48` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:50` 14 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:51` 15 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:52` 16 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:53` 8 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:54` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:55` 35 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:56` 38 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:57` 39 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:62` 1E6 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:64` 2.0 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:65` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:67` 1E3 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:150` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:153` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:338` 14 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:344` 1E30 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:350` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:351` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:352` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:365` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:366` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:367` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:368` 10 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:379` 19 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:380` 20 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:381` 21 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:382` 22 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:383` 23 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:384` 24 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:387` 1E-9 is a magic number; consider replacing it with a named constant
+- `src/instrumentsSTEREO.cpp:390` 1E-9 is a magic number; consider replacing it with a named constant
+- … +25 more
+
+## bugprone-unchecked-string-to-number-conversion (15)
+- `src/instrumentsSTEREO.cpp:50` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:51` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:52` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:53` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:54` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:55` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:56` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:57` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:378` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:379` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:380` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:381` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:382` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:383` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/instrumentsSTEREO.cpp:384` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (10)
+- `src/instrumentsSTEREO.h:18` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:24` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:33` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:76` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:82` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:89` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:123` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:127` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:140` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/instrumentsSTEREO.h:144` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-use-auto (6)
+- `src/instrumentsSTEREO.cpp:91` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrumentsSTEREO.cpp:115` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsSTEREO.cpp:415` use auto when initializing with a cast to avoid duplicating the type name
+- `src/instrumentsSTEREO.cpp:435` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsSTEREO.cpp:784` use auto when initializing with new to avoid duplicating the type name
+- `src/instrumentsSTEREO.cpp:903` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-special-member-functions (4)
+- `src/instrumentsSTEREO.h:9` class 'ObsSTEREO_PLASTIC_1min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrumentsSTEREO.h:68` class 'ObsSTEREO_MAG_1min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrumentsSTEREO.h:118` class 'InstSTEREO_PLASTIC_1min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/instrumentsSTEREO.h:135` class 'InstSTEREO_MAG_1min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (4)
+- `src/instrumentsSTEREO.h:16` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/instrumentsSTEREO.h:74` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/instrumentsSTEREO.h:121` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `src/instrumentsSTEREO.h:138` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## readability-container-size-empty (4)
+- `src/instrumentsSTEREO.cpp:32` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrumentsSTEREO.cpp:32` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrumentsSTEREO.cpp:338` the 'empty' method should be used to check for emptiness instead of 'length'
+- `src/instrumentsSTEREO.cpp:338` the 'empty' method should be used to check for emptiness instead of 'length'
+
+## cppcoreguidelines-init-variables (4)
+- `src/instrumentsSTEREO.cpp:39` variable 'endC' is not initialized
+- `src/instrumentsSTEREO.cpp:343` variable 'endC' is not initialized
+- `src/instrumentsSTEREO.cpp:755` variable 'endC' is not initialized
+- `src/instrumentsSTEREO.cpp:854` variable 'endC' is not initialized
+
+## modernize-use-equals-default (4)
+- `src/instrumentsSTEREO.cpp:74` use '= default' to define a trivial destructor
+- `src/instrumentsSTEREO.cpp:398` use '= default' to define a trivial destructor
+- `src/instrumentsSTEREO.cpp:723` use '= default' to define a trivial destructor
+- `src/instrumentsSTEREO.cpp:823` use '= default' to define a trivial destructor
+
+## modernize-use-nodiscard (3)
+- `src/instrumentsSTEREO.h:27` function 'clone' should be marked [[nodiscard]]
+- `src/instrumentsSTEREO.h:29` function 'getSpeed' should be marked [[nodiscard]]
+- `src/instrumentsSTEREO.h:85` function 'clone' should be marked [[nodiscard]]
+
+## modernize-use-nullptr (2)
+- `src/instrumentsSTEREO.h:121` use nullptr
+- `src/instrumentsSTEREO.h:138` use nullptr
+
+## performance-unnecessary-value-param (2)
+- `src/instrumentsSTEREO.cpp:30` the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+- `src/instrumentsSTEREO.cpp:336` the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference
+
+## cppcoreguidelines-owning-memory (2)
+- `src/instrumentsSTEREO.cpp:115` initializing non-owner 'ObsSTEREO_PLASTIC_1min *' with a newly created 'gsl::owner<>'
+- `src/instrumentsSTEREO.cpp:435` initializing non-owner 'ObsSTEREO_MAG_1min *' with a newly created 'gsl::owner<>'
+
+## modernize-raw-string-literal (2)
+- `src/instrumentsSTEREO.cpp:359` escaped string literal can be written as a raw string literal
+- `src/instrumentsSTEREO.cpp:878` escaped string literal can be written as a raw string literal
+
+## clang-analyzer-deadcode.DeadStores (2)
+- `src/instrumentsSTEREO.cpp:368` Value stored to 'ms' is never read
+- `src/instrumentsSTEREO.cpp:886` Value stored to 'ms' is never read
+
+## bugprone-parent-virtual-call (2)
+- `src/instrumentsSTEREO.cpp:799` qualified name 'Instrument::dump' refers to a member overridden in subclasses; did you mean 'InstrumentXuBorovsky' or 'InstrumentVelocity'?
+- `src/instrumentsSTEREO.cpp:918` qualified name 'Instrument::dump' refers to a member overridden in subclass; did you mean 'InstrumentMagnetometer'?
+
+## google-build-using-namespace (1)
+- `src/instrumentsSTEREO.cpp:11` do not use namespace using-directives; use using-declarations instead
+
+## modernize-use-using (1)
+- `src/instrumentsSTEREO.cpp:12` use 'using' instead of 'typedef'
+
+## cppcoreguidelines-pro-type-member-init (1)
+- `src/instrumentsSTEREO.cpp:330` constructor does not initialize these fields: b_abs

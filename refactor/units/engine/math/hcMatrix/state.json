@@ -1,0 +1,118 @@
+{
+  "unit": "engine/math/hcMatrix",
+  "files": [
+    "engine/math/hcMatrix.h",
+    "engine/math/hcMatrix.cpp"
+  ],
+  "classes": [
+    "Matrix",
+    "MatrixNxN",
+    "Matrix2x2",
+    "Matrix3x3",
+    "Matrix4x4",
+    "Matrix5x5"
+  ],
+  "status": "done",
+  "created": "2026-09-26T18:46:10",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-26T18:46:06",
+      "label": "",
+      "head": "f3cc27b",
+      "dirty_files": 0,
+      "audit": {
+        "score": 73,
+        "high": 1,
+        "medium": 19,
+        "low": 30,
+        "info": 0,
+        "documented": 42,
+        "public_total": 99,
+        "tests": []
+      },
+      "warnings": {
+        "target": 200,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 191,
+          "-Wold-style-cast": 6,
+          "-Wunused-variable": 3
+        }
+      },
+      "tidy": {
+        "total": 172,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 102,
+          "misc-const-correctness": 21,
+          "cppcoreguidelines-narrowing-conversions": 16,
+          "modernize-use-equals-default": 10,
+          "cppcoreguidelines-special-member-functions": 6,
+          "google-explicit-constructor": 6,
+          "clang-analyzer-deadcode.DeadStores": 3,
+          "readability-avoid-const-params-in-decls": 2,
+          "modernize-deprecated-headers": 2,
+          "modernize-avoid-c-arrays": 1,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "modernize-use-nodiscard": 1,
+          "cppcoreguidelines-init-variables": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 208,
+        "by_category": {
+          "config": 2,
+          "undocumented": 64,
+          "stale-doc": 23,
+          "incomplete": 119
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-26T20:29:04",
+      "label": "",
+      "head": "f4a0ede",
+      "dirty_files": 3,
+      "audit": {
+        "score": 21,
+        "high": 0,
+        "medium": 4,
+        "low": 13,
+        "info": 0,
+        "documented": 80,
+        "public_total": 80,
+        "tests": [
+          "tests/test_hcMatrix.cpp:22"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 101,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 94,
+          "google-explicit-constructor": 6,
+          "modernize-avoid-c-arrays": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "f4a0ede"
+  ],
+  "notes": "",
+  "updated": "2026-09-26T20:33:59"
+}

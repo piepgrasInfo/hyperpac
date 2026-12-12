@@ -1,0 +1,673 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.7cm,bottom=1.8cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array,multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{dateplot}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{accent2}{HTML}{C0622B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\definecolor{good}{HTML}{2E7D4F}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\setlength{\emergencystretch}{3em}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{4pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcommand{\ar}{\ensuremath{\to}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · the refactoring run · refactor/report · 2026-10-12}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 10}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newcommand{\kpi}[2]{\begin{tabular}{@{}l@{}}{\LARGE\bfseries\color{accent}#1}\\[-1pt]{\small\color{muted}#2}\end{tabular}}
+
+\begin{document}
+
+%======================================================================================================================
+{\fontsize{24}{28}\selectfont\bfseries\color{accent} The refactoring run}\\[4pt]
+{\large hyperpac, 24 September -- 12 October 2026: what was done, what was deferred, what stands out}\\[2pt]
+{\small\color{muted}Written from the run's own record under \cmd{refactor/} -- \cmd{LEDGER.md}, \cmd{NOTES.md},
+\cmd{BUGS.md}, \cmd{scores.json}, the per-unit plans and reports -- and from git, at the run's end.}
+
+\vspace{8pt}
+\begin{note}
+\textbf{In one paragraph.} hyperpac -- a legacy scientific C++ code base of about 80\,000 lines (an OpenGL engine, a
+PFSS model of the Sun's magnetic field with CUDA solvers, spacecraft observations, a Delaunay triangulation and
+several smaller projects) -- was refactored unit by unit, bottom-up through its dependency map, with tests written
+before every edit. All fifteen levels of the map are done, and with them every unit of the tree: 108, the last of
+them -- the engine's global state, deferred until everything that read it was done -- dissolved into one object.
+The project's audit score fell from 6082 to 1192, its high-severity findings from 211 to 7, the full build's
+warnings from 923 to 17. The code went from no tests to 2037 in 101 binaries, all of them also run under
+AddressSanitizer and UndefinedBehaviorSanitizer. 474 defects and debts were fixed, each with its own commit and
+test; 119 stay open, each named with its reason. The program draws the same pictures it drew before, and as fast.
+\end{note}
+
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\kpi{6082 \ar\ 1192}{audit score (lower is better)} \quad&
+\kpi{211 \ar\ 7}{high-severity findings} \quad&
+\kpi{923 \ar\ 17}{warnings, full clean build} \quad&
+\kpi{0 \ar\ 2037}{tests (101 binaries)}\\[14pt]
+\kpi{38\,\% \ar\ 99.9\,\%}{public members documented} \quad&
+\kpi{0 \ar\ 106}{of 107 pairs with tests} \quad&
+\kpi{474}{fixed entries in \cmd{BUGS.md}} \quad&
+\kpi{1308}{commits in 15 working days}
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\section*{Summary}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \textbf{Scope.} 108 header/source pairs in fifteen levels, from \emph{Core / Utility} to the entry point,
+\cmd{main.cpp}. Third-party code (SOIL, Triangle, CSPICE) was left alone. One unit, \cmd{engine/negotiator} -- the
+engine's global state -- was deferred until everything that read it was done, then dissolved: one window-state
+object the engine owns, the engine made in \cmd{main()}.
+\item \textbf{Method.} One unit at a time, with the \cmd{tool-refactor-cpp} skill: audit, plan, one question gate for
+anything that changes an API or a behaviour, characterization tests that pin today's behaviour, then six passes
+(structure, memory, const, cleanup, documentation, tests), each verified, each committed. Every number in this report
+was measured by that tooling before and after.
+\item \textbf{Behaviour.} Bugs found in passing were never folded into a cleanup: each is a row in \cmd{BUGS.md},
+fixed in its own commit with a test that failed first, or left open with a reason. At every level's end the program's
+scenes were rendered headless and compared pixel by pixel with the level before, and the frame time was measured
+in an A/B run.
+\item \textbf{What was deferred.} 19 defects written up on two pages each, with their proposed fix, for a later
+decision; parked code -- unreachable projects of the collection -- kept, never deleted unasked; namespaces; the
+Doxygen switch \cmd{EXTRACT\_ALL}; the fragments' storage.
+\item \textbf{What stands out.} Code that had worked by luck stopped working when the refactoring changed a type or
+the memory it ran in; one application that had never shown a frame now runs; a refactoring step that was correct cost
+the main scene 64\,\% of its frame rate at \cmd{-O0}, which was found, bisected and fixed to faster than before; and
+the measurements were repeatedly disturbed by the machine itself, which turned into a checklist.
+\end{itemize}
+
+\newpage
+%======================================================================================================================
+\section{The project and the method}
+
+\subsection{What hyperpac is}
+hyperpac is a doctoral-era code base: an OpenGL engine (\cmd{engine/}: scene graph, 2D/3D/4D/5D fragments, menus,
+fonts, a physics wrapper over Bullet, a constraint solver, a duty-roster solver) and the science built on it
+(\cmd{src/}: spherical and elliptical grids, a potential-field source-surface model of the solar corona with CPU and
+CUDA solvers, magnetic field-line tracing and mappings, spacecraft trajectories and instruments for ACE, STEREO and
+Ulysses, EUV comparisons, a spherical Delaunay triangulation). It is a \emph{collection of projects}: much of it is
+reachable only by uncommenting a line in \cmd{main.cpp}. That shaped a rule of the run -- unreachable code is
+\emph{parked}, not dead; it was refactored or kept as the owner decided at each gate, and never proposed for deletion
+unasked.
+
+At the start: C++20 code written in an older style -- \cmd{initNULL()}/\cmd{init()}/\cmd{clear()} triads instead of
+constructors, owning raw pointers and hand-written copies, \cmd{exit(1)} inside library code, \cmd{using namespace std}
+in headers that 79 files relied on, 38\,\% of the public members documented, and no tests at all.
+
+\subsection{The order: the dependency map}
+The includes were reduced to a module graph (\cmd{refactor/dependency-map.html}, regenerated with this report) and
+cut into levels, each depending only on the ones below. Work went bottom-up, so that every unit above was refactored
+against already-settled interfaces:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}rlLrr@{}}
+\toprule
+& level & contents (examples) & units & score \\
+\midrule
+1 & Core / Utility & constants, time, tools, sets and sorted lists, the timetable, the window state & 9 & 392 \ar\ 101\textsuperscript{*}\\
+2 & Math & vectors, matrices, planes, lines, spheres, quaternions, functions, graphs, coordinate transforms & 15 & 493 \ar\ 74\\
+3 & Solar physics & the Sun's rotation and Parker-spiral back-mapping (split out of the tools) & 1 & 1 \ar\ 0\\
+4 & Imaging & in-memory images, FITS I/O, image statistics & 3 & 184 \ar\ 33\\
+5 & Rendering / GL & projections, cameras, lights, shaders, fonts, textures, input, GL diagnostics & 9 & 274 \ar\ 69\\
+6 & Scene Graph & draw options, vertex data, fragments and objects in 2D-5D, scenes & 14 & 661 \ar\ 120\\
+7 & Physics / Rig & nodes, skeletons, the constraint solver, items and recipes, the physics wrapper & 8 & 807 \ar\ 119\\
+8 & World / Bodies & orbits, trajectories, solar-system objects, spacecraft, the star system & 5 & 247 \ar\ 32\\
+9 & UI / Application & overlays, menus, the engine, the applications & 5 & 407 \ar\ 73\\
+10 & Grids & spherical and elliptical grids, their CUDA side & 4 & 149 \ar\ 28\\
+11 & Observations & instruments of ACE, STEREO, Ulysses; EUV; solar-wind regimes; Xu-Borovsky comparison & 12 & 994 \ar\ 227\\
+12 & PFSS Model & the source-surface model, Laplace solvers, solutions and their files & 8 & 448 \ar\ 140\\
+13 & Delaunay & the spherical triangulation and its stereographic projection & 5 & 246 \ar\ 66\\
+14 & Magnetic Field & field lines, mappings, flux tubes, the interplanetary field and its scenes & 9 & 447 \ar\ 132\\
+15 & Entry point & \cmd{main.cpp} & 1 & 27 \ar\ 10\\
+\midrule
+& & \textbf{the 108 units of the ledger} & \textbf{108} & \textbf{5777 \ar\ 1224}\\
+\bottomrule
+\end{tabularx}\\[2pt]
+{\footnotesize\color{muted}\textsuperscript{*} with \cmd{engine/negotiator}, dissolved: its 16 counted as gone. The units of
+this table include the six small pairs done last, and the two made in negotiator's round (hcWindowState, glDebug).}
+\end{center}
+
+\subsection{One unit, step by step}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{Ground and audit.} Read the pair in full; snapshot the audit, the compiler's warnings under a strict
+warning set, clang-tidy and Doxygen (\cmd{track.py snapshot --phase before}); list every call site.
+\item \textbf{Plan and one gate.} Each finding confirmed or dismissed in \cmd{plan.md}. Anything that changes a public
+signature or a behaviour, and every piece of parked code, went to the owner as one set of questions, once.
+\item \textbf{Characterization tests} for the code \emph{as it was}, green under the sanitizers before the first edit.
+A test that could not be made green was a finding, not a test.
+\item \textbf{Fixes}, one commit each, its test failing first. \textbf{Passes} A structure, B memory, C const,
+D cleanup, E documentation, F the new contract -- each ending warning-free and green.
+\item \textbf{Verify}: the whole build, \cmd{make check} and \cmd{make check-asan} over every binary, Doxygen at zero,
+the generated Makefile dependencies checked, and the program rendered headless against reference frames.
+\item \textbf{Record}: the after-snapshot, the report, the bug rows with commit and test, a note, the ledger row and
+the project rank.
+\end{enumerate}
+
+\newpage
+%======================================================================================================================
+\section{Results in numbers}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.5\textwidth, height=5.6cm,
+  date coordinates in=x, xticklabel=\day.\month., xtick={2026-09-24,2026-09-28,2026-10-02,2026-10-06,2026-10-10},
+  date ZERO=2026-09-24,
+  ymin=0, ymax=6500, ylabel={audit score}, ylabel style={font=\small}, tick label style={font=\scriptsize},
+  title={\small\bfseries project audit score}, axis lines*=left, grid=major, grid style={gray!20},
+  every axis plot/.append style={thick}]
+\addplot[color=accent,mark=*,mark size=1.3pt] coordinates {
+ (2026-09-24,6082) (2026-09-25,5686) (2026-09-26,5357) (2026-09-27,4475) (2026-09-28,4224) (2026-09-29,3936)
+ (2026-10-01,3524) (2026-10-02,2963) (2026-10-03,2266) (2026-10-04,1826) (2026-10-05,1786) (2026-10-09,1599)
+ (2026-10-10,1423) (2026-10-11,1225) (2026-10-12,1192)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.5\textwidth, height=5.6cm,
+  date coordinates in=x, xticklabel=\day.\month., xtick={2026-09-24,2026-09-28,2026-10-02,2026-10-06,2026-10-10},
+  date ZERO=2026-09-24,
+  ymin=0, ymax=105, ylabel={\%}, ylabel style={font=\small}, tick label style={font=\scriptsize},
+  title={\small\bfseries documented members, pairs with tests}, axis lines*=left, grid=major, grid style={gray!20},
+  legend style={font=\scriptsize,at={(0.97,0.03)},anchor=south east,draw=none,fill=white,fill opacity=0.8},
+  every axis plot/.append style={thick}]
+\addplot[color=accent,mark=*,mark size=1.3pt] coordinates {
+ (2026-09-24,38.5) (2026-09-25,41.1) (2026-09-26,46.9) (2026-09-27,54.2) (2026-09-28,57.3) (2026-09-29,60.5)
+ (2026-10-01,65.7) (2026-10-02,74.0) (2026-10-03,84.0) (2026-10-04,89.5) (2026-10-05,89.9) (2026-10-09,92.8)
+ (2026-10-10,94.7) (2026-10-11,99.3) (2026-10-12,99.9)};
+\addlegendentry{public members documented}
+\addplot[color=accent2,mark=square*,mark size=1.2pt] coordinates {
+ (2026-09-24,0) (2026-09-25,22.6) (2026-09-26,34.9) (2026-09-27,42.5) (2026-09-28,50.0) (2026-09-29,56.6)
+ (2026-10-01,63.2) (2026-10-02,68.9) (2026-10-03,85.8) (2026-10-04,90.6) (2026-10-05,90.6) (2026-10-09,92.5)
+ (2026-10-10,95.3) (2026-10-11,98.1) (2026-10-12,99.1)};
+\addlegendentry{pairs with a test}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-4pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.5\textwidth, height=5.2cm,
+  ybar, bar width=4pt, ymin=0, ymax=180,
+  symbolic x coords={24.9.,25.9.,26.9.,27.9.,28.9.,29.9.,1.10.,2.10.,3.10.,4.10.,5.10.,9.10.,10.10.,11.10.,12.10.},
+  xtick=data, x tick label style={rotate=60,anchor=east,font=\scriptsize}, tick label style={font=\scriptsize},
+  title={\small\bfseries commits per day (1308)}, axis lines*=left, ymajorgrids, grid style={gray!20}]
+\addplot[fill=accent,draw=none] coordinates {(24.9.,10) (25.9.,50) (26.9.,83) (27.9.,164) (28.9.,101) (29.9.,94)
+ (1.10.,115) (2.10.,147) (3.10.,154) (4.10.,97) (5.10.,2) (9.10.,102) (10.10.,70) (11.10.,85) (12.10.,34)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.5\textwidth, height=5.2cm,
+  ybar, bar width=9pt, ymin=0, ymax=1000,
+  symbolic x coords={24.9.,25.9.,27.9.,28.9.,29.9.,2.10.,12.10.},
+  xtick=data, tick label style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+  title={\small\bfseries warnings, full clean build, by date}, axis lines*=left, ymajorgrids, grid style={gray!20}]
+\addplot[fill=accent2,draw=none] coordinates {(24.9.,923) (25.9.,917) (27.9.,896) (28.9.,816) (29.9.,356) (2.10.,196) (12.10.,17)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}Lrrr@{}}
+\toprule
+measure (summed over the 108 units' before and after snapshots) & before & after & change\\
+\midrule
+audit score (structure, memory, const, cleanup, documentation, tests) & 5777 & 1224 & $-79\,\%$\\
+compiler warnings in the units' own files, strict warning set & 4446 & 95 & $-98\,\%$\\
+clang-tidy diagnostics, all presets & 19\,248 & 4512 & $-77\,\%$\\
+Doxygen warnings (216 of the 228 left are the Doxyfile's two notices, counted per unit) & 4314 & 228 & $-95\,\%$\\
+project-wide: high / medium / low findings & 211 / 1425 / 2177 & 7 / 148 / 861 & \\
+source lines in \cmd{engine/}, \cmd{src/}, \cmd{main.cpp} & 80\,212 & 75\,273 & $-6\,\%$\\
+test code (\cmd{tests/}, 101 files) & 0 & 39\,553 & \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{note}\small
+\textbf{How to read the score.} The audit is a heuristic (\cmd{audit\_cpp.py}), weighting findings by severity. It was
+itself corrected during the run where it misread this code base's idioms -- tests named only in comments counted as
+tests, \cmd{= delete} and \cmd{unique\_ptr} members were misjudged -- so part of the early fall is the audit getting
+more accurate, not the code getting better (\cmd{NOTES.md} quantifies it where it happened, e.g.\ 4961 \ar\ 4799 at
+\cmd{hcCSP}, about 135 of it the unit). The compiler's warnings, the sanitizers and the tests are the harder measures,
+and they agree with it. The findings left are listed per unit in its after-snapshot, each kept one with its reason in the unit's report.
+\end{note}
+
+\newpage
+%======================================================================================================================
+\section{The fifteen levels, one by one}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}P{1.25cm}P{1.55cm}L@{}}
+\toprule
+level & finished & project score & what stood out\\
+\midrule
+1 Core / Utility & 25.9. & 6082 \ar\ 5686 & The test infrastructure was built first: GoogleTest, \cmd{make check}, the
+sanitizer builds. \cmd{using namespace std} left every header; \cmd{hcTools.h} became a leaf header; the error
+convention (\cmd{PRINTERR}, \cmd{PRINTMSG}, no \cmd{exit()} in library code) was settled here. \cmd{negotiator}'s
+bugs fixed, its restructuring deferred to the end (last row).\\
+2 Math & 27.9. & \ar\ 4619 & Fourteen CUDA-visible units, \cmd{hcVec} under about 60 files. The tooling mis-measured
+sources that the Makefile compiles with \cmd{nvcc}; fixed in the skill before any number was taken. A
+\cmd{std::string} passed through \cmd{printf}'s varargs was found by comparing call sites' warnings, not only errors.\\
+3 Solar physics & 27.9. & \ar\ 4618 & One unit, split out of the tools already in the refactored style.\\
+4 Imaging & 27.9. & \ar\ 4475 & 26 bugs in two units -- among them an interpolation that sampled only part of the
+image, truncated colours and darkened the edges of every upscaled menu image. A temporary hash of every numeric output
+had to be reproduced bit for bit after each pass.\\
+5 Rendering / GL & 28.9. & \ar\ 4285 & Tests in a headless GL context, every texture read back from the GPU. The
+frame-time incident (section 6) was found and fixed here.\\
+6 Scene Graph & 1.10. & \ar\ 3761 & Thirteen units, the engine's core. One stub accounted for 460 of the build's 816
+warnings. \cmd{fragmentAt}'s downcast was written up, then fixed; the star system started under the sanitizers for the
+first time. Scene 1 about 5\,\% faster.\\
+7 Physics / Rig & 1.10. & \ar\ 3555 & Bones and nodes register themselves by address, so copying became a design
+decision, not a mechanical one; scene instances moved into vectors.\\
+8 World / Bodies & 2.10. & \ar\ 3335 & Orbits in Julian centuries and the IAU rotations -- the only deliberate change on
+screen: the planets' maps turned.\\
+9 UI / Application & 2.10. & \ar\ 3002 & Overlays, menus, the engine, the applications. The program's shutdown ran
+headless for the first time and ends with status 0.\\
+10 Grids & 3.10. & \ar\ 2860 & Spherical and elliptical grids and their CUDA side, refactored as one unit.\\
+11 Observations & 4.10. & \ar\ 2041 & The largest level: twelve units of instruments, spacecraft data and comparisons.
+Most deferrals of the run were decided here, each written up on two pages. Scene 2 measured faster; not explained.\\
+12 PFSS Model & 9.10. & \ar\ 1721 & The model's live path pinned on screen: a solution loaded by key and drawn
+identically before and after. The mapping's clock and the refused Stanford solutions were written up.\\
+13 Delaunay & 10.10. & \ar\ 1541 & The Delaunay application, which had died on its first frame, runs for the first time.
+Its triangulation is computed but never added to the scene -- left parked.\\
+14 Magnetic Field & 11.10. & \ar\ 1225 & Field lines, mappings, flux tubes, the interplanetary field. Members never
+initialised (IM1), ints punned through doubles (VM3); the window's close button began to work.\\
+15 Entry point & 12.10. & \ar\ 1211 & \cmd{main.cpp}: its parked analysis code moved and fixed, other units'
+definitions moved home. (The last step includes +3 for the resizable window added the same day.)\\
+Core, again: \cmd{negotiator} & 12.10. & \ar\ 1201 & The engine's global state, dissolved: one window-state object the engine
+owns, the engine made in \cmd{main()}, \cmd{initGlobals()} gone, each 3D scene its own light, the rest to its homes; the
+header's 41 includers name what they use.\\
+the six small pairs & 12.10. & \ar\ 1192 & Files that never had a unit: the CUDA annotations, \cmd{cyclicPhi()} (it could
+return 2$\pi$ - fixed), the input events, the 5D fragment, the CUDA prototype, the application manager.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{note}\small
+The project score is the whole tree's after each level's last unit, from \cmd{NOTES.md}; between levels it also moved
+with work that belonged to no single unit (sweeps across headers, corrections of the audit).
+\end{note}
+
+\newpage
+%======================================================================================================================
+\section{What was done}
+
+\subsection{By kind of change}
+\begin{description}[leftmargin=0pt,itemsep=3pt,font=\bfseries\color{accent}]
+\item[Constructors that construct.] The \cmd{initNULL()}/\cmd{init()}/\cmd{clear()} triads became constructors with
+initializer lists and default member initializers; a class can no longer exist half-built. Rule of zero where the
+members could own themselves; otherwise all five special members, deliberate \cmd{= delete}s for classes that register
+themselves by address (scene objects, skeleton bones, tracked field lines), and \cmd{explicit} single-argument
+constructors pinned by \cmd{static\_assert}s.
+\item[Ownership.] Owning raw pointers and \cmd{malloc}/\cmd{new[]} arrays became \cmd{std::vector}, \cmd{std::array}
+and \cmd{std::unique\_ptr}; \cmd{sprintf} into fixed buffers became \cmd{std::string}. Where members point \emph{into}
+other members, \cmd{std::array} was chosen over \cmd{std::vector} on purpose, so the addresses stay stable. Six owning
+raw pointers remain, each with its reason recorded: the scene graph or a CUDA kernel holds the object by address, or
+the owner left it for a later pass (the fragment storage, one parked class's buffers).
+\item[Errors.] \cmd{exit(1)} in library code became a returned \cmd{false} or an exception the caller can handle; errors
+and progress go through the project's own \cmd{PRINTERR}/\cmd{PRINTMSG}, \cmd{cout} stays only where the output is the
+product. A GL error now ends the main loop with a non-zero exit status instead of killing the process from a helper.
+\item[Const and types.] Const member functions, const references, \cmd{[[nodiscard]]} where a dropped result is a
+silent failure, \cmd{constexpr} for \cmd{\#define} constants, \cmd{using} for \cmd{typedef}, scoped enums where they
+helped -- and, documented, where they did not (enums used as array subscripts stay unscoped).
+\item[Build hygiene.] \cmd{using namespace std} out of all 15 headers that had it (450 names qualified in 34 headers);
+every header compiles on its own; every file names the standard headers it uses; the Makefile's header dependencies are
+generated and checked (\cmd{tools/genmakedeps.py --check}); the full build went from 923 warnings to 17, of which 11
+are in the third-party \cmd{triangle.c}.
+\item[Documentation.] A \cmd{\textbackslash file} block for every file and a Doxygen comment for every public member:
+3219 of 3223 now, from 1584 of 4116. The class documentation states ownership, units and frames, thread safety, and
+what is parked and why.
+\item[Tests.] From none to 101 GoogleTest binaries and 2037 tests, built and run by \cmd{make check}; \cmd{make
+check-asan} runs them under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer: 2010 pass, the others
+skip there, each with its reason (the cost, or a finding kept by decision). GL code is tested in a headless EGL context on GLFW's null platform. Three leak
+suppressions remain, each naming its finding.
+\end{description}
+
+\subsection{Structural moves decided at the gates}
+\begin{itemize}[itemsep=1pt]
+\item \cmd{hcTools.h} became a leaf header: solar physics moved to \cmd{src/solarRotation}, angle wrapping to
+\cmd{engine/math/hcMath.h}; thirty includers stopped pulling in the time system and the vector class through it.
+\item \cmd{imageStatistics} and \cmd{spice} moved from \cmd{src/} to \cmd{engine/}, where their dependants are.
+\item Keys: the per-frame polling of key states was replaced by an event queue (\cmd{engine/input}) and per-application
+key tables that the main loop dispatches; the application manager stacks applications and offers each event to the
+topmost first.
+\item \cmd{main.cpp}: its two parked Xu-Borovsky post-processors moved next to the analysis that writes their input;
+the static members of four classes and the data directories, which \cmd{main.cpp} and the tests' support file both
+defined, are now defined once, in their own units.
+\item The engine's global state (\cmd{negotiator}): the window's size and shape one object, \cmd{engine/hcWindowState},
+the engine owns and \cmd{windowState()} reaches -- the program's defaults before an engine runs, so nothing reads zeros
+any more; the engine made in \cmd{main()} instead of during static initialisation; each 3D scene its own light.
+\item Features added along the way: a 5D fragment, the cube wall and penteract demo, a resizable window with maximize (F11) and full screen (Shift+F11).
+\end{itemize}
+
+\newpage
+%======================================================================================================================
+\section{Bugs: found, fixed, and how}
+
+\cmd{BUGS.md} holds every defect -- not style, not debt -- found while reading or refactoring: \textbf{474 entries in
+its fixed table} and \textbf{119 open}, each with its place, how it was found, and the commit and test that closed it.
+Many were found the same way: writing a characterization test for the code as it was, under the sanitizers, and
+watching it fail where the code was wrong.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}P{2.9cm}LP{1.4cm}@{}}
+\toprule
+where & what it was & fixed\\
+\midrule
+the spherical Delaunay triangulation, TS1 & a \cmd{bool} function fell off its end without a \cmd{return}: GCC turns that
+into a trap, and the Delaunay application died on its first frame (SIGILL). It had never shown a frame; now it runs. &
+\cmd{363a5c8}\\
+\cmd{visMagfield} VM3 & flux-tube IDs (ints) stored in a \cmd{Vec2D}'s floats through \cmd{reinterpret\_cast}. Undefined
+all along -- and once \cmd{hcFloat} became \cmd{double}, garbage: the merge never ended. A test hung; that was the
+finding. & \cmd{bcf9154}\\
+\cmd{interpMagField} IM1 & four members never initialised; the program worked because its instance was a static in
+zeroed memory. Built over non-zero memory, it crashed. & \cmd{9fb553c}\\
+\cmd{hcOrbit} OR1/2 & centuries of 36\,525.24 days where JPL's elements count Julian centuries of 36\,525: the planets
+lagged -- the Earth by 0.06\textdegree, 160\,000\,km, by 2026. Written up first, fixed on decision. & \cmd{b27b05d}\\
+\cmd{hcSortedList} SL1 & defaulted moves took the storage but copied the counts: a moved-from list still claimed its
+elements and its destructor indexed an empty vector. & \cmd{8af8679}\\
+\cmd{sourceSurfShape} SS1 & the sphere and the ellipsoid drew themselves before their radius and axes were set -- the
+surfaces were computed empty. & \cmd{94f39ce}\\
+\cmd{pfss} PF7 & one line strip on the stack appended to an object for every field line; the object takes ownership --
+every slot was the same dead strip. & \cmd{ab46d5c}\\
+\cmd{laplaceSolver} LS6 & a default solver's \cmd{dump()} dereferenced a null grid (segmentation fault). & \cmd{48f9535}\\
+\cmd{interpMagField}, X/Y & two keys ended the program with \cmd{exit(1)}; the main loop never asked the window whether to
+close, so the window's close button did nothing. Both end cleanly now. & \cmd{48ba371}\\
+\cmd{main} MA4 & an empty result file deleted with \cmd{system("rm " + name)} -- a folder name with a space broke it, a
+shell character could run something else. Removed through the standard library now. & \cmd{14ff5e2}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Patterns}
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Uninitialised members} were the most common source of ``works on my machine'': a class built in static,
+zeroed storage behaved; the same class built on the heap -- ASan fills fresh memory with \cmd{0xbe} -- did not.
+Default member initializers removed the whole class of bug.
+\item \textbf{Hand-written copies and moves} of owning classes were wrong in both directions: shallow copies that freed
+twice, moves that left counters behind. Most became generated (rule of zero); the rest were deleted where nothing
+copied.
+\item \textbf{Silent I/O}: files opened without checking, \cmd{fprintf} to a null \cmd{FILE*}, formats read on trust.
+Each is now reported.
+\item \textbf{Numerics}: centuries, epochs, float-truncated radii (2 solar radii read as 1\,391\,000\,064\,m), a colour
+scale that overflowed its \cmd{unsigned char} -- UBSan's float-cast-overflow check found that one.
+\end{itemize}
+
+\begin{note}\small
+\textbf{The rule that kept the diffs reviewable:} a bug found during a pass was never fixed inside that pass. It got
+a row, a decision when it changed behaviour, a test that failed on the old code, and a commit of its own -- 406
+commits are \cmd{fix(\ldots)}. (One exception, said so in its row: an unset table folded into a rewrite.) A reviewer can see each behaviour change on its own, with its evidence.
+\end{note}
+
+\newpage
+%======================================================================================================================
+\section{Did it still work -- and as fast?}
+
+\subsection{The same pictures}
+At every level's end the program was built at the state before the level and after it, started without a display
+(an \cmd{LD\_PRELOAD} shim puts GLFW on its null platform with an EGL context and Mesa's software rasteriser), and a
+frame of each scene read back and compared. The star system (scene 2) stayed identical, pixel for pixel, through every
+level but one -- from level 12 on also with a PFSS solution loaded by key at 3\,s and read back at 20\,s, which
+exercises the model's live path.
+Scene 1's turning cubes differ by the animation's moment only (a median of 1--2 of 255, inside the moving objects);
+the one deliberate change on screen was level 8's planets, turned by the IAU rotation fix. Scene 3, the Delaunay
+application, ran for the first time at level 13.
+
+\subsection{The frame-time incident}
+\begin{tcolorbox}[colback=white,colframe=accent2,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small The owner noticed on 28 September that the star system had slowed down. It had: from 43.8\,ms to 120\,ms a
+frame (about 23 \ar\ 8 fps). Bisected over the run's commits: hcImage's pixels moved into a \cmd{std::unique\_ptr<T[]>}
+(+67\,ms), its rounding fixes (+9\,ms), the texture container's texels in a vector (+7\,ms). The code was correct;
+the build is \cmd{-O0}, where nothing is inlined, so \cmd{data[i]} became a chain of five calls -- 17.4\,ns a pixel
+against 0.95\,ns. It mattered because the scene's overlay redrew a 1024\,$\times$\,1024 canvas every frame. The owner chose
+to keep \cmd{-O0} and fix the hot paths: loops on the raw buffer, textures updated in place, the menu painted only on
+change. \textbf{120 \ar\ 6.6\,ms a frame (151 fps)}, faster than before the run. From then on, every level ended with
+an A/B measurement.
+\end{tcolorbox}
+
+\subsection{A/B at every level's end}
+Two builds -- the state before the level and after -- alternated on the same machine, 60-second runs after
+two-minute cool-downs, the median frame rate per run:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lLL@{}}
+\toprule
+level & scene 2 (star system), fps before \ar\ after & scene 1 (3D/4D demo), fps before \ar\ after\\
+\midrule
+6 Scene Graph & 158, 173 \ar\ 173, 172 (unchanged) & 853, 827 \ar\ 897, 873 (about 5\,\% faster)\\
+7 Physics / Rig & 48, 52 \ar\ 49, 52 & 99, 98 \ar\ 99, 99\\
+8 World / Bodies & unchanged within the machine's noise (5 rounds) & 86, 89 \ar\ 90, 83\\
+9 UI / Application & 52, 51 \ar\ 50, 52 & 100, 97 \ar\ 98, 98\\
+10 Grids & unchanged (5 rounds, one disturbed) & unchanged (4 rounds)\\
+11 Observations & 47.5 \ar\ 53.5 (median of medians, 4 rounds; faster, not explained) & unchanged\\
+12 PFSS Model & 55, 72 \ar\ 71, 71 & 112, 111 \ar\ 111, 111\\
+13 Delaunay & 68, 68 \ar\ 67, 68 & 105, 103 \ar\ 105, 105\\
+14 + 15 Magnetic Field, main & 62, 62 \ar\ 62, 62 & 99, 97 \ar\ 99, 98\\
+negotiator dissolved & 58, 59 \ar\ 59, 58 & 98, 99 \ar\ 101, 96\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Absolute numbers move from level to level with the machine's state (power profile, other work, a locked screen) --
+only the two arms of one run are compared, never numbers across sessions.
+
+\subsection{When the machine was the variable}
+Three A/B runs measured the machine rather than the code, and each left a rule behind:
+\begin{itemize}[itemsep=1pt]
+\item two orphaned measuring processes of an earlier run at 160\,\% CPU (level 6's first scene-2 figures, discarded);
+\item an orphaned, hung test binary -- left behind when a \cmd{pkill -f} matched the shell that ran it -- at 98\,\% CPU
+for 73 minutes during level 14's first A/B;
+\item \cmd{updatedb} during one arm, and finally the CPU held at 400--600\,MHz under full load by something outside
+the operating system (a 4.7\,GHz part, on mains, no OS cap, no thermal throttling counted): one run's arms disagreed
+31 against 18\,fps. Measured again once the clock was back, after checking it.
+\end{itemize}
+The checklist now: the clock under load, the load average, no stray \cmd{hyperpac} or \cmd{test\_*} process -- before
+the first run, not after strange numbers.
+
+\newpage
+%======================================================================================================================
+\section{What was deferred, and why}
+
+\subsection{Deferred until the end, then done: \cmd{engine/negotiator}}
+\cmd{negotiator.h} was the engine's global state: the window's size and aspect as references into a global engine
+whose constructor opened the window during static initialisation, pixel scales and identities that were zero until
+\cmd{main()} called \cmd{initGlobals()}, one light every 3D scene shared, and helpers that lived there by accident. Its
+bugs were fixed at level 1; its restructuring waited for a design decision and for every reader to be refactored and
+tested. On 12 October the owner chose: one window-state object the engine owns, reached through \cmd{windowState()};
+the engine made in \cmd{main()}; the header dissolved; each scene its own light. Seven commits, 41 includers, no picture
+changed, the frame rate unchanged.
+
+\subsection{Defects deferred by decision, each on two pages}
+Where a fix changed results, file formats or scientific behaviour, the owner asked for the problem and the proposed
+fix in writing first. 19 two-page PDFs sit next to their units; two were later fixed as proposed (the Julian centuries,
+\cmd{fragmentAt}'s downcast):
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}P{3.3cm}L@{}}
+\toprule
+unit & write-ups\\
+\midrule
+\cmd{hcOrbit} & ecliptic obliquity; Julian centuries (fixed); no motion and hyperbolic orbits\\
+\cmd{hcTrajectory} & the positions' precision; the window's wrap\\
+\cmd{hcDFragmentND}, \cmd{hcDObject3D} & the fragment storage; \cmd{fragmentAt}'s downcast (fixed)\\
+\cmd{physicsWrapper} & rigid bodies\\
+\cmd{instrumentsACE}, \cmd{\ldots STEREO} & the epoch and cut records; velocities at 1977; averages with gaps; cut
+records; short lines and bad times\\
+\cmd{laplaceSolver} & GPU memory and the CPU solver's downcast\\
+\cmd{pfssSolutionInfo} & the binary record\\
+\cmd{pfssSolution} & file locations; the mapping's time; the Stanford solutions refused for ellipticity 0; studies and
+comparisons\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The 119 open rows of \cmd{BUGS.md}, by kind}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{deferred by decision}, each pinned by a test or written up: Xu-Borovsky (8), pfssSolution (6), the
+instruments (6), pfssSolutionInfo (3), the enumerations (3), laplaceSolver (2), footpointData (2), the crafting
+recipes (10), the matrix (7), the texture container (5) and smaller groups;
+\item \textbf{in parked code}, left as the owner chose: the flux tubes, the visMagfield scene, pfss's visualisation,
+the Delaunay scene's triangulation, which is computed but never added to the scene;
+\item \textbf{for other units} and \textbf{project-wide}: e.g.\ a font loaded during static initialisation, so every
+binary that links it depends on the working directory before \cmd{main()} runs.
+\end{itemize}
+
+\subsection{Decided not to do in this run}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Namespaces.} The project has none; introducing one would leave the tree half-in, half-out for the whole run
+and touch 300+ call sites. One dedicated pass, later.
+\item \textbf{Doxygen's \cmd{EXTRACT\_ALL = YES}} hides every ``not documented'' warning. Turning it off was planned for
+the run's end -- at 3219 of 3223 public members documented, it can be turned off now.
+\item \textbf{Scientific constants}: the solar radius stays 6.955\,$\times\,10^8$\,m; the IAU 2015 value is a
+scientific decision, not a refactoring.
+\item \textbf{Parked code}: kept and refactored, or kept as it was, never deleted unasked -- the commented-out programs
+in \cmd{main.cpp} included.
+\item \textbf{The third-party code} under \cmd{extern/} (SOIL, Triangle; CSPICE as a library): not refactored.
+\item \textbf{The seven high findings left}: six owning raw pointers, each with its reason in its unit's report (a scene object,
+the sun's compound object or a CUDA kernel's byte copy holds it by address; the fragment storage and
+MagfieldInsituCompare's buffers left for a later pass by decision); one untested class, the parked
+\cmd{UlyssesTrajEl} in \cmd{main.cpp}, which no test can link.
+\end{itemize}
+
+\newpage
+%======================================================================================================================
+\section{What stands out}
+
+\subsection{About the code base}
+\begin{itemize}[itemsep=3pt]
+\item \textbf{Luck was load-bearing.} Several units worked only because of where they ran: a scene in zeroed static
+memory (IM1), ints punned through floats that happened to round-trip until \cmd{hcFloat} became \cmd{double} (VM3), a
+missing \cmd{return} that GCC turns into a trap at run time (TS1). Characterization tests under the sanitizers, with
+the object built on the heap rather than where the program puts it, were what exposed them.
+\item \textbf{Many bugs sat where nothing ran.} The parked code -- programs reachable only by uncommenting a line --
+carried many of the crashes and leaks (the flux tubes, the source-surface shapes, pfss's visualisation, the Delaunay
+application, the Xu-Borovsky gatherers), because nothing had executed it for years. The live paths -- the star system
+and the PFSS solution it loads -- kept their pictures through every level.
+\item \textbf{The program's end had never run.} The measurements killed the program, so its shutdown -- the main loop's
+exit, the static destructors -- was first run headless at level 9 (an Escape sent through the shim), and the window's
+close button only began to work at level 14.
+\item \textbf{The map's levels are aspirational.} 35 of the 464 include edges between modules still point upward
+against the level order (16 violations among the map's 85 cells): \cmd{engine/} includes \cmd{src/} in places.
+Dissolving \cmd{negotiator} removed seven of them; the rest was decided per case, not forced.
+\item \textbf{Performance at \cmd{-O0} is a design constraint.} The project builds unoptimised; abstractions that cost
+nothing at \cmd{-O2} cost 18$\times$ in a per-pixel loop. Per-frame paths now avoid per-element accessor chains, and
+redraw only on change.
+\end{itemize}
+
+\subsection{About the process}
+\begin{itemize}[itemsep=3pt]
+\item \textbf{One question gate per unit worked.} Asking once, with a recommendation, about every API change, behaviour
+change and piece of parked code kept the owner in control of what changed meaning, and kept the work moving between
+gates. Findings after the gate were asked separately and each fixed on its own.
+\item \textbf{The record is part of the product.} Every unit has its plan, its before and after snapshots, its report and
+its bug rows with commits and tests; \cmd{LEDGER.md} and the rank history are generated. A reviewer -- or the next
+session -- can check any claim in this report against them.
+\item \textbf{Mistakes were made and caught, and the catching is recorded.} Placeholder commit hashes written before the
+commits existed (replaced, and every cited hash since checked with \cmd{git cat-file}); a commit message that claimed
+something about another file without checking (amended with the missing change); line counts estimated instead of
+counted (corrected before recording); a filtered build output that hid a failed compile while an old binary passed
+(since then: the build's exit status, never its filtered output); a regex scan that desynchronised on a 65-line
+comment (scans propose, the compiler concludes).
+\item \textbf{The tooling learned from the code base.} The audit's heuristics were corrected wherever they misread
+legitimate idioms of this code base; each correction went into the shared skill, and \cmd{NOTES.md} says where one
+moved the scores.
+\item \textbf{Deferring the global state to the end paid off.} By then every reader of it was refactored and tested,
+so dissolving it was a sequence of mechanical, verifiable moves -- and showed what its \cmd{initGlobals()} had hidden:
+every test that forgot to call it had run with zero pixel scales, a mouse that did nothing and zero identities.
+\end{itemize}
+
+\begin{note}\small
+\textbf{In short:} the code that ran keeps running, the same and as fast; the code that did not run can now be run and
+tested; and every remaining problem is written down with its place, its reason and, for the larger ones, a proposed fix.
+\end{note}
+
+\newpage
+%======================================================================================================================
+\section{Where to go from here}
+
+\subsection{Recommended next steps}
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Turn \cmd{EXTRACT\_ALL} off} in \cmd{documentation/Doxyfile} and publish the generated documentation: the
+coverage is there (3219 of 3223).
+\item \textbf{The fragments' storage}, left open by decision at level 6: the raw arrays a fragment takes over -- one of
+the six owning raw pointers that remain, and every \cmd{createFragmentByArrayTF()} call; its write-up proposes the change.
+\item \textbf{Work through the 19 write-ups by value.} The cheapest with visible effect: the Stanford and CSSS solutions
+refused for an ellipticity of 0 (PS11), the mapping's clock (PS1), the instrument averages with gaps.
+\item \textbf{Before publishing} (being prepared after this report): continuous integration running \cmd{make check} and \cmd{make check-asan} headless (the
+shim and the EGL test fixture already make that possible), a licence and a README that explains the collection and how
+to run its parts, the data directories documented; optionally the namespace pass and an \cmd{-O2} build target beside
+the \cmd{-O0} one.
+\item \textbf{Keep the safety net in use}: any later change to a unit starts from its tests, adds a test for a found
+bug before fixing it, and is checked with the headless frames and an A/B where it touches a per-frame path.
+\end{enumerate}
+
+\subsection{Where things are}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}P{5.2cm}L@{}}
+\toprule
+\cmd{refactor/LEDGER.md} & every unit: status, the before and after numbers, the last commit (generated)\\
+\cmd{refactor/NOTES.md} & decisions, conventions, and one entry per unit and per level's end\\
+\cmd{refactor/BUGS.md} & every defect: fixed (commit, test) or open (reason)\\
+\cmd{refactor/units/<unit>/} & \cmd{plan.md}, \cmd{report.md}, the before and after snapshots, the two-page write-ups\\
+\cmd{refactor/dependency-map.html} & the module map and its levels, regenerated with this report\\
+\cmd{refactor/scores.json}, \cmd{rank/}, \cmd{build/} & the project's audit rank and full builds over time\\
+\cmd{tests/}, \cmd{make check}, \cmd{make check-asan} & 101 test binaries; \cmd{tests/support/} holds the headless GL
+fixture\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The run in figures}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}Lr@{}}
+\toprule
+working days with commits (24 September -- 12 October) & 15\\
+commits: refactor / fix / tests / docs / feat / other & 624 / 406 / 187 / 59 / 19 / 13\\
+units done (one of them dissolved) / deferred & 108 / 0\\
+levels of the dependency map completed & 15 of 15\\
+tests (\cmd{make check}) / under the sanitizers (\cmd{make check-asan}) & 2037 / 2010\\
+fixed entries / open rows in \cmd{BUGS.md} & 474 / 119\\
+two-page write-ups of deferred defects & 19\\
+full clean build: seconds / warnings / errors & 182 / 17 / 0\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vfill
+{\small\color{muted}Every figure in this report is taken from \cmd{refactor/} and git at the run's end, 12 October 2026;
+the last full build (21:56) is logged in \cmd{refactor/build/}. The frame rates were measured on llvmpipe, Mesa's
+software rasteriser, on the development machine; they compare the two arms of one run, not machines or sessions.}
+
+\end{document}

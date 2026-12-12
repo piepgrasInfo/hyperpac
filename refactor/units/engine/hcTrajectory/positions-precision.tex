@@ -1,0 +1,118 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcommand{\bcmd}[1]{\texttt{\hyphenchar\font=-1 #1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/engine/hcTrajectory · 2026-10-02}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} Positions written with six digits, read as float}\\[2pt]
+{\large hcTrajectory, TR14: how much of a trajectory survives its files}
+
+\section{The format}
+
+A trajectory file (\cmd{TRAJ\_UK}) holds one position a line: a date, the heliocentric range in metres, and the
+ecliptic latitude and longitude in radians, as text. Three kinds of code write it, and one reads it:
+\begin{itemize}
+\item \cmd{createFromSpice} writes with \cmd{fprintf("\%E")}: \textbf{7 significant digits}. The live Ulysses
+  file, \texttt{data/\allowbreak trajectories/\allowbreak ulysses.uk}, was made so:
+\begin{Verbatim}
+1990-10-07T00:00:00	1.494971E+11	1.755516E-04	2.387803E-01
+\end{Verbatim}
+\item \cmd{save()}, and with it every converter (ACE, SOHO, Ulysses, STEREO), which ends with \cmd{changeCadance}
+  and \cmd{save}, and \cmd{reduceTrajectory} write with the stream's default precision: \textbf{6 significant
+  digits}.
+\item \cmd{init()} reads each number with \cmd{strtof}: a \textbf{float}, 24 bits, about 7.2 digits, into a
+  double.
+\end{itemize}
+
+\section{How much, measured on the Ulysses file}
+
+86\,546 positions, out to 5.43\,AU from the Sun. The largest position error of each step, over the file:
+
+\begin{tabularx}{\linewidth}{@{}LP{3.6cm}@{}}
+\toprule
+\textbf{Step} & \textbf{Largest error}\\
+\midrule
+the file's own text: half a unit in the 7th digit of range, latitude and longitude & 409 km\\
+reading it as float (\cmd{strtof}) & 101.5 km more\\
+once through \cmd{save()}'s 6 digits, as the converters do & 4\,090 km\\
+\bottomrule
+\end{tabularx}
+
+\begin{note}
+At 5.43\,AU, 4\,090\,km is $5\cdot10^{-6}$ of the distance, invisible in the scene, where a planet is a few pixels.
+It is a data-handling flaw more than a visible one. A trajectory loses digits each time a tool rewrites it, and a
+float holds less than the double it is read into. It matters where the files feed other computations: interpMagField
+places Ulysses by them.
+\end{note}
+
+\newpage
+\section{Where it comes from}
+
+\begin{Verbatim}
+fprintf(file, "%s\t%E\t%E\t%E\n", ...);                     // createFromSpice, hcTrajectory.cpp:1017
+outfile << date[i].toString() << " " << hrange[i] << ...;   // save, :1062 (and the converters)
+hrange[j] = strtof(strParser(line, string(" \t"),1).data(), &end);      // init, :971
+\end{Verbatim}
+A double needs 17 significant digits (\cmd{std::numeric\_limits<double>::max\_digits10}) to be written and read
+back exactly. Neither writer asks for it, and the reader parses a float where the members are doubles
+(\cmd{hcFloat}).
+
+\section{The proposed fix}
+
+\begin{itemize}
+\item \textbf{Write every position with 17 significant digits}: \cmd{save()}, the converters and
+  \cmd{reduceTrajectory} set the stream's precision to \cmd{max\_digits10}, and \cmd{createFromSpice} writes
+  \cmd{"\%.17E"}. A line grows from about 60 to about 92 bytes; the Ulysses file from 5 to about 8\,MB.
+\item \textbf{Read them as doubles}: \cmd{std::from\_chars} or \cmd{strtod} in place of \cmd{strtof}. Existing files
+  then load as their text says, without the float's 101.5\,km. The 7-digit text's own 409\,km stay until the file
+  is made again.
+\item \textbf{Make the live file again} from the SPICE kernels with \cmd{createFromSpice} (the kernels are in
+  \cmd{data/kernels}), if its remaining 409\,km matter.
+\item \textbf{Tests:} a trajectory saved and loaded again equals the original, bit for bit; a converter's output
+  read back equals what it computed.
+\end{itemize}
+\textbf{Cost:} four writers and one reader changed; files about half again as large. No format change: the old reader
+reads the new files, and the new reader the old ones.
+
+\section{Status}
+
+Deferred on 2026-10-02 at hcTrajectory's gate; \textbf{fixed the same day} as proposed, decided at hcSSObjects' gate
+(\cmd{8f94bfd}): 17 significant digits written, doubles read, round trips tested bit for bit. Not done: making
+\cmd{ulysses.uk} again, which needs NAIF's Ulysses kernel; it is not in \cmd{data/kernels}.
+
+\end{document}

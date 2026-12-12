@@ -1,0 +1,475 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcImageFITS.cpp -o <tmp>/hcImageFITS.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 40,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class hcImageFloat\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 47,
+      "col": 43,
+      "kind": "warning",
+      "message": "declaration of \u2018height\u2019 shadows a member of \u2018hcImageFITS\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImage.h",
+      "line": 65,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 47,
+      "col": 31,
+      "kind": "warning",
+      "message": "declaration of \u2018width\u2019 shadows a member of \u2018hcImageFITS\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImage.h",
+      "line": 64,
+      "col": 10,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 53,
+      "col": 40,
+      "kind": "warning",
+      "message": "declaration of \u2018filename\u2019 shadows a member of \u2018hcImageFITS\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.h",
+      "line": 25,
+      "col": 17,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 107,
+      "col": 35,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20189.9999999999999995e-21\u2019 to \u20189.99999968e-21f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 163,
+      "col": 33,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class hcImageFloat*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 163,
+      "col": 54,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 163,
+      "col": 66,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 285,
+      "col": 27,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 285,
+      "col": 15,
+      "kind": "warning",
+      "message": "unused variable \u2018val\u2019",
+      "flag": "-Wunused-variable",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 334,
+      "col": 98,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018void*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 334,
+      "col": 63,
+      "kind": "warning",
+      "message": "useless cast to type \u2018void*\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 368,
+      "col": 38,
+      "kind": "warning",
+      "message": "declaration of \u2018filename\u2019 shadows a member of \u2018hcImageFITS\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.h",
+      "line": 25,
+      "col": 17,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 388,
+      "col": 59,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018int\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 403,
+      "col": 61,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 445,
+      "col": 49,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 573,
+      "col": 42,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018float\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 576,
+      "col": 42,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018float\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 554,
+      "col": 62,
+      "kind": "warning",
+      "message": "unused parameter \u2018i\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 554,
+      "col": 70,
+      "kind": "warning",
+      "message": "unused parameter \u2018j\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 613,
+      "col": 106,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double (*)[2]\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 624,
+      "col": 64,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 624,
+      "col": 71,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 654,
+      "col": 106,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double (*)[2]\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 664,
+      "col": 64,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 664,
+      "col": 71,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 695,
+      "col": 55,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 697,
+      "col": 66,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 697,
+      "col": 75,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 700,
+      "col": 30,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 703,
+      "col": 76,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 706,
+      "col": 60,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 706,
+      "col": 70,
+      "kind": "warning",
+      "message": "conversion to \u2018int\u2019 from \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 709,
+      "col": 30,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 712,
+      "col": 71,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 684,
+      "col": 124,
+      "kind": "warning",
+      "message": "unused parameter \u2018debug\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 999,
+      "col": 127,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 1000,
+      "col": 151,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 1001,
+      "col": 119,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 1003,
+      "col": 45,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 1014,
+      "col": 32,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018int\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 1018,
+      "col": 118,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 1019,
+      "col": 142,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 1020,
+      "col": 110,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 1022,
+      "col": 46,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcImageFITS.cpp",
+      "line": 753,
+      "col": 126,
+      "kind": "warning",
+      "message": "unused parameter \u2018debug\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 46,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wsign-conversion": 18,
+      "-Wold-style-cast": 9,
+      "-Wfloat-conversion": 5,
+      "-Wshadow": 4,
+      "-Wunused-parameter": 4,
+      "-Wconversion": 3,
+      "-Wextra": 1,
+      "-Wunused-variable": 1,
+      "-Wuseless-cast": 1
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

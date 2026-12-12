@@ -1,0 +1,204 @@
+# src/magline
+$ /usr/bin/clang-tidy src/magline.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/magline\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 226 diagnostic(s) in 19 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (78)
+- `src/magline.h:59` 1E1 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:153` 240 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:164` 1E-9 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:167` 0.99999 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:167` 1.0000001 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:189` 1E-5 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:190` 1E-5 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:204` 10 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:207` 10 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:228` 4.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:236` 3.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:236` 32.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:236` 9.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:236` 32.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:244` 1932.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:244` 2197.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:244` 7200.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:244` 2197.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:244` 7296.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:244` 2197.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:252` 439.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:252` 216 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:252` 8.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:252` 3680.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:252` 513.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:252` 845.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:252` 4104.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 8.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 27.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 2.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 3544.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 2565.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 1859.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 4104.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 11.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:260` 40.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:269` 16.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:269` 135.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:269` 6656.0 is a magic number; consider replacing it with a named constant
+- `src/magline.cpp:269` 12825.0 is a magic number; consider replacing it with a named constant
+- … +38 more
+
+## misc-const-correctness (68)
+- `src/magline.cpp:143` variable 'upperR' of type 'double' can be declared 'const'
+- `src/magline.cpp:144` variable 'lowerR' of type 'double' can be declared 'const'
+- `src/magline.cpp:147` variable 'elliptic' of type 'bool' can be declared 'const'
+- `src/magline.cpp:148` variable 'egr' of type 'EllipticalGrid &' can be declared 'const'
+- `src/magline.cpp:161` variable 'upperBoundaryViolated' of type 'bool' can be declared 'const'
+- `src/magline.cpp:162` variable 'dist' of type 'double' can be declared 'const'
+- `src/magline.cpp:166` variable 'r_bu' of type 'double' can be declared 'const'
+- `src/magline.cpp:187` variable 'step' of type 'float' can be declared 'const'
+- `src/magline.cpp:189` variable 'startFromLower' of type 'bool' can be declared 'const'
+- `src/magline.cpp:190` variable 'startFromUpper' of type 'bool' can be declared 'const'
+- `src/magline.cpp:191` variable 'sign' of type 'int' can be declared 'const'
+- `src/magline.cpp:204` variable 'hMin' of type 'double' can be declared 'const'
+- `src/magline.cpp:207` variable 'maxLoop' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/magline.cpp:269` variable 'dirY' of type 'Vec3D' can be declared 'const'
+- `src/magline.cpp:270` variable 'dirZ' of type 'Vec3D' can be declared 'const'
+- `src/magline.cpp:274` variable 'distVec' of type 'Vec3D' can be declared 'const'
+- `src/magline.cpp:275` variable 'dist' of type 'double' can be declared 'const'
+- `src/magline.cpp:309` variable 'posC' of type 'Vec3D' can be declared 'const'
+- `src/magline.cpp:326` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:332` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:353` variable 'elliptic' of type 'bool' can be declared 'const'
+- `src/magline.cpp:354` variable 'egr' of type 'EllipticalGrid &' can be declared 'const'
+- `src/magline.cpp:369` variable 'hitUpperBoundary' of type 'bool' can be declared 'const'
+- `src/magline.cpp:371` variable 'line' of type 'hcLine3D' can be declared 'const'
+- `src/magline.cpp:378` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:388` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/magline.cpp:404` variable 'eps' of type 'double' can be declared 'const'
+- `src/magline.cpp:425` variable 'r' of type 'double' can be declared 'const'
+- `src/magline.cpp:426` variable 'theta' of type 'double' can be declared 'const'
+- `src/magline.cpp:427` variable 'phi' of type 'double' can be declared 'const'
+- `src/magline.cpp:429` variable 'br' of type 'double' can be declared 'const'
+- `src/magline.cpp:430` variable 'btheta' of type 'double' can be declared 'const'
+- `src/magline.cpp:431` variable 'bphi' of type 'double' can be declared 'const'
+- `src/magline.cpp:441` variable 'frac' of type 'double' can be declared 'const'
+- `src/magline.cpp:451` variable 'r' of type 'double' can be declared 'const'
+- `src/magline.cpp:452` variable 'theta' of type 'double' can be declared 'const'
+- `src/magline.cpp:457` variable 'br' of type 'double' can be declared 'const'
+- `src/magline.cpp:458` variable 'btheta' of type 'double' can be declared 'const'
+- `src/magline.cpp:459` variable 'bphi' of type 'double' can be declared 'const'
+- `src/magline.cpp:483` variable 'eps' of type 'double' can be declared 'const'
+- … +28 more
+
+## bugprone-signed-bitwise (30)
+- `src/magline.cpp:153` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:159` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:161` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:161` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:177` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:310` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:327` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:333` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:359` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:365` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:369` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:369` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:597` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:608` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:618` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:640` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:640` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:640` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:641` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:641` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:641` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:650` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:650` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:650` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:651` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:651` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:651` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:658` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:664` use of a signed integer operand with a binary bitwise operator
+- `src/magline.cpp:725` use of a signed integer operand with a binary bitwise operator
+
+## cppcoreguidelines-owning-memory (15)
+- `src/magline.cpp:79` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/magline.cpp:80` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/magline.cpp:625` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `src/magline.cpp:626` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `src/magline.cpp:627` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `src/magline.cpp:628` initializing non-owner 'Vec3D *' with a newly created 'gsl::owner<>'
+- `src/magline.cpp:682` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magline.cpp:683` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magline.cpp:684` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magline.cpp:685` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magline.cpp:704` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/magline.cpp:705` assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'
+- `src/magline.cpp:713` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magline.cpp:714` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/magline.cpp:843` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## readability-simplify-boolean-expr (6)
+- `src/magline.cpp:189` redundant boolean literal in ternary expression result
+- `src/magline.cpp:190` redundant boolean literal in ternary expression result
+- `src/magline.cpp:720` redundant boolean literal in ternary expression result
+- `src/magline.cpp:720` redundant boolean literal in ternary expression result
+- `src/magline.cpp:729` redundant boolean literal in ternary expression result
+- `src/magline.cpp:791` redundant boolean literal in conditional return statement
+
+## readability-make-member-function-const (5)
+- `src/magline.cpp:402` method 'getValuesAtHeight' can be made const
+- `src/magline.cpp:481` method 'getAllValuesAtHeight' can be made const
+- `src/magline.cpp:733` method 'getMagVec' can be made const
+- `src/magline.cpp:741` method 'getPosVec' can be made const
+- `src/magline.cpp:756` method 'lowerDistLTupperDist' can be made const
+
+## modernize-use-auto (4)
+- `src/magline.cpp:625` use auto when initializing with new to avoid duplicating the type name
+- `src/magline.cpp:626` use auto when initializing with new to avoid duplicating the type name
+- `src/magline.cpp:627` use auto when initializing with new to avoid duplicating the type name
+- `src/magline.cpp:628` use auto when initializing with new to avoid duplicating the type name
+
+## clang-analyzer-deadcode.DeadStores (3)
+- `src/magline.cpp:202` Value stored to 'validNextPoint' during its initialization is never read
+- `src/magline.cpp:309` Value stored to 'posC' during its initialization is never read
+- `src/magline.cpp:664` Value stored to 'retval' is never read
+
+## cppcoreguidelines-macro-usage (2)
+- `src/magline.h:7` macro 'maxNumPointsPerMagline' used to declare a constant; consider using a 'constexpr' constant
+- `src/magline.h:8` macro 'MAGLINE_NUM_POSITIONS' used to declare a constant; consider using a 'constexpr' constant
+
+## cppcoreguidelines-pro-type-member-init (2)
+- `src/magline.cpp:26` constructor does not initialize these fields: numSamples, magdata, posdata, closed, valid, polarity
+- `src/magline.cpp:31` constructor does not initialize these fields: magdata, posdata
+
+## modernize-use-nullptr (2)
+- `src/magline.cpp:85` use nullptr
+- `src/magline.cpp:86` use nullptr
+
+## cppcoreguidelines-pro-type-cstyle-cast (2)
+- `src/magline.cpp:148` do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead
+- `src/magline.cpp:354` do not use C-style cast to downcast from a base to a derived class; use dynamic_cast instead
+
+## cppcoreguidelines-init-variables (2)
+- `src/magline.cpp:698` variable 'temp_posdata' is not initialized
+- `src/magline.cpp:699` variable 'temp_magdata' is not initialized
+
+## modernize-return-braced-init-list (2)
+- `src/magline.cpp:738` avoid repeating the return type from the declaration; use a braced initializer list instead
+- `src/magline.cpp:746` avoid repeating the return type from the declaration; use a braced initializer list instead
+
+## cppcoreguidelines-special-member-functions (1)
+- `src/magline.h:20` class 'Magline' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## modernize-deprecated-headers (1)
+- `src/magline.cpp:12` inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead
+
+## google-build-using-namespace (1)
+- `src/magline.cpp:14` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-narrowing-conversions (1)
+- `src/magline.cpp:373` narrowing conversion from 'double' to 'float'
+
+## clang-analyzer-security.ArrayBound (1)
+- `src/magline.cpp:696` Out of bound access to memory after the end of the heap area

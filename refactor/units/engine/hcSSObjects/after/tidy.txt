@@ -1,0 +1,46 @@
+# engine/hcSSObjects
+$ /usr/bin/clang-tidy engine/hcSSObjects.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcSSObjects\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 32 diagnostic(s) in 5 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (17)
+- `engine/hcSSObjects.h:107` 2.5 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.h:107` 450000 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:118` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:118` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:118` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:118` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:119` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:119` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:119` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:119` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:120` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:120` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:120` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:120` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:121` 1.3f is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:122` 1.3f is a magic number; consider replacing it with a named constant
+- `engine/hcSSObjects.cpp:123` 1.3f is a magic number; consider replacing it with a named constant
+
+## misc-const-correctness (12)
+- `engine/hcSSObjects.cpp:53` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:100` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:107` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:251` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:257` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:263` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:275` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:282` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:296` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:303` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:316` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcSSObjects.cpp:323` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## google-build-using-namespace (1)
+- `engine/hcSSObjects.cpp:9` do not use namespace using-directives; use using-declarations instead
+
+## modernize-pass-by-value (1)
+- `engine/hcSSObjects.cpp:38` pass by value and use std::move
+
+## modernize-return-braced-init-list (1)
+- `engine/hcSSObjects.cpp:47` avoid repeating the return type from the declaration; use a braced initializer list instead

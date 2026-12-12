@@ -1,0 +1,307 @@
+# engine/hcDFragment3D
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c engine/hcDFragment3D.cpp -o <tmp>/hcDFragment3D.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcDFragment3D.cpp:26:53: warning: declaration of ‘numIndices’ shadows a member of ‘hcDFragment3D’ [-Wshadow]
+   26 | hcDFragment3D::hcDFragment3D(uint numVertices, uint numIndices) :
+      |                                                ~~~~~^~~~~~~~~~
+In file included from ./engine/hcDFragment3D.h:4,
+                 from engine/hcDFragment3D.cpp:1:
+   86 |     uint numIndices = 0;                /*!< \brief the indices                                                                                 */
+      |          ^~~~~~~~~~
+engine/hcDFragment3D.cpp:26:35: warning: declaration of ‘numVertices’ shadows a member of ‘hcDFragment3D’ [-Wshadow]
+   26 | hcDFragment3D::hcDFragment3D(uint numVertices, uint numIndices) :
+      |                              ~~~~~^~~~~~~~~~~
+   85 |     uint numVertices = 0;               /*!< \brief the vertices                                                                                        */
+      |          ^~~~~~~~~~~
+engine/hcDFragment3D.cpp:44:49: warning: declaration of ‘numIndices’ shadows a member of ‘hcDFragment3D’ [-Wshadow]
+   44 | void hcDFragment3D::init(uint numVertices, uint numIndices)
+      |                                            ~~~~~^~~~~~~~~~
+   86 |     uint numIndices = 0;                /*!< \brief the indices                                                                                 */
+      |          ^~~~~~~~~~
+engine/hcDFragment3D.cpp:44:31: warning: declaration of ‘numVertices’ shadows a member of ‘hcDFragment3D’ [-Wshadow]
+   44 | void hcDFragment3D::init(uint numVertices, uint numIndices)
+      |                          ~~~~~^~~~~~~~~~~
+   85 |     uint numVertices = 0;               /*!< \brief the vertices                                                                                        */
+      |          ^~~~~~~~~~~
+engine/hcDFragment3D.cpp:51:69: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+   51 |     printf("--- Dumping hcDFragment3D (%lX):\n", (long unsigned int)this);
+      |                                                                     ^~~~
+      |                                                  -
+      |                                                  reinterpret_cast< -
+      |                                                                    > (  )
+engine/hcDFragment3D.cpp:65:58: warning: declaration of ‘sideLength’ shadows a member of ‘hcDCubeSimple3D’ [-Wshadow]
+   65 | hcDCubeSimple3D::hcDCubeSimple3D(const Vec3D &pos, float sideLength){
+      |                                                    ~~~~~~^~~~~~~~~~
+   38 |     float sideLength;
+      |           ^~~~~~~~~~
+engine/hcDFragment3D.cpp:87:45: warning: declaration of ‘sideLength’ shadows a member of ‘hcDCubeSimple3D’ [-Wshadow]
+   87 | void hcDCubeSimple3D::init(Vec3D pos, float sideLength){
+      |                                       ~~~~~~^~~~~~~~~~
+   38 |     float sideLength;
+      |           ^~~~~~~~~~
+engine/hcDFragment3D.cpp:179:28: warning: declaration of ‘sideLength’ shadows a member of ‘hcDCube3D’ [-Wshadow]
+  179 | hcDCube3D::hcDCube3D(float sideLength){
+      |                      ~~~~~~^~~~~~~~~~
+   79 |     float sideLength;
+      |           ^~~~~~~~~~
+engine/hcDFragment3D.cpp:201:28: warning: declaration of ‘sideLength’ shadows a member of ‘hcDCube3D’ [-Wshadow]
+  201 | void hcDCube3D::init(float sideLength){
+      |                      ~~~~~~^~~~~~~~~~
+   79 |     float sideLength;
+      |           ^~~~~~~~~~
+engine/hcDFragment3D.cpp:239:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  239 |     vboArray[0].setTex(0.33, 0.75);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:243:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  243 |     vboArray[1].setTex(0.33, 0.75);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:247:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  247 |     vboArray[2].setTex(0.33, 0.75);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:253:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  253 |     vboArray[3].setTex(0.67, 0.75);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:257:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  257 |     vboArray[4].setTex(0.67, 0.75);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:261:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  261 |     vboArray[5].setTex(0.67, 0.75);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:267:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  267 |     vboArray[6].setTex(0.67, 1.0);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:275:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  275 |     vboArray[8].setTex(0.67, 0.0);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:281:24: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  281 |     vboArray[9].setTex(0.33, 1.0);
+      |                        ^~~~
+engine/hcDFragment3D.cpp:289:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  289 |     vboArray[11].setTex(0.33, 0.0);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:295:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  295 |     vboArray[12].setTex(0.33, 0.5);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:299:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  299 |     vboArray[13].setTex(0.33, 0.5);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:303:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  303 |     vboArray[14].setTex(0.33, 0.5);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:309:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  309 |     vboArray[15].setTex(0.67, 0.5);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:313:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  313 |     vboArray[16].setTex(0.67, 0.5);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:317:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  317 |     vboArray[17].setTex(0.67, 0.5);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:327:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  327 |     vboArray[19].setTex(0.67, 0.25);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:331:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.7000000000000004e-1’ to ‘6.70000017e-1f’ [-Wfloat-conversion]
+  331 |     vboArray[20].setTex(0.67, 0.25);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:341:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  341 |     vboArray[22].setTex(0.33, 0.25);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:345:25: warning: conversion from ‘double’ to ‘float’ changes value from ‘3.3000000000000002e-1’ to ‘3.30000013e-1f’ [-Wfloat-conversion]
+  345 |     vboArray[23].setTex(0.33, 0.25);
+      |                         ^~~~
+engine/hcDFragment3D.cpp:415:50: warning: declaration of ‘radius’ shadows a member of ‘hcDSphere3D’ [-Wshadow]
+  415 | hcDSphere3D::hcDSphere3D(const Vec3D &pos, float radius)
+      |                                            ~~~~~~^~~~~~
+In file included from ./engine/math/hcSphere.h:9,
+                 from ./engine/hcDFragment3D.h:9:
+   32 |     float radius = 0.0f;                                        /*!< \brief the radius, stored as float (see the file documentation)    */
+      |           ^~~~~~
+engine/hcDFragment3D.cpp:415:39: warning: declaration of ‘pos’ shadows a member of ‘hcDSphere3D’ [-Wshadow]
+  415 | hcDSphere3D::hcDSphere3D(const Vec3D &pos, float radius)
+      |                          ~~~~~~~~~~~~~^~~
+   31 |     Vec<dim, hcFloat> pos;                                      /*!< \brief the centre                                                                                          */
+      |                       ^~~
+engine/hcDFragment3D.cpp:439:61: warning: declaration of ‘los’ shadows a member of ‘hcDSphere3D’ [-Wshadow]
+  439 | void hcDSphere3D::init(const Vec3D &pos, float radius, uint los){
+      |                                                        ~~~~~^~~
+   58 |     uint los;
+      |          ^~~
+engine/hcDFragment3D.cpp:439:48: warning: declaration of ‘radius’ shadows a member of ‘hcDSphere3D’ [-Wshadow]
+  439 | void hcDSphere3D::init(const Vec3D &pos, float radius, uint los){
+      |                                          ~~~~~~^~~~~~
+   32 |     float radius = 0.0f;                                        /*!< \brief the radius, stored as float (see the file documentation)    */
+      |           ^~~~~~
+engine/hcDFragment3D.cpp:439:37: warning: declaration of ‘pos’ shadows a member of ‘hcDSphere3D’ [-Wshadow]
+  439 | void hcDSphere3D::init(const Vec3D &pos, float radius, uint los){
+      |                        ~~~~~~~~~~~~~^~~
+   31 |     Vec<dim, hcFloat> pos;                                      /*!< \brief the centre                                                                                          */
+      |                       ^~~
+engine/hcDFragment3D.cpp:492:40: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  492 |     float degSpacingTheta       = PI/2 / (los + 1);
+      |                                   ~~~~~^~~~~~~~~~~
+engine/hcDFragment3D.cpp:504:37: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  504 |         theta = degSpacingTheta * (i+1);
+      |                                   ~~^~~
+engine/hcDFragment3D.cpp:505:30: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  505 |         degSpacingPhi = 2*PI / (4*(i+1));
+      |                         ~~~~~^~~~~~~~~~~
+engine/hcDFragment3D.cpp:508:19: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  508 |             phi = j * degSpacingPhi;
+      |                   ^
+engine/hcDFragment3D.cpp:513:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  513 |             vboArray[vbo_obj_data_ptr].setTex(phi / (2*PI), 1.0-theta/PI);
+      |                                               ~~~~^~~~~~~~
+engine/hcDFragment3D.cpp:513:64: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  513 |             vboArray[vbo_obj_data_ptr].setTex(phi / (2*PI), 1.0-theta/PI);
+      |                                                             ~~~^~~~~~~~~
+engine/hcDFragment3D.cpp:565:40: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  565 |         theta = PI - degSpacingTheta * i;
+      |                                        ^
+engine/hcDFragment3D.cpp:565:20: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  565 |         theta = PI - degSpacingTheta * i;
+      |                 ~~~^~~~~~~~~~~~~~~~~~~~~
+engine/hcDFragment3D.cpp:566:30: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  566 |         degSpacingPhi = 2*PI / (4*i);
+      |                         ~~~~~^~~~~~~
+engine/hcDFragment3D.cpp:572:19: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  572 |             phi = j * degSpacingPhi;
+      |                   ^
+engine/hcDFragment3D.cpp:574:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  574 |             vboArray[vbo_obj_data_ptr].setTex(phi / (2*PI), 1.0-theta/PI);
+      |                                               ~~~~^~~~~~~~
+engine/hcDFragment3D.cpp:574:64: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  574 |             vboArray[vbo_obj_data_ptr].setTex(phi / (2*PI), 1.0-theta/PI);
+      |                                                             ~~~^~~~~~~~~
+engine/hcDFragment3D.cpp:680:63: warning: declaration of ‘los’ shadows a member of ‘hcDCylinder3D’ [-Wshadow]
+  680 | hcDCylinder3D::hcDCylinder3D(float radius, float height, uint los, uint color) :
+      |                                                          ~~~~~^~~
+  100 |     uint los;
+      |          ^~~
+engine/hcDFragment3D.cpp:680:50: warning: declaration of ‘height’ shadows a member of ‘hcDCylinder3D’ [-Wshadow]
+  680 | hcDCylinder3D::hcDCylinder3D(float radius, float height, uint los, uint color) :
+      |                                            ~~~~~~^~~~~~
+In file included from ./engine/hcDFragment3D.h:7:
+   18 |     hcFloat height = 1.0;       /*!< \brief the extent along the axis   */
+      |             ^~~~~~
+engine/hcDFragment3D.cpp:680:36: warning: declaration of ‘radius’ shadows a member of ‘hcDCylinder3D’ [-Wshadow]
+  680 | hcDCylinder3D::hcDCylinder3D(float radius, float height, uint los, uint color) :
+      |                              ~~~~~~^~~~~~
+   17 |     hcFloat radius = 1.0;       /*!< \brief the radius of the base      */
+      |             ^~~~~~
+engine/hcDFragment3D.cpp:688:21: warning: base ‘hcDFragment3D’ will be initialized after [-Wreorder]
+  688 |     hcCylinder(other)
+      |                     ^
+engine/hcDFragment3D.cpp:688:21: warning:   base ‘hcCylinder’ [-Wreorder]
+engine/hcDFragment3D.cpp:686:1: warning:   when initialized here [-Wreorder]
+  686 | hcDCylinder3D::hcDCylinder3D(const hcDCylinder3D &other) :
+      | ^~~~~~~~~~~~~
+engine/hcDFragment3D.cpp:706:63: warning: declaration of ‘los’ shadows a member of ‘hcDCylinder3D’ [-Wshadow]
+  706 | void hcDCylinder3D::init(hcFloat radius, hcFloat height, uint los, uint color){
+      |                                                          ~~~~~^~~
+  100 |     uint los;
+      |          ^~~
+engine/hcDFragment3D.cpp:706:50: warning: declaration of ‘height’ shadows a member of ‘hcDCylinder3D’ [-Wshadow]
+  706 | void hcDCylinder3D::init(hcFloat radius, hcFloat height, uint los, uint color){
+   18 |     hcFloat height = 1.0;       /*!< \brief the extent along the axis   */
+      |             ^~~~~~
+engine/hcDFragment3D.cpp:706:34: warning: declaration of ‘radius’ shadows a member of ‘hcDCylinder3D’ [-Wshadow]
+  706 | void hcDCylinder3D::init(hcFloat radius, hcFloat height, uint los, uint color){
+   17 |     hcFloat radius = 1.0;       /*!< \brief the radius of the base      */
+      |             ^~~~~~
+engine/hcDFragment3D.cpp:732:25: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  732 |     TFfrag.scaleAxis(0, radius);
+      |                         ^~~~~~
+engine/hcDFragment3D.cpp:733:25: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  733 |     TFfrag.scaleAxis(1, radius);
+      |                         ^~~~~~
+engine/hcDFragment3D.cpp:734:25: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  734 |     TFfrag.scaleAxis(2, height);
+      |                         ^~~~~~
+engine/hcDFragment3D.cpp:741:51: warning: declaration of ‘height’ shadows a member of ‘hcDCylinder3D’ [-Wshadow]
+  741 | void hcDCylinder3D::scale(hcFloat radius, hcFloat height)
+   18 |     hcFloat height = 1.0;       /*!< \brief the extent along the axis   */
+      |             ^~~~~~
+engine/hcDFragment3D.cpp:741:35: warning: declaration of ‘radius’ shadows a member of ‘hcDCylinder3D’ [-Wshadow]
+  741 | void hcDCylinder3D::scale(hcFloat radius, hcFloat height)
+   17 |     hcFloat radius = 1.0;       /*!< \brief the radius of the base      */
+      |             ^~~~~~
+engine/hcDFragment3D.cpp:746:29: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  746 |         TFfrag.scaleAxis(0, radius);
+      |                             ^~~~~~
+engine/hcDFragment3D.cpp:747:29: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  747 |         TFfrag.scaleAxis(1, radius);
+      |                             ^~~~~~
+engine/hcDFragment3D.cpp:748:29: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  748 |         TFfrag.scaleAxis(2, height);
+      |                             ^~~~~~
+engine/hcDFragment3D.cpp:764:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  764 |         vboArray[i].setPos(cosf(phi), sinf(phi), 0.0);
+      |                                 ^~~
+engine/hcDFragment3D.cpp:764:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  764 |         vboArray[i].setPos(cosf(phi), sinf(phi), 0.0);
+      |                                            ^~~
+engine/hcDFragment3D.cpp:765:37: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  765 |         vboArray[i].setTex(0.0, phi / (2* PI));
+      |                                 ~~~~^~~~~~~~~
+engine/hcDFragment3D.cpp:766:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  766 |         vboArray[i].setNorm(cosf(phi), sinf(phi), 0.0);
+      |                                  ^~~
+engine/hcDFragment3D.cpp:766:45: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  766 |         vboArray[i].setNorm(cosf(phi), sinf(phi), 0.0);
+      |                                             ^~~
+engine/hcDFragment3D.cpp:768:37: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  768 |         vboArray[i+los].setPos(cosf(phi), sinf(phi), 1.0);
+      |                                     ^~~
+engine/hcDFragment3D.cpp:768:48: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  768 |         vboArray[i+los].setPos(cosf(phi), sinf(phi), 1.0);
+      |                                                ^~~
+engine/hcDFragment3D.cpp:769:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  769 |         vboArray[i+los].setTex(1.0, phi / (2* PI));
+      |                                     ~~~~^~~~~~~~~
+engine/hcDFragment3D.cpp:770:38: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  770 |         vboArray[i+los].setNorm(cosf(phi), sinf(phi), 0.0);
+      |                                      ^~~
+engine/hcDFragment3D.cpp:770:49: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  770 |         vboArray[i+los].setNorm(cosf(phi), sinf(phi), 0.0);
+      |                                                 ^~~
+engine/hcDFragment3D.cpp:844:27: warning: conversion from ‘double’ to ‘float’ changes value from ‘2.0e-2’ to ‘1.99999996e-2f’ [-Wfloat-conversion]
+  844 | const float vectorWidth = 0.02;
+      |                           ^~~~
+engine/hcDFragment3D.cpp:848:14: warning: base ‘hcDCylinder3D’ will be initialized after [-Wreorder]
+  848 |     Vec3D(vec)
+      |              ^
+engine/hcDFragment3D.cpp:848:14: warning:   base ‘Vec3D’ [-Wreorder]
+engine/hcDFragment3D.cpp:846:1: warning:   when initialized here [-Wreorder]
+  846 | hcDVector3D::hcDVector3D(const Vec3D &vec, uint color) :
+      | ^~~~~~~~~~~
+engine/hcDFragment3D.cpp:847:42: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  847 |     hcDCylinder3D(vectorWidth, vec.length()),
+      |                                ~~~~~~~~~~^~
+engine/hcDFragment3D.cpp:855:16: warning: base ‘hcDCylinder3D’ will be initialized after [-Wreorder]
+  855 |     Vec3D(other)
+      |                ^
+engine/hcDFragment3D.cpp:855:16: warning:   base ‘Vec3D’ [-Wreorder]
+engine/hcDFragment3D.cpp:853:1: warning:   when initialized here [-Wreorder]
+  853 | hcDVector3D::hcDVector3D(const hcDVector3D &other) :
+      | ^~~~~~~~~~~
+engine/hcDFragment3D.cpp:995:83: warning: declaration of ‘numIndices’ shadows a member of ‘hcDProjected4DObject’ [-Wshadow]
+  995 |         VecVertexData3D **vboArrayIn, uint **iboArrayIn, uint &numVertices, uint &numIndices)
+      |                                                                             ~~~~~~^~~~~~~~~~
+   86 |     uint numIndices = 0;                /*!< \brief the indices                                                                                 */
+      |          ^~~~~~~~~~
+engine/hcDFragment3D.cpp:995:64: warning: declaration of ‘numVertices’ shadows a member of ‘hcDProjected4DObject’ [-Wshadow]
+  995 |         VecVertexData3D **vboArrayIn, uint **iboArrayIn, uint &numVertices, uint &numIndices)
+      |                                                          ~~~~~~^~~~~~~~~~~
+   85 |     uint numVertices = 0;               /*!< \brief the vertices                                                                                        */
+      |          ^~~~~~~~~~~
+engine/hcDFragment3D.cpp:1018:39: warning: useless cast to type ‘class VecVertexData4D*’ [-Wuseless-cast]
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcDFragment3D.cpp:1022:47: warning: use of old-style cast to ‘class MatrixNxN<5, float>’ [-Wold-style-cast]
+      |                                               ^~~~~~~~~~
+      |                   -
+      |                   static_cast<        -
+      |                                       > (               )
+… 95 more lines
+
+check: 120 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

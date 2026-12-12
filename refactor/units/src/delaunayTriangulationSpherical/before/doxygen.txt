@@ -1,0 +1,48 @@
+# doxygen warnings for src/delaunayTriangulationSpherical.h, src/delaunayTriangulationSpherical.cpp: 38 (config 2, incomplete 8, undocumented 28)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (28)
+- `src/delaunayTriangulationSpherical.h:24` Compound SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:36` Member numTooFlat (variable) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:41` Member centerOfPoints (variable) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:42` Member triangleStruct (variable) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:45` Member SphericalDelaunyTriangulation(uint numMaxVerts, uint classID) (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:48` Member clear() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:49` Member initNULL() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:50` Member init(uint numMaxVerts) (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:52` Member numOfVerticesContainingLine(DelVert **list, uint numElements, DelPoint *p1, DelPoint *p2) (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:54` Member createNewConvexHullTriangle(DelVert *vertex, DelVert *neighborVertex, uint edgeNumber, DelPoint *newPoint, DelPoint *point0, DelPoint *point1, DelVert **newVertices, uint *numNewVertices, uint numMaxNewVerts, float maxTriangleFlatness, FILE *delTriLog) (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:67` Member insertDataPointsFromStorage(hcSet< DelPoint > &newDataPoints) (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:75` Member computeArea() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:77` Member getLargestTriangle() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:79` Member getLargestTriangleArea() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:81` Member getRadiusOfSphere() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:83` Member findBoundaryVertices() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:85` Member findBoundaryPoints() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:87` Member getCenterOfMass() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:89` Member dumpVerticesAndPointsToFile() (function) of class SphericalDelaunyTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:97` Compound MaglineTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:102` Member MaglineTriangulation(uint numMaxVerts) (function) of class MaglineTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:105` Member clear() (function) of class MaglineTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:106` Member initNULL() (function) of class MaglineTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:107` Member init(uint numMaxVerts) (function) of class MaglineTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:109` Member detVertexCharacteristics() (function) of class MaglineTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:111` Member detPointCharacteristics(bool debug=false) (function) of class MaglineTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:113` Member determineCharacteristics(bool debug=false) (function) of class MaglineTriangulation is not documented.
+- `src/delaunayTriangulationSpherical.h:115` Member exportTriangulation(hcDObject3D &visObjSurf, hcDObject3D &visObjWire, hcDObject3D &visObjVoronoi, float drawScale, textureID id) (function) of class MaglineTriangulation is not documented.
+
+## incomplete (8)
+- `src/delaunayTriangulationSpherical.h:59` parameters of member SphericalDelaunyTriangulation::insertDataPoint are not documented
+- `src/delaunayTriangulationSpherical.h:59` return type of member SphericalDelaunyTriangulation::insertDataPoint is not documented
+- `src/delaunayTriangulationSpherical.h:62` parameters of member SphericalDelaunyTriangulation::createTriangulation_proj are not documented
+- `src/delaunayTriangulationSpherical.h:62` return type of member SphericalDelaunyTriangulation::createTriangulation_proj is not documented
+- `src/delaunayTriangulationSpherical.h:65` parameters of member SphericalDelaunyTriangulation::createTriangulation are not documented
+- `src/delaunayTriangulationSpherical.h:65` return type of member SphericalDelaunyTriangulation::createTriangulation is not documented
+- `src/delaunayTriangulationSpherical.h:70` parameters of member SphericalDelaunyTriangulation::subdivideTriangulation are not documented
+- `src/delaunayTriangulationSpherical.h:73` parameters of member SphericalDelaunyTriangulation::exportTriangulation are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

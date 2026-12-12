@@ -1,0 +1,419 @@
+{
+  "files": [
+    "src/flares.h",
+    "src/flares.cpp"
+  ],
+  "classes": [
+    "Flare",
+    "FlareScribble",
+    "FlareContainer"
+  ],
+  "score": 60,
+  "counts": {
+    "medium": 15,
+    "low": 25,
+    "high": 1
+  },
+  "documented": [
+    23,
+    36
+  ],
+  "tests": [
+    "tests/test_flares.cpp:13"
+  ],
+  "by_id": {
+    "S01": 5,
+    "S04": 2,
+    "S05": 1,
+    "S07": 2,
+    "S08": 1,
+    "S09": 1,
+    "S10": 1,
+    "C01": 2,
+    "C02": 2,
+    "M01": 1,
+    "D01": 6,
+    "S02": 1,
+    "D04": 1,
+    "L10": 6,
+    "M03": 2,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "M07": 1,
+    "L04": 1,
+    "L06": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 11,
+      "subject": "Flare",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 43,
+      "subject": "Flare",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 33,
+      "subject": "Flare",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 41,
+      "subject": "Flare",
+      "message": "virtual destructor but no other virtual member and nothing derives from Flare in the project: the class is not polymorphic; drop `virtual` (keeps the type trivially destructible-friendly) or document the intended inheritance.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 45,
+      "subject": "Flare",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 24,
+      "subject": "Flare",
+      "message": "5 fundamental/pointer member(s) without default member initializer (type, mag, posInObject, scrib, scribImg): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 20,
+      "subject": "Flare",
+      "message": "9 public data member(s) (timeStart, timeStop, timeMax, pos, type, mag \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 14,
+      "subject": "Flare",
+      "message": "mutable static data (colorA, colorB, colorC, colorM, colorX): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 62,
+      "subject": "Flare",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L62, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 34,
+      "subject": "Flare",
+      "message": "2 class-type parameter(s) passed by value (Flare(Vec2D pos), init(Vec2D pos)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/flares.h",
+      "line": 29,
+      "subject": "Flare",
+      "message": "owning raw pointer member(s): scrib (hcScribble *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 11,
+      "subject": "Flare",
+      "message": "class Flare has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 14,
+      "subject": "Flare",
+      "message": "8/25 public members undocumented: colorA (L14), colorB (L15), colorC (L16), colorM (L17), colorX (L18), initNULL (L45), clear (L47), dump (L62).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 65,
+      "subject": "FlareScribble",
+      "message": "rule of five incomplete: user-defined copy_ctor/dtor; missing copy_assign/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 70,
+      "subject": "FlareScribble",
+      "message": "constructor `FlareScribble(Flare &other)` is callable with one argument and not `explicit`: `FlareScribble x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 72,
+      "subject": "FlareScribble",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 65,
+      "subject": "FlareScribble",
+      "message": "class FlareScribble has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 70,
+      "subject": "FlareScribble",
+      "message": "2/4 public members undocumented: FlareScribble (L70), ~FlareScribble (L72).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 75,
+      "subject": "FlareContainer",
+      "message": "rule of five incomplete: user-defined copy_assign/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 83,
+      "subject": "FlareContainer",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 89,
+      "subject": "FlareContainer",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 95,
+      "subject": "FlareContainer",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): determineVisibility (L95, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 92,
+      "subject": "FlareContainer",
+      "message": "1 class-type parameter(s) passed by value (addFlare(Vec2D pos)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 75,
+      "subject": "FlareContainer",
+      "message": "class FlareContainer has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/flares.h",
+      "line": 83,
+      "subject": "FlareContainer",
+      "message": "3/7 public members undocumented: ~FlareContainer (L83), operator= (L85), operator[] (L87).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 1,
+      "subject": "flares.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 34,
+      "subject": "Flare::Flare",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 49,
+      "subject": "Flare::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.h",
+      "line": 92,
+      "subject": "FlareContainer::addFlare",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 257,
+      "subject": "flares.cpp",
+      "message": "17 call(s) to strncpy (L257, L262, L267, L272 \u2026 (+13)): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/flares.cpp",
+      "line": 279,
+      "subject": "flares.cpp",
+      "message": "1 call(s) to sprintf (L279): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/flares.cpp",
+      "line": 110,
+      "subject": "flares.cpp",
+      "message": "5 `new` and 1 `delete` expression(s) (L110, L190, L234, L387, L404, L119): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 71,
+      "subject": "flares.cpp",
+      "message": "8 use(s) of NULL: `nullptr` (L71, L72, L126, L128 \u2026 (+4)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 371,
+      "subject": "flares.cpp",
+      "message": "2 C-style cast(s) (L371, L402): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 223,
+      "subject": "flares.cpp",
+      "message": "7 fixed char buffer(s) (L223, L224, L225, L226 \u2026 (+3)): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 26,
+      "subject": "flares.cpp",
+      "message": "8 write(s) to std streams outside dump/print functions (L26, L118, L129, L162, L167, L203 \u2026 (+2)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 431,
+      "subject": "flares.cpp",
+      "message": "marker: TODO: uncomment this for flares to be visible",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 40,
+      "subject": "Flare::Flare",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 81,
+      "subject": "Flare::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 213,
+      "subject": "FlareContainer::init",
+      "message": "165-line function.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/flares.cpp",
+      "line": 379,
+      "subject": "FlareContainer::addFlare",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,1462 @@
+{
+  "command": "/usr/bin/clang-tidy src/spice.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/spice\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/spice.h",
+      "line": 12,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Spicer' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/spice.h",
+      "line": 35,
+      "col": 23,
+      "kind": "warning",
+      "message": "parameter 'posIn' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions",
+      "check": "readability-avoid-const-params-in-decls"
+    },
+    {
+      "file": "src/spice.h",
+      "line": 38,
+      "col": 6,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.h",
+      "line": 38,
+      "col": 33,
+      "kind": "warning",
+      "message": "parameter 'state' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions",
+      "check": "readability-avoid-const-params-in-decls"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 8,
+      "col": 25,
+      "kind": "warning",
+      "message": "macro 'FILE_SIZE' used to declare a constant; consider using a 'constexpr' constant",
+      "check": "cppcoreguidelines-macro-usage"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 9,
+      "col": 25,
+      "kind": "warning",
+      "message": "macro 'WORD_SIZE' used to declare a constant; consider using a 'constexpr' constant",
+      "check": "cppcoreguidelines-macro-usage"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 10,
+      "col": 25,
+      "kind": "warning",
+      "message": "macro 'MAXPTS' used to declare a constant; consider using a 'constexpr' constant",
+      "check": "cppcoreguidelines-macro-usage"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 13,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 15,
+      "col": 9,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial default constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 18,
+      "col": 9,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial copy constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 35,
+      "col": 3,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 35,
+      "col": 17,
+      "kind": "warning",
+      "message": "1841 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 36,
+      "col": 21,
+      "kind": "warning",
+      "message": "1841 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 36,
+      "col": 27,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 37,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 47,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 47,
+      "col": 19,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 48,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 48,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 48,
+      "col": 19,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 49,
+      "col": 19,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 49,
+      "col": 22,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 78,
+      "col": 15,
+      "kind": "warning",
+      "message": "method 'getPos' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 80,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 80,
+      "col": 16,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 81,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 81,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 82,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 82,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 82,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 83,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 83,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 83,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 84,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'et' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 84,
+      "col": 18,
+      "kind": "warning",
+      "message": "variable 'lt' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 85,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 86,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 87,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 88,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 90,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 90,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 91,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 91,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 92,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 92,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 93,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 95,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 95,
+      "col": 21,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 95,
+      "col": 26,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 95,
+      "col": 32,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 95,
+      "col": 37,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 105,
+      "col": 23,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 106,
+      "col": 23,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 107,
+      "col": 23,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 112,
+      "col": 15,
+      "kind": "warning",
+      "message": "method 'getHGCpos' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 114,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 114,
+      "col": 16,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 115,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 115,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 116,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 116,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 116,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 117,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 117,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 117,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 118,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'et' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 118,
+      "col": 18,
+      "kind": "warning",
+      "message": "variable 'lt' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 119,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 120,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 121,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 124,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 124,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 125,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 125,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 126,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 128,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 128,
+      "col": 23,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 128,
+      "col": 28,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 128,
+      "col": 41,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 133,
+      "col": 23,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 134,
+      "col": 23,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 135,
+      "col": 23,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 140,
+      "col": 15,
+      "kind": "warning",
+      "message": "method 'HAE2HGC' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 142,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 142,
+      "col": 22,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 142,
+      "col": 35,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 143,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 143,
+      "col": 20,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 143,
+      "col": 23,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 144,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 145,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'et' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 152,
+      "col": 10,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 159,
+      "col": 11,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 161,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 161,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 162,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 164,
+      "col": 40,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 172,
+      "col": 18,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 173,
+      "col": 19,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 182,
+      "col": 6,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 188,
+      "col": 10,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 190,
+      "col": 9,
+      "kind": "warning",
+      "message": "avoid repeating the return type from the declaration; use a braced initializer list instead",
+      "check": "modernize-return-braced-init-list"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 200,
+      "col": 5,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 200,
+      "col": 25,
+      "kind": "warning",
+      "message": "method 'transformFrame' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 202,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 202,
+      "col": 22,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 202,
+      "col": 35,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 203,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 203,
+      "col": 20,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 203,
+      "col": 23,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 204,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 205,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'et' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 212,
+      "col": 10,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 212,
+      "col": 22,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 219,
+      "col": 11,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 221,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 221,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 222,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 224,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 226,
+      "col": 6,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 226,
+      "col": 31,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 233,
+      "col": 18,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 234,
+      "col": 19,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 242,
+      "col": 9,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 242,
+      "col": 23,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 247,
+      "col": 14,
+      "kind": "warning",
+      "message": "method 'testfunc' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 249,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'et' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 250,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'etbeg' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 251,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'etend' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 252,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'delta' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 253,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'lt1' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 254,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'lt2' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 255,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 255,
+      "col": 34,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 256,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 256,
+      "col": 34,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 257,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 258,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 260,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 261,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 262,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 263,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 264,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 265,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 266,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 267,
+      "col": 27,
+      "kind": "warning",
+      "message": "variable 'corr' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 268,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'ref' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 270,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'cont' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 272,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'i' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 290,
+      "col": 40,
+      "kind": "warning",
+      "message": "1000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 292,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 292,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 293,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 293,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 295,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 295,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 296,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 296,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 297,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 297,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 303,
+      "col": 14,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 304,
+      "col": 14,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 305,
+      "col": 40,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 306,
+      "col": 40,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 320,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 330,
+      "col": 16,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 330,
+      "col": 38,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 330,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 331,
+      "col": 16,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 331,
+      "col": 38,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 331,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 354,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 354,
+      "col": 19,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 355,
+      "col": 38,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 358,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 359,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 367,
+      "col": 39,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 368,
+      "col": 40,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 372,
+      "col": 55,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/spice.cpp",
+      "line": 380,
+      "col": 22,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 54,
+    "cppcoreguidelines-avoid-magic-numbers": 47,
+    "modernize-avoid-c-arrays": 30,
+    "cert-err33-c": 18,
+    "cppcoreguidelines-init-variables": 16,
+    "readability-convert-member-functions-to-static": 5,
+    "cppcoreguidelines-macro-usage": 3,
+    "readability-avoid-const-params-in-decls": 2,
+    "modernize-use-equals-default": 2,
+    "cppcoreguidelines-special-member-functions": 1,
+    "google-build-using-namespace": 1,
+    "modernize-return-braced-init-list": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

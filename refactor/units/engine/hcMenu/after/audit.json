@@ -1,0 +1,373 @@
+{
+  "files": [
+    "engine/hcMenu.h",
+    "engine/hcMenu.cpp"
+  ],
+  "classes": [
+    "hcMenuSizeStruct",
+    "hcMenuPayload",
+    "hcSlider",
+    "hcMenuLabel",
+    "hcMenuImage",
+    "hcMenuScribbleImage",
+    "hcCheckbox",
+    "hcMenuEntry",
+    "hcMenuLooseCollection",
+    "hcTable",
+    "hcMenu",
+    "hcMenu2D"
+  ],
+  "score": 35,
+  "counts": {
+    "low": 35,
+    "info": 1
+  },
+  "documented": [
+    157,
+    157
+  ],
+  "tests": [
+    "tests/test_drawfunc.cpp:12",
+    "tests/test_hcMenu.cpp:18",
+    "tests/support/globals.cpp:14"
+  ],
+  "by_id": {
+    "S09": 11,
+    "C05": 7,
+    "S10": 2,
+    "D02": 3,
+    "S06": 1,
+    "S05": 1,
+    "C02": 2,
+    "D03": 1,
+    "L11": 6,
+    "L01": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 39,
+      "subject": "hcMenuSizeStruct",
+      "message": "3 public data member(s) (aspectRatio, maxRelWidth, minRelWidth) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 90,
+      "subject": "hcMenuPayload",
+      "message": "5 public data member(s) (position, size, externPrepare, externUpdate, imgDraw) next to 14 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 114,
+      "subject": "hcMenuPayload",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 185,
+      "subject": "hcSlider",
+      "message": "1 public data member(s) (pos) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 214,
+      "subject": "hcMenuLabel",
+      "message": "3 public data member(s) (bgColor, textColor, text) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 213,
+      "subject": "hcMenuLabel",
+      "message": "mutable static data (font): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 241,
+      "subject": "hcMenuLabel",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn, setText) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 260,
+      "subject": "hcMenuLabel",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 300,
+      "subject": "hcMenuImage",
+      "message": "2 virtual function(s) in a derived class without `override` (loadFromFile, loadSingleColor): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 277,
+      "subject": "hcMenuImage",
+      "message": "2 public data member(s) (original, actual) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 287,
+      "subject": "hcMenuImage",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn, loadFromFile) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 320,
+      "subject": "hcMenuScribbleImage",
+      "message": "1 public data member(s) (scribbles) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 328,
+      "subject": "hcMenuScribbleImage",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadFromFile, removeScribble, extractScribble, hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 393,
+      "subject": "hcCheckbox",
+      "message": "3 public data member(s) (active, checked, checked_last) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 382,
+      "subject": "hcCheckbox",
+      "message": "mutable static data (imageUnchecked, imageChecked, drawImageUnchecked, drawImageChecked, imageOutputWidthUnchecked, imageOutputHeightUnchecked): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 417,
+      "subject": "hcCheckbox",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 442,
+      "subject": "hcMenuEntry",
+      "message": "13 public data member(s) (payloads, activeCursor, scrollVert, scrollHorz, relPosSBVert, relPosSBHor \u2026) next to 16 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 550,
+      "subject": "hcMenuLooseCollection",
+      "message": "1 public data member(s) (relLabelHeight) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 568,
+      "subject": "hcMenuLooseCollection",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 608,
+      "subject": "hcTable",
+      "message": "12 public data member(s) (padding, numRows, numCols, pixWidthCellsReq, pixHeightCellsReq, pixWidthColsReq \u2026) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 643,
+      "subject": "hcTable",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 675,
+      "subject": "hcTable",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 694,
+      "subject": "hcMenu",
+      "message": "virtual destructor but no other virtual member and nothing derives from hcMenu in the project: the class is not polymorphic; drop `virtual` (keeps the type trivially destructible-friendly) or document the intended inheritance.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 691,
+      "subject": "hcMenu",
+      "message": "1 class-type parameter(s) passed by value (hcMenu(std::unique_ptr<hcMenuEntry> menuRoot)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D03",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 692,
+      "subject": "hcMenu",
+      "message": "hcMenu: \\param names ['menuRoot'] vs signature ['other'].",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 713,
+      "subject": "hcMenu2D",
+      "message": "9 public data member(s) (pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, relPosition, font \u2026) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 733,
+      "subject": "hcMenu2D",
+      "message": "2 class-type parameter(s) passed by value (hcMenu2D(std::unique_ptr<hcMenuEntry> menuRoot), draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 758,
+      "subject": "hcMenu2D",
+      "message": "6 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 131,
+      "subject": "hcMenuPayload::clickHitPayload",
+      "message": "2 bool parameters (clickHitVerticalScrollbar, clickHitHorizontalScrollbar).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 405,
+      "subject": "hcCheckbox::hcCheckbox",
+      "message": "2 bool parameters (flag, isActive).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 663,
+      "subject": "hcTable::clickHitPayload",
+      "message": "2 bool parameters (clickHitVerticalScrollbar, clickHitHorizontalScrollbar).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcMenu.cpp",
+      "line": 13,
+      "subject": "hcMenu.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 140,
+      "subject": "hcMenuPayload::clickHitPayload",
+      "message": "2 bool parameters (clickHitVerticalScrollbar, clickHitHorizontalScrollbar): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 462,
+      "subject": "hcCheckbox::hcCheckbox",
+      "message": "2 bool parameters (flag, isActive): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1162,
+      "subject": "hcTable::hasToBeRedrawn",
+      "message": "158-line function.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1347,
+      "subject": "hcTable::clickHitPayload",
+      "message": "2 bool parameters (clickHitVerticalScrollbar, clickHitHorizontalScrollbar): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    }
+  ]
+}

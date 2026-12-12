@@ -1,0 +1,60 @@
+# doxygen warnings for engine/textureContainer.h, engine/textureContainer.cpp: 48 (config 2, incomplete 26, param-mismatch 1, undocumented 19)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (19)
+- `engine/textureContainer.h:38` Member operator=(const hcTextureStruct &other) (function) of class hcTextureStruct is not documented.
+- `engine/textureContainer.h:40` Member clear() (function) of class hcTextureStruct is not documented.
+- `engine/textureContainer.h:41` Member initNULL() (function) of class hcTextureStruct is not documented.
+- `engine/textureContainer.h:160` Compound TextureContainer is not documented.
+- `engine/textureContainer.h:163` Member TextureContainer(uint num=8) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:164` Member TextureContainer(const TextureContainer &other) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:167` Member operator=(const TextureContainer &other) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:169` Member clear() (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:170` Member initNULL() (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:172` Member clear(uint n) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:173` Member initArrays() (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:174` Member freeArrays() (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:179` Member addMonoTexture(uint color) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:191` Member rmTexture(uint n=0) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:192` Member pushToGPU() (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:193` Member loadStdTex(int id) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:195` Member addTexFromFile(const char *filename, bool mipmap=false) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:196` Member addFITSTexFromFile(const char *filename) (function) of class TextureContainer is not documented.
+- `engine/textureContainer.h:197` Member addFITSTexFromFileConverted(const char *filename) (function) of class TextureContainer is not documented.
+
+## incomplete (26)
+- `engine/textureContainer.cpp:111` parameters of member hcTextureStruct::init are not documented
+- `engine/textureContainer.cpp:144` return type of member hcTextureStruct::load is not documented
+- `engine/textureContainer.cpp:206` parameters of member hcTextureStruct::initMonoTexture2D are not documented
+- `engine/textureContainer.cpp:229` parameters of member hcTextureStruct::initTexture2D are not documented
+- `engine/textureContainer.cpp:527` parameters of member TextureContainer::init are not documented
+- `engine/textureContainer.h:35` parameters of member hcTextureStruct::hcTextureStruct are not documented
+- `engine/textureContainer.h:54` parameters of member hcTextureStruct::initTextureRange are not documented
+- `engine/textureContainer.h:54` return type of member hcTextureStruct::initTextureRange is not documented
+- `engine/textureContainer.h:58` parameters of member hcTextureStruct::initFITSTexture2D are not documented
+- `engine/textureContainer.h:58` return type of member hcTextureStruct::initFITSTexture2D is not documented
+- `engine/textureContainer.h:61` parameters of member hcTextureStruct::transformGreyscale2color are not documented
+- `engine/textureContainer.h:61` return type of member hcTextureStruct::transformGreyscale2color is not documented
+- `engine/textureContainer.h:64` parameters of member hcTextureStruct::sphericalPadding are not documented
+- `engine/textureContainer.h:64` return type of member hcTextureStruct::sphericalPadding is not documented
+- `engine/textureContainer.h:67` parameters of member hcTextureStruct::sphericalPadding are not documented
+- `engine/textureContainer.h:67` return type of member hcTextureStruct::sphericalPadding is not documented
+- `engine/textureContainer.h:70` parameters of member hcTextureStruct::setAlpha are not documented
+- `engine/textureContainer.h:70` return type of member hcTextureStruct::setAlpha is not documented
+- `engine/textureContainer.h:177` parameters of member TextureContainer::getTextureFrom are not documented
+- `engine/textureContainer.h:177` return type of member TextureContainer::getTextureFrom is not documented
+- `engine/textureContainer.h:183` parameters of member TextureContainer::addTexture2D are not documented
+- `engine/textureContainer.h:183` return type of member TextureContainer::addTexture2D is not documented
+- `engine/textureContainer.h:186` parameters of member TextureContainer::addTexture2D are not documented
+- `engine/textureContainer.h:186` return type of member TextureContainer::addTexture2D is not documented
+- `engine/textureContainer.h:189` parameters of member TextureContainer::addTextureRange are not documented
+- `engine/textureContainer.h:189` return type of member TextureContainer::addTextureRange is not documented
+
+## param-mismatch (1)
+- `engine/textureContainer.cpp:527` found documented return type for TextureContainer::init that does not return anything
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

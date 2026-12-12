@@ -1,0 +1,50 @@
+# doxygen warnings for src/pfss.h, src/pfss.cpp: 40 (config 2, incomplete 21, undocumented 17)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (17)
+- `src/pfss.h:37` Member initNULL() (function) of class PFSSsolution_SHC is not documented.
+- `src/pfss.h:38` Member clear() (function) of class PFSSsolution_SHC is not documented.
+- `src/pfss.h:39` Member init(uint order, hcFloat r_ss)=0 (function) of class PFSSsolution_SHC is not documented.
+- `src/pfss.h:54` Compound PFSSsolution_SHC_sun is not documented.
+- `src/pfss.h:64` Member init(uint order, hcFloat r_ss) (function) of class PFSSsolution_SHC_sun is not documented.
+- `src/pfss.h:69` Compound PFSSsolution_SHC_hoek is not documented.
+- `src/pfss.h:73` Member PFSSsolution_SHC_hoek(const PFSSsolution_SHC_hoek &other) (function) of class PFSSsolution_SHC_hoek is not documented.
+- `src/pfss.h:76` Member operator=(const PFSSsolution_SHC_hoek &other) (function) of class PFSSsolution_SHC_hoek is not documented.
+- `src/pfss.h:79` Member init(uint order, hcFloat r_ss) (function) of class PFSSsolution_SHC_hoek is not documented.
+- `src/pfss.h:100` Member CSSS_magfield(const char *filename) (function) of class CSSS_magfield is not documented.
+- `src/pfss.h:105` Member initNULL() (function) of class CSSS_magfield is not documented.
+- `src/pfss.h:106` Member clear() (function) of class CSSS_magfield is not documented.
+- `src/pfss.h:107` Member init(uint order) (function) of class CSSS_magfield is not documented.
+- `src/pfss.h:109` Member eval(const Vec3D &pos, Vec3D &result) (function) of class CSSS_magfield is not documented.
+- `src/pfss.h:111` Member load(const char *filename) (function) of class CSSS_magfield is not documented.
+- `src/pfss.h:112` Member exportCoefficients(const char *filename) (function) of class CSSS_magfield is not documented.
+- `src/pfss.h:115` Member dump() (function) of class CSSS_magfield is not documented.
+
+## incomplete (21)
+- `src/pfss.cpp:131` parameters of member PFSSsolution_SHC::determineCoefficientsFromPhotMagfield are not documented
+- `src/pfss.h:30` parameters of member PFSSsolution_SHC::PFSSsolution_SHC are not documented
+- `src/pfss.h:32` parameters of member PFSSsolution_SHC::PFSSsolution_SHC are not documented
+- `src/pfss.h:35` parameters of member PFSSsolution_SHC::operator= are not documented
+- `src/pfss.h:35` return type of member PFSSsolution_SHC::operator= is not documented
+- `src/pfss.h:42` parameters of member PFSSsolution_SHC::eval are not documented
+- `src/pfss.h:42` parameters of member PFSSsolution_SHC_hoek::eval are not documented
+- `src/pfss.h:42` parameters of member PFSSsolution_SHC_sun::eval are not documented
+- `src/pfss.h:45` parameters of member PFSSsolution_SHC::importCoefficients are not documented
+- `src/pfss.h:45` return type of member PFSSsolution_SHC::importCoefficients is not documented
+- `src/pfss.h:48` parameters of member PFSSsolution_SHC::exportCoefficients are not documented
+- `src/pfss.h:58` parameters of member PFSSsolution_SHC_sun::PFSSsolution_SHC_sun are not documented
+- `src/pfss.h:61` parameters of member PFSSsolution_SHC_sun::operator= are not documented
+- `src/pfss.h:61` return type of member PFSSsolution_SHC_sun::operator= is not documented
+- `src/pfss.h:62` parameters of member PFSSsolution_SHC_sun::operator- are not documented
+- `src/pfss.h:62` return type of member PFSSsolution_SHC_sun::operator- is not documented
+- `src/pfss.h:77` parameters of member PFSSsolution_SHC_hoek::operator- are not documented
+- `src/pfss.h:77` return type of member PFSSsolution_SHC_hoek::operator- is not documented
+- `src/pfss.h:99` parameters of member CSSS_magfield::CSSS_magfield are not documented
+- `src/pfss.h:103` parameters of member CSSS_magfield::operator= are not documented
+- `src/pfss.h:103` return type of member CSSS_magfield::operator= is not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

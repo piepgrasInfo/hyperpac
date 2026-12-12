@@ -1,0 +1,128 @@
+# engine/hcImage
+$ /usr/bin/clang-tidy engine/hcImage.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcImage\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 107 diagnostic(s) in 9 check(s)
+
+## cppcoreguidelines-init-variables (42)
+- `engine/hcImage.cpp:41` variable 'rDst' is not initialized
+- `engine/hcImage.cpp:41` variable 'gDst' is not initialized
+- `engine/hcImage.cpp:41` variable 'bDst' is not initialized
+- `engine/hcImage.cpp:41` variable 'aDst' is not initialized
+- `engine/hcImage.cpp:42` variable 'rSrc' is not initialized
+- `engine/hcImage.cpp:42` variable 'gSrc' is not initialized
+- `engine/hcImage.cpp:42` variable 'bSrc' is not initialized
+- `engine/hcImage.cpp:42` variable 'aSrc' is not initialized
+- `engine/hcImage.cpp:184` variable 'x' is not initialized
+- `engine/hcImage.cpp:184` variable 'y' is not initialized
+- `engine/hcImage.cpp:340` variable 'r_ij' is not initialized
+- `engine/hcImage.cpp:340` variable 'g_ij' is not initialized
+- `engine/hcImage.cpp:340` variable 'b_ij' is not initialized
+- `engine/hcImage.cpp:340` variable 'a_ij' is not initialized
+- `engine/hcImage.cpp:340` variable 'r_ipj' is not initialized
+- `engine/hcImage.cpp:340` variable 'g_ipj' is not initialized
+- `engine/hcImage.cpp:340` variable 'b_ipj' is not initialized
+- `engine/hcImage.cpp:340` variable 'a_ipj' is not initialized
+- `engine/hcImage.cpp:341` variable 'r_ijp' is not initialized
+- `engine/hcImage.cpp:341` variable 'g_ijp' is not initialized
+- `engine/hcImage.cpp:341` variable 'b_ijp' is not initialized
+- `engine/hcImage.cpp:341` variable 'a_ijp' is not initialized
+- `engine/hcImage.cpp:341` variable 'r_ipjp' is not initialized
+- `engine/hcImage.cpp:341` variable 'g_ipjp' is not initialized
+- `engine/hcImage.cpp:341` variable 'b_ipjp' is not initialized
+- `engine/hcImage.cpp:341` variable 'a_ipjp' is not initialized
+- `engine/hcImage.cpp:434` variable 'r' is not initialized
+- `engine/hcImage.cpp:434` variable 'g' is not initialized
+- `engine/hcImage.cpp:434` variable 'b' is not initialized
+- `engine/hcImage.cpp:434` variable 'a' is not initialized
+- `engine/hcImage.cpp:460` variable 'r1' is not initialized
+- `engine/hcImage.cpp:460` variable 'r2' is not initialized
+- `engine/hcImage.cpp:460` variable 'g1' is not initialized
+- `engine/hcImage.cpp:460` variable 'g2' is not initialized
+- `engine/hcImage.cpp:460` variable 'b1' is not initialized
+- `engine/hcImage.cpp:460` variable 'b2' is not initialized
+- `engine/hcImage.cpp:460` variable 'a1' is not initialized
+- `engine/hcImage.cpp:460` variable 'a2' is not initialized
+- `engine/hcImage.cpp:531` variable 'r' is not initialized
+- `engine/hcImage.cpp:531` variable 'g' is not initialized
+- … +2 more
+
+## cppcoreguidelines-avoid-magic-numbers (33)
+- `engine/hcImage.cpp:34` 255.0f is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:132` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:133` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:133` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:141` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:141` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:171` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:172` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:174` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:177` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:274` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:274` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:275` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:297` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:297` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:298` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:386` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:402` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:402` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:465` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:465` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:522` 32 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:584` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:912` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:913` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:956` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:957` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:1026` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:1026` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:1032` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:1038` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:1058` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcImage.cpp:1058` 0.1 is a magic number; consider replacing it with a named constant
+
+## misc-const-correctness (11)
+- `engine/hcImage.cpp:195` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:201` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:450` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:507` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:551` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:562` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:568` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:631` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:647` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:705` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcImage.cpp:715` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## bugprone-derived-method-shadowing-base-method (8)
+- `engine/hcImage.h:285` 'hcImageRGBA::dump' shadows method with the same name in class 'hcImage<unsigned int>'
+- `engine/hcImage.h:424` 'hcImageFloat::dump' shadows method with the same name in class 'hcImage<double>'
+- `engine/hcImage.h:444` 'hcImageVec3D::dump' shadows method with the same name in class 'hcImage<Vec3D>'
+- `engine/hcImage.h:463` 'hcImageInt::dump' shadows method with the same name in class 'hcImage<int>'
+- `engine/hcImage.h:482` 'hcImageBool::dump' shadows method with the same name in class 'hcImage<bool>'
+- `engine/hcImage.h:707` 'hcScribble::dump' shadows method with the same name in class 'hcImageRGBA'
+- `engine/hcImage.h:745` 'hcScribbleVertLine::dump' shadows method with the same name in class 'hcScribble'
+- `engine/hcImage.h:783` 'hcScribbleDot::dump' shadows method with the same name in class 'hcScribble'
+
+## modernize-avoid-c-arrays (4)
+- `engine/hcImage.h:60` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcImage.h:503` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcImage.h:557` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcImage.h:591` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-slicing (4)
+- `engine/hcImage.h:199` slicing object from type 'hcImageRGBA' to 'hcImage<unsigned int>' discards override 'load'
+- `engine/hcImage.h:199` slicing object from type 'hcImageRGBA' to 'hcImage<unsigned int>' discards override 'save'
+- `engine/hcImage.h:304` slicing object from type 'hcImageFloat' to 'hcImage<double>' discards override 'load'
+- `engine/hcImage.h:304` slicing object from type 'hcImageFloat' to 'hcImage<double>' discards override 'save'
+
+## bugprone-implicit-widening-of-multiplication-result (3)
+- `engine/hcImage.cpp:235` performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImage.cpp:242` performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `engine/hcImage.cpp:511` performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/hcImage.h:58` class 'hcImage' defines a default destructor, a copy constructor, a copy assignment operator and a move constructor but does not define a move assignment operator
+
+## google-build-using-namespace (1)
+- `engine/hcImage.cpp:18` do not use namespace using-directives; use using-declarations instead

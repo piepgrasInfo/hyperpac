@@ -1,0 +1,97 @@
+# doxygen warnings for engine/skeleton.h, engine/skeleton.cpp: 87 (config 2, incomplete 1, undocumented 84)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (84)
+- `engine/skeleton.h:15` Compound hcTransformationNode is not documented.
+- `engine/skeleton.h:18` Member transform (variable) of class hcTransformationNode is not documented.
+- `engine/skeleton.h:19` Member animationMap (variable) of class hcTransformationNode is not documented.
+- `engine/skeleton.h:20` Member bonePtr (variable) of class hcTransformationNode is not documented.
+- `engine/skeleton.h:23` Member hcTransformationNode(const aiNode &node, uint numAnimations, hcNode *parent) (function) of class hcTransformationNode is not documented.
+- `engine/skeleton.h:25` Member clear() (function) of class hcTransformationNode is not documented.
+- `engine/skeleton.h:26` Member initNULL() (function) of class hcTransformationNode is not documented.
+- `engine/skeleton.h:27` Member initTreeFromAssimp(const aiNode &node, uint numAnimations, hcNode *parent) (function) of class hcTransformationNode is not documented.
+- `engine/skeleton.h:29` Member computeAnimationTF(double animationTime, const hcAnimation &animation, const Matrix4x4 &parentTF, const Matrix4x4 &globalInverseTF) (function) of class hcTransformationNode is not documented.
+- `engine/skeleton.h:42` Member IDs[NUM_BONES_PER_VERTEX] (variable) of class hcVertexBoneData is not documented.
+- `engine/skeleton.h:43` Member weights[NUM_BONES_PER_VERTEX] (variable) of class hcVertexBoneData is not documented.
+- `engine/skeleton.h:45` Member boneOffset (variable) of class hcVertexBoneData is not documented.
+- `engine/skeleton.h:46` Member finalTransformation (variable) of class hcVertexBoneData is not documented.
+- `engine/skeleton.h:50` Member clear() (function) of class hcVertexBoneData is not documented.
+- `engine/skeleton.h:51` Member initNULL() (function) of class hcVertexBoneData is not documented.
+- `engine/skeleton.h:52` Member init() (function) of class hcVertexBoneData is not documented.
+- `engine/skeleton.h:56` Compound hcBone is not documented.
+- `engine/skeleton.h:59` Member name[100] (variable) of class hcBone is not documented.
+- `engine/skeleton.h:60` Member tfNode (variable) of class hcBone is not documented.
+- `engine/skeleton.h:62` Member numWeights (variable) of class hcBone is not documented.
+- `engine/skeleton.h:63` Member vertexIDs (variable) of class hcBone is not documented.
+- `engine/skeleton.h:64` Member weights (variable) of class hcBone is not documented.
+- `engine/skeleton.h:65` Member boneOffset (variable) of class hcBone is not documented.
+- `engine/skeleton.h:70` Member hcBone(const aiBone &bone, uint baseVertexNo, hcTransformationNode *rootTFNode) (function) of class hcBone is not documented.
+- `engine/skeleton.h:73` Member operator=(const hcBone &other) (function) of class hcBone is not documented.
+- `engine/skeleton.h:75` Member clear() (function) of class hcBone is not documented.
+- `engine/skeleton.h:76` Member initNULL() (function) of class hcBone is not documented.
+- `engine/skeleton.h:77` Member init() (function) of class hcBone is not documented.
+- `engine/skeleton.h:79` Member mergeWithBone(const aiBone &other, uint baseVertexNo) (function) of class hcBone is not documented.
+- `engine/skeleton.h:83` Compound hcShaderBoneStructure is not documented.
+- `engine/skeleton.h:92` Member hcShaderBoneStructure(uint numBones) (function) of class hcShaderBoneStructure is not documented.
+- `engine/skeleton.h:95` Member clear() (function) of class hcShaderBoneStructure is not documented.
+- `engine/skeleton.h:96` Member initNULL() (function) of class hcShaderBoneStructure is not documented.
+- `engine/skeleton.h:97` Member init(uint numBones) (function) of class hcShaderBoneStructure is not documented.
+- `engine/skeleton.h:100` Compound hcAnimNode is not documented.
+- `engine/skeleton.h:103` Member name[100] (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:104` Member tfNode (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:106` Member numTransKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:107` Member timeTransKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:108` Member valueTransKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:110` Member numRotKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:111` Member timeRotKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:112` Member valueRotKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:114` Member numScaleKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:115` Member timeScaleKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:116` Member valueScaleKeys (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:118` Member mPreState (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:119` Member mPostState (variable) of class hcAnimNode is not documented.
+- `engine/skeleton.h:121` Member hcAnimNode(const aiNodeAnim &node, const hcTransformationNode &rootTFNode) (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:123` Member clear() (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:124` Member initNULL() (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:125` Member init() (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:127` Member findIndex(double animTime, double *timeArray, uint numArrayEntries) (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:128` Member compInterpScaling(double animTime, Vec3D &scaling) (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:129` Member compInterpRotation(double animTime, hcQuaternion &rot) (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:130` Member compInterpTranslation(double animTime, Vec3D &trans) (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:132` Member dump(bool complete=false) (function) of class hcAnimNode is not documented.
+- `engine/skeleton.h:135` Compound hcAnimation is not documented.
+- `engine/skeleton.h:138` Member name[100] (variable) of class hcAnimation is not documented.
+- `engine/skeleton.h:139` Member rootNode (variable) of class hcAnimation is not documented.
+- `engine/skeleton.h:140` Member duration (variable) of class hcAnimation is not documented.
+- `engine/skeleton.h:141` Member ticksPerSecond (variable) of class hcAnimation is not documented.
+- `engine/skeleton.h:142` Member numChannels (variable) of class hcAnimation is not documented.
+- `engine/skeleton.h:143` Member channels (variable) of class hcAnimation is not documented.
+- `engine/skeleton.h:145` Member numMeshChannels (variable) of class hcAnimation is not documented.
+- `engine/skeleton.h:146` Member meshChannels (variable) of class hcAnimation is not documented.
+- `engine/skeleton.h:149` Member hcAnimation(const aiAnimation &anim, hcTransformationNode *rootTFNode) (function) of class hcAnimation is not documented.
+- `engine/skeleton.h:152` Member clear() (function) of class hcAnimation is not documented.
+- `engine/skeleton.h:153` Member initNULL() (function) of class hcAnimation is not documented.
+- `engine/skeleton.h:154` Member init() (function) of class hcAnimation is not documented.
+- `engine/skeleton.h:156` Member boneTransform(double timeInSec, const Matrix4x4 globalInverseTF) (function) of class hcAnimation is not documented.
+- `engine/skeleton.h:157` Member dump(bool complete=false) (function) of class hcAnimation is not documented.
+- `engine/skeleton.h:160` Compound hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:163` Member active (variable) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:165` Member rootNode (variable) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:166` Member boneStructure (variable) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:168` Member numVertices (variable) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:173` Member hcSkeletalAnimator(uint numMaxBones, hcTransformationNode *rootNode) (function) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:176` Member appendBone(const aiBone &bone, uint baseVertexNo) (function) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:177` Member loadVertexBoneData() (function) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:178` Member appendVertexBoneData(uint vertexID, uint boneID, float weight) (function) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:180` Member clear() (function) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:181` Member initNULL() (function) of class hcSkeletalAnimator is not documented.
+- `engine/skeleton.h:182` Member init(uint numMaxBones, uint numVertices, hcTransformationNode *rootNode) (function) of class hcSkeletalAnimator is not documented.
+
+## incomplete (1)
+- `engine/skeleton.h:69` parameters of member hcBone::hcBone are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

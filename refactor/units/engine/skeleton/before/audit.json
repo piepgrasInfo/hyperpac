@@ -1,0 +1,813 @@
+{
+  "files": [
+    "engine/skeleton.h",
+    "engine/skeleton.cpp"
+  ],
+  "classes": [
+    "hcTransformationNode",
+    "hcVertexBoneData",
+    "hcBone",
+    "hcShaderBoneStructure",
+    "hcAnimNode",
+    "hcAnimation",
+    "hcSkeletalAnimator"
+  ],
+  "score": 152,
+  "counts": {
+    "medium": 29,
+    "low": 44,
+    "high": 10,
+    "info": 1
+  },
+  "documented": [
+    11,
+    95
+  ],
+  "tests": [],
+  "by_id": {
+    "S07": 7,
+    "S08": 7,
+    "S09": 7,
+    "M08": 3,
+    "D01": 13,
+    "M06": 4,
+    "S01": 5,
+    "S04": 1,
+    "M01": 5,
+    "S02": 1,
+    "C01": 2,
+    "C03": 1,
+    "C02": 1,
+    "D04": 1,
+    "C04": 1,
+    "M07": 1,
+    "L06": 11,
+    "L01": 1,
+    "M03": 4,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "L04": 1,
+    "L05": 2,
+    "L13": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 25,
+      "subject": "hcTransformationNode",
+      "message": "two-phase initialisation (clear(), initNULL()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 20,
+      "subject": "hcTransformationNode",
+      "message": "1 fundamental/pointer member(s) without default member initializer (bonePtr): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 18,
+      "subject": "hcTransformationNode",
+      "message": "3 public data member(s) (transform, animationMap, bonePtr) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 27,
+      "subject": "hcTransformationNode",
+      "message": "1 raw pointer parameter(s) in the public API (initTreeFromAssimp(hcNode *parent)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 15,
+      "subject": "hcTransformationNode",
+      "message": "class hcTransformationNode has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 18,
+      "subject": "hcTransformationNode",
+      "message": "9/9 public members undocumented: transform (L18), animationMap (L19), bonePtr (L20), hcTransformationNode (L22), hcTransformationNode (L23), clear (L25), initNULL (L26), initTreeFromAssimp (L27), computeAnimationTF (L29).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 50,
+      "subject": "hcVertexBoneData",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 42,
+      "subject": "hcVertexBoneData",
+      "message": "2 fundamental/pointer member(s) without default member initializer (IDs, weights): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 42,
+      "subject": "hcVertexBoneData",
+      "message": "4 public data member(s) (IDs, weights, boneOffset, finalTransformation) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 42,
+      "subject": "hcVertexBoneData",
+      "message": "raw fixed-size array member(s) (IDs[NUM_BONES_PER_VERTEX], weights[NUM_BONES_PER_VERTEX]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 42,
+      "subject": "hcVertexBoneData",
+      "message": "8/8 public members undocumented: IDs (L42), weights (L43), boneOffset (L45), finalTransformation (L46), hcVertexBoneData (L48), clear (L50), initNULL (L51), init (L52).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 56,
+      "subject": "hcBone",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 73,
+      "subject": "hcBone",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 75,
+      "subject": "hcBone",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 59,
+      "subject": "hcBone",
+      "message": "5 fundamental/pointer member(s) without default member initializer (name, tfNode, numWeights, vertexIDs, weights): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 59,
+      "subject": "hcBone",
+      "message": "7 public data member(s) (name, tfNode, numWeights, vertexIDs, weights, boneOffset \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 63,
+      "subject": "hcBone",
+      "message": "owning raw pointer member(s): vertexIDs (uint *), weights (float *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 59,
+      "subject": "hcBone",
+      "message": "raw fixed-size array member(s) (name[100]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 56,
+      "subject": "hcBone",
+      "message": "class hcBone has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 59,
+      "subject": "hcBone",
+      "message": "12/16 public members undocumented: name (L59), tfNode (L60), numWeights (L62), vertexIDs (L63), weights (L64), hcBone (L70), ~hcBone (L71), operator= (L73), clear (L75), initNULL (L76), init (L77), mergeWithBone (L79).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 83,
+      "subject": "hcShaderBoneStructure",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 92,
+      "subject": "hcShaderBoneStructure",
+      "message": "constructor `hcShaderBoneStructure(uint numBones)` is callable with one argument and not `explicit`: `hcShaderBoneStructure x = numBones;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 95,
+      "subject": "hcShaderBoneStructure",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 86,
+      "subject": "hcShaderBoneStructure",
+      "message": "4 fundamental/pointer member(s) without default member initializer (numBones, tfContentData, ptrContentOriginal, finalTFs): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 86,
+      "subject": "hcShaderBoneStructure",
+      "message": "4 public data member(s) (numBones, tfContentData, ptrContentOriginal, finalTFs) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 87,
+      "subject": "hcShaderBoneStructure",
+      "message": "owning raw pointer member(s): tfContentData (float *), ptrContentOriginal (float **), finalTFs (MatrixNxN<4, float> *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 83,
+      "subject": "hcShaderBoneStructure",
+      "message": "class hcShaderBoneStructure has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 92,
+      "subject": "hcShaderBoneStructure",
+      "message": "5/9 public members undocumented: hcShaderBoneStructure (L92), ~hcShaderBoneStructure (L93), clear (L95), initNULL (L96), init (L97).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 100,
+      "subject": "hcAnimNode",
+      "message": "owning raw pointer members (timeTransKeys, valueTransKeys, timeRotKeys, valueRotKeys, timeScaleKeys, valueScaleKeys) with compiler-generated copy: copying double-frees. Use std::vector/std::unique_ptr, or declare copy/move/dtor.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 123,
+      "subject": "hcAnimNode",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 103,
+      "subject": "hcAnimNode",
+      "message": "11 fundamental/pointer member(s) without default member initializer (name, tfNode, numTransKeys, timeTransKeys, valueTransKeys, numRotKeys, timeRotKeys, valueRotKeys \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 103,
+      "subject": "hcAnimNode",
+      "message": "13 public data member(s) (name, tfNode, numTransKeys, timeTransKeys, valueTransKeys, numRotKeys \u2026) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 132,
+      "subject": "hcAnimNode",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L132, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 127,
+      "subject": "hcAnimNode",
+      "message": "1 member function(s) use no instance state (findIndex (L127)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 107,
+      "subject": "hcAnimNode",
+      "message": "owning raw pointer member(s): timeTransKeys (double *), valueTransKeys (Vec3D *), timeRotKeys (double *), valueRotKeys (hcQuaternion *), timeScaleKeys (double *), valueScaleKeys (Vec3D *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 103,
+      "subject": "hcAnimNode",
+      "message": "raw fixed-size array member(s) (name[100]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 127,
+      "subject": "hcAnimNode",
+      "message": "1 raw pointer parameter(s) in the public API (findIndex(double *timeArray)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 100,
+      "subject": "hcAnimNode",
+      "message": "class hcAnimNode has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 103,
+      "subject": "hcAnimNode",
+      "message": "22/22 public members undocumented: name (L103), tfNode (L104), numTransKeys (L106), timeTransKeys (L107), valueTransKeys (L108), numRotKeys (L110), timeRotKeys (L111), valueRotKeys (L112), numScaleKeys (L114), timeScaleKeys (L115), valueScaleKeys (L116), mPreState (L118) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 135,
+      "subject": "hcAnimation",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 152,
+      "subject": "hcAnimation",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 138,
+      "subject": "hcAnimation",
+      "message": "8 fundamental/pointer member(s) without default member initializer (name, rootNode, duration, ticksPerSecond, numChannels, channels, numMeshChannels, meshChannels): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 138,
+      "subject": "hcAnimation",
+      "message": "8 public data member(s) (name, rootNode, duration, ticksPerSecond, numChannels, channels \u2026) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 157,
+      "subject": "hcAnimation",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L157, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 156,
+      "subject": "hcAnimation",
+      "message": "1 class-type parameter(s) passed by value (boneTransform(const Matrix4x4 globalInverseTF)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 143,
+      "subject": "hcAnimation",
+      "message": "owning raw pointer member(s): channels (hcAnimNode **), meshChannels (aiMeshAnim **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 138,
+      "subject": "hcAnimation",
+      "message": "raw fixed-size array member(s) (name[100]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 135,
+      "subject": "hcAnimation",
+      "message": "class hcAnimation has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 138,
+      "subject": "hcAnimation",
+      "message": "16/16 public members undocumented: name (L138), rootNode (L139), duration (L140), ticksPerSecond (L141), numChannels (L142), channels (L143), numMeshChannels (L145), meshChannels (L146), hcAnimation (L148), hcAnimation (L149), ~hcAnimation (L150), clear (L152) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 160,
+      "subject": "hcSkeletalAnimator",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 180,
+      "subject": "hcSkeletalAnimator",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 163,
+      "subject": "hcSkeletalAnimator",
+      "message": "5 fundamental/pointer member(s) without default member initializer (active, rootNode, numVertices, vertexBoneID, vertexBoneWeight): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 163,
+      "subject": "hcSkeletalAnimator",
+      "message": "6 public data member(s) (active, rootNode, boneStructure, numVertices, vertexBoneID, vertexBoneWeight) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 169,
+      "subject": "hcSkeletalAnimator",
+      "message": "owning raw pointer member(s): vertexBoneID (uint *), vertexBoneWeight (float *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 182,
+      "subject": "hcSkeletalAnimator",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcTransformationNode *rootNode)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 160,
+      "subject": "hcSkeletalAnimator",
+      "message": "class hcSkeletalAnimator has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 163,
+      "subject": "hcSkeletalAnimator",
+      "message": "12/15 public members undocumented: active (L163), rootNode (L165), boneStructure (L166), hcSkeletalAnimator (L172), hcSkeletalAnimator (L173), ~hcSkeletalAnimator (L174), appendBone (L176), loadVertexBoneData (L177), appendVertexBoneData (L178), clear (L180), initNULL (L181), init (L182).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 1,
+      "subject": "skeleton.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/skeleton.h",
+      "line": 33,
+      "subject": "skeleton.h",
+      "message": "`#define NUM_BONES_PER_VERTEX 4`: an untyped macro \u2014 `inline constexpr <type> NUM_BONES_PER_VERTEX = 4;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 59,
+      "subject": "skeleton.h",
+      "message": "3 fixed char buffer(s) (L59, L103, L138): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 37,
+      "subject": "skeleton.h",
+      "message": "marker: TODO: refine this into some usabale data typedef",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 46,
+      "subject": "skeleton.h",
+      "message": "marker: TODO: ?? what is that ?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 118,
+      "subject": "skeleton.h",
+      "message": "marker: TODO: what is that?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.h",
+      "line": 146,
+      "subject": "skeleton.h",
+      "message": "marker: TODO: I dont get these",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/skeleton.cpp",
+      "line": 3,
+      "subject": "skeleton.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/skeleton.cpp",
+      "line": 177,
+      "subject": "skeleton.cpp",
+      "message": "13 call(s) to malloc (L177, L178, L251, L252 \u2026 (+9)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/skeleton.cpp",
+      "line": 219,
+      "subject": "skeleton.cpp",
+      "message": "13 call(s) to free (L219, L220, L266, L267 \u2026 (+9)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 733,
+      "subject": "skeleton.cpp",
+      "message": "2 call(s) to memset (L733, L734): value-initialisation `T x{}` / std::fill.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 170,
+      "subject": "skeleton.cpp",
+      "message": "3 call(s) to strncpy (L170, L358, L460): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/skeleton.cpp",
+      "line": 46,
+      "subject": "skeleton.cpp",
+      "message": "9 `new` and 6 `delete` expression(s) (L46, L54, L325, L372, L378, L471 \u2026 (+9)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 35,
+      "subject": "skeleton.cpp",
+      "message": "30 use(s) of NULL: `nullptr` (L35, L65, L85, L217 \u2026 (+26)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 484,
+      "subject": "skeleton.cpp",
+      "message": "1 C-style cast(s) (L484): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 156,
+      "subject": "skeleton.cpp",
+      "message": "10 write(s) to std streams outside dump/print functions (L156, L161, L186, L205, L243, L561 \u2026 (+4)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 87,
+      "subject": "skeleton.cpp",
+      "message": "commented-out code L87\u2013L89: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 301,
+      "subject": "skeleton.cpp",
+      "message": "commented-out code L301\u2013L302: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 49,
+      "subject": "skeleton.cpp",
+      "message": "marker: TODO: Dont know what that is good for",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 62,
+      "subject": "skeleton.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 77,
+      "subject": "skeleton.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 83,
+      "subject": "skeleton.cpp",
+      "message": "marker: TODO",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 209,
+      "subject": "skeleton.cpp",
+      "message": "marker: TODO: implements real assignment",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 300,
+      "subject": "skeleton.cpp",
+      "message": "marker: TODO this has to be remedied, wont be working otherwise",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/skeleton.cpp",
+      "line": 331,
+      "subject": "skeleton.cpp",
+      "message": "marker: TODO this has to be remedied, wont be working otherwise",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/skeleton.cpp",
+      "line": 187,
+      "subject": "skeleton.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (1, L187).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/skeleton.h",
+      "line": 1,
+      "subject": "hcTransformationNode, hcVertexBoneData, hcBone, hcShaderBoneStructure, hcAnimNode, hcAnimation, hcSkeletalAnimator",
+      "message": "no test file references hcTransformationNode, hcVertexBoneData, hcBone, hcShaderBoneStructure, hcAnimNode, hcAnimation, hcSkeletalAnimator (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,1111 @@
+{
+  "command": "g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/instrumentsACE.cpp -o <tmp>/instrumentsACE.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 26,
+      "col": 36,
+      "kind": "warning",
+      "message": "base \u2018ObservationVelocity\u2019 will be initialized after",
+      "flag": "-Wreorder",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 26,
+      "col": 36,
+      "kind": "warning",
+      "message": "  base \u2018ObservationXuBorovsky\u2019",
+      "flag": "-Wreorder",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 24,
+      "col": 1,
+      "kind": "warning",
+      "message": "  when initialized here",
+      "flag": "-Wreorder",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 24,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class Observation\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 24,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class ObservationSpeed\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 61,
+      "col": 78,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 61,
+      "col": 68,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 62,
+      "col": 78,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 62,
+      "col": 68,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 63,
+      "col": 70,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 63,
+      "col": 60,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 64,
+      "col": 78,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 64,
+      "col": 68,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 53,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 43,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 81,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 71,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 109,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 65,
+      "col": 99,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 53,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 43,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 81,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 71,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 109,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 66,
+      "col": 99,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 53,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 43,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 81,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 71,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 109,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 67,
+      "col": 99,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 64,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 54,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 95,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 85,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 126,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 68,
+      "col": 116,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 64,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 54,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 95,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 85,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 126,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 69,
+      "col": 116,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 231,
+      "col": 36,
+      "kind": "warning",
+      "message": "base \u2018ObservationVelocity\u2019 will be initialized after",
+      "flag": "-Wreorder",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 231,
+      "col": 36,
+      "kind": "warning",
+      "message": "  base \u2018ObservationXuBorovsky\u2019",
+      "flag": "-Wreorder",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 229,
+      "col": 1,
+      "kind": "warning",
+      "message": "  when initialized here",
+      "flag": "-Wreorder",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 229,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class Observation\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 229,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class ObservationSpeed\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 267,
+      "col": 57,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018int\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 271,
+      "col": 78,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 271,
+      "col": 68,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 272,
+      "col": 78,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 272,
+      "col": 68,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 273,
+      "col": 70,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 273,
+      "col": 60,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 274,
+      "col": 78,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 274,
+      "col": 68,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 53,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 43,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 81,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 71,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 109,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 275,
+      "col": 99,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 53,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 43,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 81,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 71,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 109,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 276,
+      "col": 99,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 53,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 43,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 81,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 71,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 109,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 277,
+      "col": 99,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 64,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 54,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 95,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 85,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 126,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 278,
+      "col": 116,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 64,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 54,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 95,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 85,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 126,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 279,
+      "col": 116,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 474,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class Observation\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 51,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 41,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 76,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 66,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 101,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 492,
+      "col": 91,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 555,
+      "col": 81,
+      "kind": "warning",
+      "message": "declaration of \u2018spacecraft\u2019 shadows a member of \u2018InstACE_SWEPAM_full\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 345,
+      "col": 23,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 555,
+      "col": 56,
+      "kind": "warning",
+      "message": "declaration of \u2018directory\u2019 shadows a member of \u2018InstACE_SWEPAM_full\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 343,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 590,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 591,
+      "col": 31,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 603,
+      "col": 49,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 617,
+      "col": 48,
+      "kind": "warning",
+      "message": "declaration of \u2018year\u2019 shadows a previous local",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 603,
+      "col": 30,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 667,
+      "col": 71,
+      "kind": "warning",
+      "message": "declaration of \u2018spacecraft\u2019 shadows a member of \u2018InstACE_SWESWI\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 345,
+      "col": 23,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 667,
+      "col": 46,
+      "kind": "warning",
+      "message": "declaration of \u2018directory\u2019 shadows a member of \u2018InstACE_SWESWI\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 343,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 702,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 703,
+      "col": 31,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 715,
+      "col": 49,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 729,
+      "col": 48,
+      "kind": "warning",
+      "message": "declaration of \u2018year\u2019 shadows a previous local",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 715,
+      "col": 30,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 776,
+      "col": 75,
+      "kind": "warning",
+      "message": "declaration of \u2018spacecraft\u2019 shadows a member of \u2018InstACE_MAG_4min\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 345,
+      "col": 23,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 776,
+      "col": 50,
+      "kind": "warning",
+      "message": "declaration of \u2018directory\u2019 shadows a member of \u2018InstACE_MAG_4min\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 343,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 808,
+      "col": 33,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 809,
+      "col": 31,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 821,
+      "col": 49,
+      "kind": "warning",
+      "message": "conversion from \u2018long int\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 836,
+      "col": 48,
+      "kind": "warning",
+      "message": "declaration of \u2018year\u2019 shadows a previous local",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/instrumentsACE.cpp",
+      "line": 821,
+      "col": 30,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 112,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wold-style-cast": 41,
+      "-Wuseless-cast": 41,
+      "-Wconversion": 10,
+      "-Wshadow": 9,
+      "-Wreorder": 6,
+      "-Wextra": 5
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

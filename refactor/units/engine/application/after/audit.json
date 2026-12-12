@@ -1,0 +1,316 @@
+{
+  "files": [
+    "engine/application.h",
+    "engine/application.cpp"
+  ],
+  "classes": [
+    "Application",
+    "test2Dapp",
+    "test3Dapp",
+    "TurningCube3D",
+    "TurningCube4D",
+    "TurningCube5D",
+    "starSystemApp",
+    "Delaunay"
+  ],
+  "score": 29,
+  "counts": {
+    "low": 29,
+    "info": 1
+  },
+  "documented": [
+    103,
+    103
+  ],
+  "tests": [
+    "tests/test_application.cpp:11",
+    "tests/test_applicationManager.cpp:6",
+    "tests/test_drawfunc.cpp:37"
+  ],
+  "by_id": {
+    "S09": 5,
+    "C02": 5,
+    "C05": 2,
+    "D03": 1,
+    "M08": 4,
+    "D02": 4,
+    "D05": 1,
+    "L01": 1,
+    "L04": 1,
+    "L05": 2,
+    "L06": 3,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 51,
+      "subject": "Application",
+      "message": "4 public data member(s) (title, initialized, programID, window) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 63,
+      "subject": "Application",
+      "message": "1 class-type parameter(s) passed by value (Application(GLuint program)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 91,
+      "subject": "Application",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (handle) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D03",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 64,
+      "subject": "Application",
+      "message": "Application: \\param names ['appTitle', 'appWindow', 'program'] vs signature ['other'].",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 124,
+      "subject": "test2Dapp",
+      "message": "21 public data member(s) (origin, hyperbolicplane, v6, v5, v7, testkreis \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 152,
+      "subject": "test2Dapp",
+      "message": "2 class-type parameter(s) passed by value (exemplar(GLuint program), test2Dapp(GLuint program)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 152,
+      "subject": "test2Dapp",
+      "message": "1 raw pointer parameter(s) in the public API (exemplar(GLFWwindow *appWindow)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 174,
+      "subject": "test2Dapp",
+      "message": "2 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 211,
+      "subject": "test3Dapp",
+      "message": "25 public data member(s) (scene, objects, sphere, cubeSimple, cube, cylinder \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 270,
+      "subject": "test3Dapp",
+      "message": "2 class-type parameter(s) passed by value (exemplar(GLuint program), test3Dapp(GLuint program)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 270,
+      "subject": "test3Dapp",
+      "message": "1 raw pointer parameter(s) in the public API (exemplar(GLFWwindow *appWindow)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 292,
+      "subject": "test3Dapp",
+      "message": "2 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 338,
+      "subject": "starSystemApp",
+      "message": "4 public data member(s) (tfMat, perspective, camera, starSystem) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 349,
+      "subject": "starSystemApp",
+      "message": "2 class-type parameter(s) passed by value (exemplar(GLuint program), starSystemApp(GLuint program)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 375,
+      "subject": "starSystemApp",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (handle) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 349,
+      "subject": "starSystemApp",
+      "message": "1 raw pointer parameter(s) in the public API (exemplar(GLFWwindow *appWindow)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 378,
+      "subject": "starSystemApp",
+      "message": "2 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 433,
+      "subject": "Delaunay",
+      "message": "16 public data member(s) (testmat, perspective, camera, test3D, testlight, gridVis \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 455,
+      "subject": "Delaunay",
+      "message": "2 class-type parameter(s) passed by value (exemplar(GLuint program), Delaunay(GLuint program)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 455,
+      "subject": "Delaunay",
+      "message": "1 raw pointer parameter(s) in the public API (exemplar(GLFWwindow *appWindow)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 477,
+      "subject": "Delaunay",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/application.h",
+      "line": 488,
+      "subject": "Delaunay",
+      "message": "3 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (Delaunay, morePoints, fewerPoints).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/application.cpp",
+      "line": 15,
+      "subject": "application.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/application.cpp",
+      "line": 146,
+      "subject": "application.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L146, L151, L613): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/application.cpp",
+      "line": 633,
+      "subject": "application.cpp",
+      "message": "commented-out code L633\u2013L634: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/application.cpp",
+      "line": 672,
+      "subject": "application.cpp",
+      "message": "commented-out code L672\u2013L676: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/application.cpp",
+      "line": 489,
+      "subject": "application.cpp",
+      "message": "marker: TODO: here double instead of int",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/application.cpp",
+      "line": 618,
+      "subject": "application.cpp",
+      "message": "marker: TODO: here end comment//*/",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/application.cpp",
+      "line": 677,
+      "subject": "application.cpp",
+      "message": "marker: TODO: here end comment",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/application.cpp",
+      "line": 121,
+      "subject": "test3Dapp::init",
+      "message": "148-line function.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+# engine/math/hcLine
+$ /usr/bin/clang-tidy engine/math/hcLine.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcLine\.h$' --quiet -- -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -std=c++20
+
+clang-tidy: 56 diagnostic(s) in 14 check(s)
+
+## misc-const-correctness (22)
+- `engine/math/hcLine.cpp:100` variable 'd' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcLine.cpp:102` variable 'dx' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:103` variable 'dy' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:104` variable 'dz' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:109` variable 'px' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:110` variable 'py' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:111` variable 'pz' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:113` variable 'd2' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:114` variable 'r2' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:115` variable 'p2' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:118` variable 'first' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:121` variable 'root' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:154` variable 'sp' of type 'double' can be declared 'const'
+- `engine/math/hcLine.cpp:168` variable 'p1' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcLine.cpp:169` variable 'n' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcLine.cpp:170` variable 'p2' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcLine.cpp:171` variable 'd' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcLine.cpp:173` variable 'x' of type 'double' can be declared 'const'
+- `engine/math/hcLine.cpp:192` variable 'eps' of type 'float' can be declared 'const'
+- `engine/math/hcLine.cpp:195` variable 'result' of type 'int' can be declared 'const'
+- `engine/math/hcLine.cpp:229` variable 'pos0' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcLine.cpp:230` variable 'pos1' of type 'Vec3D' can be declared 'const'
+
+## cppcoreguidelines-narrowing-conversions (9)
+- `engine/math/hcLine.cpp:102` narrowing conversion from 'double' to 'float'
+- `engine/math/hcLine.cpp:103` narrowing conversion from 'double' to 'float'
+- `engine/math/hcLine.cpp:104` narrowing conversion from 'double' to 'float'
+- `engine/math/hcLine.cpp:109` narrowing conversion from 'double' to 'float'
+- `engine/math/hcLine.cpp:110` narrowing conversion from 'double' to 'float'
+- `engine/math/hcLine.cpp:111` narrowing conversion from 'double' to 'float'
+- `engine/math/hcLine.cpp:113` narrowing conversion from 'double' to 'float'
+- `engine/math/hcLine.cpp:115` narrowing conversion from 'double' to 'float'
+- `engine/math/hcLine.cpp:121` narrowing conversion from 'double' to 'float'
+
+## cppcoreguidelines-avoid-magic-numbers (4)
+- `engine/math/hcLine.h:113` 1E-7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcLine.cpp:156` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcLine.cpp:157` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcLine.cpp:192` 1E-6 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-special-member-functions (3)
+- `engine/math/hcLine.h:20` class 'hcLine' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcLine.h:261` class 'hcLine2D' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+- `engine/math/hcLine.h:272` class 'hcLine3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## modernize-use-equals-default (3)
+- `engine/math/hcLine.h:95` use '= default' to define a trivial destructor
+- `engine/math/hcLine.cpp:63` use '= default' to define a trivial copy constructor
+- `engine/math/hcLine.cpp:66` use '= default' to define a trivial destructor
+
+## readability-inconsistent-declaration-parameter-name (2)
+- `engine/math/hcLine.h:30` function 'hcLine::hcLine<dim>' has a definition with different parameter names
+- `engine/math/hcLine.h:264` function 'hcLine2D::hcLine2D' has a definition with different parameter names
+
+## modernize-use-nodiscard (2)
+- `engine/math/hcLine.h:45` function 'pointProjection' should be marked [[nodiscard]]
+- `engine/math/hcLine.h:53` function 'getPos' should be marked [[nodiscard]]
+
+## cppcoreguidelines-prefer-member-initializer (2)
+- `engine/math/hcLine.h:90` 'pos' should be initialized in a member initializer of the constructor
+- `engine/math/hcLine.h:91` 'dir' should be initialized in a member initializer of the constructor
+
+## google-explicit-constructor (2)
+- `engine/math/hcLine.h:264` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcLine.h:275` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## clang-diagnostic-error (2)
+- `engine/math/hcLine.cpp:126` use of undeclared identifier 'isnan'
+- `engine/math/hcLine.cpp:128` use of undeclared identifier 'isnan'
+
+## cppcoreguidelines-init-variables (2)
+- `engine/math/hcLine.cpp:194` variable 'lambda0' is not initialized
+- `engine/math/hcLine.cpp:194` variable 'lambda1' is not initialized
+
+## misc-unused-parameters (1)
+- `engine/math/hcLine.cpp:97` parameter 'getInsidePos' is unused
+
+## performance-type-promotion-in-math-fn (1)
+- `engine/math/hcLine.cpp:121` call to 'sqrt' promotes float to double
+
+## modernize-return-braced-init-list (1)
+- `engine/math/hcLine.cpp:165` avoid repeating the return type from the declaration; use a braced initializer list instead
+
+stderr:
+Error while processing engine/math/hcLine.cpp.

@@ -1,0 +1,135 @@
+{
+  "files": [
+    "engine/fonthandler.h",
+    "engine/fonthandler.cpp"
+  ],
+  "classes": [
+    "Fonthandler",
+    "LibraryDeleter",
+    "FaceDeleter"
+  ],
+  "score": 11,
+  "counts": {
+    "medium": 1,
+    "low": 9,
+    "info": 1
+  },
+  "documented": [
+    13,
+    13
+  ],
+  "tests": [
+    "tests/test_fonthandler.cpp:12",
+    "tests/test_hcMenu.cpp:83",
+    "tests/support/globals.cpp:15"
+  ],
+  "by_id": {
+    "S07": 1,
+    "S09": 1,
+    "C02": 3,
+    "L10": 4,
+    "L01": 1,
+    "L06": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/fonthandler.h",
+      "line": 79,
+      "subject": "Fonthandler",
+      "message": "two-phase initialisation (init(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 30,
+      "subject": "Fonthandler",
+      "message": "2 public data member(s) (size, filename) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 57,
+      "subject": "Fonthandler",
+      "message": "5 class-type parameter(s) passed by value (operator=(Fonthandler other), drawBitmap(FT_Int xStart), drawBitmap(FT_Int yStart), drawBitmap(FT_Int imgWidth), drawBitmap(FT_Int imgHeight)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 119,
+      "subject": "LibraryDeleter",
+      "message": "1 class-type parameter(s) passed by value (operator()(FT_Library library)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 125,
+      "subject": "FaceDeleter",
+      "message": "1 class-type parameter(s) passed by value (operator()(FT_Face face)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 111,
+      "subject": "Fonthandler::printTextToImage",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/fonthandler.h",
+      "line": 140,
+      "subject": "Fonthandler::drawBitmap",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/fonthandler.cpp",
+      "line": 6,
+      "subject": "fonthandler.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 141,
+      "subject": "fonthandler.cpp",
+      "message": "marker: TODO: +1 might be wrong, but printing an f would otherwise throw an error",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 72,
+      "subject": "Fonthandler::drawBitmap",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/fonthandler.cpp",
+      "line": 146,
+      "subject": "Fonthandler::printTextToImage",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

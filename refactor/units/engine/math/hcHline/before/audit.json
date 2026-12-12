@@ -1,0 +1,153 @@
+{
+  "files": [
+    "engine/math/hcHline.h",
+    "engine/math/hcHline.cpp"
+  ],
+  "classes": [
+    "hcHLineFlat"
+  ],
+  "score": 18,
+  "counts": {
+    "medium": 5,
+    "low": 8
+  },
+  "documented": [
+    0,
+    8
+  ],
+  "tests": [
+    "tests/test_hcHline.cpp:17"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S02": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "D01": 2,
+    "L02": 1,
+    "D04": 1,
+    "L03": 2,
+    "L04": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcHline.h",
+      "line": 8,
+      "subject": "hcHLineFlat",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcHline.h",
+      "line": 14,
+      "subject": "hcHLineFlat",
+      "message": "constructor `hcHLineFlat(const Vec2D &a = Vec2D(0.5, 0.0), const Vec2D &b = Vec2D(0.0, 0.5))` is callable with one argument and not `explicit`: `hcHLineFlat x = a;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/math/hcHline.h",
+      "line": 19,
+      "subject": "hcHLineFlat",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/math/hcHline.h",
+      "line": 11,
+      "subject": "hcHLineFlat",
+      "message": "2 fundamental/pointer member(s) without default member initializer (phi_i, phi_f): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcHline.h",
+      "line": 11,
+      "subject": "hcHLineFlat",
+      "message": "2 public data member(s) (phi_i, phi_f) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcHline.h",
+      "line": 8,
+      "subject": "hcHLineFlat",
+      "message": "class hcHLineFlat has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcHline.h",
+      "line": 11,
+      "subject": "hcHLineFlat",
+      "message": "8/8 public members undocumented: phi_i (L11), phi_f (L12), hcHLineFlat (L14), hcHLineFlat (L15), operator= (L17), init (L19), orderPhi (L21), dump (L23).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/math/hcHline.h",
+      "line": 1,
+      "subject": "hcHline.h",
+      "message": "include guard `hlines_h` does not contain the file name `hcHline`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/math/hcHline.h",
+      "line": 1,
+      "subject": "hcHline.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/math/hcHline.h",
+      "line": 4,
+      "subject": "hcHline.h",
+      "message": "1 C / quoted standard header include(s) (L4): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/math/hcHline.cpp",
+      "line": 3,
+      "subject": "hcHline.cpp",
+      "message": "1 C / quoted standard header include(s) (L3): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/math/hcHline.cpp",
+      "line": 43,
+      "subject": "hcHline.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L43, L61, L93): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/math/hcHline.cpp",
+      "line": 39,
+      "subject": "hcHLineFlat::init",
+      "message": "120-line function.",
+      "verify": false
+    }
+  ]
+}

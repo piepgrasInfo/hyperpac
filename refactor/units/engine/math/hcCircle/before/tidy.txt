@@ -1,0 +1,44 @@
+# engine/math/hcCircle
+$ /usr/bin/clang-tidy engine/math/hcCircle.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcCircle\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 20 diagnostic(s) in 10 check(s)
+
+## misc-const-correctness (5)
+- `engine/math/hcCircle.h:173` variable 's2' of type 'float' can be declared 'const'
+- `engine/math/hcCircle.h:188` variable 'root' of type 'float' can be declared 'const'
+- `engine/math/hcCircle.h:189` variable 'lambda0' of type 'float' can be declared 'const'
+- `engine/math/hcCircle.h:190` variable 'lambda1' of type 'float' can be declared 'const'
+- `engine/math/hcCircle.h:212` variable 'inv_dist' of type 'float' can be declared 'const'
+
+## cppcoreguidelines-prefer-member-initializer (3)
+- `engine/math/hcCircle.h:42` 'radius' should be initialized in a member initializer of the constructor
+- `engine/math/hcCircle.h:48` 'radius' should be initialized in a member initializer of the constructor
+- `engine/math/hcCircle.h:130` 'radius' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-narrowing-conversions (3)
+- `engine/math/hcCircle.h:75` narrowing conversion from 'double' to 'float'
+- `engine/math/hcCircle.h:173` narrowing conversion from 'double' to 'float'
+- `engine/math/hcCircle.h:188` narrowing conversion from 'double' to 'float'
+
+## cppcoreguidelines-special-member-functions (2)
+- `engine/math/hcCircle.h:14` class 'hcCircle' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcCircle.h:94` class 'hcCircleFlat' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+
+## cppcoreguidelines-pro-type-member-init (2)
+- `engine/math/hcCircle.h:51` constructor does not initialize these fields: radius
+- `engine/math/hcCircle.h:120` constructor does not initialize these fields: radius
+
+## modernize-use-equals-default (1)
+- `engine/math/hcCircle.h:58` use '= default' to define a trivial destructor
+
+## google-explicit-constructor (1)
+- `engine/math/hcCircle.h:100` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/math/hcCircle.h:111` function 'hcCircleFlat::intersectsC2D' has a definition with different parameter names
+
+## performance-type-promotion-in-math-fn (1)
+- `engine/math/hcCircle.h:188` call to 'sqrt' promotes float to double
+
+## cppcoreguidelines-avoid-magic-numbers (1)
+- `engine/math/hcCircle.h:215` 0.5 is a magic number; consider replacing it with a named constant

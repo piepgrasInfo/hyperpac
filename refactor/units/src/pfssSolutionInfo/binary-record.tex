@@ -1,0 +1,149 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/pfssSolutionInfo · 2026-10-04}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} A solution's description, written and read back}\\[2pt]
+{\large pfssSolutionInfo, PI3--PI5: the binary record loses its float size, writes floats by it, and reads cuts as whole}
+
+\section{The record}
+
+\cmd{PFSSsolutionInfo} describes a PFSS solution: the synoptic map it was computed from, the model, method and group,
+the source surface (\cmd{rss}, \cmd{ell}), the grid, and when and how long it was computed. Its binary record is
+embedded in every map file: \cmd{MagMapping::exportBinary} writes it after the map's own float size
+(\cmd{magMapping.cpp:339}), \cmd{MagMapping::importBinary} reads it back (\cmd{:375}). Maps are read where a solution
+was mapped before (\cmd{pfssSolution.cpp:434}, \cmd{:888}, \cmd{:902}, \cmd{:1368}; \cmd{helioMagfield.cpp:279}).
+
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}P{3.4cm}L@{}}
+\toprule
+\textbf{Bytes} & \textbf{Field} & \textbf{Written as}\\
+\midrule
+4 & \cmd{sizeofFloat} & the member - the record's float size for \cmd{rss} and \cmd{ell}\\
+73 & SynopticInfo & its own float size, the rotation and its two dates, the origin, the daily id, the sine-latitude
+flag, \cmd{maxSinLat}\\
+3 $\times$ 4 & model, method, group & as \cmd{int}\\
+2 $\times$ \cmd{sizeofFloat} & \cmd{rss}, \cmd{ell} & the first \cmd{sizeofFloat} bytes of each \cmd{hcFloat}\\
+4 $\times$ 4 & order, grid & \cmd{uint}\\
+24 & \cmd{dateComputed} & \cmd{hcDate::exportBinary}\\
+2 $\times$ 4 & time, steps & \cmd{uint}\\
+\bottomrule
+\end{tabularx}
+
+153 bytes with a float size of 8. The reader takes the first field as the record's float size, refuses any but 4 and
+8, and reads \cmd{rss} and \cmd{ell} at that size into the program's \cmd{hcFloat} - so a record written by a
+single-precision build is meant to be readable by a double one.
+
+\section{What goes wrong, measured}
+
+Measured with a probe and pinned by tests (\cmd{tests/test\_pfssSolutionInfo.cpp}) on 2026-10-04:
+
+\begin{itemize}
+\item \textbf{PI3, the size is not kept} (\cmd{pfssSolutionInfo.cpp:183-185}): the reader reads it into a local; the
+  member keeps the reader's own value. A record of size 8 read into a default info leaves 0 - the info's dump says
+  ``unknown''.
+\item \textbf{PI4, the floats are written by the member, not by their type} (\cmd{:168-169}): \cmd{write(\&rss,
+  sizeofFloat)} copies that many bytes of a \cmd{double}.
+  \begin{itemize}
+  \item With 4, the first four bytes - on this little-endian machine the low half of the mantissa. \cmd{rss} =
+    $1.739 \times 10^9$\,m reads back $9.86 \times 10^{-32}$, \cmd{ell} = 1.25 reads back 0. The record is 145 bytes.
+  \item With 0 - a default info's - no bytes at all. The record is 137 bytes, and the reader refuses its size.
+  \item With PI3: an info read back and written again has size 0, so its record cannot be read
+    (137 bytes, refused).
+  \end{itemize}
+\item \textbf{PI5, a cut record reads as whole} (\cmd{:180-202}): no stream state is checked. The date reports a
+  short read, so a cut before its end is refused, but the last two fields are read on trust. 8 of the 153 cuts
+  read as a whole record, every cut from 145 bytes on (AC17's and ST13's bug). SynopticInfo's own result is dropped
+  too (\cmd{:187}, read in the code): when it refuses its float size, the reader goes on from the wrong place.
+\end{itemize}
+
+\begin{note}
+\textbf{The files here are whole:} a solution computed here is described with \cmd{sizeof(hcFloat)}, 8, and its
+configuration says so (\cmd{sizeofFloat 8}, the CR\,2066 solution's too); no code writes a map it has read. But a
+solution loaded from a configuration without that line gets 4 (\cmd{pfssSolution.cpp:189}, \cmd{:211}), and the maps
+written from it hold half doubles. The rest waits for a default info written out, a record read and written again,
+or an interrupted write.
+\end{note}
+
+\newpage
+\section{The proposed fix}
+
+Three small changes in the two functions; the layout stays, so every record that reads today reads the same.
+
+\begin{itemize}
+\item \textbf{Keep the size} (PI3): the reader stores the record's float size in \cmd{sizeofFloat}. An info read back
+  says what it was read from, and writes the same record again.
+\item \textbf{Write each float at the record's size, converted} (PI4): with 4, \cmd{static\_cast<float>} of the value;
+  with 8, the \cmd{double}. A size that is neither - a default info's 0 - writes \cmd{sizeof(hcFloat)} and says so
+  in the first field, so the record is readable. The float sizes then mean the same on both sides.
+\item \textbf{Ask the stream} (PI5): \cmd{return retval \&\& stream.good()} after the last field, and SynopticInfo's
+  result counted (\cmd{retval \&= SynopticInfo::importBinary(stream)}). A cut record is refused, and so is a map whose
+  description is cut - \cmd{MagMapping::importBinary} already returns the result.
+\end{itemize}
+
+\begin{Verbatim}
+const auto writeFloat = [&](hcFloat value)          // the record's float size, converted
+{
+    if(size == 4) { const float  f = static_cast<float>(value);  stream.write(..., 4); }
+    else          { const double d = static_cast<double>(value); stream.write(..., 8); }
+};
+\end{Verbatim}
+
+\textbf{Tests:} the round trip keeps the size; a 4-byte record reads back to single precision (\cmd{rss} within
+$10^{-7}$ relative); a default info's record reads back; an info read and written again reads back; every cut of a
+record is refused. The tests that read a record run under ASan once SynopticInfo's reader is fixed (below).
+
+\textbf{Cost:} about ten lines in \cmd{exportBinary} and \cmd{importBinary}, the five pinned tests turned around. No
+API change and no layout change for a record that reads today.
+
+\section{Beside it}
+
+\begin{itemize}
+\item \textbf{The same patterns one level up:} SynopticInfo's record (\cmd{synPhotMagfield.cpp:100-127}) and the
+  map's (\cmd{magMapping.cpp:325-400}) read floats through a \cmd{new double} deleted as a \cmd{char *}
+  (AddressSanitizer: new-delete-type-mismatch, at \cmd{synPhotMagfield.cpp:125}) and check no stream state. Recorded
+  open, for those units; until SynopticInfo's is fixed, this unit's tests that read a record skip under ASan.
+\item \textbf{This unit's own \cmd{char *} delete} (\cmd{:186}, \cmd{:200}) goes with the refactoring's pass B (a
+  read into a \cmd{double}): it changes nothing that is read.
+\end{itemize}
+
+\section{Status}
+
+Measured for this page (2026-10-04); \textbf{deferred} at pfssSolutionInfo's gate, as asked; recorded in BUGS.md as
+PI3, PI4 and PI5, pinned by tests and marked where they act.
+
+\end{document}

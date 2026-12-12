@@ -1,0 +1,34 @@
+{
+  "files": [
+    "engine/math/hcRectangle.h",
+    "engine/math/hcRectangle.cpp"
+  ],
+  "classes": [
+    "hcRectangleFlat"
+  ],
+  "score": 1,
+  "counts": {
+    "low": 1
+  },
+  "documented": [
+    5,
+    5
+  ],
+  "tests": [
+    "tests/test_hcRectangle.cpp:11"
+  ],
+  "by_id": {
+    "S09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcRectangle.h",
+      "line": 16,
+      "subject": "hcRectangleFlat",
+      "message": "2 public data member(s) (width, height) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    }
+  ]
+}

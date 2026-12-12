@@ -1,0 +1,323 @@
+{
+  "files": [
+    "src/XuBorovskyCompare.h",
+    "src/XuBorovskyCompare.cpp"
+  ],
+  "classes": [
+    "MagfieldInsituCompareSample",
+    "XuBorovskySample",
+    "MagfieldInsituCompare",
+    "XuBorovskyCompare",
+    "CrossValidation"
+  ],
+  "score": 37,
+  "counts": {
+    "low": 26,
+    "medium": 3,
+    "high": 1,
+    "info": 1
+  },
+  "documented": [
+    83,
+    83
+  ],
+  "tests": [
+    "tests/test_XuBorovskyCompare.cpp:11"
+  ],
+  "by_id": {
+    "S09": 4,
+    "D03": 2,
+    "S01": 2,
+    "S04": 2,
+    "M01": 1,
+    "D05": 1,
+    "L10": 10,
+    "L01": 1,
+    "M02": 1,
+    "L04": 1,
+    "L05": 2,
+    "L06": 3,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 43,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "3 public data member(s) (magFoot, magInsitu, speed) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D03",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 59,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "~MagfieldInsituCompareSample: \\param names ['other'] vs signature [].",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 90,
+      "subject": "XuBorovskySample",
+      "message": "3 public data member(s) (density, temperature, CRnum) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 127,
+      "subject": "MagfieldInsituCompare",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 182,
+      "subject": "MagfieldInsituCompare",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 130,
+      "subject": "MagfieldInsituCompare",
+      "message": "19 public data member(s) (instMag, instSpeed, samplePeriod, method, ellipticity, sourceSurfaceRadius \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 148,
+      "subject": "MagfieldInsituCompare",
+      "message": "owning raw pointer member(s): binUpperBounds (hcFloat *), numAvailableSamples (uint *), numCorrPolarity (uint *), numFalsePolarity (uint *), bins (hcSortedListStorage<MagfieldInsituCompareSample> *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 212,
+      "subject": "XuBorovskyCompare",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 266,
+      "subject": "XuBorovskyCompare",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 215,
+      "subject": "XuBorovskyCompare",
+      "message": "30 public data member(s) (valid, instMag, instXB, samplePeriod, method, ellipticity \u2026) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 212,
+      "subject": "XuBorovskyCompare",
+      "message": "identical brief on several members ('a compare of a period's rotations' \u00d710): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "D03",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 260,
+      "subject": "XuBorovskyCompare",
+      "message": "XuBorovskyCompare: \\param names ['ell', 'excluded', 'latitudes', 'longitudes', 'magnetometer', 'model', 'order', 'periodEnd', 'periodStart', 'plasma', 'rotations', 'shells', 'ssRadius', 'streamList'] vs signature ['excluded', 'magnetometer', 'periodEnd', 'periodStart', 'plasma'].",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 42,
+      "subject": "MagfieldInsituCompareSample::hcDate",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 103,
+      "subject": "XuBorovskySample::XuBorovskySample",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 132,
+      "subject": "MagfieldInsituCompare::hcDate",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 133,
+      "subject": "MagfieldInsituCompare::hcDate",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 171,
+      "subject": "MagfieldInsituCompare::MagfieldInsituCompare",
+      "message": "14 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 218,
+      "subject": "XuBorovskyCompare::hcDate",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 219,
+      "subject": "XuBorovskyCompare::hcDate",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 26,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 214,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "6 `new` and 5 `delete` expression(s) (L214, L215, L216, L217, L218, L1112 \u2026 (+5)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 707,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "38 write(s) to std streams outside dump/print functions (L707, L752, L806, L858, L887, L946 \u2026 (+32)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 896,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "commented-out code L896\u2013L902: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 952,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "commented-out code L952\u2013L953: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 883,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "marker: TODO: Threaded: optimize here, loading the same rotation for different threads is expensive)",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1103,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "marker: TODO: creating moving average...\\n\";",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1154,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "marker: TODO function parameter",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 94,
+      "subject": "XuBorovskySample::XuBorovskySample",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 151,
+      "subject": "MagfieldInsituCompare::MagfieldInsituCompare",
+      "message": "14 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 373,
+      "subject": "XuBorovskyCompare::XuBorovskyCompare",
+      "message": "14 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 518,
+      "subject": "XuBorovskyCompare::dump",
+      "message": "159-line function.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+# engine/hcProjection
+$ /usr/bin/clang-tidy engine/hcProjection.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcProjection\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 130 diagnostic(s) in 11 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (61)
+- `engine/hcProjection.cpp:141` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:142` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:143` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:145` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:146` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:147` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:148` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:150` 12 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:151` 13 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:152` 14 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:153` 15 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:204` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:240` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:244` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:245` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:246` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:247` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:248` 15 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:266` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:267` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:271` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:272` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:274` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:275` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:276` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:278` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:278` 100000.0 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:290` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:314` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:328` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:332` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:333` 6 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:334` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:335` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:336` 14 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:388` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:389` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:393` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:394` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcProjection.cpp:397` 0.1 is a magic number; consider replacing it with a named constant
+- … +21 more
+
+## misc-const-correctness (19)
+- `engine/hcProjection.cpp:111` variable 'T' of type 'Vec3D' can be declared 'const'
+- `engine/hcProjection.cpp:117` variable 'C' of type 'Vec3D' can be declared 'const'
+- `engine/hcProjection.cpp:119` variable 'r' of type 'Vec3D' can be declared 'const'
+- `engine/hcProjection.cpp:120` variable 'u' of type 'Vec3D' can be declared 'const'
+- `engine/hcProjection.cpp:122` variable 'Tr' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:123` variable 'Tu' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:125` variable 'Kr' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:126` variable 'Ku' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:128` variable 'K2' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:130` variable 'Cr' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:131` variable 'Cu' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:132` variable 'KC' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:133` variable 'KT' of type 'double' can be declared 'const'
+- `engine/hcProjection.cpp:350` variable 'old_width' of type 'float' can be declared 'const'
+- `engine/hcProjection.cpp:351` variable 'new_width' of type 'float' can be declared 'const'
+- `engine/hcProjection.cpp:352` variable 'diff' of type 'float' can be declared 'const'
+- `engine/hcProjection.cpp:483` variable 'old_width' of type 'float' can be declared 'const'
+- `engine/hcProjection.cpp:484` variable 'new_width' of type 'float' can be declared 'const'
+- `engine/hcProjection.cpp:486` variable 'diff' of type 'float' can be declared 'const'
+
+## cppcoreguidelines-narrowing-conversions (16)
+- `engine/hcProjection.cpp:135` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:136` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:137` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:138` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:140` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:141` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:142` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:143` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:150` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:151` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:152` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:153` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:271` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:272` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:393` narrowing conversion from 'double' to 'float'
+- `engine/hcProjection.cpp:394` narrowing conversion from 'double' to 'float'
+
+## cppcoreguidelines-pro-type-member-init (9)
+- `engine/hcProjection.cpp:49` constructor does not initialize these fields: sphereRadius
+- `engine/hcProjection.cpp:195` constructor does not initialize these fields: left, right, bottom, top, near, far
+- `engine/hcProjection.cpp:208` constructor does not initialize these fields: left, right, bottom, top, near, far
+- `engine/hcProjection.cpp:261` constructor does not initialize these fields: near, far, left, right, top, bottom, fov
+- `engine/hcProjection.cpp:282` constructor does not initialize these fields: near, far, left, right, top, bottom, fov
+- `engine/hcProjection.cpp:294` constructor does not initialize these fields: near, far, left, right, top, bottom, fov
+- `engine/hcProjection.cpp:383` constructor does not initialize these fields: near, far, left, right, top, bottom, ana, kata, fov
+- `engine/hcProjection.cpp:406` constructor does not initialize these fields: near, far, left, right, top, bottom, ana, kata, fov
+- `engine/hcProjection.cpp:422` constructor does not initialize these fields: near, far, left, right, top, bottom, ana, kata, fov
+
+## cppcoreguidelines-prefer-member-initializer (8)
+- `engine/hcProjection.cpp:37` 'sphereRadius' should be initialized in a member initializer of the constructor
+- `engine/hcProjection.cpp:46` 'sphereRadius' should be initialized in a member initializer of the constructor
+- `engine/hcProjection.cpp:185` 'left' should be initialized in a member initializer of the constructor
+- `engine/hcProjection.cpp:186` 'right' should be initialized in a member initializer of the constructor
+- `engine/hcProjection.cpp:187` 'bottom' should be initialized in a member initializer of the constructor
+- `engine/hcProjection.cpp:188` 'top' should be initialized in a member initializer of the constructor
+- `engine/hcProjection.cpp:189` 'near' should be initialized in a member initializer of the constructor
+- `engine/hcProjection.cpp:190` 'far' should be initialized in a member initializer of the constructor
+
+## modernize-use-equals-default (6)
+- `engine/hcProjection.h:37` use '= default' to define a trivial default constructor
+- `engine/hcProjection.h:45` use '= default' to define a trivial destructor
+- `engine/hcProjection.cpp:54` use '= default' to define a trivial destructor
+- `engine/hcProjection.cpp:214` use '= default' to define a trivial destructor
+- `engine/hcProjection.cpp:300` use '= default' to define a trivial destructor
+- `engine/hcProjection.cpp:428` use '= default' to define a trivial destructor
+
+## cppcoreguidelines-special-member-functions (5)
+- `engine/hcProjection.h:20` class 'hcProjection' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcProjection.h:77` class 'hcProjectionStereo' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcProjection.h:107` class 'hcOrthographicProjection3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcProjection.h:136` class 'hcPerspectiveProjection3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcProjection.h:167` class 'hcPerspectiveProjection4D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## modernize-deprecated-headers (2)
+- `engine/hcProjection.cpp:2` inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead
+- `engine/hcProjection.cpp:5` inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead
+
+## cppcoreguidelines-init-variables (2)
+- `engine/hcProjection.cpp:345` variable 'temp' is not initialized
+- `engine/hcProjection.cpp:475` variable 'temp' is not initialized
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/hcProjection.h:114` function 'hcOrthographicProjection3D::hcOrthographicProjection3D' has a definition with different parameter names
+
+## misc-unused-parameters (1)
+- `engine/hcProjection.cpp:409` parameter 'msg' is unused

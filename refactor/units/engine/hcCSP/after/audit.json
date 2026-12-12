@@ -1,0 +1,114 @@
+{
+  "files": [
+    "engine/hcCSP.h",
+    "engine/hcCSP.cpp"
+  ],
+  "classes": [
+    "hcCSP_node",
+    "hcCSP_variableNode",
+    "hcCSP_allowedCombination",
+    "hcCSP_constraintNode",
+    "hcCSP_graph",
+    "hcCSP_assignment"
+  ],
+  "score": 9,
+  "counts": {
+    "low": 9
+  },
+  "documented": [
+    68,
+    68
+  ],
+  "tests": [
+    "tests/test_hcCSP.cpp:16"
+  ],
+  "by_id": {
+    "S06": 1,
+    "S09": 5,
+    "C05": 2,
+    "M08": 1
+  },
+  "findings": [
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 44,
+      "subject": "hcCSP_node",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 56,
+      "subject": "hcCSP_variableNode",
+      "message": "6 public data member(s) (initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 74,
+      "subject": "hcCSP_variableNode",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (enforceIncomingArcConsistency, assign) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 108,
+      "subject": "hcCSP_allowedCombination",
+      "message": "1 public data member(s) (values) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 136,
+      "subject": "hcCSP_constraintNode",
+      "message": "4 public data member(s) (arity, relation, variables, initialized) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 190,
+      "subject": "hcCSP_constraintNode",
+      "message": "2 raw pointer parameter(s) in the public API (enforceArcConsistencyFrom(hcCSP_variableNode *fromNode), enforceArcConsistencyTo(hcCSP_variableNode *toNode)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 225,
+      "subject": "hcCSP_graph",
+      "message": "5 public data member(s) (constraints, variables, assignments, initialized, solution) next to 10 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 270,
+      "subject": "hcCSP_graph",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (solutionReachable, solve) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcCSP.h",
+      "line": 304,
+      "subject": "hcCSP_assignment",
+      "message": "7 public data member(s) (numVariables, variables, offsets, assigned, assignedValues, numDomainBools \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    }
+  ]
+}

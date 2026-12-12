@@ -1,0 +1,99 @@
+# doxygen warnings for src/grids.h, src/grids.cpp: 87 (config 2, incomplete 31, param-mismatch 4, undocumented 50)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (50)
+- `src/grids.h:51` Member initNULL() (function) of class SphericalGrid is not documented.
+- `src/grids.h:52` Member initNULL_CPU() (function) of class SphericalGrid is not documented.
+- `src/grids.h:54` Member clear() (function) of class SphericalGrid is not documented.
+- `src/grids.h:55` Member clear_CPU() (function) of class SphericalGrid is not documented.
+- `src/grids.h:106` Member getPos(uint index, bool ellipticCoords) const (function) of class SphericalGrid is not documented.
+- `src/grids.h:108` Member getB(uint index, bool ellipticCoords=false) const (function) of class SphericalGrid is not documented.
+- `src/grids.h:110` Member setB(uint index, Vec3D value, bool ellipticCoords=false) (function) of class SphericalGrid is not documented.
+- `src/grids.h:112` Member dumpCoords(uint fixed=0, bool ellipticCoords=false) const (function) of class SphericalGrid is not documented.
+- `src/grids.h:117` Member getPsi(uint index) const (function) of class SphericalGrid is not documented.
+- `src/grids.h:119` Member setPsi(uint index, hcFloat value) (function) of class SphericalGrid is not documented.
+- `src/grids.h:121` Member setRelError(uint index, hcFloat value) (function) of class SphericalGrid is not documented.
+- `src/grids.h:123` Member getTemp(uint index) const (function) of class SphericalGrid is not documented.
+- `src/grids.h:125` Member setTemp(uint index, hcFloat value) (function) of class SphericalGrid is not documented.
+- `src/grids.h:127` Member getRelError(uint index) const (function) of class SphericalGrid is not documented.
+- `src/grids.h:150` Member getIndex(uint i, uint j, uint k) const (function) of class SphericalGrid is not documented.
+- `src/grids.h:151` Member getIndexPhiPlus(uint ind) (function) of class SphericalGrid is not documented.
+- `src/grids.h:156` Member printGridIndicesFromIndex(uint ind) (function) of class SphericalGrid is not documented.
+- `src/grids.h:157` Member computeLowerBoundaryPsi(float *image) (function) of class SphericalGrid is not documented.
+- `src/grids.h:163` Member getBFromPsi(uint r, uint t, uint p) (function) of class SphericalGrid is not documented.
+- `src/grids.h:172` Member evaluateCSSS(const char *filename) (function) of class SphericalGrid is not documented.
+- `src/grids.h:174` Member dump() const (function) of class SphericalGrid is not documented.
+- `src/grids.h:190` Member s_ijk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:191` Member s_imjk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:192` Member s_ipjk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:194` Member s_ijmk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:195` Member s_ijpk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:197` Member s_ijkm (variable) of class SphericalGrid is not documented.
+- `src/grids.h:198` Member s_ijkp (variable) of class SphericalGrid is not documented.
+- `src/grids.h:200` Member s_imjmk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:201` Member s_imjpk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:202` Member s_ipjmk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:203` Member s_ipjpk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:205` Member s_imjkm (variable) of class SphericalGrid is not documented.
+- `src/grids.h:206` Member s_imjkp (variable) of class SphericalGrid is not documented.
+- `src/grids.h:207` Member s_ipjkm (variable) of class SphericalGrid is not documented.
+- `src/grids.h:208` Member s_ipjkp (variable) of class SphericalGrid is not documented.
+- `src/grids.h:210` Member s_ijmkm (variable) of class SphericalGrid is not documented.
+- `src/grids.h:211` Member s_ijmkp (variable) of class SphericalGrid is not documented.
+- `src/grids.h:212` Member s_ijpkm (variable) of class SphericalGrid is not documented.
+- `src/grids.h:213` Member s_ijpkp (variable) of class SphericalGrid is not documented.
+- `src/grids.h:215` Member s_ijmmk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:216` Member s_imjmmk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:217` Member s_ipjmmk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:218` Member s_ijmmkm (variable) of class SphericalGrid is not documented.
+- `src/grids.h:219` Member s_ijmmkp (variable) of class SphericalGrid is not documented.
+- `src/grids.h:221` Member s_ijppk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:222` Member s_imjppk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:223` Member s_ipjppk (variable) of class SphericalGrid is not documented.
+- `src/grids.h:224` Member s_ijppkm (variable) of class SphericalGrid is not documented.
+- `src/grids.h:225` Member s_ijppkp (variable) of class SphericalGrid is not documented.
+
+## incomplete (31)
+- `src/grids.h:46` parameters of member SphericalGrid::SphericalGrid are not documented
+- `src/grids.h:49` parameters of member SphericalGrid::operator= are not documented
+- `src/grids.h:49` return type of member SphericalGrid::operator= is not documented
+- `src/grids.h:62` parameters of member SphericalGrid::getOptimalGridParameters are not documented
+- `src/grids.h:66` parameters of member SphericalGrid::initMembers are not documented
+- `src/grids.h:96` parameters of member SphericalGrid::diff are not documented
+- `src/grids.h:98` parameters of member SphericalGrid::maxSpacingR are not documented
+- `src/grids.h:98` return type of member SphericalGrid::maxSpacingR is not documented
+- `src/grids.h:100` parameters of member SphericalGrid::maxSpacingTheta are not documented
+- `src/grids.h:100` return type of member SphericalGrid::maxSpacingTheta is not documented
+- `src/grids.h:102` parameters of member SphericalGrid::maxSpacingPhi are not documented
+- `src/grids.h:102` return type of member SphericalGrid::maxSpacingPhi is not documented
+- `src/grids.h:104` return type of member SphericalGrid::isElliptical is not documented
+- `src/grids.h:115` parameters of member SphericalGrid::iterateElliptic_gridPoint are not documented
+- `src/grids.h:130` return type of member SphericalGrid::getPsiArray is not documented
+- `src/grids.h:133` return type of member SphericalGrid::getRelErrorArray is not documented
+- `src/grids.h:136` return type of member SphericalGrid::getPosArray is not documented
+- `src/grids.h:139` return type of member SphericalGrid::getBArray is not documented
+- `src/grids.h:142` return type of member SphericalGrid::getTempArray is not documented
+- `src/grids.h:154` parameters of member SphericalGrid::getIndicesFromIndex are not documented
+- `src/grids.h:165` parameters of member SphericalGrid::compDerivR are not documented
+- `src/grids.h:166` parameters of member SphericalGrid::compDerivT are not documented
+- `src/grids.h:167` parameters of member SphericalGrid::compDerivP are not documented
+- `src/grids.h:169` parameters of member SphericalGrid::exportEntireGrid are not documented
+- `src/grids.h:169` return type of member SphericalGrid::exportEntireGrid is not documented
+- `src/grids.h:170` parameters of member SphericalGrid::importEntireGrid are not documented
+- `src/grids.h:170` return type of member SphericalGrid::importEntireGrid is not documented
+- `src/grids.h:240` return type of member SphericalGrid::getStepSize is not documented
+- `src/grids.h:267` parameters of member SphericalGrid::getNearestNeighbors are not documented
+- `src/grids.h:267` return type of member SphericalGrid::getNearestNeighbors is not documented
+- `src/grids.h:428` return type of member SphericalGrid::getInterpolatedB is not documented
+
+## param-mismatch (4)
+- `src/grids.cpp:170` argument 'rDistribution' of command @param is not found in the argument list of SphericalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR, uint numR, bool clearGPU=true, hcFloat a=1.0)
+- `src/grids.cpp:170` The following parameters of SphericalGrid::init(bool sinLatGrid, hcFloat maxSinLat, hcFloat minSinLat, hcFloat lowerR, hcFloat upperR, uint numR, bool clearGPU=true, hcFloat a=1.0) are not documented:
+- `src/grids.h:428` argument 'B' of command @param is not found in the argument list of SphericalGrid::getInterpolatedB(Vec3D &B_out, Vec3D &position, unsigned char &error, bool debug=false) const
+- `src/grids.h:428` The following parameters of SphericalGrid::getInterpolatedB(Vec3D &B_out, Vec3D &position, unsigned char &error, bool debug=false) const are not documented:
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

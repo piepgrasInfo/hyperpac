@@ -1,0 +1,516 @@
+{
+  "files": [
+    "src/sourceSurfShape.h",
+    "src/sourceSurfShape.cpp"
+  ],
+  "classes": [
+    "PFSS_surfaceShape",
+    "PFSS_ellipsoidShape",
+    "PFSS_sphericalShape"
+  ],
+  "score": 78,
+  "counts": {
+    "medium": 18,
+    "low": 32,
+    "high": 2
+  },
+  "documented": [
+    6,
+    36
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 5,
+    "S02": 1,
+    "S04": 2,
+    "S06": 3,
+    "S07": 3,
+    "S08": 3,
+    "S09": 3,
+    "C01": 1,
+    "C05": 3,
+    "M01": 1,
+    "M08": 3,
+    "D01": 6,
+    "D02": 3,
+    "D04": 1,
+    "L06": 6,
+    "M03": 2,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 1,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 9,
+      "subject": "PFSS_surfaceShape",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 20,
+      "subject": "PFSS_surfaceShape",
+      "message": "constructor `PFSS_surfaceShape(SphericalGrid *grid)` is callable with one argument and not `explicit`: `PFSS_surfaceShape x = grid;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 23,
+      "subject": "PFSS_surfaceShape",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 19,
+      "subject": "PFSS_surfaceShape",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 16,
+      "subject": "PFSS_surfaceShape",
+      "message": "2 virtual function(s) in a derived class without `override` (isInside, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 25,
+      "subject": "PFSS_surfaceShape",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 12,
+      "subject": "PFSS_surfaceShape",
+      "message": "3 fundamental/pointer member(s) without default member initializer (shapeID, surfaceShapeLookup, grid): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 12,
+      "subject": "PFSS_surfaceShape",
+      "message": "3 public data member(s) (shapeID, surfaceShapeLookup, grid) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 29,
+      "subject": "PFSS_surfaceShape",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): interpolateVertexPositionOnEdge (L29, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 16,
+      "subject": "PFSS_surfaceShape",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isInside) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/sourceSurfShape.h",
+      "line": 13,
+      "subject": "PFSS_surfaceShape",
+      "message": "owning raw pointer member(s): surfaceShapeLookup (uint *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 27,
+      "subject": "PFSS_surfaceShape",
+      "message": "2 raw pointer parameter(s) in the public API (init(SphericalGrid *grid), create3Dmodel(uint *lu)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 9,
+      "subject": "PFSS_surfaceShape",
+      "message": "class PFSS_surfaceShape has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 16,
+      "subject": "PFSS_surfaceShape",
+      "message": "10/16 public members undocumented: isInside (L16), PFSS_surfaceShape (L20), ~PFSS_surfaceShape (L21), operator= (L23), initNULL (L25), clear (L26), init (L27), interpolateVertexPositionOnEdge (L29), create3Dmodel (L34), dump (L37).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 41,
+      "subject": "PFSS_surfaceShape",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 44,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 52,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 57,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "2 virtual function(s) in a derived class without `override` (isInside, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 56,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "two-phase initialisation (init(), initNULL()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 47,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "3 fundamental/pointer member(s) without default member initializer (a2, b2, c2): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 47,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "3 public data member(s) (a2, b2, c2) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 57,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isInside) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 56,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "1 raw pointer parameter(s) in the public API (init(SphericalGrid *grid)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 44,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "class PFSS_ellipsoidShape has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 47,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "11/11 public members undocumented: a2 (L47), b2 (L47), c2 (L47), PFSS_ellipsoidShape (L49), PFSS_ellipsoidShape (L50), PFSS_ellipsoidShape (L51), ~PFSS_ellipsoidShape (L52), operator= (L54), init (L56), isInside (L57), dump (L59).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 63,
+      "subject": "PFSS_ellipsoidShape",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 66,
+      "subject": "PFSS_sphericalShape",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 74,
+      "subject": "PFSS_sphericalShape",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 79,
+      "subject": "PFSS_sphericalShape",
+      "message": "2 virtual function(s) in a derived class without `override` (isInside, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 78,
+      "subject": "PFSS_sphericalShape",
+      "message": "two-phase initialisation (init(), initNULL()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 69,
+      "subject": "PFSS_sphericalShape",
+      "message": "1 fundamental/pointer member(s) without default member initializer (radius): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 69,
+      "subject": "PFSS_sphericalShape",
+      "message": "1 public data member(s) (radius) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 79,
+      "subject": "PFSS_sphericalShape",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isInside) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 78,
+      "subject": "PFSS_sphericalShape",
+      "message": "1 raw pointer parameter(s) in the public API (init(SphericalGrid *grid)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 66,
+      "subject": "PFSS_sphericalShape",
+      "message": "class PFSS_sphericalShape has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.h",
+      "line": 69,
+      "subject": "PFSS_sphericalShape",
+      "message": "9/9 public members undocumented: radius (L69), PFSS_sphericalShape (L71), PFSS_sphericalShape (L72), PFSS_sphericalShape (L73), ~PFSS_sphericalShape (L74), operator= (L76), init (L78), isInside (L79), dump (L81).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 85,
+      "subject": "PFSS_sphericalShape",
+      "message": "1 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 1,
+      "subject": "sourceSurfShape.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 16,
+      "subject": "sourceSurfShape.h",
+      "message": "marker: TODO: private?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.h",
+      "line": 35,
+      "subject": "sourceSurfShape.h",
+      "message": "marker: TODO: move outside of class                                             */",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 101,
+      "subject": "sourceSurfShape.cpp",
+      "message": "2 call(s) to malloc (L101, L420): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 78,
+      "subject": "sourceSurfShape.cpp",
+      "message": "3 call(s) to free (L78, L99, L599): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 419,
+      "subject": "sourceSurfShape.cpp",
+      "message": "5 `new` and 2 `delete` expression(s) (L419, L421, L573, L574, L587, L598 \u2026 (+1)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 69,
+      "subject": "sourceSurfShape.cpp",
+      "message": "4 use(s) of NULL: `nullptr` (L69, L70, L77, L98).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 59,
+      "subject": "sourceSurfShape.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L59, L62, L64): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 542,
+      "subject": "sourceSurfShape.cpp",
+      "message": "commented-out code L542\u2013L543: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 578,
+      "subject": "sourceSurfShape.cpp",
+      "message": "marker: TODO: take a good look here, this seems to be wrong",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 606,
+      "subject": "sourceSurfShape.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 682,
+      "subject": "sourceSurfShape.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 743,
+      "subject": "sourceSurfShape.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/sourceSurfShape.cpp",
+      "line": 118,
+      "subject": "PFSS_surfaceShape::create3Dmodel",
+      "message": "484-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/sourceSurfShape.h",
+      "line": 1,
+      "subject": "PFSS_surfaceShape, PFSS_ellipsoidShape, PFSS_sphericalShape",
+      "message": "no test file references PFSS_surfaceShape, PFSS_ellipsoidShape, PFSS_sphericalShape (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

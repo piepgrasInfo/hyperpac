@@ -1,0 +1,182 @@
+{
+  "files": [
+    "src/wrTriangle.h",
+    "src/wrTriangle.cpp"
+  ],
+  "classes": [
+    "hcWrapTriangle"
+  ],
+  "score": 35,
+  "counts": {
+    "high": 3,
+    "medium": 7,
+    "low": 6
+  },
+  "documented": [
+    0,
+    13
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "C03": 1,
+    "M01": 1,
+    "D01": 2,
+    "D04": 1,
+    "M03": 2,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "src/wrTriangle.h",
+      "line": 21,
+      "subject": "hcWrapTriangle",
+      "message": "owning raw pointer members (delPointArray) with compiler-generated copy: copying double-frees. Use std::vector/std::unique_ptr, or declare copy/move/dtor.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/wrTriangle.h",
+      "line": 32,
+      "subject": "hcWrapTriangle",
+      "message": "two-phase initialisation (initNULL(), initNULL(), clear(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/wrTriangle.h",
+      "line": 28,
+      "subject": "hcWrapTriangle",
+      "message": "1 fundamental/pointer member(s) without default member initializer (delPointArray): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/wrTriangle.h",
+      "line": 24,
+      "subject": "hcWrapTriangle",
+      "message": "4 public data member(s) (in, out, vorout, delPointArray) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/wrTriangle.h",
+      "line": 34,
+      "subject": "hcWrapTriangle",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): clear (L34, body reads only), triang (L38, body reads only), createDelVertices (L39, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "src/wrTriangle.h",
+      "line": 32,
+      "subject": "hcWrapTriangle",
+      "message": "2 member function(s) use no instance state (initNULL (L32), dump (L41)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/wrTriangle.h",
+      "line": 28,
+      "subject": "hcWrapTriangle",
+      "message": "owning raw pointer member(s): delPointArray (DelPoint **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/wrTriangle.h",
+      "line": 21,
+      "subject": "hcWrapTriangle",
+      "message": "class hcWrapTriangle has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/wrTriangle.h",
+      "line": 24,
+      "subject": "hcWrapTriangle",
+      "message": "13/13 public members undocumented: in (L24), out (L25), vorout (L26), delPointArray (L28), hcWrapTriangle (L30), initNULL (L32), initNULL (L33), clear (L34), clear (L35), init (L36), triang (L38), createDelVertices (L39) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/wrTriangle.h",
+      "line": 1,
+      "subject": "wrTriangle.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/wrTriangle.cpp",
+      "line": 111,
+      "subject": "wrTriangle.cpp",
+      "message": "3 call(s) to malloc (L111, L113, L145): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/wrTriangle.cpp",
+      "line": 53,
+      "subject": "wrTriangle.cpp",
+      "message": "16 call(s) to free (L53, L56, L59, L62 \u2026 (+12)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/wrTriangle.cpp",
+      "line": 161,
+      "subject": "wrTriangle.cpp",
+      "message": "1 `new` and 0 `delete` expression(s) (L161): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/wrTriangle.cpp",
+      "line": 13,
+      "subject": "wrTriangle.cpp",
+      "message": "30 use(s) of NULL: `nullptr` (L13, L14, L15, L20 \u2026 (+26)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/wrTriangle.cpp",
+      "line": 134,
+      "subject": "wrTriangle.cpp",
+      "message": "4 write(s) to std streams outside dump/print functions (L134, L139, L147, L165): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/wrTriangle.h",
+      "line": 1,
+      "subject": "hcWrapTriangle",
+      "message": "no test file references hcWrapTriangle (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

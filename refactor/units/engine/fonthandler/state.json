@@ -1,0 +1,127 @@
+{
+  "unit": "engine/fonthandler",
+  "files": [
+    "engine/fonthandler.h",
+    "engine/fonthandler.cpp"
+  ],
+  "classes": [
+    "Fonthandler",
+    "LibraryDeleter",
+    "FaceDeleter"
+  ],
+  "status": "done",
+  "created": "2026-09-28T12:31:44",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-28T12:31:37",
+      "label": "",
+      "head": "3ed25dd",
+      "dirty_files": 0,
+      "audit": {
+        "score": 33,
+        "high": 0,
+        "medium": 9,
+        "low": 15,
+        "info": 1,
+        "documented": 3,
+        "public_total": 15,
+        "tests": [
+          "tests/test_hcMenu.cpp:83",
+          "tests/support/globals.cpp:15"
+        ]
+      },
+      "warnings": {
+        "target": 30,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 13,
+          "-Wold-style-cast": 8,
+          "-Wshadow": 5,
+          "-Wconversion": 3,
+          "-Wunused-variable": 1
+        }
+      },
+      "tidy": {
+        "total": 71,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 20,
+          "cppcoreguidelines-init-variables": 9,
+          "modernize-use-nullptr": 8,
+          "cppcoreguidelines-prefer-member-initializer": 6,
+          "bugprone-implicit-widening-of-multiplication-result": 6,
+          "cppcoreguidelines-narrowing-conversions": 5,
+          "misc-const-correctness": 4,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "cppcoreguidelines-macro-usage": 2,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "modernize-deprecated-headers": 1,
+          "google-build-using-namespace": 1,
+          "readability-make-member-function-const": 1,
+          "readability-convert-member-functions-to-static": 1,
+          "modernize-avoid-c-arrays": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 19,
+        "by_category": {
+          "config": 2,
+          "undocumented": 10,
+          "param-mismatch": 5,
+          "other": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-28T13:55:09",
+      "label": "",
+      "head": "098a6bb",
+      "dirty_files": 5,
+      "audit": {
+        "score": 11,
+        "high": 0,
+        "medium": 1,
+        "low": 9,
+        "info": 1,
+        "documented": 13,
+        "public_total": 13,
+        "tests": [
+          "tests/test_fonthandler.cpp:12",
+          "tests/test_hcMenu.cpp:83",
+          "tests/support/globals.cpp:15"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 25,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 12,
+          "bugprone-implicit-widening-of-multiplication-result": 6,
+          "misc-const-correctness": 5,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "098a6bb"
+  ],
+  "notes": "",
+  "updated": "2026-09-28T13:55:29"
+}

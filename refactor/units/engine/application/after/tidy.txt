@@ -1,0 +1,74 @@
+# engine/application
+$ /usr/bin/clang-tidy engine/application.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/application\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 127 diagnostic(s) in 7 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (112)
+- `engine/application.h:178` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/application.h:178` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/application.h:179` 0.55 is a magic number; consider replacing it with a named constant
+- `engine/application.h:179` 0.55 is a magic number; consider replacing it with a named constant
+- `engine/application.h:181` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/application.h:182` 2.125 is a magic number; consider replacing it with a named constant
+- `engine/application.h:182` 1.625 is a magic number; consider replacing it with a named constant
+- `engine/application.h:183` 2.48 is a magic number; consider replacing it with a named constant
+- `engine/application.h:184` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/application.h:185` 0.85 is a magic number; consider replacing it with a named constant
+- `engine/application.h:185` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/application.h:193` 1.5 is a magic number; consider replacing it with a named constant
+- `engine/application.h:193` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/application.h:235` 6 is a magic number; consider replacing it with a named constant
+- `engine/application.h:380` 0.01f is a magic number; consider replacing it with a named constant
+- `engine/application.h:380` 1100.0f is a magic number; consider replacing it with a named constant
+- `engine/application.h:380` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/application.h:380` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/application.h:380` 0.01f is a magic number; consider replacing it with a named constant
+- `engine/application.h:381` 0.01f is a magic number; consider replacing it with a named constant
+- `engine/application.h:448` 1300 is a magic number; consider replacing it with a named constant
+- `engine/application.h:479` 0.1f is a magic number; consider replacing it with a named constant
+- `engine/application.h:479` 110.0f is a magic number; consider replacing it with a named constant
+- `engine/application.h:479` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/application.h:479` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/application.h:479` 0.1f is a magic number; consider replacing it with a named constant
+- `engine/application.h:479` 0.1f is a magic number; consider replacing it with a named constant
+- `engine/application.h:483` 1000 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:124` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:129` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:129` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:129` 0.001 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:130` 0.7 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:130` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:130` 5.0 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:131` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:160` 100 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:161` 100 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:162` 50.0 is a magic number; consider replacing it with a named constant
+- `engine/application.cpp:162` 30.0 is a magic number; consider replacing it with a named constant
+- … +72 more
+
+## cppcoreguidelines-special-member-functions (5)
+- `engine/application.h:48` class 'Application' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/application.h:121` class 'test2Dapp' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/application.h:208` class 'test3Dapp' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/application.h:335` class 'starSystemApp' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/application.h:431` class 'Delaunay' defines a copy constructor but does not define a destructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## modernize-use-equals-delete (4)
+- `engine/application.h:196` deleted member function should be public
+- `engine/application.h:296` deleted member function should be public
+- `engine/application.h:385` deleted member function should be public
+- `engine/application.h:488` deleted member function should be public
+
+## cert-err33-c (2)
+- `engine/application.cpp:146` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/application.cpp:151` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## bugprone-integer-division (2)
+- `engine/application.cpp:235` result of integer division used in a floating point context; possible loss of precision
+- `engine/application.cpp:247` result of integer division used in a floating point context; possible loss of precision
+
+## google-build-using-namespace (1)
+- `engine/application.cpp:15` do not use namespace using-directives; use using-declarations instead
+
+## modernize-pass-by-value (1)
+- `engine/application.cpp:28` pass by value and use std::move

@@ -1,0 +1,28 @@
+# doxygen warnings for engine/overlay.h, engine/overlay.cpp: 20 (config 2, undocumented 18)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (18)
+- `engine/overlay.h:11` Compound Overlay is not documented.
+- `engine/overlay.h:14` Member gl_programID (variable) of class Overlay is not documented.
+- `engine/overlay.h:15` Member visible (variable) of class Overlay is not documented.
+- `engine/overlay.h:16` Member objects (variable) of class Overlay is not documented.
+- `engine/overlay.h:18` Member font (variable) of class Overlay is not documented.
+- `engine/overlay.h:21` Member Overlay(const Overlay &other) (function) of class Overlay is not documented.
+- `engine/overlay.h:24` Member operator=(const Overlay &other) (function) of class Overlay is not documented.
+- `engine/overlay.h:26` Member init() (function) of class Overlay is not documented.
+- `engine/overlay.h:27` Member clear() (function) of class Overlay is not documented.
+- `engine/overlay.h:28` Member createTextScreen(const Vec2D &pos, float width, float height) (function) of class Overlay is not documented.
+- `engine/overlay.h:29` Member createAnimationScreen(const Vec2D &pos, float width, float height, uint numFrames) (function) of class Overlay is not documented.
+- `engine/overlay.h:30` Member addTextToAnimationScreen(uint screenID, float relWidth, float relHeight, char *text) (function) of class Overlay is not documented.
+- `engine/overlay.h:31` Member addTextTexture(const char *text, float relHeight, float relWidth, uint overlayItemID) (function) of class Overlay is not documented.
+- `engine/overlay.h:33` Member createTextLabel(const Vec2D &pos, const char *text, const Fonthandler &font) (function) of class Overlay is not documented.
+- `engine/overlay.h:34` Member createCanvas(const Vec2D &pos, float relWidth, float relHeight) (function) of class Overlay is not documented.
+- `engine/overlay.h:35` Member paintCanvas(uint canvasID, hcImageRGBA &image) (function) of class Overlay is not documented.
+- `engine/overlay.h:36` Member createFrame(const Vec2D &pos, float width, float height) (function) of class Overlay is not documented.
+- `engine/overlay.h:38` Member draw(GLuint dummy=0) (function) of class Overlay is not documented.
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

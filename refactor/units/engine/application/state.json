@@ -1,0 +1,137 @@
+{
+  "unit": "engine/application",
+  "files": [
+    "engine/application.h",
+    "engine/application.cpp"
+  ],
+  "classes": [
+    "Application",
+    "test2Dapp",
+    "test3Dapp",
+    "TurningCube3D",
+    "TurningCube4D",
+    "TurningCube5D",
+    "starSystemApp",
+    "Delaunay"
+  ],
+  "status": "done",
+  "created": "2026-10-02T18:03:09",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-02T18:02:56",
+      "label": "",
+      "head": "a22ece2",
+      "dirty_files": 0,
+      "audit": {
+        "score": 126,
+        "high": 9,
+        "medium": 18,
+        "low": 45,
+        "info": 1,
+        "documented": 26,
+        "public_total": 103,
+        "tests": [
+          "tests/test_application.cpp:11",
+          "tests/test_applicationManager.cpp:6",
+          "tests/test_drawfunc.cpp:37"
+        ]
+      },
+      "warnings": {
+        "target": 52,
+        "other": 74,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 18,
+          "-Wshadow": 17,
+          "-Wunused-parameter": 14,
+          "-Wconversion": 2,
+          "-Wold-style-cast": 1
+        }
+      },
+      "tidy": {
+        "total": 240,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 132,
+          "cppcoreguidelines-owning-memory": 35,
+          "misc-const-correctness": 13,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 12,
+          "modernize-use-auto": 10,
+          "cppcoreguidelines-narrowing-conversions": 9,
+          "cppcoreguidelines-special-member-functions": 5,
+          "modernize-use-equals-delete": 4,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "cppcoreguidelines-prefer-member-initializer": 3,
+          "misc-unused-parameters": 3,
+          "cppcoreguidelines-no-malloc": 2,
+          "cert-err33-c": 2,
+          "bugprone-integer-division": 2,
+          "modernize-deprecated-headers": 1,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-avoid-non-const-global-variables": 1,
+          "cppcoreguidelines-pro-type-cstyle-cast": 1,
+          "modernize-use-nullptr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 91,
+        "by_category": {
+          "config": 2,
+          "undocumented": 86,
+          "incomplete": 3
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-02T19:59:41",
+      "label": "",
+      "head": "f4ba679",
+      "dirty_files": 0,
+      "audit": {
+        "score": 29,
+        "high": 0,
+        "medium": 0,
+        "low": 29,
+        "info": 1,
+        "documented": 103,
+        "public_total": 103,
+        "tests": [
+          "tests/test_application.cpp:11",
+          "tests/test_applicationManager.cpp:6",
+          "tests/test_drawfunc.cpp:37"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 74,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 127,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 112,
+          "cppcoreguidelines-special-member-functions": 5,
+          "modernize-use-equals-delete": 4,
+          "cert-err33-c": 2,
+          "bugprone-integer-division": 2,
+          "google-build-using-namespace": 1,
+          "modernize-pass-by-value": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "f4ba679"
+  ],
+  "notes": "",
+  "updated": "2026-10-02T20:07:56"
+}

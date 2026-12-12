@@ -1,0 +1,130 @@
+{
+  "unit": "src/interpMagField",
+  "files": [
+    "src/interpMagField.h",
+    "src/interpMagField.cpp"
+  ],
+  "classes": [
+    "InterplanetaryMagField",
+    "TrackedMagline"
+  ],
+  "status": "done",
+  "created": "2026-10-11T17:15:59",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-11T17:15:42",
+      "label": "",
+      "head": "8eead00",
+      "dirty_files": 0,
+      "audit": {
+        "score": 61,
+        "high": 2,
+        "medium": 12,
+        "low": 27,
+        "info": 3,
+        "documented": 29,
+        "public_total": 77,
+        "tests": [
+          "tests/test_hcStarSystem.cpp:14"
+        ]
+      },
+      "warnings": {
+        "target": 95,
+        "other": 4,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 34,
+          "-Wsign-conversion": 25,
+          "-Wold-style-cast": 19,
+          "-Wuseless-cast": 11,
+          "-Wshadow": 6
+        }
+      },
+      "tidy": {
+        "total": 511,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 193,
+          "modernize-use-nullptr": 101,
+          "misc-const-correctness": 98,
+          "cppcoreguidelines-narrowing-conversions": 29,
+          "cppcoreguidelines-owning-memory": 25,
+          "modernize-use-auto": 18,
+          "bugprone-unused-local-non-trivial-variable": 11,
+          "cppcoreguidelines-pro-type-cstyle-cast": 8,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 5,
+          "bugprone-throwing-static-initialization": 4,
+          "cppcoreguidelines-avoid-non-const-global-variables": 4,
+          "google-build-using-namespace": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "cert-err33-c": 2,
+          "bugprone-derived-method-shadowing-base-method": 1,
+          "readability-make-member-function-const": 1,
+          "cppcoreguidelines-init-variables": 1,
+          "readability-convert-member-functions-to-static": 1,
+          "bugprone-implicit-widening-of-multiplication-result": 1,
+          "readability-static-accessed-through-instance": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 60,
+        "by_category": {
+          "config": 2,
+          "undocumented": 49,
+          "incomplete": 8,
+          "other": 1
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-11T20:53:48",
+      "label": "",
+      "head": "d72687e",
+      "dirty_files": 2,
+      "audit": {
+        "score": 35,
+        "high": 1,
+        "medium": 2,
+        "low": 26,
+        "info": 1,
+        "documented": 71,
+        "public_total": 71,
+        "tests": [
+          "tests/test_hcStarSystem.cpp:14",
+          "tests/test_interpMagField.cpp:11"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 4,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 163,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 131,
+          "misc-const-correctness": 20,
+          "modernize-use-auto": 6,
+          "bugprone-throwing-static-initialization": 4,
+          "google-build-using-namespace": 1,
+          "readability-convert-member-functions-to-static": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "d72687e"
+  ],
+  "notes": "",
+  "updated": "2026-10-11T20:54:34"
+}

@@ -1,0 +1,141 @@
+# engine/math/hcMatrix
+$ /usr/bin/clang-tidy engine/math/hcMatrix.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcMatrix\.h$' --quiet -- -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -std=c++20
+
+clang-tidy: 172 diagnostic(s) in 13 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (102)
+- `engine/math/hcMatrix.h:341` 1E-6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.h:989` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.h:997` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.h:1004` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:159` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:161` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:162` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:163` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:180` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:182` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:183` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:184` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:193` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:194` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:195` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:205` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:206` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:217` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:254` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:256` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:257` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:258` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:354` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:355` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:356` 9 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:357` 10 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:358` 15 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:368` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:369` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:370` 10 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:371` 15 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:382` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:383` 10 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:384` 15 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:392` 1E-9 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:425` 5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:426` 6 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:427` 7 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:428` 8 is a magic number; consider replacing it with a named constant
+- `engine/math/hcMatrix.cpp:467` 5 is a magic number; consider replacing it with a named constant
+- … +62 more
+
+## misc-const-correctness (21)
+- `engine/math/hcMatrix.h:482` variable 'numEl' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/math/hcMatrix.h:689` variable 'sign' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:146` variable 'posS' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcMatrix.cpp:147` variable 'r' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:148` variable 't' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:149` variable 'p' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:169` variable 'posS' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcMatrix.cpp:170` variable 'r' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:171` variable 't' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:172` variable 'p' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:223` variable 'cost' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:224` variable 'sint' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:226` variable 'ux' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:227` variable 'uy' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:228` variable 'uz' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:334` variable 'n' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/math/hcMatrix.cpp:392` variable 'eps' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:394` variable 'theta1' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:395` variable 'theta2' of type 'double' can be declared 'const'
+- `engine/math/hcMatrix.cpp:454` variable 'temp' of type 'Vec3D' can be declared 'const'
+- `engine/math/hcMatrix.cpp:554` variable 'n' of type 'uint' (aka 'unsigned int') can be declared 'const'
+
+## cppcoreguidelines-narrowing-conversions (16)
+- `engine/math/hcMatrix.cpp:153` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:154` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:155` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:157` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:158` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:159` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:161` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:162` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:174` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:175` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:176` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:178` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:179` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:180` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:182` narrowing conversion from 'long double' to 'double'
+- `engine/math/hcMatrix.cpp:183` narrowing conversion from 'long double' to 'double'
+
+## modernize-use-equals-default (10)
+- `engine/math/hcMatrix.h:194` use '= default' to define a trivial destructor
+- `engine/math/hcMatrix.h:666` use '= default' to define a trivial destructor
+- `engine/math/hcMatrix.cpp:25` use '= default' to define a trivial copy constructor
+- `engine/math/hcMatrix.cpp:30` use '= default' to define a trivial destructor
+- `engine/math/hcMatrix.cpp:82` use '= default' to define a trivial copy constructor
+- `engine/math/hcMatrix.cpp:98` use '= default' to define a trivial destructor
+- `engine/math/hcMatrix.cpp:274` use '= default' to define a trivial copy constructor
+- `engine/math/hcMatrix.cpp:279` use '= default' to define a trivial destructor
+- `engine/math/hcMatrix.cpp:527` use '= default' to define a trivial copy constructor
+- `engine/math/hcMatrix.cpp:532` use '= default' to define a trivial destructor
+
+## cppcoreguidelines-special-member-functions (6)
+- `engine/math/hcMatrix.h:28` class 'Matrix' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/math/hcMatrix.h:614` class 'MatrixNxN' defines a non-default destructor and a copy assignment operator but does not define a copy constructor, a move constructor or a move assignment operator
+- `engine/math/hcMatrix.h:829` class 'Matrix2x2' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcMatrix.h:863` class 'Matrix3x3' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcMatrix.h:922` class 'Matrix4x4' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcMatrix.h:989` class 'Matrix5x5' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (6)
+- `engine/math/hcMatrix.h:36` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:621` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:837` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:871` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:930` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcMatrix.h:997` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## clang-analyzer-deadcode.DeadStores (3)
+- `engine/math/hcMatrix.cpp:147` Value stored to 'r' during its initialization is never read
+- `engine/math/hcMatrix.cpp:170` Value stored to 'r' during its initialization is never read
+- `engine/math/hcMatrix.cpp:394` Value stored to 'theta1' during its initialization is never read
+
+## readability-avoid-const-params-in-decls (2)
+- `engine/math/hcMatrix.h:972` parameter 'a' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+- `engine/math/hcMatrix.h:972` parameter 'b' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+
+## modernize-deprecated-headers (2)
+- `engine/math/hcMatrix.cpp:2` inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead
+- `engine/math/hcMatrix.cpp:3` inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead
+
+## modernize-avoid-c-arrays (1)
+- `engine/math/hcMatrix.h:31` do not declare C-style arrays, use 'std::array' instead
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/math/hcMatrix.h:66` function 'Matrix::operator[]' has a definition with different parameter names
+
+## modernize-use-nodiscard (1)
+- `engine/math/hcMatrix.h:69` function 'getElement' should be marked [[nodiscard]]
+
+## cppcoreguidelines-init-variables (1)
+- `engine/math/hcMatrix.h:484` variable 'i' is not initialized

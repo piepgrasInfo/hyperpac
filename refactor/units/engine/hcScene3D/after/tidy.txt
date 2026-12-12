@@ -1,0 +1,67 @@
+# engine/hcScene3D
+$ /usr/bin/clang-tidy engine/hcScene3D.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcScene3D\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 49 diagnostic(s) in 7 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (33)
+- `engine/hcScene3D.h:31` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.h:78` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:40` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:49` 6.0 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:50` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:50` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:50` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:57` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:67` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:87` 1024 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:87` 1024 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:119` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:119` 60 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:124` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:131` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:146` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:209` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:210` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:211` 5 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:211` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:212` 7 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:212` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:213` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:213` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:214` 11 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:214` 0.5f is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:215` 15 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:224` 1024 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:224` 1024 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:244` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:296` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:297` 0.15f is a magic number; consider replacing it with a named constant
+- `engine/hcScene3D.cpp:390` 9 is a magic number; consider replacing it with a named constant
+
+## misc-const-correctness (5)
+- `engine/hcScene3D.cpp:104` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcScene3D.cpp:238` variable 'object' of type 'hcDObject3D &' can be declared 'const'
+- `engine/hcScene3D.cpp:312` variable 'frag' of type 'hcDFragment3D &' can be declared 'const'
+- `engine/hcScene3D.cpp:344` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `engine/hcScene3D.cpp:349` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+
+## modernize-use-nodiscard (4)
+- `engine/hcScene3D.h:84` function 'isAppended' should be marked [[nodiscard]]
+- `engine/hcScene3D.h:96` function 'isOccupied' should be marked [[nodiscard]]
+- `engine/hcScene3D.h:102` function 'objectAt' should be marked [[nodiscard]]
+- `engine/hcScene3D.h:107` function 'lastOccSlot' should be marked [[nodiscard]]
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (4)
+- `engine/hcScene3D.cpp:253` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:323` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:324` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcScene3D.cpp:331` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/hcScene3D.h:31` class 'hcScene3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## modernize-use-nullptr (1)
+- `engine/hcScene3D.cpp:87` use nullptr
+
+## readability-make-member-function-const (1)
+- `engine/hcScene3D.cpp:115` method 'stepPhysicalWorld' can be made const

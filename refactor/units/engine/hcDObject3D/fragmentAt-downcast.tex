@@ -1,0 +1,161 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcommand{\bcmd}[1]{\texttt{\hyphenchar\font=-1 #1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/engine/hcDObject3D · 2026-09-29}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} A fragment read as a type it is not}\\[2pt]
+{\large hcDObject3D::fragmentAt: the problem, why it matters, and the proposed fix}
+
+\section{The problem}
+
+An object holds its fragments in an \cmd{hcSetStorage<hcDFragmentND<3, 9>>}: pointers to the base class of all 3D
+fragments. \cmd{hcDObjectND} hands them out as what they are:
+\begin{Verbatim}
+hcDFragmentND<3, 9> &hcDObjectND<3, 9>::fragmentAt(uint num);             // hcDObjectND.h:362
+\end{Verbatim}
+\cmd{hcDObject3D} hides that function with its own, which casts the base reference down to the derived class
+\cmd{hcDFragment3D}:
+\begin{Verbatim}
+hcDFragment3D &hcDObject3D::fragmentAt(uint num){                         // hcDObject3D.cpp:596-599
+    return *(static_cast<hcDFragment3D*>(&hcDObjectND<3, 9>::operator[](num)));
+}
+\end{Verbatim}
+A \cmd{static\_cast} down the hierarchy is only valid if the object \emph{is} of the target type. Many fragments
+are not: they are plain \cmd{hcDFragmentND<3, 9>} objects, made in two places.
+\begin{itemize}
+\item \textbf{Every copy of an object.} \cmd{hcSetStorage} copies each element as its element type
+(\bcmd{new T(*other.elements[i])}, \cmd{hcSet.h:470}). Whatever shape the original held — a sphere, a line strip — the
+copy holds an \cmd{hcDFragmentND<3, 9>} with the same mesh. The test \cmd{ACopysFragmentsAreBaseFragments}
+(\cmd{tests/test\_hcDObjectND.cpp}) pins this.
+\item \textbf{Meshes loaded from files.} \cmd{loadFragmentFromMesh} makes \bcmd{new hcDFragmentND<3, 9>}
+(\cmd{hcDObject3D.cpp:207}). This path is parked today.
+\end{itemize}
+Casting such an object to \cmd{hcDFragment3D\&} is \textbf{undefined behaviour} (C++20 [expr.static.cast]/2). It is
+not hypothetical: every start of the star system copies compound objects —
+\cmd{HelioMagfield::init} $\rightarrow$ \cmd{hcPlanet::operator=} $\rightarrow$ \cmd{hcDCompoundObject3D::operator=}
+$\rightarrow$ \cmd{appendToCompound} $\rightarrow$ \cmd{fragmentAt} — and UBSan stops there with \emph{``downcast of
+address \ldots\ which does not point to an object of type `hcDFragment3D'''}.
+
+\textbf{What it costs today.}
+\begin{itemize}
+\item \cmd{bin/hyperpac\_asan}, the program built with the sanitizers, stops at start-up; so no sanitizer run covers
+the star system, the scene the user sees first.
+\item \cmd{test\_hcStarSystem}'s \cmd{TheInterplanetaryFieldBindsItsKeysNextToTheSystems} skips itself under the
+sanitizers, naming this finding (\cmd{tests/test\_hcStarSystem.cpp:113-116}).
+\item \cmd{hcScene3D::draw} goes through the cast for every fragment of every object in every frame
+(\cmd{hcScene3D.cpp:402}); the line above it, commented out, already reads the fragment as its base type.
+\end{itemize}
+
+\textbf{Why it has worked so far.} \cmd{hcDFragment3D} adds no data to its base, and every caller reads only base
+members — \cmd{texturePointer}, \cmd{drawOptions}, \cmd{TFfrag}, the arrays. In practice the compiler computes the
+same addresses. That is luck, not a guarantee: an optimiser may assume the object is an \cmd{hcDFragment3D}, and
+UBSan is right to stop.
+
+\begin{note}
+\textbf{One hazard is new.} Since hcDFragment3D's pass A (\cmd{a3434b0}) \cmd{hcDFragment3D::dump()} is
+\cmd{virtual}: a slot the base's vtable does not have. Calling \cmd{dump()} through \cmd{fragmentAt}'s reference on a
+copied fragment would read past the base's vtable. No caller does so today; while the fix is deferred, none should.
+\end{note}
+
+\newpage
+\section{The proposed fix}
+
+\textbf{Remove \cmd{hcDObject3D::fragmentAt}.} The base's function becomes visible and returns the fragment as the
+type it certainly is, \cmd{hcDFragmentND<3, 9>\&} — no cast at all. Nothing is lost: \cmd{hcDFragment3D} adds only a
+\cmd{dump()} of its own, and the mesh, the draw options and the transformation are all in the base.
+
+\textbf{What changes for the callers.} Nothing for those that use the result directly — they read base members:
+\begin{Verbatim}
+// hcSSObjects.cpp:369, and 12 lines like it
+compoundFragments[0].object->fragmentAt(0).texturePointer = id;
+\end{Verbatim}
+Six lines that bind the result to an \cmd{hcDFragment3D\&} name the base type instead:
+
+\begin{tabularx}{\linewidth}{@{}P{5.2cm}L@{}}
+\toprule
+\textbf{Where} & \textbf{Change}\\
+\midrule
+\cmd{hcScene3D.cpp:402} (draw loop) & \bcmd{hcDFragment3D \&frag} $\rightarrow$ \bcmd{hcDFragmentND<3, 9> \&frag},
+as the commented-out line above it reads\\
+\cmd{flares.cpp:429} & the same\\
+\cmd{hcDObject3D.cpp}, lines 730, 758, 801 and 814 (the compounds) & the same, inside the unit\\
+\bottomrule
+\end{tabularx}
+
+\cmd{interpMagField.cpp:573} casts the result further down, to \cmd{Magline3D*}. There the fragments are field lines
+appended by address, never copies, so the object is a \cmd{Magline3D} and the cast is valid; it compiles unchanged
+from the base type. A comment should say why it holds.
+
+\textbf{Then:} the skip in \cmd{test\_hcStarSystem} goes, \cmd{make check-asan} runs that test, and
+\cmd{bin/hyperpac\_asan} starts the star system. The BUGS.md entry closes.
+
+\section{Alternatives considered}
+
+\begin{tabularx}{\linewidth}{@{}P{4.4cm}LP{3.4cm}@{}}
+\toprule
+\textbf{Alternative} & \textbf{What it would take} & \textbf{Verdict}\\
+\midrule
+Copies keep the shape: a virtual \cmd{clone()} & every fragment class gets \cmd{clone()}; \cmd{hcSetStorage}, a
+generic container used by the graph and Delaunay code too, copies through it & more than the problem needs; worth it
+only if copies must keep a shape's own data (a sphere's radius)\\
+\cmd{dynamic\_cast} in \cmd{fragmentAt} & a null check at every caller for a type the callers do not need & no gain
+over the base type\\
+Keep the cast, silence UBSan & nothing & hides undefined behaviour; the sanitizer run of the star system stays
+blocked\\
+\bottomrule
+\end{tabularx}
+
+\section{Cost and risk}
+
+\begin{itemize}
+\item \textbf{Size:} one function removed, six declarations changed, one skip deleted. No data, no layout, no draw call
+changes: the same fragments are drawn from the same buffers.
+\item \textbf{Verification:} hcDObject3D's tests read \cmd{fragmentAt} on a copied object — clean under UBSan after the
+fix, reported before; \cmd{make check} and \cmd{make check-asan} with the star-system test no longer skipped;
+\cmd{bin/hyperpac\_asan} started on the star system.
+\item \textbf{Risk:} low. A caller that needs an \cmd{hcDFragment3D} member would no longer compile — which is the
+point: it would have been reading a member the object may not have. None exists today.
+\end{itemize}
+
+\textbf{Status.} Deferred by decision on 2026-09-29, at hcDObject3D's gate; implemented as proposed on 2026-10-01
+(\cmd{a78d2be}). The skip in \cmd{test\_hcStarSystem} and two in hcDObject3D's tests, added for the finding meanwhile,
+are gone; UBSan reported the downcast in all three before the fix and nothing after. The finding is closed in
+\cmd{refactor/BUGS.md}. (An earlier version of this page said ``five'' lines where its table lists six.)
+
+\end{document}

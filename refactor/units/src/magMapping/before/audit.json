@@ -1,0 +1,642 @@
+{
+  "files": [
+    "src/magMapping.h",
+    "src/magMapping.cpp"
+  ],
+  "classes": [
+    "threadParameterMagMapping",
+    "MagMapping"
+  ],
+  "score": 81,
+  "counts": {
+    "low": 50,
+    "medium": 13,
+    "high": 1,
+    "info": 1
+  },
+  "documented": [
+    35,
+    47
+  ],
+  "tests": [
+    "tests/test_pfssSolution.cpp:208"
+  ],
+  "by_id": {
+    "S08": 2,
+    "M08": 2,
+    "D01": 4,
+    "S01": 1,
+    "S04": 2,
+    "S07": 1,
+    "S09": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "M01": 1,
+    "D02": 1,
+    "D05": 1,
+    "D04": 1,
+    "L08": 1,
+    "L06": 5,
+    "L10": 12,
+    "L11": 10,
+    "L01": 1,
+    "M03": 2,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "M09": 1,
+    "M07": 1,
+    "L04": 1,
+    "L05": 4,
+    "L13": 2,
+    "L09": 2
+  },
+  "findings": [
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 26,
+      "subject": "threadParameterMagMapping",
+      "message": "7 fundamental/pointer member(s) without default member initializer (threadID, runningMutex, grid, numRunningThreads, threadRunning, magline, posStart): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 37,
+      "subject": "threadParameterMagMapping",
+      "message": "6 raw pointer parameter(s) in the public API (init(volatile _Atomic_word *numRunningThreads), init(pthread_mutex_t * runningMutex), init(volatile _Atomic_word *threadRunning), init(SphericalGrid *grid), set(Magline *magline) \u2026): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 24,
+      "subject": "threadParameterMagMapping",
+      "message": "class threadParameterMagMapping has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 26,
+      "subject": "threadParameterMagMapping",
+      "message": "8/10 public members undocumented: threadID (L26), runningMutex (L27), grid (L28), numRunningThreads (L29), threadRunning (L30), threadParameterMagMapping (L35), init (L37), set (L47).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 55,
+      "subject": "MagMapping",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 77,
+      "subject": "MagMapping",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 67,
+      "subject": "MagMapping",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 80,
+      "subject": "MagMapping",
+      "message": "two-phase initialisation (init(), initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 59,
+      "subject": "MagMapping",
+      "message": "8 fundamental/pointer member(s) without default member initializer (sinLatFormat, maxSinLat, compCoords, numTheta, numPhi, maglines, coords, height): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 58,
+      "subject": "MagMapping",
+      "message": "7 public data member(s) (info, sinLatFormat, maxSinLat, compCoords, numTheta, numPhi \u2026) next to 24 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 91,
+      "subject": "MagMapping",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): getNumTheta (L91, body reads only), getNumPhi (L92, body reads only), createMappingHeader (L130, body reads only), getExpansionFactorComment (L133, by name; no body found), index (L165, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 139,
+      "subject": "MagMapping",
+      "message": "3 class-type parameter(s) passed by value (exportImageFootpoint(std::string filename), exportASCII(std::string filename), createProjectedView(const std::string fn)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 88,
+      "subject": "MagMapping",
+      "message": "14 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isComputed, setCoords, getHeight, exportBinary, importBinary, createAtHeight, createAtHeight_SP, createAtHeight_MP \u2026) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/magMapping.h",
+      "line": 64,
+      "subject": "MagMapping",
+      "message": "owning raw pointer member(s): maglines (Magline **), coords (Vec3D *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 127,
+      "subject": "MagMapping",
+      "message": "3 raw pointer parameter(s) in the public API (createAtHeight_threadEntryPoint(void *parameter), createMappingHeader(hcFloat *otherHeights), exportASCII(hcFloat *heights)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 55,
+      "subject": "MagMapping",
+      "message": "class MagMapping has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 58,
+      "subject": "MagMapping",
+      "message": "4/37 public members undocumented: info (L58), getNumTheta (L91), getNumPhi (L92), createProjectedView (L155).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 162,
+      "subject": "MagMapping",
+      "message": "2 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 100,
+      "subject": "MagMapping",
+      "message": "2 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (getHeight, getExpansionFactorComment).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "src/magMapping.h",
+      "line": 1,
+      "subject": "magMapping.h",
+      "message": "no `\\file` block although the header declares 2 free function(s) (convertMagMap2bmp, drawEcliptic): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 16,
+      "subject": "magMapping.h",
+      "message": "1 typedef(s): `using X = ...;` (L16).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 59,
+      "subject": "magMapping.h",
+      "message": "marker: TODO not working) or sine(latitude) (true) \t*/",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 68,
+      "subject": "MagMapping::MagMapping",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 68,
+      "subject": "MagMapping::MagMapping",
+      "message": "2 bool parameters (sinLatFormat, compCoords).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 80,
+      "subject": "MagMapping::init",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 80,
+      "subject": "MagMapping::init",
+      "message": "2 bool parameters (sinLatFormat, compCoords).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 115,
+      "subject": "MagMapping::createAtHeight",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 115,
+      "subject": "MagMapping::createAtHeight",
+      "message": "2 bool parameters (sinLatFormat, compCoords).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 119,
+      "subject": "MagMapping::createAtHeight_SP",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 119,
+      "subject": "MagMapping::createAtHeight_SP",
+      "message": "2 bool parameters (sinLatFormat, compCoords).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 123,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 123,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "2 bool parameters (sinLatFormat, compCoords).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.h",
+      "line": 130,
+      "subject": "MagMapping::createMappingHeader",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/magMapping.cpp",
+      "line": 18,
+      "subject": "magMapping.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/magMapping.cpp",
+      "line": 759,
+      "subject": "magMapping.cpp",
+      "message": "25 call(s) to strcat (L759, L764, L766, L767 \u2026 (+21)): std::string.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/magMapping.cpp",
+      "line": 94,
+      "subject": "magMapping.cpp",
+      "message": "20 call(s) to sprintf (L94, L758, L763, L774 \u2026 (+16)): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/magMapping.cpp",
+      "line": 240,
+      "subject": "magMapping.cpp",
+      "message": "8 `new` and 8 `delete` expression(s) (L240, L241, L251, L374, L482, L483 \u2026 (+10)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 185,
+      "subject": "magMapping.cpp",
+      "message": "7 use(s) of NULL: `nullptr` (L185, L204, L205, L215 \u2026 (+3)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "src/magMapping.cpp",
+      "line": 123,
+      "subject": "magMapping.cpp",
+      "message": "4 C-style cast(s) (L123, L571, L985, L986): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 338,
+      "subject": "magMapping.cpp",
+      "message": "21 byte-reinterpreting cast(s) for binary I/O (L338, L340, L341, L342 \u2026 (+17)): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 32,
+      "subject": "magMapping.cpp",
+      "message": "7 fixed char buffer(s) (L32, L93, L751, L752 \u2026 (+3)): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 28,
+      "subject": "magMapping.cpp",
+      "message": "18 write(s) to std streams outside dump/print functions (L28, L187, L193, L415, L438, L512 \u2026 (+12)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 383,
+      "subject": "magMapping.cpp",
+      "message": "commented-out code L383\u2013L384: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 941,
+      "subject": "magMapping.cpp",
+      "message": "commented-out code L941\u2013L942: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 1164,
+      "subject": "magMapping.cpp",
+      "message": "commented-out code L1164\u2013L1165: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 1402,
+      "subject": "magMapping.cpp",
+      "message": "commented-out code L1402\u2013L1403: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 233,
+      "subject": "magMapping.cpp",
+      "message": "marker: TODO: non sine-latitude?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 275,
+      "subject": "magMapping.cpp",
+      "message": "marker: TODO: insert in hcTools?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 362,
+      "subject": "magMapping.cpp",
+      "message": "marker: TODO this does not really work if MagMapping was created with hcFloat==float and is loaded with hcFl",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 976,
+      "subject": "magMapping.cpp",
+      "message": "marker: TODO symmetric",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/magMapping.cpp",
+      "line": 188,
+      "subject": "magMapping.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (3, L188, L683, L697).",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 715,
+      "subject": "magMapping.cpp",
+      "message": "sleep() (1, L715).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 157,
+      "subject": "MagMapping::MagMapping",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 157,
+      "subject": "MagMapping::MagMapping",
+      "message": "2 bool parameters (sinLatFormat, compCoords): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 227,
+      "subject": "MagMapping::init",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 227,
+      "subject": "MagMapping::init",
+      "message": "2 bool parameters (sinLatFormat, compCoords): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 544,
+      "subject": "MagMapping::createAtHeight",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 544,
+      "subject": "MagMapping::createAtHeight",
+      "message": "2 bool parameters (sinLatFormatIn, compCoords): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 581,
+      "subject": "MagMapping::createAtHeight_SP",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 581,
+      "subject": "MagMapping::createAtHeight_SP",
+      "message": "2 bool parameters (sinLatFormat, compCoords): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 607,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "115-line function.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 607,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 607,
+      "subject": "MagMapping::createAtHeight_MP",
+      "message": "2 bool parameters (sinLatFormat, compCoords): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 749,
+      "subject": "MagMapping::createMappingHeader",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/magMapping.cpp",
+      "line": 846,
+      "subject": "MagMapping::exportImageMagfield",
+      "message": "112-line function.",
+      "verify": false
+    }
+  ]
+}

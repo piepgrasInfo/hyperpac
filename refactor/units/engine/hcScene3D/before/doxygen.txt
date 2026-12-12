@@ -1,0 +1,34 @@
+# doxygen warnings for engine/hcScene3D.h, engine/hcScene3D.cpp: 24 (config 2, incomplete 15, undocumented 7)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (7)
+- `engine/hcScene3D.h:14` Compound hcScene3D is not documented.
+- `engine/hcScene3D.h:17` Member camera (variable) of class hcScene3D is not documented.
+- `engine/hcScene3D.h:28` Member enableShadows(uint shadowProgramID) (function) of class hcScene3D is not documented.
+- `engine/hcScene3D.h:33` Member removeObject(hcDObject3D &object) (function) of class hcScene3D is not documented.
+- `engine/hcScene3D.h:35` Member stepPhysicalWorld(float timediff) (function) of class hcScene3D is not documented.
+- `engine/hcScene3D.h:41` Member createNewInstanceSlots(uint slotNumber, uint numNewInstances) (function) of class hcScene3D is not documented.
+- `engine/hcScene3D.h:58` Member dump() const (function) of class hcScene3D is not documented.
+
+## incomplete (15)
+- `engine/hcScene3D.cpp:10` parameters of member hcScene3D::hcScene3D are not documented
+- `engine/hcScene3D.cpp:172` parameters of member hcScene3D::appendInstance are not documented
+- `engine/hcScene3D.cpp:172` return type of member hcScene3D::appendInstance is not documented
+- `engine/hcScene3D.cpp:204` parameters of member hcScene3D::appendObject are not documented
+- `engine/hcScene3D.cpp:256` parameters of member hcScene3D::draw are not documented
+- `engine/hcScene3D.h:24` parameters of member hcScene3D::operator[] are not documented
+- `engine/hcScene3D.h:24` return type of member hcScene3D::operator[] is not documented
+- `engine/hcScene3D.h:39` parameters of member hcScene3D::isAppended are not documented
+- `engine/hcScene3D.h:39` return type of member hcScene3D::isAppended is not documented
+- `engine/hcScene3D.h:44` parameters of member hcScene3D::isOccupied are not documented
+- `engine/hcScene3D.h:44` return type of member hcScene3D::isOccupied is not documented
+- `engine/hcScene3D.h:47` parameters of member hcScene3D::objectAt are not documented
+- `engine/hcScene3D.h:47` return type of member hcScene3D::objectAt is not documented
+- `engine/hcScene3D.h:50` return type of member hcScene3D::lastOccSlot is not documented
+- `engine/hcScene3D.h:53` parameters of member hcScene3D::setLight are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

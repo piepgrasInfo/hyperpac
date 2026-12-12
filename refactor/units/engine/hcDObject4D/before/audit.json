@@ -1,0 +1,103 @@
+{
+  "files": [
+    "engine/hcDObject4D.h",
+    "engine/hcDObject4D.cpp"
+  ],
+  "classes": [
+    "hcDObject4D"
+  ],
+  "score": 15,
+  "counts": {
+    "medium": 3,
+    "low": 4,
+    "high": 1
+  },
+  "documented": [
+    2,
+    7
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 2,
+    "S06": 1,
+    "S07": 1,
+    "D01": 1,
+    "D04": 1,
+    "L03": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcDObject4D.h",
+      "line": 9,
+      "subject": "hcDObject4D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcDObject4D.h",
+      "line": 14,
+      "subject": "hcDObject4D",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcDObject4D.h",
+      "line": 21,
+      "subject": "hcDObject4D",
+      "message": "1 virtual function(s) in a derived class without `override` (dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcDObject4D.h",
+      "line": 18,
+      "subject": "hcDObject4D",
+      "message": "two-phase initialisation (init(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcDObject4D.h",
+      "line": 14,
+      "subject": "hcDObject4D",
+      "message": "5/7 public members undocumented: ~hcDObject4D (L14), operator= (L16), init (L18), init (L19), dump (L21).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcDObject4D.h",
+      "line": 1,
+      "subject": "hcDObject4D.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcDObject4D.cpp",
+      "line": 2,
+      "subject": "hcDObject4D.cpp",
+      "message": "1 C / quoted standard header include(s) (L2): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcDObject4D.h",
+      "line": 1,
+      "subject": "hcDObject4D",
+      "message": "no test file references hcDObject4D (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

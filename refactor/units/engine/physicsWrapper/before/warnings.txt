@@ -1,0 +1,213 @@
+# engine/physicsWrapper
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/physicsWrapper.cpp -o <tmp>/physicsWrapper.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from engine/physicsWrapper.cpp:1:
+./engine/physicsWrapper.h:18:37: warning: declaration of ‘k’ shadows a member of ‘ThreeUints’ [-Wshadow]
+   18 |     ThreeUints(uint i, uint j, uint k){this->i=i;this->j=j;this->k=k;}
+      |                                ~~~~~^
+   17 |     uint i, j, k;
+      |                ^
+./engine/physicsWrapper.h:18:29: warning: declaration of ‘j’ shadows a member of ‘ThreeUints’ [-Wshadow]
+   18 |     ThreeUints(uint i, uint j, uint k){this->i=i;this->j=j;this->k=k;}
+      |                        ~~~~~^
+   17 |     uint i, j, k;
+      |             ^
+./engine/physicsWrapper.h:18:21: warning: declaration of ‘i’ shadows a member of ‘ThreeUints’ [-Wshadow]
+   18 |     ThreeUints(uint i, uint j, uint k){this->i=i;this->j=j;this->k=k;}
+      |                ~~~~~^
+   17 |     uint i, j, k;
+      |          ^
+engine/physicsWrapper.cpp:10:37: warning: declaration of ‘numFrags’ shadows a member of ‘PhysicalObject’ [-Wshadow]
+   10 | PhysicalObject::PhysicalObject(uint numFrags){
+      |                                ~~~~~^~~~~~~~
+   24 |     uint numFrags;
+      |          ^~~~~~~~
+engine/physicsWrapper.cpp:21:32: warning: declaration of ‘numFrags’ shadows a member of ‘PhysicalObject’ [-Wshadow]
+   21 | void PhysicalObject::init(uint numFrags){
+      |                           ~~~~~^~~~~~~~
+   24 |     uint numFrags;
+      |          ^~~~~~~~
+engine/physicsWrapper.cpp:32:86: warning: use of old-style cast to ‘class btCollisionShape**’ [-Wold-style-cast]
+   32 |     collisionShapes = (btCollisionShape**)malloc(sizeof(btCollisionShape*) * numFrags);
+      |                                                                                      ^
+      |                       -
+      |                       static_cast<       -
+      |                                          > (                                          )
+engine/physicsWrapper.cpp:58:90: warning: use of old-style cast to ‘class btCollisionShape**’ [-Wold-style-cast]
+   58 |     collisionShapes     = (btCollisionShape**)malloc(sizeof(btCollisionShape*) * numFrags);
+      |                                                                                          ^
+      |                           -
+      |                           static_cast<       -
+      |                                              > (                                          )
+engine/physicsWrapper.cpp:70:86: warning: use of old-style cast to ‘class btCollisionShape**’ [-Wold-style-cast]
+   70 |     collisionShapes = (btCollisionShape**)malloc(sizeof(btCollisionShape*) * numFrags);
+      |                                                                                      ^
+      |                       -
+      |                       static_cast<       -
+      |                                          > (                                          )
+engine/physicsWrapper.cpp:104:63: warning: declaration of ‘instanceTransformation’ shadows a member of ‘PhysicalWorld’ [-Wshadow]
+  104 |                          bool **instanceOccupied, Matrix4x4 **instanceTransformation){
+      |                                                   ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+   64 |     Matrix4x4 **instanceTransformation;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~
+engine/physicsWrapper.cpp:104:33: warning: declaration of ‘instanceOccupied’ shadows a member of ‘PhysicalWorld’ [-Wshadow]
+  104 |                          bool **instanceOccupied, Matrix4x4 **instanceTransformation){
+      |                          ~~~~~~~^~~~~~~~~~~~~~~~
+   63 |     bool **instanceOccupied;
+      |            ^~~~~~~~~~~~~~~~
+engine/physicsWrapper.cpp:103:106: warning: declaration of ‘numInstances’ shadows a member of ‘PhysicalWorld’ [-Wshadow]
+  103 | void PhysicalWorld::init(uint *numSlots, hcDObject3D **objects, const std::vector<bool> *occupied, uint *numInstances, \
+      |                                                                                                    ~~~~~~^~~~~~~~~~~~
+   62 |     uint *numInstances;
+      |           ^~~~~~~~~~~~
+engine/physicsWrapper.cpp:103:90: warning: declaration of ‘occupied’ shadows a member of ‘PhysicalWorld’ [-Wshadow]
+  103 | void PhysicalWorld::init(uint *numSlots, hcDObject3D **objects, const std::vector<bool> *occupied, uint *numInstances, \
+      |                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+   61 |     const std::vector<bool> *occupied;
+      |                              ^~~~~~~~
+engine/physicsWrapper.cpp:103:56: warning: declaration of ‘objects’ shadows a member of ‘PhysicalWorld’ [-Wshadow]
+  103 | void PhysicalWorld::init(uint *numSlots, hcDObject3D **objects, const std::vector<bool> *occupied, uint *numInstances, \
+      |                                          ~~~~~~~~~~~~~~^~~~~~~
+   59 |     hcDObject3D **objects;
+      |                   ^~~~~~~
+engine/physicsWrapper.cpp:103:32: warning: declaration of ‘numSlots’ shadows a member of ‘PhysicalWorld’ [-Wshadow]
+  103 | void PhysicalWorld::init(uint *numSlots, hcDObject3D **objects, const std::vector<bool> *occupied, uint *numInstances, \
+      |                          ~~~~~~^~~~~~~~
+   60 |     uint *numSlots;
+      |           ^~~~~~~~
+engine/physicsWrapper.cpp:115:47: warning: conversion from ‘double’ to ‘btScalar’ {aka ‘float’} changes value from ‘-9.8070000000000004e+0’ to ‘-9.80700016e+0’ [-Wfloat-conversion]
+  115 |     dynamicsWorld->setGravity(btVector3(0, 0, -9.807));
+      |                                               ^~~~~~
+engine/physicsWrapper.cpp:117:92: warning: use of old-style cast to ‘class btCollisionShape****’ [-Wold-style-cast]
+  117 |     collisionShapes         = (btCollisionShape****)malloc(sizeof(btCollisionShape ***) * n);
+      |                                                                                            ^
+      |                               -
+      |                               static_cast<         -
+      |                                                    > (                                      )
+engine/physicsWrapper.cpp:118:92: warning: use of old-style cast to ‘class btMotionState****’ [-Wold-style-cast]
+  118 |     motionStates            = (btMotionState****)   malloc(sizeof(btMotionState ***)    * n);
+      |                                                                                            ^
+      |                               -
+      |                               static_cast<      -
+      |                                                 > (                                         )
+engine/physicsWrapper.cpp:119:92: warning: use of old-style cast to ‘class btRigidBody****’ [-Wold-style-cast]
+  119 |     rigidBodies             = (btRigidBody****)     malloc(sizeof(btRigidBody ***)      * n);
+      |                                                                                            ^
+      |                               -
+      |                               static_cast<    -
+      |                                               > (                                           )
+engine/physicsWrapper.cpp:120:92: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  120 |     numRigidBodyInstances   = (uint*)               malloc(sizeof(uint)                 * n);
+      |                                                                                            ^
+      |                               -------
+      |                               static_cast<uint*> (                                          )
+engine/physicsWrapper.cpp:167:90: warning: use of old-style cast to ‘class ThreeUints*’ [-Wold-style-cast]
+  167 |                                 delete (ThreeUints*)rigidBodies[i][j][k]->getUserPointer();
+      |                                                                                          ^
+      |                                        -
+      |                                        static_cast<-
+      |                                                    > (                                    )
+engine/physicsWrapper.cpp:209:123: warning: use of old-style cast to ‘class btCollisionShape***’ [-Wold-style-cast]
+  209 |     btCollisionShape ***tempCollisionShapes = (btCollisionShape ***)malloc(sizeof(btCollisionShape **)  * newNumberOfSlots);
+      |                                                                                                                           ^
+      |                                               -
+      |                                               static_cast<         -
+      |                                                                    > (                                                     )
+engine/physicsWrapper.cpp:210:123: warning: use of old-style cast to ‘class btMotionState***’ [-Wold-style-cast]
+  210 |     btMotionState ***tempMotionStates       = (btMotionState ***)   malloc(sizeof(btMotionState **)     * newNumberOfSlots);
+      |                                                                                                                           ^
+      |                                               -
+      |                                               static_cast<      -
+      |                                                                 > (                                                        )
+engine/physicsWrapper.cpp:211:123: warning: use of old-style cast to ‘class btRigidBody***’ [-Wold-style-cast]
+  211 |     btRigidBody ***tempRigidBodies          = (btRigidBody ***)     malloc(sizeof(btRigidBody **)       * newNumberOfSlots);
+      |                                                                                                                           ^
+      |                                               -
+      |                                               static_cast<    -
+      |                                                               > (                                                          )
+engine/physicsWrapper.cpp:240:109: warning: use of old-style cast to ‘class btCollisionShape**’ [-Wold-style-cast]
+  240 |     collisionShapes[i][j]   = (btCollisionShape**)malloc(sizeof(btCollisionShape*) * objects[i]->numMaxSlots);
+      |                                                                                                             ^
+      |                               -
+      |                               static_cast<       -
+      |                                                  > (                                                         )
+engine/physicsWrapper.cpp:241:103: warning: use of old-style cast to ‘class btMotionState**’ [-Wold-style-cast]
+  241 |     motionStates[i][j]      = (btMotionState**)malloc(sizeof(btMotionState*) * objects[i]->numMaxSlots);
+      |                                                                                                       ^
+      |                               -
+      |                               static_cast<    -
+      |                                               > (                                                      )
+engine/physicsWrapper.cpp:242:99: warning: use of old-style cast to ‘class btRigidBody**’ [-Wold-style-cast]
+  242 |     rigidBodies[i][j]       = (btRigidBody**)malloc(sizeof(btRigidBody*) * objects[i]->numMaxSlots);
+      |                                                                                                   ^
+      |                               -
+      |                               static_cast<  -
+      |                                             > (                                                    )
+engine/physicsWrapper.cpp:250:34: warning: conversion from ‘double’ to ‘btScalar’ {aka ‘float’} may change value [-Wfloat-conversion]
+  250 |         posVec.setX(tf->content[3]);
+      |                     ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:251:34: warning: conversion from ‘double’ to ‘btScalar’ {aka ‘float’} may change value [-Wfloat-conversion]
+  251 |         posVec.setY(tf->content[7]);
+      |                     ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:252:35: warning: conversion from ‘double’ to ‘btScalar’ {aka ‘float’} may change value [-Wfloat-conversion]
+  252 |         posVec.setZ(tf->content[11]);
+      |                     ~~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:253:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  253 |         float xx = tf->content[0];
+      |                    ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:254:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  254 |         float xy = tf->content[1];
+      |                    ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:255:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  255 |         float xz = tf->content[2];
+      |                    ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:256:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  256 |         float yx = tf->content[4];
+      |                    ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:257:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  257 |         float yy = tf->content[5];
+      |                    ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:258:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  258 |         float yz = tf->content[6];
+      |                    ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:259:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  259 |         float zx = tf->content[8];
+      |                    ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:260:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  260 |         float zy = tf->content[9];
+      |                    ~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:261:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  261 |         float zz = tf->content[10];
+      |                    ~~~~~~~~~~~~~~^
+engine/physicsWrapper.cpp:263:23: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  263 |         float w = 0.5 * sqrt(1+xx+yy+zz);
+      |                   ~~~~^~~~~~~~~~~~~~~~~~
+engine/physicsWrapper.cpp:282:73: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  282 |         rigidBodies[i][j][k]->setUserPointer((void*)new ThreeUints(i,j,k));
+      |                                                                         ^
+      |                                              -------
+      |                                              static_cast<void*> (        )
+engine/physicsWrapper.cpp:297:110: warning: use of old-style cast to ‘class btCollisionShape***’ [-Wold-style-cast]
+  297 |     collisionShapes[i]          = (btCollisionShape***) malloc(sizeof(btCollisionShape**)   * numInstances[i]);
+      |                                                                                                              ^
+      |                                   -
+      |                                   static_cast<        -
+      |                                                       > (                                                     )
+engine/physicsWrapper.cpp:298:110: warning: use of old-style cast to ‘class btMotionState***’ [-Wold-style-cast]
+  298 |     motionStates[i]             = (btMotionState***)    malloc(sizeof(btMotionState**)      * numInstances[i]);
+      |                                                                                                              ^
+      |                                   -
+      |                                   static_cast<     -
+      |                                                    > (                                                        )
+engine/physicsWrapper.cpp:299:110: warning: use of old-style cast to ‘class btRigidBody***’ [-Wold-style-cast]
+  299 |     rigidBodies[i]              = (btRigidBody***)      malloc(sizeof(btRigidBody**)        * numInstances[i]);
+      |                                                                                                              ^
+      |                                   -
+      |                                   static_cast<   -
+      |                                                  > (                                                          )
+engine/physicsWrapper.cpp:293:16: warning: unused variable ‘k’ [-Wunused-variable]
+  293 |     uint i, j, k;
+      |                ^
+
+check: 44 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

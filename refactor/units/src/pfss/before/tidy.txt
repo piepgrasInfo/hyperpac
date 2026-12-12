@@ -1,0 +1,572 @@
+# src/pfss
+$ /usr/bin/clang-tidy src/pfss.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/pfss\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 696 diagnostic(s) in 42 check(s)
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (124)
+- `src/pfss.cpp:200` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:203` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:203` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:205` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:206` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:213` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:226` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:226` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:228` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:237` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:237` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:239` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:257` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:257` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:259` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:268` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:268` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:270` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:304` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:308` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:309` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:309` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:312` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:313` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:314` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:320` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:324` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:325` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:325` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:328` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:329` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:330` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:663` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:667` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:668` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:668` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:671` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:672` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:673` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfss.cpp:679` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- … +84 more
+
+## cppcoreguidelines-avoid-magic-numbers (118)
+- `src/pfss.cpp:51` 1E-7 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:53` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:54` 1E-8 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:59` 2.0 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:155` 2.0 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:161` 2.0 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:161` 2.0 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:177` 2.0 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:178` 2.0 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:185` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:186` 100 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:193` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:200` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:213` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:287` 100 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:288` 100 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:297` 10000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:298` 100 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:379` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:499` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:608` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:657` 10000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:658` 100 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:788` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:795` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:834` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:834` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:834` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:834` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:950` 1.5 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:967` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:973` 255 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:973` 255 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:973` 255 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:973` 50 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:983` 31 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:983` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:984` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:985` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfss.cpp:987` 30 is a magic number; consider replacing it with a named constant
+- … +78 more
+
+## misc-const-correctness (78)
+- `src/pfss.cpp:24` variable 'r' of type 'double' can be declared 'const'
+- `src/pfss.cpp:25` variable 'theta' of type 'double' can be declared 'const'
+- `src/pfss.cpp:26` variable 'stheta' of type 'double' can be declared 'const'
+- `src/pfss.cpp:27` variable 'ctheta' of type 'double' can be declared 'const'
+- `src/pfss.cpp:28` variable 'fac' of type 'double' can be declared 'const'
+- `src/pfss.cpp:29` variable 'Br' of type 'double' can be declared 'const'
+- `src/pfss.cpp:30` variable 'Bt' of type 'double' can be declared 'const'
+- `src/pfss.cpp:45` variable 'r' of type 'double' can be declared 'const'
+- `src/pfss.cpp:46` variable 'theta' of type 'double' can be declared 'const'
+- `src/pfss.cpp:47` variable 'stheta' of type 'double' can be declared 'const'
+- `src/pfss.cpp:48` variable 'ctheta' of type 'double' can be declared 'const'
+- `src/pfss.cpp:49` variable 'fac' of type 'double' can be declared 'const'
+- `src/pfss.cpp:51` variable 'mu0' of type 'double' can be declared 'const'
+- `src/pfss.cpp:52` variable 'mu' of type 'double' can be declared 'const'
+- `src/pfss.cpp:53` variable 'r0' of type 'double' can be declared 'const'
+- `src/pfss.cpp:54` variable 'B0' of type 'double' can be declared 'const'
+- `src/pfss.cpp:55` variable 'Ba' of type 'double' can be declared 'const'
+- `src/pfss.cpp:56` variable 'a' of type 'double' can be declared 'const'
+- `src/pfss.cpp:57` variable 'rho' of type 'double' can be declared 'const'
+- `src/pfss.cpp:59` variable 'Br' of type 'double' can be declared 'const'
+- `src/pfss.cpp:60` variable 'Bt' of type 'double' can be declared 'const'
+- `src/pfss.cpp:141` variable 'width' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/pfss.cpp:142` variable 'height' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/pfss.cpp:143` variable 'maxSinLat' of type 'double' can be declared 'const'
+- `src/pfss.cpp:144` variable 'minSinLat' of type 'double' can be declared 'const'
+- `src/pfss.cpp:145` variable 'numerator' of type 'double' can be declared 'const'
+- `src/pfss.cpp:154` variable 'dSinTheta' of type 'double' can be declared 'const'
+- `src/pfss.cpp:155` variable 'theta' of type 'double' can be declared 'const'
+- `src/pfss.cpp:156` variable 'legPolyEval' of type 'double' can be declared 'const'
+- `src/pfss.cpp:157` variable 'cosecans' of type 'double' can be declared 'const'
+- `src/pfss.cpp:161` variable 'phi' of type 'double' can be declared 'const'
+- `src/pfss.cpp:162` variable 'D_xy' of type 'double' can be declared 'const'
+- `src/pfss.cpp:163` variable 'gm' of type 'double' can be declared 'const'
+- `src/pfss.cpp:164` variable 'hm' of type 'double' can be declared 'const'
+- `src/pfss.cpp:192` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfss.cpp:387` variable 'g1' of type 'double' can be declared 'const'
+- `src/pfss.cpp:388` variable 'g2' of type 'double' can be declared 'const'
+- `src/pfss.cpp:389` variable 'h1' of type 'double' can be declared 'const'
+- `src/pfss.cpp:390` variable 'h2' of type 'double' can be declared 'const'
+- `src/pfss.cpp:418` variable 'temp' of type 'AssocLegendrePoly_sun' can be declared 'const'
+- … +38 more
+
+## cppcoreguidelines-owning-memory (56)
+- `src/pfss.cpp:119` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfss.cpp:120` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfss.cpp:121` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfss.cpp:197` assigning newly created 'gsl::owner<>' to non-owner 'FILE *' (aka 'struct _IO_FILE *')
+- `src/pfss.cpp:280` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/pfss.cpp:300` initializing non-owner 'FILE *' (aka 'struct _IO_FILE *') with a newly created 'gsl::owner<>'
+- `src/pfss.cpp:332` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/pfss.cpp:406` assigning newly created 'gsl::owner<>' to non-owner 'double **'
+- `src/pfss.cpp:407` assigning newly created 'gsl::owner<>' to non-owner 'double **'
+- `src/pfss.cpp:408` assigning newly created 'gsl::owner<>' to non-owner 'AssocLegendrePoly_sun **'
+- `src/pfss.cpp:412` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:413` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:414` assigning newly created 'gsl::owner<>' to non-owner 'AssocLegendrePoly_sun *'
+- `src/pfss.cpp:521` assigning newly created 'gsl::owner<>' to non-owner 'double **'
+- `src/pfss.cpp:522` assigning newly created 'gsl::owner<>' to non-owner 'double **'
+- `src/pfss.cpp:523` assigning newly created 'gsl::owner<>' to non-owner 'AssocLegendrePoly_sun **'
+- `src/pfss.cpp:527` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:528` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:529` assigning newly created 'gsl::owner<>' to non-owner 'AssocLegendrePoly_sun *'
+- `src/pfss.cpp:618` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfss.cpp:619` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfss.cpp:620` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfss.cpp:636` assigning newly created 'gsl::owner<>' to non-owner 'double **'
+- `src/pfss.cpp:637` assigning newly created 'gsl::owner<>' to non-owner 'double **'
+- `src/pfss.cpp:638` assigning newly created 'gsl::owner<>' to non-owner 'AssocLegendrePoly_sun **'
+- `src/pfss.cpp:642` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:643` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:644` assigning newly created 'gsl::owner<>' to non-owner 'AssocLegendrePoly_sun *'
+- `src/pfss.cpp:659` initializing non-owner 'FILE *' (aka 'struct _IO_FILE *') with a newly created 'gsl::owner<>'
+- `src/pfss.cpp:691` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/pfss.cpp:1051` assigning newly created 'gsl::owner<>' to non-owner 'FILE *' (aka 'struct _IO_FILE *')
+- `src/pfss.cpp:1067` assigning newly created 'gsl::owner<>' to non-owner 'FILE *' (aka 'struct _IO_FILE *')
+- `src/pfss.cpp:1092` initializing non-owner 'double **' with a newly created 'gsl::owner<>'
+- `src/pfss.cpp:1093` initializing non-owner 'double **' with a newly created 'gsl::owner<>'
+- `src/pfss.cpp:1094` initializing non-owner 'double **' with a newly created 'gsl::owner<>'
+- `src/pfss.cpp:1095` initializing non-owner 'double **' with a newly created 'gsl::owner<>'
+- `src/pfss.cpp:1098` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:1099` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:1100` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfss.cpp:1101` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- … +16 more
+
+## cert-err33-c (37)
+- `src/pfss.cpp:211` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:280` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:304` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:308` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:314` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:316` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:320` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:324` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:330` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:332` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:663` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:667` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:673` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:675` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:679` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:683` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:689` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:691` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1089` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1090` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1237` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1238` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1246` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1250` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1254` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1257` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1260` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1264` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1268` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1271` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1272` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1397` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1428` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1442` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1472` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1474` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfss.cpp:1500` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-init-variables (29)
+- `src/pfss.cpp:184` variable 'coeffFile' is not initialized
+- `src/pfss.cpp:187` variable 'k' is not initialized
+- `src/pfss.cpp:187` variable 'z' is not initialized
+- `src/pfss.cpp:187` variable 'order' is not initialized
+- `src/pfss.cpp:992` variable 'i' is not initialized
+- `src/pfss.cpp:1042` variable 'coeffFile1' is not initialized
+- `src/pfss.cpp:1042` variable 'coeffFile2' is not initialized
+- `src/pfss.cpp:1042` variable 'compFile' is not initialized
+- `src/pfss.cpp:1045` variable 'i' is not initialized
+- `src/pfss.cpp:1045` variable 'j' is not initialized
+- `src/pfss.cpp:1045` variable 'k' is not initialized
+- `src/pfss.cpp:1045` variable 'z' is not initialized
+- `src/pfss.cpp:1045` variable 'order' is not initialized
+- `src/pfss.cpp:1241` variable 'error' is not initialized
+- `src/pfss.cpp:1294` variable 'i' is not initialized
+- `src/pfss.cpp:1294` variable 'j' is not initialized
+- `src/pfss.cpp:1294` variable 'k' is not initialized
+- `src/pfss.cpp:1298` variable 'posData' is not initialized
+- `src/pfss.cpp:1300` variable 'theta' is not initialized
+- `src/pfss.cpp:1300` variable 'phi' is not initialized
+- `src/pfss.cpp:1318` variable 'upwards' is not initialized
+- `src/pfss.cpp:1387` variable 'i' is not initialized
+- `src/pfss.cpp:1387` variable 'j' is not initialized
+- `src/pfss.cpp:1450` variable 'reqWidth' is not initialized
+- `src/pfss.cpp:1450` variable 'reqHeight' is not initialized
+- `src/pfss.cpp:1451` variable 'reqRelWidth' is not initialized
+- `src/pfss.cpp:1451` variable 'reqRelHeight' is not initialized
+- `src/pfss.cpp:1538` variable 'x' is not initialized
+- `src/pfss.cpp:1538` variable 'y' is not initialized
+
+## bugprone-pointer-arithmetic-on-polymorphic-object (25)
+- `src/pfss.cpp:156` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:419` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:438` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:444` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:450` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:534` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:555` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:559` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:563` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:648` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:869` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:875` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:881` pointer arithmetic on polymorphic object of type 'AssocLegendrePoly_sun' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1305` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1306` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1307` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1308` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1309` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1352` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1354` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1356` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1381` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1430` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1431` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+- `src/pfss.cpp:1432` pointer arithmetic on polymorphic object of type 'hcDObject3D' can result in undefined behavior if the dynamic type differs from the pointer type
+
+## bugprone-unchecked-string-to-number-conversion (23)
+- `src/pfss.cpp:205` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:206` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:228` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:259` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:838` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:839` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:840` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/pfss.cpp:841` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/pfss.cpp:1005` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/pfss.cpp:1063` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1064` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1079` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1080` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1119` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1150` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1186` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1217` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1407` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/pfss.cpp:1409` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/pfss.cpp:1411` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/pfss.cpp:1413` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/pfss.cpp:1415` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfss.cpp:1417` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+
+## modernize-use-nullptr (21)
+- `src/pfss.cpp:107` use nullptr
+- `src/pfss.cpp:108` use nullptr
+- `src/pfss.cpp:109` use nullptr
+- `src/pfss.cpp:115` use nullptr
+- `src/pfss.cpp:213` use nullptr
+- `src/pfss.cpp:239` use nullptr
+- `src/pfss.cpp:270` use nullptr
+- `src/pfss.cpp:605` use nullptr
+- `src/pfss.cpp:606` use nullptr
+- `src/pfss.cpp:607` use nullptr
+- `src/pfss.cpp:614` use nullptr
+- `src/pfss.cpp:922` use nullptr
+- `src/pfss.cpp:937` use nullptr
+- `src/pfss.cpp:940` use nullptr
+- `src/pfss.cpp:948` use nullptr
+- `src/pfss.cpp:1105` use nullptr
+- `src/pfss.cpp:1130` use nullptr
+- `src/pfss.cpp:1161` use nullptr
+- `src/pfss.cpp:1171` use nullptr
+- `src/pfss.cpp:1197` use nullptr
+- `src/pfss.cpp:1228` use nullptr
+
+## modernize-avoid-c-arrays (17)
+- `src/pfss.cpp:185` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:186` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:297` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:298` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:657` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:658` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:788` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:834` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:983` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:1009` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:1043` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:1044` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:1394` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:1395` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:1400` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:1447` do not declare C-style arrays, use 'std::array' instead
+- `src/pfss.cpp:1464` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-no-malloc (16)
+- `src/pfss.cpp:1092` do not manage memory manually; consider a container or a smart pointer
+- `src/pfss.cpp:1093` do not manage memory manually; consider a container or a smart pointer
+- `src/pfss.cpp:1094` do not manage memory manually; consider a container or a smart pointer
+- `src/pfss.cpp:1095` do not manage memory manually; consider a container or a smart pointer
+- `src/pfss.cpp:1098` do not manage memory manually; consider a container or a smart pointer
+- `src/pfss.cpp:1099` do not manage memory manually; consider a container or a smart pointer
+- `src/pfss.cpp:1100` do not manage memory manually; consider a container or a smart pointer
+- `src/pfss.cpp:1101` do not manage memory manually; consider a container or a smart pointer
+- `src/pfss.cpp:1276` do not manage memory manually; use RAII
+- `src/pfss.cpp:1277` do not manage memory manually; use RAII
+- `src/pfss.cpp:1278` do not manage memory manually; use RAII
+- `src/pfss.cpp:1279` do not manage memory manually; use RAII
+- `src/pfss.cpp:1281` do not manage memory manually; use RAII
+- `src/pfss.cpp:1282` do not manage memory manually; use RAII
+- `src/pfss.cpp:1283` do not manage memory manually; use RAII
+- `src/pfss.cpp:1284` do not manage memory manually; use RAII
+
+## clang-analyzer-security.insecureAPI.strcpy (14)
+- `src/pfss.cpp:309` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:312` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:313` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:325` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:328` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:329` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:668` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:671` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:672` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:684` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:687` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:688` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:1011` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+- `src/pfss.cpp:1012` Call to function 'strcat' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcat'. CWE-119
+
+## cppcoreguidelines-prefer-member-initializer (14)
+- `src/pfss.cpp:909` 'drawScale' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:910` 'upperOrder' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:911` 'lowerOrder' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:912` 'upperSS' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:913` 'lowerSS' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:914` 'textScreenID' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:915` 'ssAnimScreenID' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:916` 'contourProjScreenID' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:917` 'accumulatedTimediff' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:918` 'animPointer' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:919` 'animationPlaying' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:920` 'fps' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:921` 'numFrames' should be initialized in a member initializer of the constructor
+- `src/pfss.cpp:922` 'magLines' should be initialized in a member initializer of the constructor
+
+## clang-analyzer-deadcode.DeadStores (12)
+- `src/pfss.cpp:225` Value stored to 'z' is never read
+- `src/pfss.cpp:241` Value stored to 'z' is never read
+- `src/pfss.cpp:256` Value stored to 'z' is never read
+- `src/pfss.cpp:272` Value stored to 'z' is never read
+- `src/pfss.cpp:1116` Value stored to 'z' is never read
+- `src/pfss.cpp:1132` Value stored to 'z' is never read
+- `src/pfss.cpp:1147` Value stored to 'z' is never read
+- `src/pfss.cpp:1163` Value stored to 'z' is never read
+- `src/pfss.cpp:1183` Value stored to 'z' is never read
+- `src/pfss.cpp:1199` Value stored to 'z' is never read
+- `src/pfss.cpp:1214` Value stored to 'z' is never read
+- `src/pfss.cpp:1230` Value stored to 'z' is never read
+
+## cppcoreguidelines-narrowing-conversions (10)
+- `src/pfss.cpp:956` narrowing conversion from 'double' to 'float'
+- `src/pfss.cpp:958` narrowing conversion from 'double' to 'float'
+- `src/pfss.cpp:1407` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/pfss.cpp:1413` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/pfss.cpp:1457` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `src/pfss.cpp:1458` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `src/pfss.cpp:1474` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `src/pfss.cpp:1474` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `src/pfss.cpp:1482` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `src/pfss.cpp:1483` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (8)
+- `src/pfss.h:59` annotate this function with 'override' or (rarely) 'final'
+- `src/pfss.h:64` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/pfss.h:66` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/pfss.h:74` annotate this function with 'override' or (rarely) 'final'
+- `src/pfss.h:79` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/pfss.h:81` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/pfss.h:150` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/pfss.h:166` annotate this function with 'override' or (rarely) 'final'
+
+## cppcoreguidelines-pro-type-cstyle-cast (8)
+- `src/pfss.cpp:1092` do not use C-style cast to convert between unrelated types
+- `src/pfss.cpp:1093` do not use C-style cast to convert between unrelated types
+- `src/pfss.cpp:1094` do not use C-style cast to convert between unrelated types
+- `src/pfss.cpp:1095` do not use C-style cast to convert between unrelated types
+- `src/pfss.cpp:1098` do not use C-style cast to convert between unrelated types
+- `src/pfss.cpp:1099` do not use C-style cast to convert between unrelated types
+- `src/pfss.cpp:1100` do not use C-style cast to convert between unrelated types
+- `src/pfss.cpp:1101` do not use C-style cast to convert between unrelated types
+
+## cppcoreguidelines-pro-type-member-init (7)
+- `src/pfss.cpp:73` constructor does not initialize these fields: assLegPoly, coeffOrder, g, h, sourceSurfaceFactor
+- `src/pfss.cpp:79` constructor does not initialize these fields: assLegPoly, coeffOrder, g, h, sourceSurfaceFactor
+- `src/pfss.cpp:89` constructor does not initialize these fields: assLegPoly, coeffOrder, g, h, sourceSurfaceFactor
+- `src/pfss.cpp:579` constructor does not initialize these fields: assLegPoly, order, g, h, sourceSurfaceFactor
+- `src/pfss.cpp:586` constructor does not initialize these fields: assLegPoly, order, g, h, sourceSurfaceFactor
+- `src/pfss.cpp:592` constructor does not initialize these fields: assLegPoly, order, g, h, sourceSurfaceFactor
+- `src/pfss.cpp:925` constructor does not initialize these fields: magLines, drawScale, numFrames, lowerSS, upperSS, lowerOrder, upperOrder, animationPlaying, animPointer, fps, accumulatedTimediff, ssAnimScreenID, textScreenID, contourProjScreenID
+
+## clang-analyzer-core.NonNullParamChecker (6)
+- `src/pfss.cpp:200` Null pointer passed to 1st parameter expecting 'nonnull'
+- `src/pfss.cpp:314` Null pointer passed to 1st parameter expecting 'nonnull'
+- `src/pfss.cpp:673` Null pointer passed to 1st parameter expecting 'nonnull'
+- `src/pfss.cpp:1058` Null pointer passed to 1st parameter expecting 'nonnull'
+- `src/pfss.cpp:1074` Null pointer passed to 1st parameter expecting 'nonnull'
+- `src/pfss.cpp:1246` Null pointer passed to 1st parameter expecting 'nonnull'
+
+## bugprone-inc-dec-in-conditions (6)
+- `src/pfss.cpp:236` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `src/pfss.cpp:267` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `src/pfss.cpp:1127` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `src/pfss.cpp:1158` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `src/pfss.cpp:1194` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+- `src/pfss.cpp:1225` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings
+
+## clang-analyzer-security.ArrayBound (6)
+- `src/pfss.cpp:239` Potential out of bound access to the region with tainted index
+- `src/pfss.cpp:270` Potential out of bound access to the region with tainted index
+- `src/pfss.cpp:1130` Potential out of bound access to the heap area with tainted index
+- `src/pfss.cpp:1161` Potential out of bound access to the heap area with tainted index
+- `src/pfss.cpp:1197` Potential out of bound access to the heap area with tainted index
+- `src/pfss.cpp:1228` Potential out of bound access to the heap area with tainted index
+
+## cppcoreguidelines-special-member-functions (5)
+- `src/pfss.h:22` class 'PFSSsolution_SHC' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/pfss.h:54` class 'PFSSsolution_SHC_sun' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/pfss.h:69` class 'PFSSsolution_SHC_hoek' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/pfss.h:90` class 'CSSS_magfield' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/pfss.h:124` class 'PFSS_visualization' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+
+## clang-analyzer-optin.cplusplus.VirtualCall (5)
+- `src/pfss.cpp:360` Call to virtual method 'PFSSsolution_SHC_sun::init' during construction bypasses virtual dispatch
+- `src/pfss.cpp:379` Call to virtual method 'PFSSsolution_SHC_sun::init' during construction bypasses virtual dispatch
+- `src/pfss.cpp:383` Call to virtual method 'PFSSsolution_SHC_sun::init' during construction bypasses virtual dispatch
+- `src/pfss.cpp:499` Call to virtual method 'PFSSsolution_SHC_hoek::init' during construction bypasses virtual dispatch
+- `src/pfss.cpp:503` Call to virtual method 'PFSSsolution_SHC_hoek::init' during construction bypasses virtual dispatch
+
+## misc-unused-parameters (4)
+- `src/pfss.cpp:89` parameter 'other' is unused
+- `src/pfss.cpp:592` parameter 'other' is unused
+- `src/pfss.cpp:962` parameter 'maxSinLat' is unused
+- `src/pfss.cpp:962` parameter 'minSinLat' is unused
+
+## bugprone-suspicious-string-compare (4)
+- `src/pfss.cpp:200` function 'strcmp' is called without explicitly comparing result
+- `src/pfss.cpp:996` function 'strncmp' is called without explicitly comparing result
+- `src/pfss.cpp:1058` function 'strcmp' is called without explicitly comparing result
+- `src/pfss.cpp:1074` function 'strcmp' is called without explicitly comparing result
+
+## readability-make-member-function-const (4)
+- `src/pfss.cpp:295` method 'exportCoefficients' can be made const
+- `src/pfss.cpp:655` method 'exportCoefficients' can be made const
+- `src/pfss.cpp:855` method 'eval' can be made const
+- `src/pfss.cpp:892` method 'dump' can be made const
+
+## modernize-use-auto (4)
+- `src/pfss.cpp:1092` use auto when initializing with a cast to avoid duplicating the type name
+- `src/pfss.cpp:1093` use auto when initializing with a cast to avoid duplicating the type name
+- `src/pfss.cpp:1094` use auto when initializing with a cast to avoid duplicating the type name
+- `src/pfss.cpp:1095` use auto when initializing with a cast to avoid duplicating the type name
+
+## clang-analyzer-unix.MallocSizeof (4)
+- `src/pfss.cpp:1092` Result of 'malloc' is converted to a pointer of type 'double *', which is incompatible with sizeof operand type 'double'
+- `src/pfss.cpp:1093` Result of 'malloc' is converted to a pointer of type 'double *', which is incompatible with sizeof operand type 'double'
+- `src/pfss.cpp:1094` Result of 'malloc' is converted to a pointer of type 'double *', which is incompatible with sizeof operand type 'double'
+- `src/pfss.cpp:1095` Result of 'malloc' is converted to a pointer of type 'double *', which is incompatible with sizeof operand type 'double'
+
+## clang-analyzer-optin.taint.TaintedAlloc (4)
+- `src/pfss.cpp:1092` malloc is called with a tainted (potentially attacker controlled) value. Make sure the value is bound checked
+- `src/pfss.cpp:1093` malloc is called with a tainted (potentially attacker controlled) value. Make sure the value is bound checked
+- `src/pfss.cpp:1094` malloc is called with a tainted (potentially attacker controlled) value. Make sure the value is bound checked
+- `src/pfss.cpp:1095` malloc is called with a tainted (potentially attacker controlled) value. Make sure the value is bound checked
+
+## bugprone-multi-level-implicit-pointer-conversion (4)
+- `src/pfss.cpp:1281` multilevel pointer conversion from 'double **' to 'void *', please use explicit cast
+- `src/pfss.cpp:1282` multilevel pointer conversion from 'double **' to 'void *', please use explicit cast
+- `src/pfss.cpp:1283` multilevel pointer conversion from 'double **' to 'void *', please use explicit cast
+- `src/pfss.cpp:1284` multilevel pointer conversion from 'double **' to 'void *', please use explicit cast
+
+## cppcoreguidelines-macro-usage (3)
+- `src/pfss.cpp:1289` macro 'maxNumPointsPerMagLine' used to declare a constant; consider using a 'constexpr' constant
+- `src/pfss.cpp:1507` macro 'outputwidth' used to declare a constant; consider using a 'constexpr' constant
+- `src/pfss.cpp:1508` macro 'outputheight' used to declare a constant; consider using a 'constexpr' constant
+
+## clang-analyzer-optin.core.EnumCastOutOfRange (3)
+- `/usr/include/boost/regex/v5/match_flags.hpp:100` The value '131584' provided to the cast expression is not in the valid range of values for '_match_flags'
+- `/usr/include/boost/regex/v5/match_flags.hpp:100` The value '196608' provided to the cast expression is not in the valid range of values for '_match_flags'
+- `/usr/include/boost/regex/v5/match_flags.hpp:100` The value '66048' provided to the cast expression is not in the valid range of values for '_match_flags'
+
+## google-explicit-constructor (2)
+- `src/pfss.h:100` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `src/pfss.h:148` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## bugprone-derived-method-shadowing-base-method (2)
+- `src/pfss.h:152` 'PFSS_visualization::init' shadows method with the same name in class 'hcScene3D'
+- `src/pfss.h:153` 'PFSS_visualization::clear' shadows method with the same name in class 'hcScene3D'
+
+## modernize-deprecated-headers (2)
+- `src/pfss.cpp:8` inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead
+- `src/pfss.cpp:9` inclusion of deprecated C++ header 'string.h'; consider using 'cstring' instead
+
+## google-build-using-namespace (2)
+- `src/pfss.cpp:15` do not use namespace using-directives; use using-declarations instead
+- `src/pfss.cpp:16` do not use namespace using-directives; use using-declarations instead
+
+## clang-analyzer-optin.cplusplus.UninitializedObject (2)
+- `src/pfss.cpp:341` 1 uninitialized field at the end of the constructor call
+- `src/pfss.cpp:468` 1 uninitialized field at the end of the constructor call
+
+## bugprone-copy-constructor-init (2)
+- `src/pfss.cpp:344` calling a base constructor other than the copy constructor
+- `src/pfss.cpp:471` calling a base constructor other than the copy constructor
+
+## clang-analyzer-unix.Stream (2)
+- `src/pfss.cpp:1070` Opened stream never closed. Potential resource leak
+- `src/pfss.cpp:1085` Opened stream never closed. Potential resource leak
+
+## readability-convert-member-functions-to-static (1)
+- `src/pfss.cpp:1040` method 'compareCoeffFiles' can be made static
+
+## clang-analyzer-core.UndefinedBinaryOperatorResult (1)
+- `src/pfss.cpp:1249` The left operand of '-' is a garbage value
+
+## readability-simplify-boolean-expr (1)
+- `src/pfss.cpp:1334` redundant boolean literal in conditional assignment

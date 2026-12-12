@@ -1,0 +1,63 @@
+{
+  "files": [
+    "engine/hcConstants.h",
+    "engine/hcConstants.cpp"
+  ],
+  "classes": [],
+  "score": 5,
+  "counts": {
+    "low": 3,
+    "medium": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [
+    "tests/test_hcConstants.cpp:11",
+    "tests/test_hcTools.cpp:13"
+  ],
+  "by_id": {
+    "D04": 1,
+    "C04": 1,
+    "T02": 2
+  },
+  "findings": [
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcConstants.h",
+      "line": 1,
+      "subject": "hcConstants.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/hcConstants.h",
+      "line": 7,
+      "subject": "hcConstants.h",
+      "message": "`#define r_sol 6.955E8                    // `: an untyped macro \u2014 `inline constexpr <type> r_sol = 6.955E8                    // ;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "T02",
+      "severity": "low",
+      "file": "tests/test_hcConstants.cpp",
+      "line": 11,
+      "subject": "test_hcConstants.cpp",
+      "message": "test file is not referenced by any build file: it cannot be run by `make test`/ctest.",
+      "verify": false
+    },
+    {
+      "id": "T02",
+      "severity": "low",
+      "file": "tests/test_hcTools.cpp",
+      "line": 13,
+      "subject": "test_hcTools.cpp",
+      "message": "test file is not referenced by any build file: it cannot be run by `make test`/ctest.",
+      "verify": false
+    }
+  ]
+}

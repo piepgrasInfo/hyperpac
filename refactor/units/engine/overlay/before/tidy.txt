@@ -1,0 +1,88 @@
+# engine/overlay
+$ /usr/bin/clang-tidy engine/overlay.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/overlay\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 58 diagnostic(s) in 13 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (16)
+- `engine/overlay.cpp:33` 128 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:85` 20 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:103` 255 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:103` 255 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:103` 255 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:103` 255 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:129` 1000 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:130` 14 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:150` 255 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:150` 255 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:150` 255 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:150` 255 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:196` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:199` 50 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:199` 20 is a magic number; consider replacing it with a named constant
+- `engine/overlay.cpp:199` 255 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-narrowing-conversions (9)
+- `engine/overlay.cpp:88` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/overlay.cpp:89` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/overlay.cpp:96` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/overlay.cpp:97` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/overlay.cpp:108` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/overlay.cpp:121` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/overlay.cpp:122` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/overlay.cpp:132` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/overlay.cpp:133` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+
+## misc-const-correctness (7)
+- `engine/overlay.cpp:88` variable 'reqRelHeight' of type 'float' can be declared 'const'
+- `engine/overlay.cpp:89` variable 'reqRelWidth' of type 'float' can be declared 'const'
+- `engine/overlay.cpp:96` variable 'pixelHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/overlay.cpp:97` variable 'pixelWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/overlay.cpp:104` variable 'result' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/overlay.cpp:121` variable 'pixelHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/overlay.cpp:122` variable 'pixelWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'
+
+## cppcoreguidelines-init-variables (6)
+- `engine/overlay.cpp:82` variable 'reqWidth' is not initialized
+- `engine/overlay.cpp:82` variable 'reqHeight' is not initialized
+- `engine/overlay.cpp:118` variable 'reqWidth' is not initialized
+- `engine/overlay.cpp:118` variable 'reqHeight' is not initialized
+- `engine/overlay.cpp:119` variable 'reqRelWidth' is not initialized
+- `engine/overlay.cpp:119` variable 'reqRelHeight' is not initialized
+
+## misc-unused-parameters (4)
+- `engine/overlay.cpp:11` parameter 'other' is unused
+- `engine/overlay.cpp:111` parameter 'pos' is unused
+- `engine/overlay.cpp:111` parameter 'text' is unused
+- `engine/overlay.cpp:111` parameter 'font' is unused
+
+## cppcoreguidelines-owning-memory (4)
+- `engine/overlay.cpp:48` initializing non-owner 'hcDObject2D *' with a newly created 'gsl::owner<>'
+- `engine/overlay.cpp:65` initializing non-owner 'hcDObject2D *' with a newly created 'gsl::owner<>'
+- `engine/overlay.cpp:159` initializing non-owner 'hcDObject2D *' with a newly created 'gsl::owner<>'
+- `engine/overlay.cpp:196` initializing non-owner 'hcDObject2D *' with a newly created 'gsl::owner<>'
+
+## modernize-use-auto (4)
+- `engine/overlay.cpp:48` use auto when initializing with new to avoid duplicating the type name
+- `engine/overlay.cpp:65` use auto when initializing with new to avoid duplicating the type name
+- `engine/overlay.cpp:159` use auto when initializing with new to avoid duplicating the type name
+- `engine/overlay.cpp:196` use auto when initializing with new to avoid duplicating the type name
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (2)
+- `engine/overlay.h:22` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/overlay.h:38` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## cppcoreguidelines-prefer-member-initializer (2)
+- `engine/overlay.cpp:7` 'visible' should be initialized in a member initializer of the constructor
+- `engine/overlay.cpp:13` 'visible' should be initialized in a member initializer of the constructor
+
+## cppcoreguidelines-special-member-functions (1)
+- `engine/overlay.h:11` class 'Overlay' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## readability-non-const-parameter (1)
+- `engine/overlay.cpp:80` pointer parameter 'text' can be pointer to const
+
+## modernize-avoid-c-arrays (1)
+- `engine/overlay.cpp:129` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (1)
+- `engine/overlay.cpp:130` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead

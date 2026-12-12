@@ -1,0 +1,761 @@
+{
+  "command": "/usr/bin/clang-tidy src/wrTriangle.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/wrTriangle\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 4,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: in, out, vorout, delPointArray",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 9,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'initNULL' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 13,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 14,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 15,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 20,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 21,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 22,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 23,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 26,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 27,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 30,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 33,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 36,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 37,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 38,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 47,
+      "col": 21,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 50,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'clear' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 52,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 53,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 53,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 55,
+      "col": 36,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 56,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 56,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 58,
+      "col": 33,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 59,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 59,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 61,
+      "col": 30,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 62,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 62,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 64,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 65,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 65,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 67,
+      "col": 34,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 68,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 68,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 70,
+      "col": 30,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 71,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 71,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 73,
+      "col": 29,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 74,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 74,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 76,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 77,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 77,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 79,
+      "col": 26,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 80,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 80,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 82,
+      "col": 28,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 83,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 83,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 85,
+      "col": 26,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 86,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 86,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 88,
+      "col": 32,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 89,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 89,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 91,
+      "col": 26,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 92,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 92,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 94,
+      "col": 25,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 95,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 95,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 95,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'DelPoint **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 110,
+      "col": 35,
+      "kind": "warning",
+      "message": "narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 111,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 111,
+      "col": 35,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 111,
+      "col": 42,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 113,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'DelPoint **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 113,
+      "col": 35,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 113,
+      "col": 47,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 119,
+      "col": 13,
+      "kind": "warning",
+      "message": "result of multiplication in type 'uint' (aka 'unsigned int') is used as a pointer offset after an implicit widening conversion to type 'size_t'",
+      "check": "bugprone-implicit-widening-of-multiplication-result"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 128,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 129,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 132,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'createDelVertices' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 135,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 145,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'DelVert **' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 145,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 145,
+      "col": 27,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 145,
+      "col": 38,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 151,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'ind0' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 152,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'ind1' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 153,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'ind2' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 161,
+      "col": 9,
+      "kind": "warning",
+      "message": "initializing non-owner 'DelVert *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 161,
+      "col": 9,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 168,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'ind0' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 169,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'ind1' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 170,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'ind2' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 194,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 194,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 194,
+      "col": 10,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/wrTriangle.cpp",
+      "line": 197,
+      "col": 22,
+      "kind": "warning",
+      "message": "method 'dump' can be made static",
+      "check": "readability-convert-member-functions-to-static"
+    }
+  ],
+  "by_check": {
+    "modernize-use-nullptr": 30,
+    "cppcoreguidelines-owning-memory": 20,
+    "cppcoreguidelines-no-malloc": 19,
+    "misc-const-correctness": 6,
+    "cppcoreguidelines-pro-type-cstyle-cast": 3,
+    "readability-convert-member-functions-to-static": 2,
+    "readability-make-member-function-const": 2,
+    "bugprone-multi-level-implicit-pointer-conversion": 2,
+    "modernize-use-auto": 2,
+    "cppcoreguidelines-pro-type-member-init": 1,
+    "cppcoreguidelines-narrowing-conversions": 1,
+    "bugprone-implicit-widening-of-multiplication-result": 1,
+    "modernize-avoid-c-arrays": 1,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+    "cert-err33-c": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

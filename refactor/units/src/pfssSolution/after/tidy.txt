@@ -1,0 +1,234 @@
+# src/pfssSolution
+$ /usr/bin/clang-tidy src/pfssSolution.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/pfssSolution\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 193 diagnostic(s) in 21 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (47)
+- `src/pfssSolution.h:96` 7 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.h:134` 7 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.h:212` 7 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:55` 0.1f is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:85` 1600 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:307` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:309` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:447` 14.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:447` 15.0 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:448` 14.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:448` 15.0 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:450` 14.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:450` 15.0 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:454` 14.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:454` 15.0 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:537` 1E-20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:537` 1E-6 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:557` 1E-20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:557` 1E-6 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:588` 1E-20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:588` 1E-6 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:638` 360 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:638` 167 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:683` 200 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:700` 10 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:700` 10 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:704` 10 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:705` 10 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:766` 1916 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:766` 2186 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:766` 2055 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:766` 2097 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:804` 1E-20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:805` 1E-20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:806` 1E-20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:807` 1E-20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:808` 1E-20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:812` 40 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:813` 40 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution.cpp:814` 40 is a magic number; consider replacing it with a named constant
+- … +7 more
+
+## misc-const-correctness (43)
+- `src/pfssSolution.cpp:37` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:79` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:87` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:136` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:139` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:181` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:194` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:208` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:217` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:252` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:272` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:275` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:298` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:313` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:320` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:341` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:389` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:392` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:398` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:442` variable 'start' of type 'hcDate' can be declared 'const'
+- `src/pfssSolution.cpp:460` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:497` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:738` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:742` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:761` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:762` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:768` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:787` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:865` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:979` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:997` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:998` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:999` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:1000` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:1001` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:1035` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:1036` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:1037` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:1144` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution.cpp:1216` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- … +3 more
+
+## cert-err33-c (26)
+- `src/pfssSolution.cpp:886` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:887` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:888` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:889` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:890` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:891` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:892` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:893` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:896` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:897` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:898` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:902` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:903` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:904` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:906` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:907` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:908` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:909` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:914` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:915` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:918` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:924` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:927` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:928` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:930` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution.cpp:933` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-init-variables (22)
+- `src/pfssSolution.cpp:201` variable 'numT' is not initialized
+- `src/pfssSolution.cpp:201` variable 'numP' is not initialized
+- `src/pfssSolution.cpp:202` variable 'geomFac' is not initialized
+- `src/pfssSolution.cpp:259` variable 'numT' is not initialized
+- `src/pfssSolution.cpp:259` variable 'numP' is not initialized
+- `src/pfssSolution.cpp:260` variable 'geomFac' is not initialized
+- `src/pfssSolution.cpp:305` variable 'numT' is not initialized
+- `src/pfssSolution.cpp:305` variable 'numP' is not initialized
+- `src/pfssSolution.cpp:306` variable 'geomFac' is not initialized
+- `src/pfssSolution.cpp:580` variable 'xr' is not initialized
+- `src/pfssSolution.cpp:580` variable 'yr' is not initialized
+- `src/pfssSolution.cpp:581` variable 'latr' is not initialized
+- `src/pfssSolution.cpp:713` variable 'mean' is not initialized
+- `src/pfssSolution.cpp:713` variable 'std' is not initialized
+- `src/pfssSolution.cpp:811` variable 'max171' is not initialized
+- `src/pfssSolution.cpp:811` variable 'max193' is not initialized
+- `src/pfssSolution.cpp:811` variable 'max195' is not initialized
+- `src/pfssSolution.cpp:811` variable 'max284' is not initialized
+- `src/pfssSolution.cpp:811` variable 'max304' is not initialized
+- `src/pfssSolution.cpp:1004` variable 'numT' is not initialized
+- `src/pfssSolution.cpp:1004` variable 'numP' is not initialized
+- `src/pfssSolution.cpp:1005` variable 'geomFac' is not initialized
+
+## cppcoreguidelines-owning-memory (17)
+- `src/pfssSolution.cpp:423` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:456` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfssSolution.cpp:632` initializing non-owner 'EUVdata *' with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:633` initializing non-owner 'EUVdata *' with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:645` initializing non-owner 'Vec2D *' with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:646` initializing non-owner 'Vec2D *' with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:676` initializing non-owner 'double **' with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:677` initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:683` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `src/pfssSolution.cpp:778` initializing non-owner 'EUVdata *' with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:782` initializing non-owner 'EUVdata *' with a newly created 'gsl::owner<>'
+- `src/pfssSolution.cpp:933` calling legacy resource function without passing a 'gsl::owner<>'
+- `src/pfssSolution.cpp:947` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfssSolution.cpp:948` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfssSolution.cpp:949` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfssSolution.cpp:950` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `src/pfssSolution.cpp:951` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## modernize-use-auto (8)
+- `src/pfssSolution.cpp:423` use auto when initializing with new to avoid duplicating the type name
+- `src/pfssSolution.cpp:632` use auto when initializing with new to avoid duplicating the type name
+- `src/pfssSolution.cpp:633` use auto when initializing with new to avoid duplicating the type name
+- `src/pfssSolution.cpp:645` use auto when initializing with new to avoid duplicating the type name
+- `src/pfssSolution.cpp:646` use auto when initializing with new to avoid duplicating the type name
+- `src/pfssSolution.cpp:676` use auto when initializing with new to avoid duplicating the type name
+- `src/pfssSolution.cpp:778` use auto when initializing with new to avoid duplicating the type name
+- `src/pfssSolution.cpp:782` use auto when initializing with new to avoid duplicating the type name
+
+## readability-redundant-string-init (6)
+- `src/pfssSolution.cpp:147` redundant string initialization
+- `src/pfssSolution.cpp:148` redundant string initialization
+- `src/pfssSolution.cpp:149` redundant string initialization
+- `src/pfssSolution.cpp:150` redundant string initialization
+- `src/pfssSolution.cpp:157` redundant string initialization
+- `src/pfssSolution.cpp:158` redundant string initialization
+
+## readability-simplify-boolean-expr (5)
+- `src/pfssSolution.cpp:69` redundant boolean literal in conditional return statement
+- `src/pfssSolution.cpp:273` redundant boolean literal in ternary expression result
+- `src/pfssSolution.cpp:1078` redundant boolean literal supplied to boolean operator
+- `src/pfssSolution.cpp:1130` redundant boolean literal in ternary expression result
+- `src/pfssSolution.cpp:1130` redundant boolean literal in ternary expression result
+
+## bugprone-implicit-widening-of-multiplication-result (4)
+- `src/pfssSolution.cpp:645` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `src/pfssSolution.cpp:646` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `src/pfssSolution.cpp:676` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+- `src/pfssSolution.cpp:677` performing an implicit widening conversion to type '__size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')
+
+## bugprone-unchecked-string-to-number-conversion (3)
+- `src/pfssSolution.cpp:162` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+- `src/pfssSolution.cpp:163` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/pfssSolution.cpp:164` 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead
+
+## bugprone-random-generator-seed (2)
+- `src/pfssSolution.cpp:504` random number generator seeded with a constant value will generate a predictable sequence of values
+- `src/pfssSolution.cpp:828` random number generator seeded with a constant value will generate a predictable sequence of values
+
+## bugprone-derived-method-shadowing-base-method (1)
+- `src/DPFSSsolution.h:120` 'DPFSSsolution::dump' shadows method with the same name in class 'PFSSsolution'
+
+## cppcoreguidelines-special-member-functions (1)
+- `src/pfssSolution.h:49` class 'PFSSsolution' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `src/pfssSolution.h:236` function 'PFSSsolution::loadAndMapStanfordSHC' has a definition with different parameter names
+
+## modernize-use-nodiscard (1)
+- `src/pfssSolution.h:470` function 'insertSolutionInSuperConfig' should be marked [[nodiscard]]
+
+## google-build-using-namespace (1)
+- `src/pfssSolution.cpp:19` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-avoid-non-const-global-variables (1)
+- `src/pfssSolution.cpp:21` variable 'dirData' is non-const and globally accessible, consider making it const
+
+## readability-container-size-empty (1)
+- `src/pfssSolution.cpp:35` the 'empty' method should be used to check for emptiness instead of 'length'
+
+## modernize-avoid-c-arrays (1)
+- `src/pfssSolution.cpp:571` do not declare C-style arrays, use 'std::array' instead
+
+## modernize-loop-convert (1)
+- `src/pfssSolution.cpp:595` use range-based for loop instead
+
+## clang-diagnostic-non-pod-varargs (1)
+- `src/pfssSolution.cpp:991` cannot pass non-trivial object of type 'const string' (aka 'const basic_string<char>') to variadic function; expected type from format string was 'char *'
+
+stderr:
+Error while processing src/pfssSolution.cpp.

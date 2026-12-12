@@ -1,0 +1,36 @@
+{
+  "files": [
+    "engine/applicationManager.h",
+    "engine/applicationManager.cpp"
+  ],
+  "classes": [
+    "ApplicationManager",
+    "Entry"
+  ],
+  "score": 2,
+  "counts": {
+    "medium": 1
+  },
+  "documented": [
+    17,
+    17
+  ],
+  "tests": [
+    "tests/test_applicationManager.cpp:7",
+    "tests/test_drawfunc.cpp:48"
+  ],
+  "by_id": {
+    "C01": 1
+  },
+  "findings": [
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/applicationManager.h",
+      "line": 112,
+      "subject": "ApplicationManager",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): shownFlag (L112, body reads only).",
+      "verify": true
+    }
+  ]
+}

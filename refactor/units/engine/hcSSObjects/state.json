@@ -1,0 +1,123 @@
+{
+  "unit": "engine/hcSSObjects",
+  "files": [
+    "engine/hcSSObjects.h",
+    "engine/hcSSObjects.cpp"
+  ],
+  "classes": [
+    "hcSSobject",
+    "hcPlanet"
+  ],
+  "status": "done",
+  "created": "2026-10-02T01:53:02",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-02T01:52:58",
+      "label": "",
+      "head": "74babb0",
+      "dirty_files": 0,
+      "audit": {
+        "score": 53,
+        "high": 1,
+        "medium": 12,
+        "low": 24,
+        "info": 1,
+        "documented": 27,
+        "public_total": 50,
+        "tests": []
+      },
+      "warnings": {
+        "target": 37,
+        "other": 1,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 24,
+          "-Wfloat-conversion": 7,
+          "-Wunused-parameter": 3,
+          "-Wsign-conversion": 3
+        }
+      },
+      "tidy": {
+        "total": 111,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 31,
+          "misc-const-correctness": 23,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 9,
+          "modernize-use-auto": 6,
+          "cppcoreguidelines-owning-memory": 5,
+          "bugprone-derived-method-shadowing-base-method": 4,
+          "readability-inconsistent-declaration-parameter-name": 4,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 4,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 4,
+          "cppcoreguidelines-narrowing-conversions": 4,
+          "modernize-use-nullptr": 3,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "modernize-use-equals-default": 2,
+          "cert-err33-c": 2,
+          "misc-unused-parameters": 2,
+          "modernize-avoid-c-arrays": 1,
+          "google-build-using-namespace": 1,
+          "modernize-return-braced-init-list": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 51,
+        "by_category": {
+          "config": 2,
+          "undocumented": 23,
+          "stale-doc": 1,
+          "incomplete": 25
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-02T10:22:34",
+      "label": "",
+      "head": "2f0c261",
+      "dirty_files": 5,
+      "audit": {
+        "score": 7,
+        "high": 0,
+        "medium": 1,
+        "low": 5,
+        "info": 1,
+        "documented": 40,
+        "public_total": 40,
+        "tests": [
+          "tests/test_hcSSObjects.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 32,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 17,
+          "misc-const-correctness": 12,
+          "google-build-using-namespace": 1,
+          "modernize-pass-by-value": 1,
+          "modernize-return-braced-init-list": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "2f0c261"
+  ],
+  "notes": "",
+  "updated": "2026-10-02T10:23:17"
+}

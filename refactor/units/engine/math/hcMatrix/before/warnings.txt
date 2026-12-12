@@ -1,0 +1,307 @@
+# engine/math/hcMatrix
+# from: Makefile dry run; nvcc command translated to g++ for the host compile
+$ g++ -g -O0 -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c engine/math/hcMatrix.cpp -o <tmp>/hcMatrix.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from engine/math/hcMatrix.cpp:6:
+./engine/math/hcMatrix.h:682:39: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  682 |         return (double)this->content[0] * (double)this->content[3]
+      |                                       ^
+./engine/math/hcMatrix.h:682:66: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  682 |         return (double)this->content[0] * (double)this->content[3]
+      |                                                                  ^
+./engine/math/hcMatrix.h:683:39: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  683 |              - (double)this->content[1] * (double)this->content[2];
+      |                                       ^
+./engine/math/hcMatrix.h:683:66: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  683 |              - (double)this->content[1] * (double)this->content[2];
+      |                                                                  ^
+./engine/math/hcMatrix.h:699:55: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  699 |         result += sign * (double)this->content[i * dim] * minor.det();
+      |                                                       ^
+engine/math/hcMatrix.cpp:153:26: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  153 |     content[0] = sinl(t) * cosl(p);
+      |                  ~~~~~~~~^~~~~~~~~
+engine/math/hcMatrix.cpp:154:26: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  154 |     content[1] = cosl(t) * cosl(p);
+      |                  ~~~~~~~~^~~~~~~~~
+engine/math/hcMatrix.cpp:155:18: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  155 |     content[2] = -sinl(p);
+      |                  ^~~~~~~~
+engine/math/hcMatrix.cpp:157:26: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  157 |     content[3] = sinl(t) * sinl(p);
+      |                  ~~~~~~~~^~~~~~~~~
+engine/math/hcMatrix.cpp:158:26: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  158 |     content[4] = cosl(t) * sinl(p);
+      |                  ~~~~~~~~^~~~~~~~~
+engine/math/hcMatrix.cpp:159:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  159 |     content[5] = cosl(p);
+      |                  ~~~~^~~
+engine/math/hcMatrix.cpp:161:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  161 |     content[6] = cosl(t);
+      |                  ~~~~^~~
+engine/math/hcMatrix.cpp:162:18: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  162 |     content[7] = -sinl(t);
+      |                  ^~~~~~~~
+engine/math/hcMatrix.cpp:147:12: warning: unused variable ‘r’ [-Wunused-variable]
+  147 |     double r    = posS[0];
+      |            ^
+engine/math/hcMatrix.cpp:174:26: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  174 |     content[0] = sinl(t) * cosl(p);
+      |                  ~~~~~~~~^~~~~~~~~
+engine/math/hcMatrix.cpp:175:26: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  175 |     content[1] = sinl(t) * sinl(p);
+      |                  ~~~~~~~~^~~~~~~~~
+engine/math/hcMatrix.cpp:176:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  176 |     content[2] = cosl(t);
+      |                  ~~~~^~~
+engine/math/hcMatrix.cpp:178:26: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  178 |     content[3] = cosl(t) * cosl(p);
+      |                  ~~~~~~~~^~~~~~~~~
+engine/math/hcMatrix.cpp:179:26: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  179 |     content[4] = cosl(t) * sinl(p);
+      |                  ~~~~~~~~^~~~~~~~~
+engine/math/hcMatrix.cpp:180:18: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  180 |     content[5] = -sinl(t);
+      |                  ^~~~~~~~
+engine/math/hcMatrix.cpp:182:18: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  182 |     content[6] = -sinl(p);
+      |                  ^~~~~~~~
+engine/math/hcMatrix.cpp:183:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  183 |     content[7] = cosl(p);
+      |                  ~~~~^~~
+engine/math/hcMatrix.cpp:170:16: warning: unused variable ‘r’ [-Wunused-variable]
+  170 |         double r        = posS[0];
+      |                ^
+engine/math/hcMatrix.cpp:394:12: warning: unused variable ‘theta1’ [-Wunused-variable]
+  394 |     double theta1 = a.getAngle(b);
+      |            ^~~~~~
+engine/math/hcMatrix.cpp:455:20: warning: use of old-style cast to ‘class Matrix<4, 4, double>*’ [-Wold-style-cast]
+  455 |     ((Matrix*)(this))->translate(temp);
+      |                    ^
+  433 |     rot += sinl(theta2) * A + (1 - cosl(theta2)) * A * A;
+      |                           ^
+./engine/math/hcMatrix.h:533:12: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  533 |     rhs *= lhs;
+      |            ^~~
+  668 | template MatrixNxN<2, float> operator*(const MatrixNxN<2, float> &lhs, const MatrixNxN<2, double> &rhs);
+      |                                                                                                       ^
+./engine/math/hcMatrix.h:823:46: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  823 |                                 retval(i, j) += lhs.getElement(i, k) * rhs.getElement(k, j);
+      |                                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  674 | template MatrixNxN<3, float> operator*(const MatrixNxN<3, float> &lhs, const MatrixNxN<3, double> &rhs);
+      |                                                                                                       ^
+./engine/math/hcMatrix.h:823:46: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  823 |                                 retval(i, j) += lhs.getElement(i, k) * rhs.getElement(k, j);
+      |                                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  680 | template MatrixNxN<4, float> operator*(const MatrixNxN<4, float> &lhs, const MatrixNxN<4, double> &rhs);
+      |                                                                                                       ^
+./engine/math/hcMatrix.h:823:46: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  823 |                                 retval(i, j) += lhs.getElement(i, k) * rhs.getElement(k, j);
+      |                                 ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  703 | template void Matrix3x3::loadRotationX<float>(float theta);
+      |                                                          ^
+engine/math/hcMatrix.cpp:192:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  192 |         content[4]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:193:25: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  193 |         content[5]      = -sinl(theta);
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:194:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  194 |         content[7]      = sinl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:195:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  195 |         content[8]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+  704 | template void Matrix3x3::loadRotationY<float>(float theta);
+      |                                                          ^
+engine/math/hcMatrix.cpp:202:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  202 |         content[0]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:203:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  203 |         content[2]      = sinl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:205:25: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  205 |         content[6]      = -sinl(theta);
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:206:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  206 |         content[8]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+  705 | template void Matrix3x3::loadRotationZ<float>(float theta);
+      |                                                          ^
+engine/math/hcMatrix.cpp:213:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  213 |         content[0]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:214:25: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  214 |         content[1]      = -sinl(theta);
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:215:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  215 |         content[3]      = sinl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:216:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  216 |         content[4]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+  706 | template void Matrix3x3::rotateAroundAxis<float>(Vec3D axis, float theta);
+      |                                                                         ^
+engine/math/hcMatrix.cpp:223:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  223 |         hcFloat cost    = cosl(angle);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:224:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  224 |         hcFloat sint    = sinl(angle);
+      |                           ~~~~^~~~~~~
+  707 | template void Matrix3x3::loadEulerTransform<float>(float omega, float theta, float phi);
+      |                                                                                       ^
+engine/math/hcMatrix.cpp:248:50: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  248 |         content[0]      =  cosl(phi)*cosl(omega) - sinl(phi)*sinl(omega)*cosl(theta);
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:249:50: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  249 |         content[1]      =  cosl(phi)*sinl(omega) + sinl(phi)*cosl(omega)*cosl(theta);
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:250:37: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  250 |         content[2]      =  sinl(phi)*sinl(theta);
+      |                            ~~~~~~~~~^~~~~~~~~~~~
+engine/math/hcMatrix.cpp:252:50: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  252 |         content[3]      = -sinl(phi)*cosl(omega) - cosl(phi)*sinl(omega)*cosl(theta);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:253:50: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  253 |         content[4]      = -sinl(phi)*sinl(omega) + cosl(phi)*cosl(omega)*cosl(theta);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:254:37: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  254 |         content[5]      =  cosl(phi)*sinl(theta);
+      |                            ~~~~~~~~~^~~~~~~~~~~~
+engine/math/hcMatrix.cpp:256:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  256 |         content[6]      =  sinl(omega)*sinl(theta);
+      |                            ~~~~~~~~~~~^~~~~~~~~~~~
+engine/math/hcMatrix.cpp:257:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  257 |         content[7]      = -cosl(omega)*sinl(theta);
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~
+engine/math/hcMatrix.cpp:258:32: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  258 |         content[8]      =  cosl(theta);
+      |                            ~~~~^~~~~~~
+  716 | template void Matrix3x3::loadRotationX<double>(double theta);
+      |                                                            ^
+engine/math/hcMatrix.cpp:192:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  192 |         content[4]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:193:25: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  193 |         content[5]      = -sinl(theta);
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:194:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  194 |         content[7]      = sinl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:195:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  195 |         content[8]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+  717 | template void Matrix3x3::loadRotationY<double>(double theta);
+      |                                                            ^
+engine/math/hcMatrix.cpp:202:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  202 |         content[0]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:203:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  203 |         content[2]      = sinl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:205:25: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  205 |         content[6]      = -sinl(theta);
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:206:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  206 |         content[8]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+  718 | template void Matrix3x3::loadRotationZ<double>(double theta);
+      |                                                            ^
+engine/math/hcMatrix.cpp:213:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  213 |         content[0]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:214:25: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  214 |         content[1]      = -sinl(theta);
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:215:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  215 |         content[3]      = sinl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:216:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  216 |         content[4]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+  719 | template void Matrix3x3::rotateAroundAxis<double>(Vec3D axis, double theta);
+      |                                                                           ^
+engine/math/hcMatrix.cpp:223:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  223 |         hcFloat cost    = cosl(angle);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:224:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  224 |         hcFloat sint    = sinl(angle);
+      |                           ~~~~^~~~~~~
+  720 | template void Matrix3x3::loadEulerTransform<double>(double omega, double theta, double phi);
+      |                                                                                           ^
+engine/math/hcMatrix.cpp:248:50: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  248 |         content[0]      =  cosl(phi)*cosl(omega) - sinl(phi)*sinl(omega)*cosl(theta);
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:249:50: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  249 |         content[1]      =  cosl(phi)*sinl(omega) + sinl(phi)*cosl(omega)*cosl(theta);
+      |                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:250:37: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  250 |         content[2]      =  sinl(phi)*sinl(theta);
+      |                            ~~~~~~~~~^~~~~~~~~~~~
+engine/math/hcMatrix.cpp:252:50: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  252 |         content[3]      = -sinl(phi)*cosl(omega) - cosl(phi)*sinl(omega)*cosl(theta);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:253:50: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  253 |         content[4]      = -sinl(phi)*sinl(omega) + cosl(phi)*cosl(omega)*cosl(theta);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:254:37: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  254 |         content[5]      =  cosl(phi)*sinl(theta);
+      |                            ~~~~~~~~~^~~~~~~~~~~~
+engine/math/hcMatrix.cpp:256:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  256 |         content[6]      =  sinl(omega)*sinl(theta);
+      |                            ~~~~~~~~~~~^~~~~~~~~~~~
+engine/math/hcMatrix.cpp:257:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  257 |         content[7]      = -cosl(omega)*sinl(theta);
+      |                           ~~~~~~~~~~~~^~~~~~~~~~~~
+engine/math/hcMatrix.cpp:258:32: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  258 |         content[8]      =  cosl(theta);
+      |                            ~~~~^~~~~~~
+  723 | template Matrix3x3::Matrix3x3(const Vec<3, long double> &vec1, const Vec<3, long double> &vec2, const Vec<3, long double> &vec3);
+      |                                                                                                                                ^
+engine/math/hcMatrix.cpp:92:32: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   92 |         content[i*3 + 0] = vec1[i];
+      |                            ~~~~^
+engine/math/hcMatrix.cpp:93:32: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   93 |         content[i*3 + 1] = vec2[i];
+      |                            ~~~~^
+engine/math/hcMatrix.cpp:94:32: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   94 |         content[i*3 + 2] = vec3[i];
+      |                            ~~~~^
+  725 | template void Matrix3x3::scale<long double>(long double scalex, long double scaley, long double scalez);
+      |                                                                                                       ^
+engine/math/hcMatrix.cpp:103:17: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  103 |     scaleAxis(0,scalex);
+      |                 ^~~~~~
+engine/math/hcMatrix.cpp:104:17: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  104 |     scaleAxis(1,scaley);
+      |                 ^~~~~~
+engine/math/hcMatrix.cpp:105:17: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  105 |     scaleAxis(2,scalez);
+      |                 ^~~~~~
+  726 | template void Matrix3x3::scalex<long double>(long double scale);
+      |                                                               ^
+engine/math/hcMatrix.cpp:129:21: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  129 |         scaleAxis(0,scale);
+      |                     ^~~~~
+  727 | template void Matrix3x3::scaley<long double>(long double scale);
+      |                                                               ^
+engine/math/hcMatrix.cpp:135:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  135 |         scaleAxis(1, scale);
+      |                      ^~~~~
+  728 | template void Matrix3x3::scalez<long double>(long double scale);
+      |                                                               ^
+engine/math/hcMatrix.cpp:141:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  141 |         scaleAxis(2, scale);
+      |                      ^~~~~
+  729 | template void Matrix3x3::loadRotationX<long double>(long double theta);
+      |                                                                      ^
+engine/math/hcMatrix.cpp:192:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  192 |         content[4]      = cosl(theta);
+      |                           ~~~~^~~~~~~
+engine/math/hcMatrix.cpp:193:25: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  193 |         content[5]      = -sinl(theta);
+      |         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+engine/math/hcMatrix.cpp:194:31: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+… 415 more lines
+
+check: 200 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

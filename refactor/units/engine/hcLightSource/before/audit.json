@@ -1,0 +1,141 @@
+{
+  "files": [
+    "engine/hcLightSource.h",
+    "engine/hcLightSource.cpp"
+  ],
+  "classes": [
+    "hcLS",
+    "hcDirectionalLS"
+  ],
+  "score": 20,
+  "counts": {
+    "low": 7,
+    "medium": 4,
+    "high": 1
+  },
+  "documented": [
+    0,
+    11
+  ],
+  "tests": [],
+  "by_id": {
+    "S09": 2,
+    "D01": 4,
+    "S01": 1,
+    "S08": 1,
+    "L02": 1,
+    "D04": 1,
+    "L04": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcLightSource.h",
+      "line": 9,
+      "subject": "hcLS",
+      "message": "1 public data member(s) (pos) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcLightSource.h",
+      "line": 7,
+      "subject": "hcLS",
+      "message": "class hcLS has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/hcLightSource.h",
+      "line": 9,
+      "subject": "hcLS",
+      "message": "2/2 public members undocumented: pos (L9), setPos (L11).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcLightSource.h",
+      "line": 14,
+      "subject": "hcDirectionalLS",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcLightSource.h",
+      "line": 17,
+      "subject": "hcDirectionalLS",
+      "message": "2 fundamental/pointer member(s) without default member initializer (ambientIntensity, diffuseIntensity): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcLightSource.h",
+      "line": 16,
+      "subject": "hcDirectionalLS",
+      "message": "4 public data member(s) (color, ambientIntensity, diffuseIntensity, shadowCam) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcLightSource.h",
+      "line": 14,
+      "subject": "hcDirectionalLS",
+      "message": "class hcDirectionalLS has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcLightSource.h",
+      "line": 16,
+      "subject": "hcDirectionalLS",
+      "message": "9/9 public members undocumented: color (L16), ambientIntensity (L17), diffuseIntensity (L18), shadowCam (L19), hcDirectionalLS (L21), hcDirectionalLS (L22), operator= (L24), setColor (L26), setPos (L27).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcLightSource.h",
+      "line": 1,
+      "subject": "hcLightSource.h",
+      "message": "include guard `LIGHTSOURCES_H` does not contain the file name `hcLightSource`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcLightSource.h",
+      "line": 1,
+      "subject": "hcLightSource.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcLightSource.cpp",
+      "line": 15,
+      "subject": "hcLightSource.cpp",
+      "message": "2 write(s) to std streams outside dump/print functions (L15, L23): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcLightSource.h",
+      "line": 1,
+      "subject": "hcLS, hcDirectionalLS",
+      "message": "no test file references hcLS, hcDirectionalLS (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

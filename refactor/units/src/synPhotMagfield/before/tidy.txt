@@ -1,0 +1,230 @@
+# src/synPhotMagfield
+$ /usr/bin/clang-tidy src/synPhotMagfield.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/synPhotMagfield\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 217 diagnostic(s) in 25 check(s)
+
+## misc-const-correctness (66)
+- `src/synPhotMagfield.cpp:209` variable 'id' of type 'originID' can be declared 'const'
+- `src/synPhotMagfield.cpp:211` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:246` variable 'fn' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:247` variable 're0' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:260` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:268` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:286` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:294` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:304` variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:328` variable 'CRnum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:335` variable 'dSinLat' of type 'float' can be declared 'const'
+- `src/synPhotMagfield.cpp:339` variable 'sinLat' of type 'double' can be declared 'const'
+- `src/synPhotMagfield.cpp:354` variable 'retval' of type 'bool' can be declared 'const'
+- `src/synPhotMagfield.cpp:361` variable 're' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:371` variable 'CRnum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:384` variable 're' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:419` variable 'CRnum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:421` variable 'maxSinLat' of type 'double' can be declared 'const'
+- `src/synPhotMagfield.cpp:431` variable 're' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:462` variable 'mdiNum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:464` variable 'cr' of type 'double' can be declared 'const'
+- `src/synPhotMagfield.cpp:465` variable 'crNum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:466` variable 'crTime' of type 'double' can be declared 'const'
+- `src/synPhotMagfield.cpp:467` variable 'shift' of type 'int' can be declared 'const'
+- `src/synPhotMagfield.cpp:470` variable 'maxSinLat' of type 'double' can be declared 'const'
+- `src/synPhotMagfield.cpp:481` variable 're' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:498` variable 'CRnum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:500` variable 'maxSinLat' of type 'double' can be declared 'const'
+- `src/synPhotMagfield.cpp:511` variable 're' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:521` variable 'CRnum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:530` variable 'maxSinLat' of type 'double' can be declared 'const'
+- `src/synPhotMagfield.cpp:541` variable 're' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:552` variable 're_year' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:554` variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:556` variable 're_month' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:558` variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:560` variable 're_day' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'
+- `src/synPhotMagfield.cpp:562` variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/synPhotMagfield.cpp:564` variable 'date' of type 'hcDate' can be declared 'const'
+- `src/synPhotMagfield.cpp:565` variable 'CRnum' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- … +26 more
+
+## cppcoreguidelines-avoid-magic-numbers (57)
+- `src/synPhotMagfield.cpp:118` 8 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:161` 20 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:162` 20 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:163` 20 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:164` 20 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:215` 1000 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:348` 1000 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:373` 14.5 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:373` 15.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:421` 2.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:424` 15 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:464` 360.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:465` 0.5 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:466` 360.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:467` 360.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:470` 2.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:474` 10 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:500` 2.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:530` 2.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:534` 15 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:564` 12 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:567` 10000 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:567` 100 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:571` 50 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:589` 2.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:595` 2.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:610` 5 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:611` 5 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:611` 6 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:613` 6 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:613` 8 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:614` 7 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:614` 9 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:615` 8 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:615` 10 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:633` 1600 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:655` 2.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:661` 2.0 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:678` 1600 is a magic number; consider replacing it with a named constant
+- `src/synPhotMagfield.cpp:696` 2.0 is a magic number; consider replacing it with a named constant
+- … +17 more
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (29)
+- `src/synPhotMagfield.cpp:226` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:229` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:350` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:352` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:354` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:355` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:798` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:799` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:800` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:816` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:821` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:821` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:828` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:867` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:867` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:869` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:872` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:914` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:915` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:918` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:919` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:922` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:923` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:926` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:927` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:930` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:931` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:934` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/synPhotMagfield.cpp:935` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## cert-err33-c (9)
+- `src/synPhotMagfield.cpp:158` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/synPhotMagfield.cpp:350` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/synPhotMagfield.cpp:355` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/synPhotMagfield.cpp:914` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/synPhotMagfield.cpp:918` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/synPhotMagfield.cpp:922` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/synPhotMagfield.cpp:926` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/synPhotMagfield.cpp:930` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/synPhotMagfield.cpp:934` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## bugprone-derived-method-shadowing-base-method (8)
+- `src/pfssSolutionInfo.h:104` 'PFSSsolutionInfo::exportBinary' shadows method with the same name in class 'SynopticInfo'
+- `src/pfssSolutionInfo.h:110` 'PFSSsolutionInfo::importBinary' shadows method with the same name in class 'SynopticInfo'
+- `src/pfssSolutionInfo.h:121` 'PFSSsolutionInfo::dump' shadows method with the same name in class 'SynopticInfo'
+- `src/synPhotMagfield.h:39` 'SynopticInfo::importBinary' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:41` 'SynopticInfo::initNULL' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:42` 'SynopticInfo::clear' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:45` 'SynopticInfo::dump' shadows method with the same name in class 'crInfo'
+- `src/synPhotMagfield.h:108` 'SynPhotMagfield::dump' shadows method with the same name in class 'hcImageFloat'
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (7)
+- `src/synPhotMagfield.h:27` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/synPhotMagfield.h:60` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/synPhotMagfield.h:66` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/synPhotMagfield.h:96` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/synPhotMagfield.h:99` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/synPhotMagfield.h:102` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `src/synPhotMagfield.h:105` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## cppcoreguidelines-narrowing-conversions (7)
+- `src/synPhotMagfield.cpp:157` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `src/synPhotMagfield.cpp:335` narrowing conversion from 'double' to 'float'
+- `src/synPhotMagfield.cpp:339` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `src/synPhotMagfield.cpp:465` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `src/synPhotMagfield.cpp:793` narrowing conversion from 'streamoff' (aka 'long') to signed type 'int' is implementation-defined
+- `src/synPhotMagfield.cpp:900` narrowing conversion from 'double' to 'float'
+- `src/synPhotMagfield.cpp:911` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+
+## modernize-avoid-c-arrays (6)
+- `src/synPhotMagfield.cpp:215` do not declare C-style arrays, use 'std::array' instead
+- `src/synPhotMagfield.cpp:348` do not declare C-style arrays, use 'std::array' instead
+- `src/synPhotMagfield.cpp:766` do not declare C-style arrays, use 'std::array' instead
+- `src/synPhotMagfield.cpp:796` do not declare C-style arrays, use 'std::array' instead
+- `src/synPhotMagfield.cpp:820` do not declare C-style arrays, use 'std::array' instead
+- `src/synPhotMagfield.cpp:892` do not declare C-style arrays, use 'std::array' instead
+
+## cppcoreguidelines-init-variables (4)
+- `src/synPhotMagfield.cpp:250` variable 'CRnum' is not initialized
+- `src/synPhotMagfield.cpp:274` variable 'id' is not initialized
+- `src/synPhotMagfield.cpp:290` variable 'maxSinLat' is not initialized
+- `src/synPhotMagfield.cpp:290` variable 'minSinLat' is not initialized
+
+## cppcoreguidelines-pro-type-member-init (3)
+- `src/synPhotMagfield.cpp:30` constructor does not initialize these fields: instrument, dailyID, sinLatFormat, maxSinLat
+- `src/synPhotMagfield.cpp:35` constructor does not initialize these fields: instrument, dailyID, sinLatFormat, maxSinLat
+- `src/synPhotMagfield.cpp:41` constructor does not initialize these fields: instrument, dailyID, sinLatFormat, maxSinLat
+
+## cppcoreguidelines-special-member-functions (2)
+- `src/synPhotMagfield.h:16` class 'SynopticInfo' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `src/synPhotMagfield.h:53` class 'SynPhotMagfield' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## bugprone-copy-constructor-init (2)
+- `src/synPhotMagfield.cpp:35` calling a base constructor other than the copy constructor
+- `src/synPhotMagfield.cpp:183` calling a base constructor other than the copy constructor
+
+## misc-unused-parameters (2)
+- `src/synPhotMagfield.cpp:183` parameter 'other' is unused
+- `src/synPhotMagfield.cpp:638` parameter 'dipole' is unused
+
+## modernize-raw-string-literal (2)
+- `src/synPhotMagfield.cpp:361` escaped string literal can be written as a raw string literal
+- `src/synPhotMagfield.cpp:511` escaped string literal can be written as a raw string literal
+
+## readability-static-accessed-through-instance (2)
+- `src/synPhotMagfield.cpp:792` static member accessed through instance
+- `src/synPhotMagfield.cpp:794` static member accessed through instance
+
+## bugprone-unchecked-string-to-number-conversion (2)
+- `src/synPhotMagfield.cpp:869` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+- `src/synPhotMagfield.cpp:872` 'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead
+
+## modernize-use-using (1)
+- `src/synPhotMagfield.h:10` use 'using' instead of 'typedef'
+
+## modernize-use-equals-default (1)
+- `src/synPhotMagfield.h:60` use '= default' to define a trivial destructor
+
+## modernize-deprecated-headers (1)
+- `src/synPhotMagfield.cpp:6` inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead
+
+## google-build-using-namespace (1)
+- `src/synPhotMagfield.cpp:18` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-owning-memory (1)
+- `src/synPhotMagfield.cpp:125` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## performance-unnecessary-copy-initialization (1)
+- `src/synPhotMagfield.cpp:246` local copy 'fn' of the variable 'filename' of type 'std::string' (aka 'basic_string<char>') is never modified; consider avoiding the copy
+
+## clang-analyzer-deadcode.DeadStores (1)
+- `src/synPhotMagfield.cpp:620` Value stored to 'gridPos' during its initialization is never read
+
+## modernize-use-nullptr (1)
+- `src/synPhotMagfield.cpp:720` use nullptr
+
+## bugprone-implicit-widening-of-multiplication-result (1)
+- `src/synPhotMagfield.cpp:766` performing an implicit widening conversion to type 'size_t' (aka 'unsigned long') of a multiplication performed in type 'uint' (aka 'unsigned int')

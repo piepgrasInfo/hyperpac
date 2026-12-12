@@ -1,0 +1,141 @@
+{
+  "files": [
+    "src/footpointData.h",
+    "src/footpointData.cpp"
+  ],
+  "classes": [
+    "FootpointData",
+    "RecordFile"
+  ],
+  "score": 17,
+  "counts": {
+    "medium": 6,
+    "low": 5,
+    "info": 1
+  },
+  "documented": [
+    28,
+    28
+  ],
+  "tests": [
+    "tests/test_footpointData.cpp:8"
+  ],
+  "by_id": {
+    "S03": 6,
+    "S09": 1,
+    "C01": 1,
+    "L10": 2,
+    "L01": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 107,
+      "subject": "FootpointData",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 114,
+      "subject": "FootpointData",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 120,
+      "subject": "FootpointData",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 126,
+      "subject": "FootpointData",
+      "message": "operator>= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 132,
+      "subject": "FootpointData",
+      "message": "operator<= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const FootpointData&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 107,
+      "subject": "FootpointData",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 54,
+      "subject": "FootpointData",
+      "message": "15 public data member(s) (solutionInfo, statsEUVcopy, statsFoot, statsOpen, statsClosed, statsRandMean \u2026) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/footpointData.h",
+      "line": 107,
+      "subject": "FootpointData",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): operator== (L107, body reads only), operator> (L114, body reads only), operator< (L120, body reads only), operator>= (L126, body reads only), operator<= (L132, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/footpointData.h",
+      "line": 97,
+      "subject": "FootpointData::FootpointData",
+      "message": "16 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/footpointData.cpp",
+      "line": 18,
+      "subject": "footpointData.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/footpointData.cpp",
+      "line": 107,
+      "subject": "footpointData.cpp",
+      "message": "1 write(s) to std streams outside dump/print functions (L107): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/footpointData.cpp",
+      "line": 142,
+      "subject": "FootpointData::FootpointData",
+      "message": "16 parameters: group them in a struct (options object).",
+      "verify": false
+    }
+  ]
+}

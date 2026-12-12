@@ -1,0 +1,103 @@
+{
+  "unit": "engine/math/hcPlane",
+  "files": [
+    "engine/math/hcPlane.h",
+    "engine/math/hcPlane.cpp"
+  ],
+  "classes": [
+    "hcPlaneND",
+    "hcPlane3D"
+  ],
+  "status": "done",
+  "created": "2026-09-26T21:34:46",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-26T21:34:44",
+      "label": "",
+      "head": "b747c14",
+      "dirty_files": 0,
+      "audit": {
+        "score": 29,
+        "high": 1,
+        "medium": 9,
+        "low": 6,
+        "info": 0,
+        "documented": 5,
+        "public_total": 12,
+        "tests": []
+      },
+      "warnings": {
+        "target": 6,
+        "other": 2,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 4,
+          "-Wunused-parameter": 1,
+          "-Wunused-variable": 1
+        }
+      },
+      "tidy": {
+        "total": 12,
+        "by_check": {
+          "misc-const-correctness": 8,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-explicit-constructor": 1,
+          "misc-unused-parameters": 1,
+          "cppcoreguidelines-init-variables": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 18,
+        "by_category": {
+          "config": 2,
+          "undocumented": 8,
+          "incomplete": 8
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-26T23:23:39",
+      "label": "",
+      "head": "607ff44",
+      "dirty_files": 1,
+      "audit": {
+        "score": 4,
+        "high": 0,
+        "medium": 1,
+        "low": 2,
+        "info": 0,
+        "documented": 8,
+        "public_total": 8,
+        "tests": [
+          "tests/test_hcPlane.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 2,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 3,
+        "by_check": {
+          "misc-const-correctness": 3
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "607ff44"
+  ],
+  "notes": "",
+  "updated": "2026-09-26T23:24:05"
+}

@@ -1,0 +1,307 @@
+# engine/hcDFragment2D
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c engine/hcDFragment2D.cpp -o <tmp>/hcDFragment2D.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from engine/hcDFragment2D.cpp:1:
+./engine/hcDFragment2D.h:114:39: warning: conversion from ‘double’ to ‘float’ changes value from ‘1.0e-2’ to ‘9.99999978e-3f’ [-Wfloat-conversion]
+  114 |                float borderWidth    = 0.01);
+      |                                       ^~~~
+engine/hcDFragment2D.cpp:17:53: warning: declaration of ‘numIndices’ shadows a member of ‘hcDFragment2D’ [-Wshadow]
+   17 | hcDFragment2D::hcDFragment2D(uint numVertices, uint numIndices) :
+      |                                                ~~~~~^~~~~~~~~~
+In file included from ./engine/hcDFragment2D.h:6:
+   82 |     uint numIndices = 0;                /*!< \brief the indices                                                                                 */
+      |          ^~~~~~~~~~
+engine/hcDFragment2D.cpp:17:35: warning: declaration of ‘numVertices’ shadows a member of ‘hcDFragment2D’ [-Wshadow]
+   17 | hcDFragment2D::hcDFragment2D(uint numVertices, uint numIndices) :
+      |                              ~~~~~^~~~~~~~~~~
+   81 |     uint numVertices = 0;               /*!< \brief the vertices                                                                                        */
+      |          ^~~~~~~~~~~
+engine/hcDFragment2D.cpp:35:49: warning: declaration of ‘numIndices’ shadows a member of ‘hcDFragment2D’ [-Wshadow]
+   35 | void hcDFragment2D::init(uint numVertices, uint numIndices){
+      |                                            ~~~~~^~~~~~~~~~
+   82 |     uint numIndices = 0;                /*!< \brief the indices                                                                                 */
+      |          ^~~~~~~~~~
+engine/hcDFragment2D.cpp:35:31: warning: declaration of ‘numVertices’ shadows a member of ‘hcDFragment2D’ [-Wshadow]
+   35 | void hcDFragment2D::init(uint numVertices, uint numIndices){
+      |                          ~~~~~^~~~~~~~~~~
+   81 |     uint numVertices = 0;               /*!< \brief the vertices                                                                                        */
+      |          ^~~~~~~~~~~
+engine/hcDFragment2D.cpp:89:31: warning: use of old-style cast to ‘class Vec2D*’ [-Wold-style-cast]
+   89 |     Vec2D point_temp(*(Vec2D*)this);
+      |                               ^~~~
+      |                       ------------
+      |                       static_cast<Vec2D*> (this)
+engine/hcDFragment2D.cpp:93:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   93 |     vbo_temp_data[0].setPos(point_temp[0], point_temp[1]);
+      |                             ~~~~~~~~~~~~^
+engine/hcDFragment2D.cpp:93:56: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   93 |     vbo_temp_data[0].setPos(point_temp[0], point_temp[1]);
+      |                                            ~~~~~~~~~~~~^
+engine/hcDFragment2D.cpp:99:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   99 |     vbo_temp_data[1].setPos(point_temp[0], point_temp[1]);
+      |                             ~~~~~~~~~~~~^
+engine/hcDFragment2D.cpp:99:56: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   99 |     vbo_temp_data[1].setPos(point_temp[0], point_temp[1]);
+      |                                            ~~~~~~~~~~~~^
+engine/hcDFragment2D.cpp:106:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  106 |     vbo_temp_data[2].setPos(point_temp[0], point_temp[1]);
+      |                             ~~~~~~~~~~~~^
+engine/hcDFragment2D.cpp:106:56: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  106 |     vbo_temp_data[2].setPos(point_temp[0], point_temp[1]);
+      |                                            ~~~~~~~~~~~~^
+engine/hcDFragment2D.cpp:113:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  113 |     vbo_temp_data[3].setPos(point_temp[0], point_temp[1]);
+      |                             ~~~~~~~~~~~~^
+engine/hcDFragment2D.cpp:113:56: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  113 |     vbo_temp_data[3].setPos(point_temp[0], point_temp[1]);
+      |                                            ~~~~~~~~~~~~^
+engine/hcDFragment2D.cpp:152:73: warning: declaration of ‘lambda_f’ shadows a member of ‘hcDLineSeg2D’ [-Wshadow]
+  152 | hcDLineSeg2D::hcDLineSeg2D(const hcLine<2> &line, float lambda_i, float lambda_f) : hcLine<2>(){
+      |                                                                   ~~~~~~^~~~~~~~
+   53 |     float lambda_f;
+      |           ^~~~~~~~
+engine/hcDFragment2D.cpp:152:57: warning: declaration of ‘lambda_i’ shadows a member of ‘hcDLineSeg2D’ [-Wshadow]
+  152 | hcDLineSeg2D::hcDLineSeg2D(const hcLine<2> &line, float lambda_i, float lambda_f) : hcLine<2>(){
+      |                                                   ~~~~~~^~~~~~~~
+   52 |     float lambda_i;
+      |           ^~~~~~~~
+engine/hcDFragment2D.cpp:179:70: warning: declaration of ‘lambda_f’ shadows a member of ‘hcDLineSeg2D’ [-Wshadow]
+  179 | void hcDLineSeg2D::init(const hcLine<2> &line, float lambda_i, float lambda_f){
+      |                                                                ~~~~~~^~~~~~~~
+   53 |     float lambda_f;
+      |           ^~~~~~~~
+engine/hcDFragment2D.cpp:179:54: warning: declaration of ‘lambda_i’ shadows a member of ‘hcDLineSeg2D’ [-Wshadow]
+  179 | void hcDLineSeg2D::init(const hcLine<2> &line, float lambda_i, float lambda_f){
+      |                                                ~~~~~~^~~~~~~~
+   52 |     float lambda_i;
+      |           ^~~~~~~~
+engine/hcDFragment2D.cpp:198:36: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  198 |     vbo_temp_data[0].setPos(start[0], start[1]);
+      |                             ~~~~~~~^
+engine/hcDFragment2D.cpp:198:46: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  198 |     vbo_temp_data[0].setPos(start[0], start[1]);
+      |                                       ~~~~~~~^
+engine/hcDFragment2D.cpp:201:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  201 |     vbo_temp_data[1].setPos(end[0], end[1]);
+      |                             ~~~~~^
+engine/hcDFragment2D.cpp:201:42: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  201 |     vbo_temp_data[1].setPos(end[0], end[1]);
+      |                                     ~~~~~^
+engine/hcDFragment2D.cpp:241:50: warning: declaration of ‘radius’ shadows a member of ‘hcDCircle2D’ [-Wshadow]
+  241 | hcDCircle2D::hcDCircle2D(const Vec2D &pos, float radius){
+      |                                            ~~~~~~^~~~~~
+In file included from ./engine/math/hcHline.h:8,
+                 from ./engine/hcDFragment2D.h:5:
+   89 |     float radius = 1.0f;                                        /*!< \brief the radius, stored as float         */
+      |           ^~~~~~
+engine/hcDFragment2D.cpp:241:39: warning: declaration of ‘pos’ shadows a member of ‘hcDCircle2D’ [-Wshadow]
+  241 | hcDCircle2D::hcDCircle2D(const Vec2D &pos, float radius){
+      |                          ~~~~~~~~~~~~~^~~
+   88 |     Vec<dim, hcFloat> pos;                                      /*!< \brief the centre                                          */
+      |                       ^~~
+engine/hcDFragment2D.cpp:248:24: warning: base ‘hcCircleFlat<2>’ will be initialized after [-Wreorder]
+  248 |     hcDFragment2D(other)
+      |                        ^
+engine/hcDFragment2D.cpp:248:24: warning:   base ‘hcDFragment2D’ [-Wreorder]
+engine/hcDFragment2D.cpp:246:1: warning:   when initialized here [-Wreorder]
+  246 | hcDCircle2D::hcDCircle2D(const hcDCircle2D &other) :
+      | ^~~~~~~~~~~
+engine/hcDFragment2D.cpp:262:48: warning: declaration of ‘radius’ shadows a member of ‘hcDCircle2D’ [-Wshadow]
+  262 | void hcDCircle2D::init(const Vec2D &pos, float radius){
+      |                                          ~~~~~~^~~~~~
+   89 |     float radius = 1.0f;                                        /*!< \brief the radius, stored as float         */
+      |           ^~~~~~
+engine/hcDFragment2D.cpp:262:37: warning: declaration of ‘pos’ shadows a member of ‘hcDCircle2D’ [-Wshadow]
+  262 | void hcDCircle2D::init(const Vec2D &pos, float radius){
+      |                        ~~~~~~~~~~~~~^~~
+   88 |     Vec<dim, hcFloat> pos;                                      /*!< \brief the centre                                          */
+      |                       ^~~
+engine/hcDFragment2D.cpp:266:75: warning: conversion from ‘int’ to ‘float’ may change value [-Wconversion]
+  266 |     uint numVert                                = 2*PI / asin(2/(radius * windowHeight));
+      |                                                                           ^~~~~~~~~~~~
+engine/hcDFragment2D.cpp:266:56: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  266 |     uint numVert                                = 2*PI / asin(2/(radius * windowHeight));
+      |                                                   ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcDFragment2D.cpp:280:44: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  280 |     float dphi          = 2 * PI / (float) numSegments;
+      |                                            ^~~~~~~~~~~
+      |                                    -------------------
+      |                                    static_cast<float> ( numSegments)
+engine/hcDFragment2D.cpp:280:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  280 |     float dphi          = 2 * PI / (float) numSegments;
+      |                           ~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+engine/hcDFragment2D.cpp:284:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  284 |     vbo_temp_data[vbo_obj_data_ptr].setPos(start[0], start[1]);
+      |                                            ~~~~~~~^
+engine/hcDFragment2D.cpp:284:61: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  284 |     vbo_temp_data[vbo_obj_data_ptr].setPos(start[0], start[1]);
+      |                                                      ~~~~~~~^
+engine/hcDFragment2D.cpp:285:53: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  285 |     vbo_temp_data[vbo_obj_data_ptr++].setTex(start[0], start[1]);
+      |                                              ~~~~~~~^
+engine/hcDFragment2D.cpp:285:63: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  285 |     vbo_temp_data[vbo_obj_data_ptr++].setTex(start[0], start[1]);
+      |                                                        ~~~~~~~^
+engine/hcDFragment2D.cpp:289:23: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  289 |         temp = start[0];
+      |                ~~~~~~~^
+engine/hcDFragment2D.cpp:292:55: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  292 |         vbo_temp_data[vbo_obj_data_ptr].setPos(start[0], start[1]);
+      |                                                ~~~~~~~^
+engine/hcDFragment2D.cpp:292:65: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  292 |         vbo_temp_data[vbo_obj_data_ptr].setPos(start[0], start[1]);
+      |                                                          ~~~~~~~^
+engine/hcDFragment2D.cpp:293:57: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  293 |         vbo_temp_data[vbo_obj_data_ptr++].setTex(start[0], start[1]);
+      |                                                  ~~~~~~~^
+engine/hcDFragment2D.cpp:293:67: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  293 |         vbo_temp_data[vbo_obj_data_ptr++].setTex(start[0], start[1]);
+      |                                                            ~~~~~~~^
+engine/hcDFragment2D.cpp:330:51: warning: declaration of ‘height’ shadows a member of ‘hcDRectangle2D’ [-Wshadow]
+  330 | hcDRectangle2D::hcDRectangle2D(float width, float height){
+      |                                             ~~~~~~^~~~~~
+In file included from ./engine/hcDFragment2D.h:4:
+   17 |     float height        = 1.0f;         /*!< \brief the extent along y  */
+      |           ^~~~~~
+engine/hcDFragment2D.cpp:330:38: warning: declaration of ‘width’ shadows a member of ‘hcDRectangle2D’ [-Wshadow]
+  330 | hcDRectangle2D::hcDRectangle2D(float width, float height){
+      |                                ~~~~~~^~~~~
+   16 |     float width         = 1.0f;         /*!< \brief the extent along x  */
+      |           ^~~~~
+engine/hcDFragment2D.cpp:351:46: warning: declaration of ‘height’ shadows a member of ‘hcDRectangle2D’ [-Wshadow]
+  351 | void hcDRectangle2D::init(float width, float height){
+      |                                        ~~~~~~^~~~~~
+   17 |     float height        = 1.0f;         /*!< \brief the extent along y  */
+      |           ^~~~~~
+engine/hcDFragment2D.cpp:351:33: warning: declaration of ‘width’ shadows a member of ‘hcDRectangle2D’ [-Wshadow]
+  351 | void hcDRectangle2D::init(float width, float height){
+      |                           ~~~~~~^~~~~
+   16 |     float width         = 1.0f;         /*!< \brief the extent along x  */
+      |           ^~~~~
+engine/hcDFragment2D.cpp:418:57: warning: declaration of ‘borderWidth’ shadows a member of ‘hcDFrame2D’ [-Wshadow]
+  418 | hcDFrame2D::hcDFrame2D(float width, float height, float borderWidth){
+      |                                                   ~~~~~~^~~~~~~~~~~
+  110 |     float borderWidth;
+      |           ^~~~~~~~~~~
+engine/hcDFragment2D.cpp:418:43: warning: declaration of ‘height’ shadows a member of ‘hcDFrame2D’ [-Wshadow]
+  418 | hcDFrame2D::hcDFrame2D(float width, float height, float borderWidth){
+      |                                     ~~~~~~^~~~~~
+   17 |     float height        = 1.0f;         /*!< \brief the extent along y  */
+      |           ^~~~~~
+engine/hcDFragment2D.cpp:418:30: warning: declaration of ‘width’ shadows a member of ‘hcDFrame2D’ [-Wshadow]
+  418 | hcDFrame2D::hcDFrame2D(float width, float height, float borderWidth){
+      |                        ~~~~~~^~~~~
+   16 |     float width         = 1.0f;         /*!< \brief the extent along x  */
+      |           ^~~~~
+engine/hcDFragment2D.cpp:425:24: warning: base ‘hcRectangleFlat’ will be initialized after [-Wreorder]
+  425 |     hcDFragment2D(other)
+      |                        ^
+engine/hcDFragment2D.cpp:425:24: warning:   base ‘hcDFragment2D’ [-Wreorder]
+engine/hcDFragment2D.cpp:423:1: warning:   when initialized here [-Wreorder]
+  423 | hcDFrame2D::hcDFrame2D(const hcDFrame2D &other) :
+      | ^~~~~~~~~~
+engine/hcDFragment2D.cpp:440:56: warning: declaration of ‘borderWidth’ shadows a member of ‘hcDFrame2D’ [-Wshadow]
+  440 | void hcDFrame2D::init(float width, float height, float borderWidth){
+      |                                                  ~~~~~~^~~~~~~~~~~
+  110 |     float borderWidth;
+      |           ^~~~~~~~~~~
+engine/hcDFragment2D.cpp:440:42: warning: declaration of ‘height’ shadows a member of ‘hcDFrame2D’ [-Wshadow]
+  440 | void hcDFrame2D::init(float width, float height, float borderWidth){
+      |                                    ~~~~~~^~~~~~
+   17 |     float height        = 1.0f;         /*!< \brief the extent along y  */
+      |           ^~~~~~
+engine/hcDFragment2D.cpp:440:29: warning: declaration of ‘width’ shadows a member of ‘hcDFrame2D’ [-Wshadow]
+  440 | void hcDFrame2D::init(float width, float height, float borderWidth){
+      |                       ~~~~~~^~~~~
+   16 |     float width         = 1.0f;         /*!< \brief the extent along x  */
+      |           ^~~~~
+engine/hcDFragment2D.cpp:456:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  456 |     vbo_temp_data[0].setPos(-0.5 - borderAdd, 0.5 + borderAdd);
+      |                             ~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:456:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  456 |     vbo_temp_data[0].setPos(-0.5 - borderAdd, 0.5 + borderAdd);
+      |                                               ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:460:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  460 |     vbo_temp_data[1].setPos(-0.5 - borderAdd, -0.5 - borderAdd);
+      |                             ~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:460:52: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  460 |     vbo_temp_data[1].setPos(-0.5 - borderAdd, -0.5 - borderAdd);
+      |                                               ~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:464:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  464 |     vbo_temp_data[2].setPos(-0.5 + borderAdd, - 0.5 - borderAdd);
+      |                             ~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:464:53: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  464 |     vbo_temp_data[2].setPos(-0.5 + borderAdd, - 0.5 - borderAdd);
+      |                                               ~~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:468:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  468 |     vbo_temp_data[3].setPos(-0.5 + borderAdd, 0.5 + borderAdd);
+      |                             ~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:468:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  468 |     vbo_temp_data[3].setPos(-0.5 + borderAdd, 0.5 + borderAdd);
+      |                                               ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:473:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  473 |     vbo_temp_data[4].setPos(-0.5 - borderAdd, - 0.5 - borderAdd);
+      |                             ~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:473:53: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  473 |     vbo_temp_data[4].setPos(-0.5 - borderAdd, - 0.5 - borderAdd);
+      |                                               ~~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:477:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  477 |     vbo_temp_data[5].setPos(0.5 + borderAdd, - 0.5 - borderAdd);
+      |                             ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:477:52: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  477 |     vbo_temp_data[5].setPos(0.5 + borderAdd, - 0.5 - borderAdd);
+      |                                              ~~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:481:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  481 |     vbo_temp_data[6].setPos(0.5 + borderAdd, - 0.5 + borderAdd);
+      |                             ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:481:52: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  481 |     vbo_temp_data[6].setPos(0.5 + borderAdd, - 0.5 + borderAdd);
+      |                                              ~~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:485:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  485 |     vbo_temp_data[7].setPos(-0.5 - borderAdd, - 0.5 + borderAdd);
+      |                             ~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:485:53: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  485 |     vbo_temp_data[7].setPos(-0.5 - borderAdd, - 0.5 + borderAdd);
+      |                                               ~~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:490:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  490 |     vbo_temp_data[8].setPos(0.5 - borderAdd, - 0.5 - borderAdd);
+      |                             ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:490:52: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  490 |     vbo_temp_data[8].setPos(0.5 - borderAdd, - 0.5 - borderAdd);
+      |                                              ~~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:494:33: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  494 |     vbo_temp_data[9].setPos(0.5 + borderAdd, - 0.5 - borderAdd);
+      |                             ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:494:52: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  494 |     vbo_temp_data[9].setPos(0.5 + borderAdd, - 0.5 - borderAdd);
+      |                                              ~~~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:498:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  498 |     vbo_temp_data[10].setPos(0.5 + borderAdd, 0.5 + borderAdd);
+      |                              ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:498:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  498 |     vbo_temp_data[10].setPos(0.5 + borderAdd, 0.5 + borderAdd);
+      |                                               ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:502:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  502 |     vbo_temp_data[11].setPos(0.5 - borderAdd, 0.5 + borderAdd);
+      |                              ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:502:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  502 |     vbo_temp_data[11].setPos(0.5 - borderAdd, 0.5 + borderAdd);
+      |                                               ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:507:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  507 |     vbo_temp_data[12].setPos(0.5 + borderAdd, 0.5 - borderAdd);
+      |                              ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:507:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  507 |     vbo_temp_data[12].setPos(0.5 + borderAdd, 0.5 - borderAdd);
+      |                                               ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:511:34: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  511 |     vbo_temp_data[13].setPos(0.5 + borderAdd, 0.5 + borderAdd);
+      |                              ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:511:51: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  511 |     vbo_temp_data[13].setPos(0.5 + borderAdd, 0.5 + borderAdd);
+      |                                               ~~~~^~~~~~~~~~~
+engine/hcDFragment2D.cpp:515:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  515 |     vbo_temp_data[14].setPos(-0.5 - borderAdd, 0.5 + borderAdd);
+… 100 more lines
+
+check: 114 warning(s), 0 error(s) in the target files; 1 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

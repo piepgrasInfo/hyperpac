@@ -1,0 +1,189 @@
+# src/spice
+$ /usr/bin/clang-tidy src/spice.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/spice\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 180 diagnostic(s) in 12 check(s)
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (54)
+- `src/spice.cpp:36` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:37` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:48` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:49` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:82` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:83` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:90` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:91` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:92` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:93` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:95` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:95` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:95` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:95` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:95` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:116` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:117` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:124` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:125` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:126` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:128` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:128` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:128` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:128` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:161` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:162` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:164` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:221` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:222` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:224` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:292` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:293` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:295` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:296` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:297` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:303` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:304` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:305` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:306` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/spice.cpp:330` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- … +14 more
+
+## cppcoreguidelines-avoid-magic-numbers (47)
+- `src/spice.h:38` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:35` 1841 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:36` 1841 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:47` 10 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:48` 7 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:49` 7 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:80` 15 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:81` 15 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:82` 15 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:83` 15 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:105` 1000 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:106` 1000 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:107` 1000 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:114` 15 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:115` 15 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:116` 15 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:117` 15 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:133` 1000 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:134` 1000 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:135` 1000 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:142` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:142` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:143` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:143` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:152` 5 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:159` 5 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:172` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:173` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:182` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:188` 5 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:200` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:202` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:202` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:203` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:203` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:212` 5 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:212` 5 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:219` 5 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:226` 6 is a magic number; consider replacing it with a named constant
+- `src/spice.cpp:226` 6 is a magic number; consider replacing it with a named constant
+- … +7 more
+
+## modernize-avoid-c-arrays (30)
+- `src/spice.cpp:35` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:47` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:80` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:81` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:85` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:86` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:87` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:88` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:114` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:115` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:119` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:120` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:121` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:142` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:143` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:144` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:202` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:203` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:204` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:255` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:256` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:257` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:258` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:260` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:261` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:262` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:263` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:264` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:265` do not declare C-style arrays, use 'std::array' instead
+- `src/spice.cpp:266` do not declare C-style arrays, use 'std::array' instead
+
+## cert-err33-c (18)
+- `src/spice.cpp:48` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:82` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:83` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:90` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:91` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:92` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:116` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:117` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:124` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:125` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:161` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:221` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:292` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:293` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:295` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:296` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:297` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/spice.cpp:320` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-init-variables (16)
+- `src/spice.cpp:84` variable 'et' is not initialized
+- `src/spice.cpp:84` variable 'lt' is not initialized
+- `src/spice.cpp:118` variable 'et' is not initialized
+- `src/spice.cpp:118` variable 'lt' is not initialized
+- `src/spice.cpp:145` variable 'et' is not initialized
+- `src/spice.cpp:205` variable 'et' is not initialized
+- `src/spice.cpp:249` variable 'et' is not initialized
+- `src/spice.cpp:250` variable 'etbeg' is not initialized
+- `src/spice.cpp:251` variable 'etend' is not initialized
+- `src/spice.cpp:252` variable 'delta' is not initialized
+- `src/spice.cpp:253` variable 'lt1' is not initialized
+- `src/spice.cpp:254` variable 'lt2' is not initialized
+- `src/spice.cpp:267` variable 'corr' is not initialized
+- `src/spice.cpp:268` variable 'ref' is not initialized
+- `src/spice.cpp:270` variable 'cont' is not initialized
+- `src/spice.cpp:272` variable 'i' is not initialized
+
+## readability-convert-member-functions-to-static (5)
+- `src/spice.cpp:78` method 'getPos' can be made static
+- `src/spice.cpp:112` method 'getHGCpos' can be made static
+- `src/spice.cpp:140` method 'HAE2HGC' can be made static
+- `src/spice.cpp:200` method 'transformFrame' can be made static
+- `src/spice.cpp:247` method 'testfunc' can be made static
+
+## cppcoreguidelines-macro-usage (3)
+- `src/spice.cpp:8` macro 'FILE_SIZE' used to declare a constant; consider using a 'constexpr' constant
+- `src/spice.cpp:9` macro 'WORD_SIZE' used to declare a constant; consider using a 'constexpr' constant
+- `src/spice.cpp:10` macro 'MAXPTS' used to declare a constant; consider using a 'constexpr' constant
+
+## readability-avoid-const-params-in-decls (2)
+- `src/spice.h:35` parameter 'posIn' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+- `src/spice.h:38` parameter 'state' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+
+## modernize-use-equals-default (2)
+- `src/spice.cpp:15` use '= default' to define a trivial default constructor
+- `src/spice.cpp:18` use '= default' to define a trivial copy constructor
+
+## cppcoreguidelines-special-member-functions (1)
+- `src/spice.h:12` class 'Spicer' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator
+
+## google-build-using-namespace (1)
+- `src/spice.cpp:13` do not use namespace using-directives; use using-declarations instead
+
+## modernize-return-braced-init-list (1)
+- `src/spice.cpp:190` avoid repeating the return type from the declaration; use a braced initializer list instead

@@ -1,0 +1,627 @@
+{
+  "files": [
+    "engine/hcNode.h",
+    "engine/hcNode.cpp"
+  ],
+  "classes": [
+    "hcNode",
+    "hcAstarNode",
+    "hcAstarNode_dirGraph",
+    "hcAstarNodeSet",
+    "hcAstarSearch",
+    "hcAstarGraphSearch"
+  ],
+  "score": 116,
+  "counts": {
+    "high": 7,
+    "medium": 24,
+    "low": 33
+  },
+  "documented": [
+    7,
+    67
+  ],
+  "tests": [
+    "tests/test_skeleton.cpp:598"
+  ],
+  "by_id": {
+    "S01": 5,
+    "S02": 3,
+    "S07": 4,
+    "S08": 4,
+    "S09": 5,
+    "C05": 5,
+    "M01": 2,
+    "M08": 4,
+    "D01": 9,
+    "S05": 3,
+    "S06": 3,
+    "C03": 1,
+    "C01": 2,
+    "L02": 1,
+    "D04": 1,
+    "M02": 2,
+    "L05": 6,
+    "M03": 2,
+    "M04": 1,
+    "L04": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/hcNode.h",
+      "line": 8,
+      "subject": "hcNode",
+      "message": "rule of five incomplete: user-defined copy_ctor/dtor; missing copy_assign/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 18,
+      "subject": "hcNode",
+      "message": "constructor `hcNode(hcNode *parent, uint numChildren = 0)` is callable with one argument and not `explicit`: `hcNode x = parent;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 21,
+      "subject": "hcNode",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 12,
+      "subject": "hcNode",
+      "message": "3 fundamental/pointer member(s) without default member initializer (parent, children, numChildren): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 11,
+      "subject": "hcNode",
+      "message": "4 public data member(s) (name, parent, children, numChildren) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 26,
+      "subject": "hcNode",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (clone, findNodeByName) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcNode.h",
+      "line": 13,
+      "subject": "hcNode",
+      "message": "owning raw pointer member(s): children (hcNode **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 23,
+      "subject": "hcNode",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcNode *parent), findNodeByName(const std::string *name)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 11,
+      "subject": "hcNode",
+      "message": "16/16 public members undocumented: name (L11), parent (L12), children (L13), numChildren (L14), hcNode (L16), hcNode (L17), hcNode (L18), ~hcNode (L19), clear (L21), initNULL (L22), init (L23), copy (L25) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 33,
+      "subject": "hcAstarNode",
+      "message": "rule of five incomplete: user-defined copy_ctor/dtor; missing copy_assign/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "engine/hcNode.h",
+      "line": 41,
+      "subject": "hcAstarNode",
+      "message": "public non-virtual destructor in a class with virtual functions and 1 derived class(es): deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 48,
+      "subject": "hcAstarNode",
+      "message": "5 virtual function(s) in a derived class without `override` (copy, clone, expand, sameAs, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 43,
+      "subject": "hcAstarNode",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 36,
+      "subject": "hcAstarNode",
+      "message": "2 fundamental/pointer member(s) without default member initializer (forwardCost, backwardCost): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 36,
+      "subject": "hcAstarNode",
+      "message": "2 public data member(s) (forwardCost, backwardCost) next to 9 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 49,
+      "subject": "hcAstarNode",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (clone, sameAs) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 45,
+      "subject": "hcAstarNode",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcAstarNode *parent)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 36,
+      "subject": "hcAstarNode",
+      "message": "14/14 public members undocumented: forwardCost (L36), backwardCost (L37), hcAstarNode (L39), hcAstarNode (L40), ~hcAstarNode (L41), clear (L43), initNULL (L44), init (L45), copy (L47), copy (L48), clone (L49), expand (L50) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 58,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "rule of five incomplete: user-defined copy_ctor/dtor; missing copy_assign/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "engine/hcNode.h",
+      "line": 66,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "public non-virtual destructor in a class with virtual functions: deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 74,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "4 virtual function(s) in a derived class without `override` (copy, clone, sameAs, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 68,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 61,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "1 fundamental/pointer member(s) without default member initializer (graphNode): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 61,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "1 public data member(s) (graphNode) next to 10 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 69,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "1 member function(s) use no instance state (initNULL (L69)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 75,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (clone, sameAs) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 70,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcAstarNode_dirGraph *parent), init(hcGraphNode_YdirYweight *node)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 61,
+      "subject": "hcAstarNode_dirGraph",
+      "message": "15/15 public members undocumented: graphNode (L61), hcAstarNode_dirGraph (L63), hcAstarNode_dirGraph (L64), hcAstarNode_dirGraph (L65), ~hcAstarNode_dirGraph (L66), clear (L68), initNULL (L69), init (L70), copy (L72), copy (L73), copy (L74), clone (L75) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 90,
+      "subject": "hcAstarNodeSet",
+      "message": "constructor `hcAstarNodeSet(uint numMaxSlots = 1)` is callable with one argument and not `explicit`: `hcAstarNodeSet x = numMaxSlots;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 84,
+      "subject": "hcAstarNodeSet",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (findElement, hasElement) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 81,
+      "subject": "hcAstarNodeSet",
+      "message": "class hcAstarNodeSet has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 90,
+      "subject": "hcAstarNodeSet",
+      "message": "1/3 public members undocumented: hcAstarNodeSet (L90).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/hcNode.h",
+      "line": 100,
+      "subject": "hcAstarSearch",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 112,
+      "subject": "hcAstarSearch",
+      "message": "constructor `hcAstarSearch(const hcAstarNode &root)` is callable with one argument and not `explicit`: `hcAstarSearch x = root;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "high",
+      "file": "engine/hcNode.h",
+      "line": 113,
+      "subject": "hcAstarSearch",
+      "message": "public non-virtual destructor in a class with virtual functions and 1 derived class(es): deleting through a base pointer is undefined behaviour.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 115,
+      "subject": "hcAstarSearch",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 103,
+      "subject": "hcAstarSearch",
+      "message": "5 fundamental/pointer member(s) without default member initializer (root, goalNode, numStepsToGoal, pathToGoal, solutionCost): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 103,
+      "subject": "hcAstarSearch",
+      "message": "5 public data member(s) (root, goalNode, numStepsToGoal, pathToGoal, solutionCost) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 131,
+      "subject": "hcAstarSearch",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L131, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 119,
+      "subject": "hcAstarSearch",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (treeSearch, graphSearch) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcNode.h",
+      "line": 103,
+      "subject": "hcAstarSearch",
+      "message": "owning raw pointer member(s): root (hcAstarNode *), pathToGoal (uint *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 125,
+      "subject": "hcAstarSearch",
+      "message": "1 raw pointer parameter(s) in the public API (saveSolution(hcAstarNode *goalNode)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 100,
+      "subject": "hcAstarSearch",
+      "message": "class hcAstarSearch has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 103,
+      "subject": "hcAstarSearch",
+      "message": "11/15 public members undocumented: root (L103), goalNode (L107), numStepsToGoal (L108), pathToGoal (L109), solutionCost (L110), hcAstarSearch (L112), ~hcAstarSearch (L113), clear (L115), initNULL (L116), init (L117), dump (L131).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 139,
+      "subject": "hcAstarGraphSearch",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 151,
+      "subject": "hcAstarGraphSearch",
+      "message": "1 virtual function(s) in a derived class without `override` (search): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 142,
+      "subject": "hcAstarGraphSearch",
+      "message": "1 public data member(s) (closed) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 154,
+      "subject": "hcAstarGraphSearch",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L154, by name; no body found).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 139,
+      "subject": "hcAstarGraphSearch",
+      "message": "class hcAstarGraphSearch has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 142,
+      "subject": "hcAstarGraphSearch",
+      "message": "3/4 public members undocumented: closed (L142), ~hcAstarGraphSearch (L145), dump (L154).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 1,
+      "subject": "hcNode.h",
+      "message": "include guard `NODES_H` does not contain the file name `hcNode`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 1,
+      "subject": "hcNode.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcNode.h",
+      "line": 26,
+      "subject": "hcNode.h",
+      "message": "3 `new` and 0 `delete` expression(s) (L26, L49, L75): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcNode.h",
+      "line": 147,
+      "subject": "hcNode.h",
+      "message": "commented-out code L147\u2013L149: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcNode.cpp",
+      "line": 561,
+      "subject": "hcNode.cpp",
+      "message": "1 call(s) to malloc (L561): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcNode.cpp",
+      "line": 364,
+      "subject": "hcNode.cpp",
+      "message": "2 call(s) to free (L364, L540): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcNode.cpp",
+      "line": 75,
+      "subject": "hcNode.cpp",
+      "message": "4 `new` and 10 `delete` expression(s) (L75, L78, L274, L280, L51, L54 \u2026 (+8)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcNode.cpp",
+      "line": 42,
+      "subject": "hcNode.cpp",
+      "message": "30 use(s) of NULL: `nullptr` (L42, L43, L44, L48 \u2026 (+26)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcNode.cpp",
+      "line": 267,
+      "subject": "hcNode.cpp",
+      "message": "4 write(s) to std streams outside dump/print functions (L267, L429, L515, L584): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcNode.cpp",
+      "line": 415,
+      "subject": "hcNode.cpp",
+      "message": "commented-out code L415\u2013L416: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcNode.cpp",
+      "line": 437,
+      "subject": "hcNode.cpp",
+      "message": "commented-out code L437\u2013L438: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcNode.cpp",
+      "line": 489,
+      "subject": "hcNode.cpp",
+      "message": "commented-out code L489\u2013L490: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcNode.cpp",
+      "line": 507,
+      "subject": "hcNode.cpp",
+      "message": "commented-out code L507\u2013L508: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcNode.cpp",
+      "line": 521,
+      "subject": "hcNode.cpp",
+      "message": "commented-out code L521\u2013L522: delete it (git remembers).",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,1859 @@
+{
+  "command": "/usr/bin/clang-tidy engine/physicsWrapper.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/physicsWrapper\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 10,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 18,
+      "col": 40,
+      "kind": "warning",
+      "message": "'i' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 18,
+      "col": 50,
+      "kind": "warning",
+      "message": "'j' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 18,
+      "col": 60,
+      "kind": "warning",
+      "message": "'k' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 21,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'PhysicalObject' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 34,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "engine/physicsWrapper.h",
+      "line": 45,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'PhysicalWorld' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 5,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: numFrags, mass, restitution, friction, linDamping, angDamping",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 7,
+      "col": 5,
+      "kind": "warning",
+      "message": "'collisionShapes' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 7,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 10,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: numFrags, mass, restitution, friction, linDamping, angDamping",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 12,
+      "col": 5,
+      "kind": "warning",
+      "message": "'collisionShapes' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 12,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 32,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 32,
+      "col": 23,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 32,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 34,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 41,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'i' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 42,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 45,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 46,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 46,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 46,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btCollisionShape **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 47,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 53,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 56,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 56,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 56,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btCollisionShape **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 58,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 58,
+      "col": 27,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 58,
+      "col": 47,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 59,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 65,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 68,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 68,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 68,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btCollisionShape **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 70,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 70,
+      "col": 23,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 70,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 71,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 80,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: objects, numSlots, occupied, instanceTransformation",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 82,
+      "col": 5,
+      "kind": "warning",
+      "message": "'broadphase' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 82,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 83,
+      "col": 5,
+      "kind": "warning",
+      "message": "'collisionConfiguration' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 83,
+      "col": 30,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 84,
+      "col": 5,
+      "kind": "warning",
+      "message": "'dispatcher' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 84,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 85,
+      "col": 5,
+      "kind": "warning",
+      "message": "'solver' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 85,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 86,
+      "col": 5,
+      "kind": "warning",
+      "message": "'dynamicsWorld' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 86,
+      "col": 21,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 88,
+      "col": 5,
+      "kind": "warning",
+      "message": "'collisionShapes' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 88,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 89,
+      "col": 5,
+      "kind": "warning",
+      "message": "'motionStates' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 89,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 90,
+      "col": 5,
+      "kind": "warning",
+      "message": "'rigidBodies' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 90,
+      "col": 19,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 91,
+      "col": 5,
+      "kind": "warning",
+      "message": "'numRigidBodyInstances' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 91,
+      "col": 29,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 93,
+      "col": 5,
+      "kind": "warning",
+      "message": "'numInstances' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 93,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 94,
+      "col": 5,
+      "kind": "warning",
+      "message": "'instanceOccupied' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 94,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 108,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'n' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 109,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btBroadphaseInterface *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 111,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btDefaultCollisionConfiguration *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 112,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionDispatcher *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 113,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btSequentialImpulseConstraintSolver *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 114,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btDiscreteDynamicsWorld *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 115,
+      "col": 48,
+      "kind": "warning",
+      "message": "9.807 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 117,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape ****'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 117,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 117,
+      "col": 53,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 118,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btMotionState ****'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 118,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 118,
+      "col": 53,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 119,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btRigidBody ****'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 119,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 119,
+      "col": 53,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 120,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 120,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 120,
+      "col": 53,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 133,
+      "col": 25,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 141,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 142,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 143,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 144,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 145,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 148,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'i' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 148,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'j' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 148,
+      "col": 15,
+      "kind": "warning",
+      "message": "variable 'k' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 149,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 165,
+      "col": 37,
+      "kind": "warning",
+      "message": "Called C++ object pointer is null",
+      "check": "clang-analyzer-core.CallAndMessage"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 166,
+      "col": 33,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 167,
+      "col": 33,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 167,
+      "col": 40,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 168,
+      "col": 33,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 171,
+      "col": 25,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 171,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 171,
+      "col": 30,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btCollisionShape **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 172,
+      "col": 25,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 172,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 172,
+      "col": 30,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btMotionState **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 173,
+      "col": 25,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 173,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 173,
+      "col": 30,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btRigidBody **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 176,
+      "col": 17,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 176,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 176,
+      "col": 22,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btCollisionShape ***' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 177,
+      "col": 17,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 177,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 177,
+      "col": 22,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btMotionState ***' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 178,
+      "col": 17,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 178,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 178,
+      "col": 22,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btRigidBody ***' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 182,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 182,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 182,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btCollisionShape ****' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 183,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 183,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 183,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btMotionState ****' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 184,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 184,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 184,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btRigidBody ****' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 185,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 185,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 187,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 188,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 189,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 190,
+      "col": 35,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 198,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'createNewRigidBodyInstanceSlots' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 200,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'i' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 201,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'newNumberOfSlots' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 209,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'btCollisionShape ***' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 209,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 209,
+      "col": 47,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 209,
+      "col": 69,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 210,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'btMotionState ***' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 210,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 210,
+      "col": 47,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 210,
+      "col": 69,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 211,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'btRigidBody ***' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 211,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 211,
+      "col": 47,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 211,
+      "col": 69,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 217,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 217,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 217,
+      "col": 10,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btCollisionShape ***' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 218,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 218,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 218,
+      "col": 10,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btMotionState ***' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 219,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 219,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 219,
+      "col": 10,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'btRigidBody ***' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 228,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'appendRigidBodyInstance' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 230,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'i' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 231,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'j' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 232,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'k' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 234,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mass' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 235,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'restitution' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 236,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'friction' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 237,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'linDamping' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 238,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'angDamping' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 240,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 240,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 240,
+      "col": 51,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 241,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btMotionState **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 241,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 241,
+      "col": 48,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 242,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btRigidBody **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 242,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 242,
+      "col": 46,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 249,
+      "col": 9,
+      "kind": "warning",
+      "message": "pointee of variable 'tf' of type 'Matrix4x4 *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 250,
+      "col": 21,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'btScalar' (aka 'float')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 251,
+      "col": 21,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'btScalar' (aka 'float')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 251,
+      "col": 33,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 252,
+      "col": 21,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'btScalar' (aka 'float')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 252,
+      "col": 33,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 253,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'xx' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 253,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 254,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'xy' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 254,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 255,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'xz' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 255,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 256,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'yx' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 256,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 257,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'yy' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 257,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 257,
+      "col": 32,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 258,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'yz' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 258,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 258,
+      "col": 32,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 259,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'zx' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 259,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 259,
+      "col": 32,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 260,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'zy' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 260,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 260,
+      "col": 32,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 261,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'zz' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 261,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 261,
+      "col": 32,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 263,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'w' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 263,
+      "col": 19,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 263,
+      "col": 19,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 264,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'x' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 265,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'y' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 266,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'z' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 268,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btMotionState *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 272,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'rbci' of type 'btRigidBody::btRigidBodyConstructionInfo' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 277,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btRigidBody *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 282,
+      "col": 53,
+      "kind": "warning",
+      "message": "initializing non-owner argument of type 'void *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 293,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'i' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 293,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'j' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 293,
+      "col": 16,
+      "kind": "warning",
+      "message": "variable 'k' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 297,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btCollisionShape ***'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 297,
+      "col": 35,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 297,
+      "col": 57,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 298,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btMotionState ***'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 298,
+      "col": 35,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 298,
+      "col": 57,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 299,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'btRigidBody ***'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 299,
+      "col": 35,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 299,
+      "col": 57,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 307,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'getWorldTransformation' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 309,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'i' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 310,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'j' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 318,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'quaternion' of type 'hcQuaternion' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 330,
+      "col": 42,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/physicsWrapper.cpp",
+      "line": 331,
+      "col": 42,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-owning-memory": 47,
+    "cppcoreguidelines-no-malloc": 32,
+    "modernize-use-nullptr": 28,
+    "misc-const-correctness": 28,
+    "cppcoreguidelines-pro-type-cstyle-cast": 17,
+    "cppcoreguidelines-prefer-member-initializer": 16,
+    "bugprone-multi-level-implicit-pointer-conversion": 15,
+    "cppcoreguidelines-narrowing-conversions": 13,
+    "cppcoreguidelines-avoid-magic-numbers": 11,
+    "cppcoreguidelines-init-variables": 8,
+    "cppcoreguidelines-pro-type-member-init": 3,
+    "readability-make-member-function-const": 3,
+    "modernize-use-auto": 3,
+    "cppcoreguidelines-special-member-functions": 2,
+    "modernize-use-using": 1,
+    "google-explicit-constructor": 1,
+    "clang-analyzer-core.CallAndMessage": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

@@ -1,0 +1,147 @@
+# src/instrumentsSTEREO
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/instrumentsSTEREO.cpp -o <tmp>/instrumentsSTEREO.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/instrumentsSTEREO.cpp:24:1: warning: base class ‘class Observation’ should be explicitly initialized in the copy constructor [-Wextra]
+   24 | ObsSTEREO_PLASTIC_1min::ObsSTEREO_PLASTIC_1min(const ObsSTEREO_PLASTIC_1min &other)
+      | ^~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:24:1: warning: base class ‘class ObservationSpeed’ should be explicitly initialized in the copy constructor [-Wextra]
+src/instrumentsSTEREO.cpp:43:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   43 |         uint day                        = strtol(strParser(time_oy, "-", 2).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:44:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   44 |         uint month                      = strtol(strParser(time_oy, "-", 1).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:45:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   45 |         uint year                       = strtol(strParser(time_oy, "-", 0).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:46:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   46 |         uint hour                       = strtol(strParser(time_od, ":", 0).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:47:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   47 |         uint minute                     = strtol(strParser(time_od, ":", 1).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:48:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+   48 |         uint second                     = strtol(strParser(time_od, ":", 2).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:330:1: warning: base class ‘class Observation’ should be explicitly initialized in the copy constructor [-Wextra]
+  330 | ObsSTEREO_MAG_1min::ObsSTEREO_MAG_1min(const ObsSTEREO_MAG_1min &other)
+      | ^~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:350:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  350 |         uint day                        = strtol(strParser(time_oy, "-", 0).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:351:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  351 |         uint month                      = strtol(strParser(time_oy, "-", 1).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:352:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  352 |         uint year                       = strtol(strParser(time_oy, "-", 2).data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:365:33: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  365 |                 hour    = strtol(what[1].str().data(), &endC, 10);
+      |                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:366:33: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  366 |                 minute  = strtol(what[2].str().data(), &endC, 10);
+      |                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:367:33: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  367 |                 second  = strtol(what[3].str().data(), &endC, 10);
+      |                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:368:41: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  368 |                 ms              = strtol(what[4].str().data(), &endC, 10);
+      |                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:357:14: warning: variable ‘ms’ set but not used [-Wunused-but-set-variable=]
+  357 |         uint ms                         = 0;
+      |              ^~
+src/instrumentsSTEREO.cpp:707:90: warning: declaration of ‘spacecraft’ shadows a member of ‘InstSTEREO_PLASTIC_1min’ [-Wshadow]
+  707 | InstSTEREO_PLASTIC_1min::InstSTEREO_PLASTIC_1min( const string &directory, hcSpacecraft *spacecraft) :
+      |                                                                            ~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from ./src/instrumentsSTEREO.h:5,
+                 from src/instrumentsSTEREO.cpp:1:
+  352 |         hcSpacecraft *spacecraft        = nullptr;                      /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrumentsSTEREO.cpp:707:65: warning: declaration of ‘directory’ shadows a member of ‘InstSTEREO_PLASTIC_1min’ [-Wshadow]
+  707 | InstSTEREO_PLASTIC_1min::InstSTEREO_PLASTIC_1min( const string &directory, hcSpacecraft *spacecraft) :
+      |                                                   ~~~~~~~~~~~~~~^~~~~~~~~
+  350 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrumentsSTEREO.cpp:743:33: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  743 |         uint year_start = start.year;
+      |                           ~~~~~~^~~~
+src/instrumentsSTEREO.cpp:744:31: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  744 |         uint year_end   = end.year;
+      |                           ~~~~^~~~
+src/instrumentsSTEREO.cpp:756:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  756 |                         uint year       = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:769:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  769 |                                         uint day                        = strtol(strParser(time_oy, "-", 2).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:770:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  770 |                                         uint month                      = strtol(strParser(time_oy, "-", 1).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:771:46: warning: declaration of ‘year’ shadows a previous local [-Wshadow]
+  771 |                                         uint year                       = strtol(strParser(time_oy, "-", 0).data(), &endC, 10);
+      |                                              ^~~~
+  756 |                         uint year       = strtol(what[1].str().data(), &endC, 10);
+      |                              ^~~~
+src/instrumentsSTEREO.cpp:771:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  771 |                                         uint year                       = strtol(strParser(time_oy, "-", 0).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:772:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  772 |                                         uint hour                       = strtol(strParser(time_od, ":", 0).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:773:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  773 |                                         uint minute                     = strtol(strParser(time_od, ":", 1).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:774:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  774 |                                         uint second                     = strtol(strParser(time_od, ":", 2).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:811:82: warning: declaration of ‘spacecraft’ shadows a member of ‘InstSTEREO_MAG_1min’ [-Wshadow]
+  811 | InstSTEREO_MAG_1min::InstSTEREO_MAG_1min( const string &directory, hcSpacecraft *spacecraft) :
+      |                                                                    ~~~~~~~~~~~~~~^~~~~~~~~~
+  352 |         hcSpacecraft *spacecraft        = nullptr;                      /*!< \brief not-owning pointer to mount                                                                                         */
+      |                       ^~~~~~~~~~
+src/instrumentsSTEREO.cpp:811:57: warning: declaration of ‘directory’ shadows a member of ‘InstSTEREO_MAG_1min’ [-Wshadow]
+  811 | InstSTEREO_MAG_1min::InstSTEREO_MAG_1min( const string &directory, hcSpacecraft *spacecraft) :
+      |                                           ~~~~~~~~~~~~~~^~~~~~~~~
+  350 |         std::string directory;                                                          /*!< \brief directory that contains all the observations of the instrument                      */
+      |                     ^~~~~~~~~
+src/instrumentsSTEREO.cpp:843:33: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  843 |         uint year_start = start.year;
+      |                           ~~~~~~^~~~
+src/instrumentsSTEREO.cpp:844:31: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  844 |         uint year_end   = end.year;
+      |                           ~~~~^~~~
+src/instrumentsSTEREO.cpp:855:49: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  855 |                         uint year       = strtol(what[1].str().data(), &endC, 10);
+      |                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:869:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  869 |                                         uint day                        = strtol(strParser(time_oy, "-", 0).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:870:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  870 |                                         uint month                      = strtol(strParser(time_oy, "-", 1).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:871:46: warning: declaration of ‘year’ shadows a previous local [-Wshadow]
+  871 |                                         uint year                       = strtol(strParser(time_oy, "-", 2).data(), &endC, 10);
+      |                                              ^~~~
+  855 |                         uint year       = strtol(what[1].str().data(), &endC, 10);
+      |                              ^~~~
+src/instrumentsSTEREO.cpp:871:81: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  871 |                                         uint year                       = strtol(strParser(time_oy, "-", 2).data(), &endC, 10);
+      |                                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:883:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  883 |                                                 hour    = strtol(what[1].str().data(), &endC, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:884:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  884 |                                                 minute  = strtol(what[2].str().data(), &endC, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:885:65: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  885 |                                                 second  = strtol(what[3].str().data(), &endC, 10);
+      |                                                           ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:886:73: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  886 |                                                 ms              = strtol(what[4].str().data(), &endC, 10);
+      |                                                                   ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/instrumentsSTEREO.cpp:876:46: warning: variable ‘ms’ set but not used [-Wunused-but-set-variable=]
+  876 |                                         uint ms                         = 0;
+      |                                              ^~
+
+check: 43 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

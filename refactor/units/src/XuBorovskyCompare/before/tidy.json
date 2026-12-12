@@ -1,0 +1,4896 @@
+{
+  "command": "/usr/bin/clang-tidy src/XuBorovskyCompare.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/XuBorovskyCompare\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 12,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'MagfieldInsituCompareSample' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 20,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 23,
+      "col": 10,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 36,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'XuBorovskySample' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 43,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 47,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 47,
+      "col": 10,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 51,
+      "col": 22,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 54,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'MagfieldInsituCompare' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 82,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 82,
+      "col": 56,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 82,
+      "col": 89,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 82,
+      "col": 135,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 90,
+      "col": 44,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 90,
+      "col": 77,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 90,
+      "col": 123,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 99,
+      "col": 7,
+      "kind": "warning",
+      "message": "Excessive padding in 'class XuBorovskyCompare' (35 padding bytes, where 3 is optimal). Optimal fields order: start, end, instMag, instXB, samplePeriod, ellipticity, sourceSurfaceRadius, numRequestedSamples, numValidSamples, CRnumbers, excludedRot, compTime, bins, numCorrPolarity, numFalsePolarity, icmeFN, method, shcOrder, compResR, compResTheta, compResPhi, numCR, numExcludedSamples, numExcludedRot, numThreads, valid, consider reordering the fields or adding explicit padding members",
+      "check": "clang-analyzer-optin.performance.Padding"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 99,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'XuBorovskyCompare' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 141,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 141,
+      "col": 52,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 141,
+      "col": 87,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 142,
+      "col": 100,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 144,
+      "col": 114,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 152,
+      "col": 44,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 152,
+      "col": 79,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 153,
+      "col": 100,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 155,
+      "col": 114,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 163,
+      "col": 57,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.h",
+      "line": 165,
+      "col": 6,
+      "kind": "warning",
+      "message": "function 'batchXuBorovsky' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 19,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 39,
+      "col": 2,
+      "kind": "warning",
+      "message": "'date' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 40,
+      "col": 2,
+      "kind": "warning",
+      "message": "'magFoot' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 41,
+      "col": 2,
+      "kind": "warning",
+      "message": "'magInsitu' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 42,
+      "col": 2,
+      "kind": "warning",
+      "message": "'speed' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 45,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: speed",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 63,
+      "col": 35,
+      "kind": "warning",
+      "message": "method 'operator==' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 68,
+      "col": 35,
+      "kind": "warning",
+      "message": "method 'operator>' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 73,
+      "col": 35,
+      "kind": "warning",
+      "message": "method 'operator>=' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 78,
+      "col": 35,
+      "kind": "warning",
+      "message": "method 'operator<' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 83,
+      "col": 35,
+      "kind": "warning",
+      "message": "method 'operator<=' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 90,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'signFoot' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 91,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'signInsitu' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 119,
+      "col": 2,
+      "kind": "warning",
+      "message": "'density' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 120,
+      "col": 2,
+      "kind": "warning",
+      "message": "'temperature' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 121,
+      "col": 2,
+      "kind": "warning",
+      "message": "'CRnum' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 124,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: density, temperature, CRnum",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 152,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'kb' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 152,
+      "col": 16,
+      "kind": "warning",
+      "message": "8.617333262145E-5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 153,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'T' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 154,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'v' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 154,
+      "col": 21,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 155,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'n' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 155,
+      "col": 23,
+      "kind": "warning",
+      "message": "1E6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 156,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'B' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 156,
+      "col": 34,
+      "kind": "warning",
+      "message": "1E9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 158,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'q1val' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 158,
+      "col": 18,
+      "kind": "warning",
+      "message": "0.841 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 158,
+      "col": 39,
+      "kind": "warning",
+      "message": "0.315 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 158,
+      "col": 56,
+      "kind": "warning",
+      "message": "0.222 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 158,
+      "col": 73,
+      "kind": "warning",
+      "message": "0.171 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 159,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'q2val' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 159,
+      "col": 18,
+      "kind": "warning",
+      "message": "8.77E-11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 159,
+      "col": 41,
+      "kind": "warning",
+      "message": "1.42 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 159,
+      "col": 58,
+      "kind": "warning",
+      "message": "3.44 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 159,
+      "col": 76,
+      "kind": "warning",
+      "message": "2.12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 160,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'q3val' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 160,
+      "col": 18,
+      "kind": "warning",
+      "message": "0.0561 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 160,
+      "col": 39,
+      "kind": "warning",
+      "message": "0.752 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 160,
+      "col": 56,
+      "kind": "warning",
+      "message": "0.445 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 160,
+      "col": 74,
+      "kind": "warning",
+      "message": "1.14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 162,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'q1' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 163,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'q2' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 164,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'q3' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 199,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: instMag, instSpeed, samplePeriod, method, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta, compResPhi, numRequestedSamples, numAvailableSamplesSpeed, numAvailableSamplesMag, numBins, binUpperBounds, numAvailableSamples, numCorrPolarity, numFalsePolarity, bins",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 208,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: instMag, instSpeed, samplePeriod, method, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta, compResPhi, numRequestedSamples, numAvailableSamplesSpeed, numAvailableSamplesMag, numBins, binUpperBounds, numAvailableSamples, numCorrPolarity, numFalsePolarity, bins",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 232,
+      "col": 3,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 232,
+      "col": 17,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 253,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 254,
+      "col": 26,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 255,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 256,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 257,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 270,
+      "col": 118,
+      "kind": "warning",
+      "message": "pointer parameter 'binUpperBounds' can be pointer to const",
+      "check": "readability-non-const-parameter"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 288,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 289,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 290,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 291,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 292,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcSortedListStorage<MagfieldInsituCompareSample> *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 312,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'speed' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 313,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'magInsitu' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 314,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'magFoot' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 318,
+      "col": 3,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 336,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 345,
+      "col": 31,
+      "kind": "warning",
+      "message": "method 'dump' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 347,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numComparedSamples' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 378,
+      "col": 47,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 379,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 380,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 381,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 383,
+      "col": 49,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 384,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 385,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 386,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 387,
+      "col": 49,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 388,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 389,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 390,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 397,
+      "col": 71,
+      "kind": "warning",
+      "message": "1E-3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 398,
+      "col": 67,
+      "kind": "warning",
+      "message": "1E-3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 400,
+      "col": 52,
+      "kind": "warning",
+      "message": "1E-3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 400,
+      "col": 102,
+      "kind": "warning",
+      "message": "1E-3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 405,
+      "col": 18,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 405,
+      "col": 49,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 409,
+      "col": 18,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 409,
+      "col": 79,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<MagfieldInsituCompareSample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 429,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: valid, instMag, instXB, samplePeriod, method, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta, compResPhi, numCR, numExcludedSamples, numRequestedSamples, numValidSamples, CRnumbers, numExcludedRot, excludedRot, compTime, numThreads, bins, numCorrPolarity, numFalsePolarity",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 436,
+      "col": 71,
+      "kind": "warning",
+      "message": "parameter 'icmeFN' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 439,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: valid, instMag, instXB, samplePeriod, method, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta, compResPhi, numCR, numExcludedSamples, numRequestedSamples, numValidSamples, CRnumbers, numExcludedRot, excludedRot, compTime, numThreads, bins, numCorrPolarity, numFalsePolarity",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 475,
+      "col": 26,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 476,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 477,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 478,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 479,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 480,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 482,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 489,
+      "col": 3,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 490,
+      "col": 3,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 491,
+      "col": 3,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 504,
+      "col": 67,
+      "kind": "warning",
+      "message": "pointer parameter 'excludedRot' can be pointer to const",
+      "check": "readability-non-const-parameter"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 506,
+      "col": 21,
+      "kind": "warning",
+      "message": "pointer parameter 'CRnumbers' can be pointer to const",
+      "check": "readability-non-const-parameter"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 521,
+      "col": 20,
+      "kind": "warning",
+      "message": "parameter 'icmeFN' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 523,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 524,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 525,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 526,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcSortedListStorage<XuBorovskySample> **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 527,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 528,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 530,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 538,
+      "col": 3,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcSortedListStorage<XuBorovskySample> *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 538,
+      "col": 64,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 539,
+      "col": 3,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 540,
+      "col": 3,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 542,
+      "col": 19,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 544,
+      "col": 4,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 555,
+      "col": 25,
+      "kind": "warning",
+      "message": "method 'addSample' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 563,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'CRnum' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 582,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'binNum' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 612,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 630,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'tmp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 638,
+      "col": 27,
+      "kind": "warning",
+      "message": "method 'dump' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 640,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 641,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 671,
+      "col": 19,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 672,
+      "col": 19,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 673,
+      "col": 19,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 674,
+      "col": 19,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 681,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 682,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 683,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 684,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 685,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 686,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 687,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 688,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 689,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 690,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 691,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 691,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 692,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 692,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 693,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 693,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 694,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 694,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 695,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 695,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 716,
+      "col": 26,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 717,
+      "col": 26,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 718,
+      "col": 26,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 719,
+      "col": 26,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 754,
+      "col": 2,
+      "kind": "warning",
+      "message": "Value stored to 'cv_aveCorrEJ' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 755,
+      "col": 2,
+      "kind": "warning",
+      "message": "Value stored to 'cv_aveCorrCH' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 756,
+      "col": 2,
+      "kind": "warning",
+      "message": "Value stored to 'cv_aveCorrSR' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 757,
+      "col": 2,
+      "kind": "warning",
+      "message": "Value stored to 'cv_aveCorrSB' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 758,
+      "col": 2,
+      "kind": "warning",
+      "message": "Value stored to 'cv_aveCorrAll' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 763,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 763,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 764,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 764,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 765,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 765,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 766,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 766,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 767,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'double *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 767,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 786,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'even' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 787,
+      "col": 62,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 788,
+      "col": 62,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 789,
+      "col": 62,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 790,
+      "col": 62,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 791,
+      "col": 65,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 795,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 796,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 797,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 798,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 799,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 821,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numThreads' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 843,
+      "col": 19,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 855,
+      "col": 47,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 856,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 857,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 859,
+      "col": 49,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 860,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 861,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 862,
+      "col": 49,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 863,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 864,
+      "col": 17,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 874,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 875,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 876,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 877,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 880,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 881,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 882,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 883,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 886,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 887,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 888,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 889,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 892,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 893,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 894,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 895,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 896,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 898,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 899,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 900,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 901,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 902,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 908,
+      "col": 19,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 920,
+      "col": 19,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 920,
+      "col": 50,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 925,
+      "col": 19,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 925,
+      "col": 59,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 931,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'frac' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 931,
+      "col": 19,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 931,
+      "col": 86,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 932,
+      "col": 19,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 949,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 950,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 951,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 952,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 953,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 955,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 956,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 957,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 958,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 959,
+      "col": 17,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 964,
+      "col": 18,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 965,
+      "col": 18,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 966,
+      "col": 18,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 967,
+      "col": 18,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 968,
+      "col": 18,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 971,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 972,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 974,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 975,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 976,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 977,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 978,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 979,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 980,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 981,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 982,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 983,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 984,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 985,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 986,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 987,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 988,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 993,
+      "col": 37,
+      "kind": "warning",
+      "message": "pointee of variable 'excludedRot' of type 'uint *' (aka 'unsigned int *') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 993,
+      "col": 43,
+      "kind": "warning",
+      "message": "pointer parameter 'excludedRot' can be pointer to const",
+      "check": "readability-non-const-parameter"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1002,
+      "col": 21,
+      "kind": "warning",
+      "message": "redundant boolean literal in conditional return statement",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1006,
+      "col": 50,
+      "kind": "warning",
+      "message": "the parameter 'inDir' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1009,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'info' of type 'PFSSsolutionInfo' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1009,
+      "col": 47,
+      "kind": "warning",
+      "message": "2104 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1041,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'maximum' is non-const and globally accessible, consider making it const",
+      "check": "cppcoreguidelines-avoid-non-const-global-variables"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1043,
+      "col": 22,
+      "kind": "warning",
+      "message": "variable 'solution' of type 'PFSSsolution &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1043,
+      "col": 63,
+      "kind": "warning",
+      "message": "variable 'posSC_HAE_s' of type 'Vec3D &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1043,
+      "col": 83,
+      "kind": "warning",
+      "message": "variable 'time' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1043,
+      "col": 97,
+      "kind": "warning",
+      "message": "variable 'ellipticity' of type 'double &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1043,
+      "col": 119,
+      "kind": "warning",
+      "message": "variable 'ss' of type 'double &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1043,
+      "col": 132,
+      "kind": "warning",
+      "message": "variable 'swSpeed' of type 'double &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1045,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointee of variable 'ellGrid' of type 'EllipticalGrid *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1045,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1046,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'prolate' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1047,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posBM_HAE_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1049,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ell' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1051,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posBM_HAE_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1052,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHGC_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1053,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'line' of type 'hcLine3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1058,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'v0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1059,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'v1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1060,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'a' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1061,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'b' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1062,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'c' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1063,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'root' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1069,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'res0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1070,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'res1' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1071,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1072,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1073,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posEllBM_HGC_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1074,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posEllBM_HGC_e' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1075,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posBM_HGC_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1079,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posSC_HAE_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1080,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posSC_HGC_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1081,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'x' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1082,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'y' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1083,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'z' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1084,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'e' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1085,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'lambda' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1086,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'intersect' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1087,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'r' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1089,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posEllBM_HGC_s2' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1090,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posEllBM_HGC_e2' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1145,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: threadID, mutexRun, mutexStruct, numRunningThreads, threadRunning, compXB, instrMag, instrXB, regime, excludeRegime, numExcluded, excludedRot, ss, ellipticity, shcOrder, compResR, compResTheta, compResPhi",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1145,
+      "col": 2,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial default constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1166,
+      "col": 20,
+      "kind": "warning",
+      "message": "parameter 'inDir' of type 'string' (aka 'basic_string<char>') is passed by value and only copied once; consider moving it to avoid unnecessary copies",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1183,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1186,
+      "col": 79,
+      "kind": "warning",
+      "message": "pointee of variable 'instrMag' of type 'InstrumentMagnetometer *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1186,
+      "col": 113,
+      "kind": "warning",
+      "message": "pointee of variable 'instrXB' of type 'InstrumentXuBorovsky *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1187,
+      "col": 95,
+      "kind": "warning",
+      "message": "pointee of variable 'mutexStruct' of type 'pthread_mutex_t *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1187,
+      "col": 124,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1189,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mt' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1189,
+      "col": 25,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1191,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1192,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'samplePeriod' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1194,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'int128' (aka '__int128')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1196,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'debug' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1200,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'int128' (aka '__int128')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1206,
+      "col": 68,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1213,
+      "col": 3,
+      "kind": "warning",
+      "message": "pointee of variable 'stream' of type 'SWstream *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1213,
+      "col": 34,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1213,
+      "col": 41,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1214,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'includeSample' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1214,
+      "col": 37,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1215,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1216,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1224,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'posSC_HAE_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1225,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'posSC_HAE_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1225,
+      "col": 9,
+      "kind": "warning",
+      "message": "Value stored to 'posSC_HAE_s' during its initialization is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1226,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'B_insitu_HAE_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1227,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'B_insitu_HAE_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1228,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'swSpeed' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1229,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'density' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1230,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'temperature' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1234,
+      "col": 4,
+      "kind": "warning",
+      "message": "initializing non-owner 'XuBorovskySample *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1234,
+      "col": 4,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1239,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'B_insitu_SW' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1240,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'B' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1242,
+      "col": 3,
+      "kind": "warning",
+      "message": "initializing non-owner 'XuBorovskySample *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1242,
+      "col": 3,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1248,
+      "col": 21,
+      "kind": "warning",
+      "message": "1E20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1251,
+      "col": 6,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1252,
+      "col": 16,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1257,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'type' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1257,
+      "col": 17,
+      "kind": "warning",
+      "message": "do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead",
+      "check": "cppcoreguidelines-pro-bounds-array-to-pointer-decay"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1263,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'idCR' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1278,
+      "col": 21,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1280,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'sample' of type 'XuBorovskySample &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1280,
+      "col": 33,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1281,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'sample_m' of type 'XuBorovskySample &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1281,
+      "col": 35,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSortedListStorage<XuBorovskySample>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1282,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1288,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Bc' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1289,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Bc_m' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1292,
+      "col": 18,
+      "kind": "warning",
+      "message": "270 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1292,
+      "col": 38,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1293,
+      "col": 20,
+      "kind": "warning",
+      "message": "270 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1293,
+      "col": 38,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1294,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pol' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1294,
+      "col": 31,
+      "kind": "warning",
+      "message": "90 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1295,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pol_m' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1295,
+      "col": 34,
+      "kind": "warning",
+      "message": "90 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1296,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'sp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1297,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'angle' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1298,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'time' of type 'int128' (aka '__int128') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1299,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'phi' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1300,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'phi_m' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1301,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'diff' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1308,
+      "col": 18,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1315,
+      "col": 105,
+      "kind": "warning",
+      "message": "pointee of variable 'instrMag' of type 'InstrumentMagnetometer *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1315,
+      "col": 139,
+      "kind": "warning",
+      "message": "pointee of variable 'instrXB' of type 'InstrumentXuBorovsky *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1317,
+      "col": 15,
+      "kind": "warning",
+      "message": "the parameter 'inDir' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1317,
+      "col": 150,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1319,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'method' of type 'methodID' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1320,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mt' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1320,
+      "col": 25,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1322,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1323,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'samplePeriod' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1325,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'int128' (aka '__int128')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1327,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'debug' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1333,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'int128' (aka '__int128')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1339,
+      "col": 68,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1346,
+      "col": 138,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1347,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1354,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'strMag' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1354,
+      "col": 11,
+      "kind": "warning",
+      "message": "unused local variable 'strMag' of type 'string' (aka 'basic_string<char>')",
+      "check": "bugprone-unused-local-non-trivial-variable"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1355,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'strXB' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1355,
+      "col": 11,
+      "kind": "warning",
+      "message": "unused local variable 'strXB' of type 'string' (aka 'basic_string<char>')",
+      "check": "bugprone-unused-local-non-trivial-variable"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1367,
+      "col": 3,
+      "kind": "warning",
+      "message": "pointee of variable 'stream' of type 'SWstream *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1367,
+      "col": 34,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1367,
+      "col": 41,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1368,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'includeSample' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1368,
+      "col": 37,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1369,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1370,
+      "col": 22,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1380,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'posSC_HAE_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1382,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'B_insitu_HAE_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1383,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'B_insitu_HAE_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1385,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'density' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1386,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'temperature' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1390,
+      "col": 4,
+      "kind": "warning",
+      "message": "initializing non-owner 'XuBorovskySample *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1390,
+      "col": 4,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1399,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'B_insitu_SW' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1401,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'error' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1403,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'intbool' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1407,
+      "col": 4,
+      "kind": "warning",
+      "message": "pointee of variable 'gr' of type 'SphericalGrid *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1408,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'elliptical' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1409,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'hiPos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1410,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'diff' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1411,
+      "col": 19,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1416,
+      "col": 3,
+      "kind": "warning",
+      "message": "initializing non-owner 'XuBorovskySample *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1416,
+      "col": 3,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1436,
+      "col": 2,
+      "kind": "warning",
+      "message": "pointee of variable 'param' of type 'threadParamXB *' (aka 'struct threadParameterXB *') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1436,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1436,
+      "col": 29,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1441,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'excludeRegime' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1442,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numExcluded' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1444,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'inDir' of type 'string &' (aka 'basic_string<char> &') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1445,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ss' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1446,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ellipticity' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1447,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'shcOrder' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1448,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'compResR' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1449,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'compResTheta' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1450,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'compResPhi' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1452,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'start' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1453,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'end' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1457,
+      "col": 5,
+      "kind": "warning",
+      "message": "redundant boolean literal in if statement condition",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1467,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1470,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1477,
+      "col": 3,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1491,
+      "col": 6,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1494,
+      "col": 15,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1502,
+      "col": 15,
+      "kind": "warning",
+      "message": "the parameter 'inDir' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1504,
+      "col": 92,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1506,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'samplePeriod' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1508,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numBlocks' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1508,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1508,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'int128' (aka '__int128') to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1508,
+      "col": 23,
+      "kind": "warning",
+      "message": "result of integer division used in a floating point context; possible loss of precision",
+      "check": "bugprone-integer-division"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1509,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'hcDate *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1509,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1510,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'bool *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1514,
+      "col": 28,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'int128' (aka '__int128')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1518,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1519,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1520,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1548,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'threadStart' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1549,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'threadEnd' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1549,
+      "col": 55,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'int128' (aka '__int128')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1561,
+      "col": 8,
+      "kind": "warning",
+      "message": "variable 'rc' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1561,
+      "col": 45,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1600,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1601,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1610,
+      "col": 25,
+      "kind": "warning",
+      "message": "variable 'start' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1610,
+      "col": 40,
+      "kind": "warning",
+      "message": "variable 'end' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1610,
+      "col": 53,
+      "kind": "warning",
+      "message": "pointee of variable 'instrMag' of type 'InstrumentMagnetometer *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1610,
+      "col": 87,
+      "kind": "warning",
+      "message": "pointee of variable 'instrXB' of type 'InstrumentXuBorovsky *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1610,
+      "col": 118,
+      "kind": "warning",
+      "message": "pointee of variable 'regime' of type 'SWregime *' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1621,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1627,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1633,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'analyzeRegime' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1633,
+      "col": 34,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1634,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'scID' of type 'spacecraftID' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1647,
+      "col": 26,
+      "kind": "warning",
+      "message": "variable 'start' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1647,
+      "col": 41,
+      "kind": "warning",
+      "message": "variable 'end' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1654,
+      "col": 25,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1659,
+      "col": 44,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1662,
+      "col": 11,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1671,
+      "col": 21,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1675,
+      "col": 25,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1680,
+      "col": 23,
+      "kind": "warning",
+      "message": "variable 'start' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1680,
+      "col": 38,
+      "kind": "warning",
+      "message": "variable 'end' of type 'hcDate &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1685,
+      "col": 90,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1687,
+      "col": 88,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1690,
+      "col": 119,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1709,
+      "col": 120,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1713,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ww' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1713,
+      "col": 13,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1714,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'num' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1721,
+      "col": 3,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1742,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'start_i' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1743,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'end_i' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1769,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'shcOrder' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1770,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'scID' of type 'spacecraftID' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1771,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'crStart' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1772,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'crEnd' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1775,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'compResR' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1775,
+      "col": 19,
+      "kind": "warning",
+      "message": "35 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1777,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'method' of type 'methodID' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1809,
+      "col": 2,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1827,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'compResTheta' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1827,
+      "col": 21,
+      "kind": "warning",
+      "message": "variable 'compResPhi' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1828,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'geomFactor' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1831,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1835,
+      "col": 3,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1843,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nMag' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1844,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nXB' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1848,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'retval' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1853,
+      "col": 4,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1863,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'icmeFN' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1863,
+      "col": 28,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1890,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'diff' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1900,
+      "col": 54,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1901,
+      "col": 2,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1908,
+      "col": 41,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1910,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nss' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1910,
+      "col": 13,
+      "kind": "warning",
+      "message": "18 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1911,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C VLA arrays, use 'std::vector' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1912,
+      "col": 14,
+      "kind": "warning",
+      "message": "1.3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1913,
+      "col": 14,
+      "kind": "warning",
+      "message": "1.4 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1914,
+      "col": 14,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1915,
+      "col": 14,
+      "kind": "warning",
+      "message": "1.6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1916,
+      "col": 14,
+      "kind": "warning",
+      "message": "1.7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1917,
+      "col": 9,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1917,
+      "col": 14,
+      "kind": "warning",
+      "message": "1.8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1918,
+      "col": 9,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1918,
+      "col": 14,
+      "kind": "warning",
+      "message": "1.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1919,
+      "col": 9,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1919,
+      "col": 14,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1920,
+      "col": 9,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1920,
+      "col": 14,
+      "kind": "warning",
+      "message": "2.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1921,
+      "col": 9,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1921,
+      "col": 14,
+      "kind": "warning",
+      "message": "2.2 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1922,
+      "col": 9,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1922,
+      "col": 15,
+      "kind": "warning",
+      "message": "2.3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1923,
+      "col": 9,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1923,
+      "col": 15,
+      "kind": "warning",
+      "message": "2.4 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1924,
+      "col": 9,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1924,
+      "col": 15,
+      "kind": "warning",
+      "message": "2.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1925,
+      "col": 9,
+      "kind": "warning",
+      "message": "13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1925,
+      "col": 15,
+      "kind": "warning",
+      "message": "2.6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1926,
+      "col": 9,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1926,
+      "col": 15,
+      "kind": "warning",
+      "message": "2.7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1927,
+      "col": 9,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1927,
+      "col": 15,
+      "kind": "warning",
+      "message": "2.8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1928,
+      "col": 9,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1928,
+      "col": 15,
+      "kind": "warning",
+      "message": "2.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1929,
+      "col": 9,
+      "kind": "warning",
+      "message": "17 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1929,
+      "col": 15,
+      "kind": "warning",
+      "message": "3.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1931,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'nell' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1931,
+      "col": 14,
+      "kind": "warning",
+      "message": "23 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1932,
+      "col": 2,
+      "kind": "warning",
+      "message": "do not declare C VLA arrays, use 'std::vector' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1933,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1934,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.2 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1935,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1936,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.4 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1937,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1938,
+      "col": 10,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1938,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1939,
+      "col": 10,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1939,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1940,
+      "col": 10,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1940,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1941,
+      "col": 10,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1941,
+      "col": 15,
+      "kind": "warning",
+      "message": "1.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1942,
+      "col": 10,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1942,
+      "col": 15,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1943,
+      "col": 10,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1943,
+      "col": 16,
+      "kind": "warning",
+      "message": "4.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1944,
+      "col": 10,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1944,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1945,
+      "col": 10,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1945,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.2 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1946,
+      "col": 10,
+      "kind": "warning",
+      "message": "13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1946,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1947,
+      "col": 10,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1947,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.4 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1948,
+      "col": 10,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1948,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1949,
+      "col": 10,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1949,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1950,
+      "col": 10,
+      "kind": "warning",
+      "message": "17 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1950,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1951,
+      "col": 10,
+      "kind": "warning",
+      "message": "18 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1951,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1952,
+      "col": 10,
+      "kind": "warning",
+      "message": "19 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1952,
+      "col": 20,
+      "kind": "warning",
+      "message": "1.9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1953,
+      "col": 10,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1953,
+      "col": 20,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1954,
+      "col": 10,
+      "kind": "warning",
+      "message": "21 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1954,
+      "col": 20,
+      "kind": "warning",
+      "message": "4.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1955,
+      "col": 10,
+      "kind": "warning",
+      "message": "22 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1958,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'samplePeriod' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1975,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'ss' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1976,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'ell' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 178,
+    "misc-const-correctness": 165,
+    "cppcoreguidelines-owning-memory": 74,
+    "modernize-use-nullptr": 48,
+    "bugprone-pointer-arithmetic-on-polymorphic-object": 25,
+    "cert-err33-c": 19,
+    "modernize-use-auto": 18,
+    "readability-make-member-function-const": 8,
+    "cppcoreguidelines-narrowing-conversions": 8,
+    "cppcoreguidelines-prefer-member-initializer": 7,
+    "cppcoreguidelines-pro-type-member-init": 7,
+    "performance-unnecessary-value-param": 6,
+    "clang-analyzer-deadcode.DeadStores": 6,
+    "modernize-avoid-c-arrays": 5,
+    "cppcoreguidelines-special-member-functions": 4,
+    "google-explicit-constructor": 4,
+    "readability-non-const-parameter": 4,
+    "cppcoreguidelines-init-variables": 4,
+    "modernize-use-equals-default": 3,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 2,
+    "readability-simplify-boolean-expr": 2,
+    "bugprone-unused-local-non-trivial-variable": 2,
+    "clang-analyzer-optin.performance.Padding": 1,
+    "readability-inconsistent-declaration-parameter-name": 1,
+    "google-build-using-namespace": 1,
+    "cppcoreguidelines-avoid-non-const-global-variables": 1,
+    "modernize-use-using": 1,
+    "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+    "cppcoreguidelines-pro-type-cstyle-cast": 1,
+    "bugprone-integer-division": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

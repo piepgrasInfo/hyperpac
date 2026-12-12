@@ -1,0 +1,46 @@
+# doxygen warnings for src/fluxtube.h, src/fluxtube.cpp: 36 (config 2, incomplete 10, undocumented 24)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (24)
+- `src/fluxtube.h:16` Compound threadParameter is not documented.
+- `src/fluxtube.h:18` Member threadID (variable) of struct threadParameter is not documented.
+- `src/fluxtube.h:19` Member workID (variable) of struct threadParameter is not documented.
+- `src/fluxtube.h:20` Member fluxtube (variable) of struct threadParameter is not documented.
+- `src/fluxtube.h:21` Member threadRunning (variable) of struct threadParameter is not documented.
+- `src/fluxtube.h:25` Member init(uint threadID, uint workID, volatile _Atomic_word *threadRunning, Fluxtube *fluxtube) (function) of struct threadParameter is not documented.
+- `src/fluxtube.h:33` Member set(uint workID) (function) of struct threadParameter is not documented.
+- `src/fluxtube.h:58` Member numMaxVisVertices (variable) of class Fluxtube is not documented.
+- `src/fluxtube.h:59` Member numMaxVisIndices (variable) of class Fluxtube is not documented.
+- `src/fluxtube.h:61` Member runningMutex (variable) of class Fluxtube is not documented.
+- `src/fluxtube.h:62` Member numRunningThreads (variable) of class Fluxtube is not documented.
+- `src/fluxtube.h:64` Member Fluxtube(SphericalGrid &grid) (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:65` Member Fluxtube(Vec3D **poslines, Vec3D **maglines, uint *numSamples, uint numMaglines, SphericalGrid &grid, uint lowerShell, uint upperShell) (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:69` Member clear() (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:70` Member initNULL() (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:71` Member init() (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:72` Member initFromContainer(uint lowerShell, uint upperShell) (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:83` Member appendMagline(Magline3D &magline) (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:85` Member expandFluxtube() (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:93` Member isPointInsideFluxtube(const Vec3D &point) (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:98` Member threadEntryPoint(void *parameter) (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:101` Member checkLevel(threadParam *parameter) (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:104` Member determinePartsOfFluxtube() (function) of class Fluxtube is not documented.
+- `src/fluxtube.h:107` Member determinePartsOfFluxtube_inParallel(uint numThreads) (function) of class Fluxtube is not documented.
+
+## incomplete (10)
+- `src/fluxtube.cpp:123` parameters of member Fluxtube::init are not documented
+- `src/fluxtube.h:78` parameters of member Fluxtube::isMaglinePartOfFluxtube are not documented
+- `src/fluxtube.h:78` return type of member Fluxtube::isMaglinePartOfFluxtube is not documented
+- `src/fluxtube.h:81` parameters of member Fluxtube::refineTriangulationLevel are not documented
+- `src/fluxtube.h:81` return type of member Fluxtube::refineTriangulationLevel is not documented
+- `src/fluxtube.h:88` parameters of member Fluxtube::edgeInsideFT are not documented
+- `src/fluxtube.h:88` return type of member Fluxtube::edgeInsideFT is not documented
+- `src/fluxtube.h:91` parameters of member Fluxtube::checkBoundaryVertex are not documented
+- `src/fluxtube.h:91` return type of member Fluxtube::checkBoundaryVertex is not documented
+- `src/fluxtube.h:111` parameters of member Fluxtube::create3DObjects are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

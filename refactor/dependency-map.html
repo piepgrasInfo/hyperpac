@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="hyperpac refactor pass 1">
+  <style>
+    /* matches the host skeleton the published artifact is wrapped in; the page's
+       own stylesheet below sets the real background, type and palette */
+    :root { color-scheme: light dark; }
+    html, body { margin: 0; }
+    img { max-width: 100%; }
+    [hidden] { display: none !important; }
+  </style>
+<title>HyperpaC Dependency Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EDEFF3; --surface:#FFFFFF; --surface-2:#F5F7F9; --sunken:#E4E8ED;
+  --ink:#151A21; --ink-2:#3D4753; --muted:#6C7787; --line:#D3D9E0; --line-2:#BFC7D1;
+  --neg:#2F6296; --pos:#B56A15; --ok:#3B7A56; --crit:#A63D2F;
+  --neg-wash:#DDE7F1; --pos-wash:#F4E7D6;
+  --shadow:0 1px 2px rgba(16,24,40,.06), 0 6px 18px -10px rgba(16,24,40,.22);
+  --display:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+:root{ --neg-ink:#1F4770; }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0B0E13; --surface:#141922; --surface-2:#1A212B; --sunken:#0F141B;
+    --ink:#E7EBF1; --ink-2:#B3BDCA; --muted:#7D8898; --line:#232B37; --line-2:#323C4B;
+    --neg:#74A5DA; --neg-ink:#9DC2E9; --pos:#E0A257; --ok:#69B189; --crit:#E08074;
+    --neg-wash:#16283C; --pos-wash:#31251480;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B0E13; --surface:#141922; --surface-2:#1A212B; --sunken:#0F141B;
+  --ink:#E7EBF1; --ink-2:#B3BDCA; --muted:#7D8898; --line:#232B37; --line-2:#323C4B;
+  --neg:#74A5DA; --neg-ink:#9DC2E9; --pos:#E0A257; --ok:#69B189; --crit:#E08074;
+  --neg-wash:#16283C; --pos-wash:#31251480;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--body);
+     font-size:15px; line-height:1.55; margin:0;
+     -webkit-font-smoothing:antialiased;}
+.wrap{max-width:1160px; margin:0 auto; padding:0 28px 96px;}
+a{color:var(--neg-ink)}
+
+/* ---------- masthead ---------- */
+.masthead{padding:52px 0 30px; border-bottom:2px solid var(--ink); margin-bottom:26px;}
+.eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+         text-transform:uppercase; color:var(--muted); margin:0 0 14px;}
+h1{font-family:var(--display); font-weight:700; font-size:clamp(34px,5.4vw,56px);
+   line-height:1.02; letter-spacing:-.015em; margin:0 0 14px; text-wrap:balance;}
+.standfirst{font-size:17px; line-height:1.6; color:var(--ink-2); max-width:62ch; margin:0;}
+.runline{display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:22px;
+         font-family:var(--mono); font-size:11.5px; color:var(--muted);}
+.runline b{font-weight:500; color:var(--ink-2);}
+
+/* ---------- sections ---------- */
+section{margin:54px 0 0;}
+h2{font-family:var(--display); font-weight:600; font-size:25px; letter-spacing:-.01em;
+   margin:0 0 6px; display:flex; align-items:baseline; gap:12px;}
+h2 .num{font-family:var(--mono); font-size:12px; font-weight:500; color:var(--muted);
+        letter-spacing:.08em;}
+.lede{color:var(--ink-2); max-width:66ch; margin:0 0 22px;}
+h3{font-family:var(--display); font-weight:600; font-size:16px; letter-spacing:.005em;
+   margin:26px 0 10px;}
+
+/* ---------- ledger ---------- */
+.ledger{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr));
+        gap:1px; background:var(--line); border:1px solid var(--line);
+        border-radius:3px; overflow:hidden;}
+.ledger div{background:var(--surface); padding:15px 16px 14px;}
+.ledger dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.09em;
+           text-transform:uppercase; color:var(--muted); margin:0 0 7px;}
+.ledger dd{margin:0; font-family:var(--display); font-size:23px; font-weight:600;
+           font-variant-numeric:tabular-nums; letter-spacing:-.01em; line-height:1.1;}
+.ledger dd small{font-family:var(--mono); font-size:11px; font-weight:400;
+                 color:var(--muted); letter-spacing:0; display:block; margin-top:5px;}
+.delta{color:var(--ok)}
+
+/* ---------- layer stack ---------- */
+.stack{border:1px solid var(--line); border-radius:3px; overflow:hidden;
+       background:var(--surface);}
+.layer{display:grid; grid-template-columns:44px 176px 1fr 76px 64px;
+       gap:14px; align-items:center; padding:9px 16px;
+       border-top:1px solid var(--line); font-size:13.5px;}
+.layer:first-child{border-top:none}
+.layer:nth-child(even){background:var(--surface-2)}
+.lidx{font-family:var(--mono); font-size:10.5px; color:var(--muted);
+      letter-spacing:.06em;}
+.lname{font-weight:600; display:flex; align-items:center; gap:9px;}
+.swatch{width:9px; height:22px; border-radius:1px; flex:none;}
+.ldesc{color:var(--muted); font-size:12.5px; line-height:1.4;}
+.lnum{font-family:var(--mono); font-size:12px; font-variant-numeric:tabular-nums;
+      text-align:right; color:var(--ink-2);}
+
+/* ---------- matrix ---------- */
+.matrix-shell{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:26px;
+              align-items:start;}
+@media (max-width:900px){ .matrix-shell{grid-template-columns:1fr} }
+.scroller{overflow-x:auto; border:1px solid var(--line); border-radius:3px;
+          background:var(--surface); padding:14px 16px 16px;}
+table.dsm{border-collapse:separate; border-spacing:2px; font-family:var(--mono);
+          font-size:11px; font-variant-numeric:tabular-nums;}
+table.dsm th{font-weight:500; color:var(--muted); padding:0;}
+table.dsm th.col{height:78px; width:30px; vertical-align:bottom; padding-bottom:5px;}
+table.dsm th.col span{display:inline-block; writing-mode:vertical-rl;
+                      transform:rotate(180deg); letter-spacing:.05em; font-size:10.5px;}
+table.dsm th.row{text-align:right; padding-right:9px; white-space:nowrap;
+                 font-size:11px; color:var(--ink-2); font-weight:500;}
+table.dsm td{width:30px; height:30px; text-align:center; border-radius:2px;
+             background:var(--sunken); color:transparent;}
+td.cell{cursor:pointer; color:var(--ink); border:0; font-family:var(--mono);
+        font-size:11px; padding:0;}
+td.cell:focus-visible{outline:2px solid var(--ink); outline-offset:1px;}
+td.diag{background:var(--ink); color:var(--surface); font-weight:600;}
+td.sel{outline:2px solid var(--ink); outline-offset:1px;}
+.axis-note{display:flex; gap:18px; flex-wrap:wrap; margin-top:12px;
+           font-family:var(--mono); font-size:10.5px; color:var(--muted);
+           letter-spacing:.04em;}
+.key{display:inline-flex; align-items:center; gap:7px;}
+.key i{width:22px; height:12px; border-radius:2px; display:inline-block;}
+
+.panel{border:1px solid var(--line); border-radius:3px; background:var(--surface);
+       padding:16px 17px; position:sticky; top:18px;}
+.panel h4{font-family:var(--display); font-size:15px; font-weight:600; margin:0 0 3px;}
+.panel .sub{font-family:var(--mono); font-size:11px; color:var(--muted);
+            margin:0 0 13px; letter-spacing:.03em;}
+.panel ul{list-style:none; margin:0; padding:0; font-family:var(--mono);
+          font-size:11px; line-height:1.75; max-height:340px; overflow-y:auto;}
+.panel li{color:var(--ink-2); padding-left:12px; text-indent:-12px; word-break:break-all;}
+.panel li b{font-weight:500; color:var(--ink);}
+.verdict{display:inline-block; font-family:var(--mono); font-size:10px;
+         letter-spacing:.08em; text-transform:uppercase; padding:3px 7px;
+         border-radius:2px; margin-bottom:11px;}
+.v-down{background:var(--neg-wash); color:var(--neg-ink);}
+.v-up{background:var(--pos-wash); color:var(--pos);}
+
+/* ---------- violations ---------- */
+.viol{border:1px solid var(--line); border-radius:3px; background:var(--surface);
+      overflow:hidden;}
+.vrow{display:grid; grid-template-columns:230px 46px 1fr; gap:16px;
+      padding:11px 16px; border-top:1px solid var(--line); align-items:start;}
+.vrow:first-child{border-top:none}
+.vpair{font-family:var(--display); font-weight:600; font-size:13.5px;
+       display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+.vpair em{font-style:normal; color:var(--pos); font-family:var(--mono);
+          font-size:12px;}
+.vw{font-family:var(--mono); font-size:11px; color:var(--muted);
+    font-variant-numeric:tabular-nums; text-align:right;}
+.vedges{font-family:var(--mono); font-size:11px; color:var(--ink-2); line-height:1.65;}
+.vedges span{display:block; word-break:break-all;}
+
+/* ---------- tables / findings ---------- */
+table.plain{width:100%; border-collapse:collapse; font-size:13.5px;
+            background:var(--surface); border:1px solid var(--line);
+            border-radius:3px; overflow:hidden;}
+table.plain th{text-align:left; font-family:var(--mono); font-size:10.5px;
+               letter-spacing:.09em; text-transform:uppercase; color:var(--muted);
+               font-weight:500; padding:11px 16px; border-bottom:1px solid var(--line);
+               background:var(--surface-2);}
+table.plain td{padding:10px 16px; border-bottom:1px solid var(--line);
+               vertical-align:top;}
+table.plain tr:last-child td{border-bottom:none}
+table.plain td.n{font-family:var(--mono); font-variant-numeric:tabular-nums;
+                 white-space:nowrap; font-size:12.5px;}
+code{font-family:var(--mono); font-size:.9em; background:var(--surface-2);
+     padding:1px 5px; border-radius:2px; border:1px solid var(--line);}
+.finding{border:1px solid var(--line); border-left:3px solid var(--pos);
+         border-radius:3px; background:var(--surface); padding:14px 17px;
+         margin-bottom:10px;}
+.finding.note{border-left-color:var(--neg)}
+.finding h4{font-family:var(--display); font-size:14.5px; font-weight:600;
+            margin:0 0 5px;}
+.finding p{margin:0; color:var(--ink-2); font-size:13.5px;}
+.finding p + p{margin-top:7px}
+pre{font-family:var(--mono); font-size:12px; background:var(--sunken);
+    border:1px solid var(--line); border-radius:3px; padding:13px 15px;
+    overflow-x:auto; line-height:1.6; margin:0;}
+footer{margin-top:64px; padding-top:20px; border-top:1px solid var(--line);
+       font-family:var(--mono); font-size:11px; color:var(--muted); line-height:1.8;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Refactoring session · pass 1 of n · include structure</p>
+  <h1>HyperpaC Dependency Map</h1>
+  <p class="standfirst">The PFSS solar-magnetic-field engine, read as a dependency
+  graph: <span id="k-units"></span> translation units in <span id="k-nmods"></span> modules, the include structure cleaned so every
+  file states what it uses, and the Makefile's dependency lists regenerated from the
+  real graph rather than from memory.</p>
+  <p class="runline">
+    <span><b>Tree</b> hyperpac, this repository</span>
+    <span><b>Map data</b> <span id="k-gen"></span></span>
+    <span><b>Toolchain</b> g++ 16.2.1 · nvcc · -std=c++20</span>
+    <span><b>Scope</b> includes and build deps only — no behaviour change</span>
+  </p>
+</header>
+
+<section id="ledger">
+  <h2><span class="num">01</span> What the pass changed</h2>
+  <p class="lede">Every removal and addition was verified by a full <code>make clean &amp;&amp;
+  make</code>, and the result checked against a rebuild of the pristine tree.</p>
+  <dl class="ledger">
+    <div><dt>Header inclusions per build</dt><dd>2 653 <small><span class="delta">−17 %</span> from 3 206 transitive</small></dd></div>
+    <div><dt>Direct includes stated</dt><dd>693 <small><span class="delta">+93</span> explicit, from 600</small></dd></div>
+    <div><dt>Unnecessary includes cut</dt><dd>124 <small>96 project · 28 system &amp; duplicate</small></dd></div>
+    <div><dt>Missing includes added</dt><dd>192 <small>files no longer lean on transitives</small></dd></div>
+    <div><dt>Self-contained headers</dt><dd>95 / 95 <small>each compiles alone; was 93/95</small></dd></div>
+    <div><dt>Symbols after vs before</dt><dd>identical <small>14 098 of 14 098 match</small></dd></div>
+  </dl>
+</section>
+
+<section id="modules">
+  <h2><span class="num">02</span> The <span id="k-nmods2"></span> modules</h2>
+  <p class="lede">Grouped by subsystem and ordered so that the heavier direction of every
+  mutual pair points downward — foundation at L0, entry point at L<span id="k-lmax"></span>. This order is what
+  the matrix below is indexed by.</p>
+  <div class="stack" id="stack"></div>
+</section>
+
+<section id="matrix">
+  <h2><span class="num">03</span> Dependency structure matrix</h2>
+  <p class="lede">Row <em>depends on</em> column; the figure is how many files carry that
+  dependency. Below the diagonal a module reaches <em>down</em> the stack — how it should
+  be. Above the diagonal it reaches <em>up</em>, and every mark up there is part of a
+  cycle. Select any cell to see the individual includes behind it.</p>
+  <div class="matrix-shell">
+    <div class="scroller">
+      <table class="dsm" id="dsm"></table>
+      <div class="axis-note">
+        <span class="key"><i style="background:var(--neg)"></i> downward — <span id="k-down"></span></span>
+        <span class="key"><i style="background:var(--pos)"></i> upward — <span id="k-up"></span></span>
+        <span class="key"><i style="background:var(--ink)"></i> module itself, n units</span>
+      </div>
+    </div>
+    <aside class="panel" id="panel"></aside>
+  </div>
+</section>
+
+<section id="violations">
+  <h2><span class="num">04</span> The <span id="k-nviol"></span> edges that close the cycles</h2>
+  <p class="lede">The file-level header graph is acyclic, but at module level <span
+  id="k-scc"></span> collapse into one strongly-connected component. These are the upward edges — cut
+  or invert them and the architecture becomes a stack. They are listed heaviest first;
+  the light ones at the bottom are usually the cheapest to fix.</p>
+  <div class="viol" id="viol"></div>
+</section>
+
+<section id="engine-src">
+  <h2><span class="num">05</span> Engine and science code</h2>
+  <p class="lede">The clearest seam in the tree is <code>engine/</code> (a reusable 3D
+  engine) against <code>src/</code> (the solar physics). <span id="k-s2e"></span> includes run
+  from <code>src/</code> into <code>engine/</code>, as they should. <span id="k-e2s"></span> run
+  the other way — twenty before the include pass, twelve after it, two more when the solar physics
+  moved out of <code>engine/hcTools.h</code> into <code>src/solarRotation</code> (it freed thirty
+  files from two heavy includes, and the price was those two edges), and one fewer since
+  <code>engine/math/hcVec.cpp</code> stopped reaching into the CUDA interface.</p>
+  <table class="plain">
+    <thead><tr><th>Engine file</th><th>reaches into</th><th style="width:34%">why</th></tr></thead>
+    <tbody id="e2s"></tbody>
+  </table>
+  <p class="lede" style="margin-top:14px">Only the <span id="k-e2s-h"></span> in headers actually
+  propagate; the <span id="k-e2s-c"></span> in source files are contained and could stay. Closing the
+  header ones would make <code>engine/</code> independently compilable.</p>
+</section>
+
+<section id="makefile">
+  <h2><span class="num">06</span> Makefile dependency lists</h2>
+  <p class="lede">The old lists named a source and, usually, its own header —
+  <code>hcTime.h</code> is reached by 174 files but appeared as a prerequisite in three
+  rules. Editing a header therefore left most object files stale. Touching
+  <code>engine/hcTime.h</code> now rebuilds 91 objects; before, it rebuilt none of them.</p>
+
+  <h3>How the new lists are written</h3>
+  <p class="lede">One variable per header, holding the header plus everything it
+  includes. Make expands <code>=</code> lazily and the header graph is acyclic, so a rule
+  naming only its source's <em>direct</em> includes gets the exact transitive closure —
+  102 lines instead of several thousand.</p>
+<pre>H_hcTime     = ./engine/hcTime.h
+H_hcVec      = ./engine/math/hcVec.h $(H_hcTime)
+H_hcMatrix   = ./engine/math/hcMatrix.h $(H_hcVec)
+H_hcTools    = ./engine/hcTools.h $(H_hcTime) $(H_hcVec)
+
+$(DST_DIR)hcMenu.o: ./engine/hcMenu.cpp $(H_hcMenu) $(H_negotiator) $(H_hcImage) $(H_SOIL)
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o $(DST_DIR)hcMenu.o ./engine/hcMenu.cpp</pre>
+  <p class="lede" style="margin-top:16px">Checked rule by rule against
+  <code>g++&nbsp;-MM</code>: across all 94 C++/CUDA object rules, <b>0 missing</b> and
+  <b>0 spurious</b> prerequisites. <code>tools/genmakedeps.py</code> regenerates the block;
+  <code>--check</code> fails if it has drifted.</p>
+</section>
+
+<section id="findings">
+  <h2><span class="num">07</span> Found along the way, left alone</h2>
+  <p class="lede">These are outside "include structure", so nothing here was changed.
+  Each is small and independently fixable.</p>
+  <div id="findings"></div>
+</section>
+
+<section id="verify">
+  <h2><span class="num">08</span> How this was verified</h2>
+  <table class="plain">
+    <thead><tr><th style="width:30%">Check</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Full clean build</td><td><code>make clean &amp;&amp; make -j12</code> — exit 0, 0 errors, binary links (221 s)</td></tr>
+      <tr><td>Every header alone</td><td>95 of 95 compile as a one-line translation unit</td></tr>
+      <tr><td>Symbol table</td><td>Pristine tree rebuilt and compared: all <b>14 098</b> project symbols identical, none added, none lost</td></tr>
+      <tr><td>Only difference</td><td>8 translation units stopped emitting Bullet's per-TU <code>btInfinityMask</code> static, because they no longer include Bullet at all</td></tr>
+      <tr><td>Makefile lists</td><td>94 rules diffed against <code>g++ -MM</code>: 0 missing, 0 spurious</td></tr>
+      <tr><td>Compiler warnings</td><td>999 → 924 (the drop is warnings from headers no longer pulled in)</td></tr>
+      <tr><td><code>make test</code></td><td>Broken independently of this pass: while the work-in-progress test file was present it failed identically before and after (18 errors); the file has since been removed, so the rule now fails on the missing source</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  Regenerate: <code>python3 tools/genmakedeps.py</code> (Makefile) ·
+  <code>python3 tools/gendepgraph.py</code> (refactor/dependency-modules.dot,
+  dependency-files.dot) ·
+  render with <code>dot -Tsvg refactor/dependency-modules.dot -o modules.svg</code>.<br>
+  Weights count files carrying a dependency, not textual include lines; conditional
+  includes are counted, since over-approximating a build dependency is safe and
+  under-approximating it is not.
+</footer>
+
+</div>
+
+<script type="application/json" id="data">{"order":["extern","core","math","solar","image","render","scenegraph","physics","world","ui","grid","obs","pfss","delaunay","magfield","main"],"modules":[{"key":"extern","title":"Third party","desc":"SOIL, triangle, cspice","units":["extern/soil/SOIL","extern/soil/image_DXT","extern/soil/image_helper","extern/soil/stb_image_aug","extern/soil/stbi_DDS_aug","extern/soil/stbi_DDS_aug_c","extern/triangle/triangle"],"n":7,"loc":24627},{"key":"core","title":"Core / Utility","desc":"constants, tools, time, containers, the window's state","units":["engine/hcHostDevice","engine/hcProgress","engine/hcWindowState","extern/hcCore/engine/hcConstants","extern/hcCore/engine/hcSet","extern/hcCore/engine/hcSink","extern/hcCore/engine/hcSortedList","extern/hcCore/engine/hcTime","extern/hcCore/engine/hcTools"],"n":9,"loc":4139},{"key":"math","title":"Math","desc":"engine/math/ + quaternion: vectors, matrices, primitives, transforms","units":["engine/hcQuaternion","engine/math/hcCircle","engine/math/hcCoordTransform","engine/math/hcCylinder","engine/math/hcFunction","engine/math/hcHline","engine/math/hcLine","engine/math/hcMath","engine/math/hcMatrix","engine/math/hcPlane","engine/math/hcRectangle","engine/math/hcSphere","engine/math/hcVec","engine/math/hcVecConstants","engine/spice","extern/hcCore/engine/math/hcGraph"],"n":16,"loc":7411},{"key":"solar","title":"Solar physics","desc":"the Sun's rotation and Parker-spiral back-mapping, split out of hcTools","units":["src/solarRotation"],"n":1,"loc":162},{"key":"image","title":"Imaging","desc":"in-memory images and FITS I/O","units":["engine/hcImage","engine/hcImageFITS","engine/imageStatistics"],"n":3,"loc":3424},{"key":"render","title":"Rendering / GL","desc":"camera, projection, lights, shaders, textures, fonts, draw loop","units":["engine/drawfunc","engine/fonthandler","engine/glDebug","engine/hcCamera","engine/hcLightSource","engine/hcProjection","engine/input","engine/shaders","engine/textureContainer"],"n":9,"loc":3717},{"key":"scenegraph","title":"Scene Graph","desc":"drawable objects, fragments, scenes, draw options, VBO data","units":["engine/hcDFragment2D","engine/hcDFragment3D","engine/hcDFragment4D","engine/hcDFragment5D","engine/hcDFragmentND","engine/hcDObject2D","engine/hcDObject3D","engine/hcDObject4D","engine/hcDObjectND","engine/hcDrawOptions","engine/hcScene2D","engine/hcScene3D","engine/hcSceneND","engine/hcVecVertexData"],"n":14,"loc":6401},{"key":"physics","title":"Physics / Rig","desc":"bullet wrapper, node/skeleton rig, CSP, items, crafting, test env","units":["engine/cuda_testEnv","engine/hcNode","engine/physicsWrapper","engine/skeleton","engine/testEnv","extern/hcCore/engine/hcCSP"],"n":6,"loc":5017},{"key":"world","title":"World / Bodies","desc":"solar-system objects, star system, spacecraft, orbits, trajectories","units":["engine/hcOrbit","engine/hcSSObjects","engine/hcSpacecraft","engine/hcStarSystem","engine/hcTrajectory"],"n":5,"loc":2761},{"key":"ui","title":"UI / Application","desc":"menus, overlay, application containers, engine entry","units":["engine/application","engine/applicationManager","engine/commandLine","engine/hcEngine","engine/hcMenu","engine/overlay"],"n":6,"loc":4592},{"key":"grid","title":"Grids","desc":"spherical / elliptical computation grids (host + device)","units":["src/cuda_grids","src/cuda_interface","src/ellipticalGrid","src/grids"],"n":4,"loc":2740},{"key":"obs","title":"Observations","desc":"instruments, spacecraft data, SPICE, Carrington rotations, EUV","units":["src/XuBorovskyCompare","src/carRotInfo","src/enum","src/euv","src/filenames","src/flares","src/footpointData","src/instrument","src/instrumentsACE","src/instrumentsSTEREO","src/instrumentsUlysses","src/swregimes"],"n":12,"loc":11232},{"key":"pfss","title":"PFSS Model","desc":"PFSS solution, Laplace solver, source surface, batches","units":["src/DPFSSsolution","src/cuda_laplaceSolver","src/laplaceSolver","src/pfss","src/pfssSolution","src/pfssSolutionInfo","src/pfssSolution_batches","src/sourceSurfShape"],"n":8,"loc":7495},{"key":"delaunay","title":"Delaunay","desc":"spherical Delaunay triangulation and the triangle wrapper","units":["src/delaunayStereographic","src/delaunayTriangulationSpherical","src/delaunayTriangulationUtils","src/delaunayVertex","src/wrTriangle"],"n":5,"loc":3431},{"key":"magfield","title":"Magnetic Field","desc":"field lines, mapping, photospheric / heliospheric fields, flux tubes","units":["src/DMagMapping","src/DMagline","src/fluxtube","src/helioMagfield","src/interpMagField","src/magMapping","src/magline","src/synPhotMagfield","src/visMagfield"],"n":9,"loc":8028},{"key":"main","title":"Entry point","desc":"program entry / scenario selection","units":["main"],"n":1,"loc":427}],"cells":{"ui>render":{"w":7,"edges":[["engine/application","engine/hcCamera"],["engine/application","engine/hcLightSource"],["engine/application","engine/hcProjection"],["engine/application","engine/input"],["engine/applicationManager","engine/input"],["engine/hcMenu","engine/fonthandler"],["engine/overlay","engine/fonthandler"]]},"ui>scenegraph":{"w":8,"edges":[["engine/application","engine/hcDFragment2D"],["engine/application","engine/hcDFragment3D"],["engine/application","engine/hcDFragment5D"],["engine/application","engine/hcDObject2D"],["engine/application","engine/hcScene2D"],["engine/application","engine/hcScene3D"],["engine/overlay","engine/hcDObject2D"],["engine/overlay","engine/hcScene2D"]]},"ui>image":{"w":3,"edges":[["engine/application","engine/hcImageFITS"],["engine/hcMenu","engine/hcImage"],["engine/overlay","engine/hcImage"]]},"ui>core":{"w":12,"edges":[["engine/application","engine/hcWindowState"],["engine/application","extern/hcCore/engine/hcConstants"],["engine/application","extern/hcCore/engine/hcSet"],["engine/application","extern/hcCore/engine/hcTime"],["engine/hcEngine","engine/hcWindowState"],["engine/hcEngine","extern/hcCore/engine/hcTools"],["engine/hcMenu","engine/hcWindowState"],["engine/hcMenu","extern/hcCore/engine/hcSet"],["engine/hcMenu","extern/hcCore/engine/hcTools"],["engine/overlay","engine/hcWindowState"],["engine/overlay","extern/hcCore/engine/hcSet"],["engine/overlay","extern/hcCore/engine/hcTools"]]},"ui>math":{"w":7,"edges":[["engine/application","engine/math/hcLine"],["engine/application","engine/math/hcMatrix"],["engine/application","engine/math/hcVec"],["engine/application","engine/math/hcVecConstants"],["engine/hcMenu","engine/math/hcVec"],["engine/overlay","engine/math/hcMatrix"],["engine/overlay","engine/math/hcVec"]]},"ui>delaunay":{"w":2,"edges":[["engine/application","src/delaunayTriangulationSpherical"],["engine/application","src/delaunayTriangulationUtils"]]},"ui>magfield":{"w":2,"edges":[["engine/application","src/helioMagfield"],["engine/application","src/interpMagField"]]},"physics>math":{"w":12,"edges":[["engine/cuda_testEnv","engine/math/hcVec"],["engine/hcNode","extern/hcCore/engine/math/hcGraph"],["engine/physicsWrapper","engine/math/hcMatrix"],["engine/skeleton","engine/hcQuaternion"],["engine/skeleton","engine/math/hcMatrix"],["engine/skeleton","engine/math/hcVec"],["engine/testEnv","engine/math/hcLine"],["engine/testEnv","engine/math/hcPlane"],["engine/testEnv","engine/math/hcSphere"],["engine/testEnv","engine/math/hcVec"],["engine/testEnv","extern/hcCore/engine/math/hcGraph"],["extern/hcCore/engine/hcCSP","extern/hcCore/engine/math/hcGraph"]]},"physics>core":{"w":8,"edges":[["engine/cuda_testEnv","extern/hcCore/engine/hcTools"],["engine/hcNode","extern/hcCore/engine/hcSet"],["engine/hcNode","extern/hcCore/engine/hcTools"],["engine/skeleton","extern/hcCore/engine/hcSet"],["engine/testEnv","extern/hcCore/engine/hcConstants"],["engine/testEnv","extern/hcCore/engine/hcTime"],["extern/hcCore/engine/hcCSP","extern/hcCore/engine/hcSet"],["extern/hcCore/engine/hcCSP","extern/hcCore/engine/hcTools"]]},"physics>grid":{"w":1,"edges":[["engine/cuda_testEnv","src/cuda_interface"]]},"render>ui":{"w":4,"edges":[["engine/drawfunc","engine/application"],["engine/drawfunc","engine/applicationManager"],["engine/drawfunc","engine/hcEngine"],["engine/drawfunc","engine/hcMenu"]]},"render>scenegraph":{"w":1,"edges":[["engine/drawfunc","engine/hcScene2D"]]},"render>core":{"w":12,"edges":[["engine/drawfunc","engine/hcWindowState"],["engine/drawfunc","extern/hcCore/engine/hcTools"],["engine/fonthandler","extern/hcCore/engine/hcTools"],["engine/hcCamera","engine/hcWindowState"],["engine/hcCamera","extern/hcCore/engine/hcConstants"],["engine/hcProjection","engine/hcWindowState"],["engine/hcProjection","extern/hcCore/engine/hcConstants"],["engine/hcProjection","extern/hcCore/engine/hcTools"],["engine/shaders","extern/hcCore/engine/hcTools"],["engine/textureContainer","extern/hcCore/engine/hcConstants"],["engine/textureContainer","extern/hcCore/engine/hcSet"],["engine/textureContainer","extern/hcCore/engine/hcTools"]]},"render>image":{"w":3,"edges":[["engine/fonthandler","engine/hcImage"],["engine/textureContainer","engine/hcImage"],["engine/textureContainer","engine/hcImageFITS"]]},"render>math":{"w":7,"edges":[["engine/hcCamera","engine/math/hcMatrix"],["engine/hcCamera","engine/math/hcVec"],["engine/hcCamera","engine/math/hcVecConstants"],["engine/hcLightSource","engine/math/hcVec"],["engine/hcProjection","engine/math/hcMatrix"],["engine/hcProjection","engine/math/hcVec"],["engine/hcProjection","engine/math/hcVecConstants"]]},"scenegraph>core":{"w":16,"edges":[["engine/hcDFragment2D","engine/hcWindowState"],["engine/hcDFragment2D","extern/hcCore/engine/hcConstants"],["engine/hcDFragment2D","extern/hcCore/engine/hcTools"],["engine/hcDFragment3D","extern/hcCore/engine/hcConstants"],["engine/hcDFragment3D","extern/hcCore/engine/hcTools"],["engine/hcDFragment5D","extern/hcCore/engine/hcTools"],["engine/hcDFragmentND","extern/hcCore/engine/hcTools"],["engine/hcDObject3D","extern/hcCore/engine/hcSet"],["engine/hcDObjectND","extern/hcCore/engine/hcSet"],["engine/hcDObjectND","extern/hcCore/engine/hcTools"],["engine/hcDrawOptions","extern/hcCore/engine/hcTools"],["engine/hcScene3D","engine/hcWindowState"],["engine/hcScene3D","extern/hcCore/engine/hcTools"],["engine/hcSceneND","extern/hcCore/engine/hcSet"],["engine/hcSceneND","extern/hcCore/engine/hcTools"],["engine/hcVecVertexData","extern/hcCore/engine/hcTools"]]},"scenegraph>math":{"w":24,"edges":[["engine/hcDFragment2D","engine/math/hcCircle"],["engine/hcDFragment2D","engine/math/hcHline"],["engine/hcDFragment2D","engine/math/hcLine"],["engine/hcDFragment2D","engine/math/hcRectangle"],["engine/hcDFragment2D","engine/math/hcVec"],["engine/hcDFragment3D","engine/math/hcCylinder"],["engine/hcDFragment3D","engine/math/hcLine"],["engine/hcDFragment3D","engine/math/hcMatrix"],["engine/hcDFragment3D","engine/math/hcPlane"],["engine/hcDFragment3D","engine/math/hcSphere"],["engine/hcDFragment3D","engine/math/hcVec"],["engine/hcDFragment3D","engine/math/hcVecConstants"],["engine/hcDFragment4D","engine/math/hcMatrix"],["engine/hcDFragmentND","engine/math/hcMatrix"],["engine/hcDObject2D","engine/math/hcMatrix"],["engine/hcDObject3D","engine/math/hcMatrix"],["engine/hcDObjectND","engine/math/hcMatrix"],["engine/hcDObjectND","engine/math/hcVec"],["engine/hcScene2D","engine/math/hcMatrix"],["engine/hcScene2D","engine/math/hcVec"],["engine/hcScene3D","engine/math/hcMatrix"],["engine/hcScene3D","engine/math/hcVec"],["engine/hcSceneND","engine/math/hcMatrix"],["engine/hcVecVertexData","engine/math/hcVec"]]},"scenegraph>render":{"w":9,"edges":[["engine/hcDFragment3D","engine/glDebug"],["engine/hcDFragment3D","engine/hcCamera"],["engine/hcDFragment5D","engine/hcProjection"],["engine/hcDFragmentND","engine/glDebug"],["engine/hcDObjectND","engine/textureContainer"],["engine/hcScene3D","engine/glDebug"],["engine/hcScene3D","engine/hcCamera"],["engine/hcScene3D","engine/hcLightSource"],["engine/hcSceneND","engine/hcLightSource"]]},"scenegraph>physics":{"w":3,"edges":[["engine/hcDObject3D","engine/physicsWrapper"],["engine/hcDObject3D","engine/skeleton"],["engine/hcScene3D","engine/physicsWrapper"]]},"image>math":{"w":1,"edges":[["engine/hcImage","engine/math/hcVec"]]},"image>core":{"w":5,"edges":[["engine/hcImage","extern/hcCore/engine/hcConstants"],["engine/hcImage","extern/hcCore/engine/hcTools"],["engine/hcImageFITS","extern/hcCore/engine/hcConstants"],["engine/hcImageFITS","extern/hcCore/engine/hcTools"],["engine/imageStatistics","extern/hcCore/engine/hcTools"]]},"image>extern":{"w":2,"edges":[["engine/hcImage","extern/soil/SOIL"],["engine/hcImageFITS","extern/soil/SOIL"]]},"world>scenegraph":{"w":5,"edges":[["engine/hcOrbit","engine/hcDFragment3D"],["engine/hcSSObjects","engine/hcDObject3D"],["engine/hcStarSystem","engine/hcDObjectND"],["engine/hcStarSystem","engine/hcScene3D"],["engine/hcTrajectory","engine/hcDFragment3D"]]},"world>math":{"w":10,"edges":[["engine/hcOrbit","engine/math/hcCoordTransform"],["engine/hcOrbit","engine/math/hcMath"],["engine/hcOrbit","engine/math/hcMatrix"],["engine/hcOrbit","engine/math/hcVec"],["engine/hcSSObjects","engine/math/hcVec"],["engine/hcSpacecraft","engine/math/hcVec"],["engine/hcStarSystem","engine/math/hcVecConstants"],["engine/hcTrajectory","engine/math/hcCoordTransform"],["engine/hcTrajectory","engine/math/hcVec"],["engine/hcTrajectory","engine/spice"]]},"world>core":{"w":14,"edges":[["engine/hcOrbit","extern/hcCore/engine/hcConstants"],["engine/hcOrbit","extern/hcCore/engine/hcTime"],["engine/hcOrbit","extern/hcCore/engine/hcTools"],["engine/hcSSObjects","extern/hcCore/engine/hcConstants"],["engine/hcSSObjects","extern/hcCore/engine/hcTime"],["engine/hcSpacecraft","extern/hcCore/engine/hcSet"],["engine/hcSpacecraft","extern/hcCore/engine/hcTime"],["engine/hcStarSystem","extern/hcCore/engine/hcConstants"],["engine/hcStarSystem","extern/hcCore/engine/hcSet"],["engine/hcStarSystem","extern/hcCore/engine/hcTime"],["engine/hcStarSystem","extern/hcCore/engine/hcTools"],["engine/hcTrajectory","extern/hcCore/engine/hcConstants"],["engine/hcTrajectory","extern/hcCore/engine/hcTime"],["engine/hcTrajectory","extern/hcCore/engine/hcTools"]]},"math>core":{"w":18,"edges":[["engine/hcQuaternion","engine/hcHostDevice"],["engine/math/hcCircle","engine/hcHostDevice"],["engine/math/hcCoordTransform","extern/hcCore/engine/hcConstants"],["engine/math/hcCoordTransform","extern/hcCore/engine/hcTime"],["engine/math/hcFunction","extern/hcCore/engine/hcTools"],["engine/math/hcHline","extern/hcCore/engine/hcConstants"],["engine/math/hcHline","extern/hcCore/engine/hcTools"],["engine/math/hcLine","engine/hcHostDevice"],["engine/math/hcMath","extern/hcCore/engine/hcConstants"],["engine/math/hcMatrix","engine/hcHostDevice"],["engine/math/hcMatrix","extern/hcCore/engine/hcConstants"],["engine/math/hcPlane","extern/hcCore/engine/hcTools"],["engine/math/hcSphere","engine/hcHostDevice"],["engine/math/hcVec","engine/hcHostDevice"],["engine/math/hcVec","extern/hcCore/engine/hcConstants"],["engine/spice","extern/hcCore/engine/hcTime"],["engine/spice","extern/hcCore/engine/hcTools"],["extern/hcCore/engine/math/hcGraph","extern/hcCore/engine/hcSet"]]},"world>render":{"w":6,"edges":[["engine/hcSSObjects","engine/hcCamera"],["engine/hcSSObjects","engine/textureContainer"],["engine/hcSpacecraft","engine/hcCamera"],["engine/hcStarSystem","engine/hcCamera"],["engine/hcStarSystem","engine/hcLightSource"],["engine/hcStarSystem","engine/input"]]},"world>solar":{"w":1,"edges":[["engine/hcSSObjects","src/solarRotation"]]},"world>obs":{"w":2,"edges":[["engine/hcSpacecraft","src/enum"],["engine/hcSpacecraft","src/instrument"]]},"physics>world":{"w":1,"edges":[["engine/testEnv","engine/hcOrbit"]]},"physics>render":{"w":1,"edges":[["engine/testEnv","engine/hcProjection"]]},"physics>obs":{"w":1,"edges":[["engine/testEnv","src/carRotInfo"]]},"render>extern":{"w":1,"edges":[["engine/textureContainer","extern/soil/SOIL"]]},"main>ui":{"w":4,"edges":[["main","engine/commandLine"],["main","engine/hcEngine"],["main","engine/hcMenu"],["main","engine/overlay"]]},"main>render":{"w":2,"edges":[["main","engine/drawfunc"],["main","engine/shaders"]]},"main>core":{"w":2,"edges":[["main","engine/hcProgress"],["main","extern/hcCore/engine/hcTools"]]},"main>math":{"w":1,"edges":[["main","engine/spice"]]},"main>magfield":{"w":3,"edges":[["main","src/DMagline"],["main","src/helioMagfield"],["main","src/magline"]]},"main>obs":{"w":2,"edges":[["main","src/carRotInfo"],["main","src/filenames"]]},"main>grid":{"w":1,"edges":[["main","src/cuda_interface"]]},"magfield>scenegraph":{"w":4,"edges":[["src/DMagMapping","engine/hcDObject3D"],["src/DMagline","engine/hcDFragment3D"],["src/fluxtube","engine/hcDObject3D"],["src/visMagfield","engine/hcScene3D"]]},"magfield>pfss":{"w":6,"edges":[["src/DMagMapping","src/laplaceSolver"],["src/DMagMapping","src/pfssSolutionInfo"],["src/helioMagfield","src/DPFSSsolution"],["src/interpMagField","src/DPFSSsolution"],["src/magMapping","src/laplaceSolver"],["src/magMapping","src/pfssSolutionInfo"]]},"magfield>math":{"w":14,"edges":[["src/DMagline","engine/math/hcVec"],["src/fluxtube","engine/math/hcFunction"],["src/fluxtube","engine/math/hcVec"],["src/interpMagField","engine/math/hcCoordTransform"],["src/interpMagField","engine/math/hcMath"],["src/interpMagField","engine/math/hcVec"],["src/magMapping","engine/math/hcCoordTransform"],["src/magMapping","engine/math/hcVec"],["src/magline","engine/math/hcFunction"],["src/magline","engine/math/hcLine"],["src/magline","engine/math/hcSphere"],["src/magline","engine/math/hcVec"],["src/synPhotMagfield","engine/math/hcMatrix"],["src/visMagfield","engine/math/hcVecConstants"]]},"magfield>render":{"w":6,"edges":[["src/DMagline","engine/textureContainer"],["src/helioMagfield","engine/hcCamera"],["src/interpMagField","engine/glDebug"],["src/synPhotMagfield","engine/hcCamera"],["src/visMagfield","engine/hcLightSource"],["src/visMagfield","engine/input"]]},"magfield>core":{"w":20,"edges":[["src/DMagline","extern/hcCore/engine/hcTools"],["src/fluxtube","extern/hcCore/engine/hcConstants"],["src/fluxtube","extern/hcCore/engine/hcSet"],["src/fluxtube","extern/hcCore/engine/hcTools"],["src/helioMagfield","engine/hcProgress"],["src/helioMagfield","extern/hcCore/engine/hcSet"],["src/helioMagfield","extern/hcCore/engine/hcTime"],["src/interpMagField","engine/hcProgress"],["src/interpMagField","extern/hcCore/engine/hcConstants"],["src/interpMagField","extern/hcCore/engine/hcSet"],["src/interpMagField","extern/hcCore/engine/hcTime"],["src/interpMagField","extern/hcCore/engine/hcTools"],["src/magMapping","engine/hcProgress"],["src/magMapping","extern/hcCore/engine/hcTime"],["src/magline","extern/hcCore/engine/hcConstants"],["src/magline","extern/hcCore/engine/hcTools"],["src/synPhotMagfield","extern/hcCore/engine/hcConstants"],["src/synPhotMagfield","extern/hcCore/engine/hcTime"],["src/visMagfield","extern/hcCore/engine/hcSet"],["src/visMagfield","extern/hcCore/engine/hcTime"]]},"pfss>scenegraph":{"w":3,"edges":[["src/DPFSSsolution","engine/hcDFragment3D"],["src/pfss","engine/hcScene3D"],["src/sourceSurfShape","engine/hcDObject3D"]]},"pfss>core":{"w":19,"edges":[["src/DPFSSsolution","engine/hcProgress"],["src/cuda_laplaceSolver","engine/hcProgress"],["src/cuda_laplaceSolver","extern/hcCore/engine/hcConstants"],["src/cuda_laplaceSolver","extern/hcCore/engine/hcTools"],["src/laplaceSolver","engine/hcProgress"],["src/laplaceSolver","extern/hcCore/engine/hcSet"],["src/laplaceSolver","extern/hcCore/engine/hcTime"],["src/pfss","engine/hcWindowState"],["src/pfss","extern/hcCore/engine/hcConstants"],["src/pfssSolution","engine/hcProgress"],["src/pfssSolution","extern/hcCore/engine/hcSortedList"],["src/pfssSolution","extern/hcCore/engine/hcTime"],["src/pfssSolution","extern/hcCore/engine/hcTools"],["src/pfssSolutionInfo","extern/hcCore/engine/hcConstants"],["src/pfssSolutionInfo","extern/hcCore/engine/hcTime"],["src/pfssSolution_batches","engine/hcProgress"],["src/pfssSolution_batches","extern/hcCore/engine/hcConstants"],["src/pfssSolution_batches","extern/hcCore/engine/hcTime"],["src/pfssSolution_batches","extern/hcCore/engine/hcTools"]]},"pfss>world":{"w":2,"edges":[["src/DPFSSsolution","engine/hcSSObjects"],["src/pfssSolution","engine/hcOrbit"]]},"pfss>magfield":{"w":5,"edges":[["src/DPFSSsolution","src/DMagMapping"],["src/pfss","src/synPhotMagfield"],["src/pfssSolution","src/magMapping"],["src/pfssSolution","src/synPhotMagfield"],["src/pfssSolutionInfo","src/synPhotMagfield"]]},"pfss>obs":{"w":9,"edges":[["src/DPFSSsolution","src/filenames"],["src/pfssSolution","src/enum"],["src/pfssSolution","src/euv"],["src/pfssSolution","src/filenames"],["src/pfssSolution","src/footpointData"],["src/pfssSolution","src/instrument"],["src/pfssSolutionInfo","src/enum"],["src/pfssSolution_batches","src/enum"],["src/pfssSolution_batches","src/filenames"]]},"obs>world":{"w":4,"edges":[["src/XuBorovskyCompare","engine/hcSpacecraft"],["src/euv","engine/hcSSObjects"],["src/euv","engine/hcStarSystem"],["src/instrument","engine/hcSpacecraft"]]},"obs>math":{"w":12,"edges":[["src/XuBorovskyCompare","engine/math/hcCoordTransform"],["src/XuBorovskyCompare","engine/math/hcVec"],["src/flares","engine/math/hcMath"],["src/flares","engine/math/hcMatrix"],["src/flares","engine/math/hcVec"],["src/instrument","engine/math/hcVec"],["src/instrumentsACE","engine/math/hcCoordTransform"],["src/instrumentsACE","engine/math/hcVec"],["src/instrumentsSTEREO","engine/math/hcCoordTransform"],["src/instrumentsSTEREO","engine/math/hcVec"],["src/instrumentsUlysses","engine/math/hcCoordTransform"],["src/instrumentsUlysses","engine/math/hcVec"]]},"obs>core":{"w":26,"edges":[["src/XuBorovskyCompare","extern/hcCore/engine/hcSortedList"],["src/XuBorovskyCompare","extern/hcCore/engine/hcTime"],["src/carRotInfo","extern/hcCore/engine/hcTime"],["src/carRotInfo","extern/hcCore/engine/hcTools"],["src/euv","extern/hcCore/engine/hcSet"],["src/euv","extern/hcCore/engine/hcSortedList"],["src/euv","extern/hcCore/engine/hcTime"],["src/filenames","extern/hcCore/engine/hcConstants"],["src/filenames","extern/hcCore/engine/hcTime"],["src/filenames","extern/hcCore/engine/hcTools"],["src/flares","extern/hcCore/engine/hcConstants"],["src/flares","extern/hcCore/engine/hcTime"],["src/flares","extern/hcCore/engine/hcTools"],["src/footpointData","extern/hcCore/engine/hcConstants"],["src/footpointData","extern/hcCore/engine/hcSortedList"],["src/footpointData","extern/hcCore/engine/hcTools"],["src/instrument","extern/hcCore/engine/hcConstants"],["src/instrument","extern/hcCore/engine/hcSortedList"],["src/instrument","extern/hcCore/engine/hcTime"],["src/instrument","extern/hcCore/engine/hcTools"],["src/instrumentsACE","extern/hcCore/engine/hcTime"],["src/instrumentsSTEREO","extern/hcCore/engine/hcTime"],["src/instrumentsUlysses","extern/hcCore/engine/hcTime"],["src/swregimes","extern/hcCore/engine/hcSortedList"],["src/swregimes","extern/hcCore/engine/hcTime"],["src/swregimes","extern/hcCore/engine/hcTools"]]},"obs>grid":{"w":3,"edges":[["src/XuBorovskyCompare","src/ellipticalGrid"],["src/instrument","src/ellipticalGrid"],["src/instrument","src/grids"]]},"obs>pfss":{"w":6,"edges":[["src/XuBorovskyCompare","src/pfssSolution"],["src/XuBorovskyCompare","src/pfssSolutionInfo"],["src/euv","src/DPFSSsolution"],["src/euv","src/pfssSolution"],["src/filenames","src/pfssSolutionInfo"],["src/footpointData","src/pfssSolutionInfo"]]},"obs>solar":{"w":1,"edges":[["src/XuBorovskyCompare","src/solarRotation"]]},"grid>core":{"w":7,"edges":[["src/cuda_grids","extern/hcCore/engine/hcTools"],["src/cuda_interface","engine/hcHostDevice"],["src/ellipticalGrid","extern/hcCore/engine/hcConstants"],["src/ellipticalGrid","extern/hcCore/engine/hcTools"],["src/grids","engine/hcHostDevice"],["src/grids","extern/hcCore/engine/hcConstants"],["src/grids","extern/hcCore/engine/hcTools"]]},"pfss>image":{"w":8,"edges":[["src/cuda_laplaceSolver","engine/hcImage"],["src/cuda_laplaceSolver","engine/hcImageFITS"],["src/laplaceSolver","engine/hcImage"],["src/laplaceSolver","engine/hcImageFITS"],["src/pfss","engine/hcImageFITS"],["src/pfssSolution","engine/hcImage"],["src/pfssSolution","engine/hcImageFITS"],["src/pfssSolution_batches","engine/hcImageFITS"]]},"pfss>math":{"w":6,"edges":[["src/cuda_laplaceSolver","engine/math/hcVec"],["src/pfss","engine/math/hcFunction"],["src/pfss","engine/math/hcVec"],["src/pfss","engine/math/hcVecConstants"],["src/pfssSolution_batches","engine/math/hcVec"],["src/sourceSurfShape","engine/math/hcVec"]]},"pfss>grid":{"w":6,"edges":[["src/cuda_laplaceSolver","src/cuda_interface"],["src/cuda_laplaceSolver","src/ellipticalGrid"],["src/laplaceSolver","src/ellipticalGrid"],["src/laplaceSolver","src/grids"],["src/pfssSolution","src/ellipticalGrid"],["src/sourceSurfShape","src/grids"]]},"delaunay>scenegraph":{"w":1,"edges":[["src/delaunayTriangulationSpherical","engine/hcDObject3D"]]},"delaunay>render":{"w":2,"edges":[["src/delaunayTriangulationSpherical","engine/hcProjection"],["src/delaunayTriangulationUtils","engine/hcProjection"]]},"delaunay>math":{"w":8,"edges":[["src/delaunayTriangulationSpherical","engine/math/hcFunction"],["src/delaunayTriangulationSpherical","engine/math/hcVec"],["src/delaunayTriangulationUtils","engine/math/hcFunction"],["src/delaunayTriangulationUtils","engine/math/hcMatrix"],["src/delaunayTriangulationUtils","engine/math/hcPlane"],["src/delaunayTriangulationUtils","engine/math/hcVec"],["src/delaunayVertex","engine/math/hcFunction"],["src/delaunayVertex","engine/math/hcVec"]]},"delaunay>core":{"w":7,"edges":[["src/delaunayTriangulationSpherical","extern/hcCore/engine/hcSet"],["src/delaunayTriangulationSpherical","extern/hcCore/engine/hcTools"],["src/delaunayTriangulationUtils","extern/hcCore/engine/hcConstants"],["src/delaunayTriangulationUtils","extern/hcCore/engine/hcTools"],["src/delaunayVertex","extern/hcCore/engine/hcTools"],["src/wrTriangle","extern/hcCore/engine/hcSet"],["src/wrTriangle","extern/hcCore/engine/hcTools"]]},"delaunay>magfield":{"w":1,"edges":[["src/delaunayTriangulationUtils","src/DMagline"]]},"grid>math":{"w":4,"edges":[["src/ellipticalGrid","engine/math/hcMatrix"],["src/ellipticalGrid","engine/math/hcVec"],["src/grids","engine/math/hcMatrix"],["src/grids","engine/math/hcVec"]]},"grid>magfield":{"w":1,"edges":[["src/ellipticalGrid","src/magMapping"]]},"obs>render":{"w":3,"edges":[["src/euv","engine/hcCamera"],["src/instrument","engine/hcCamera"],["src/instrument","engine/hcProjection"]]},"obs>image":{"w":5,"edges":[["src/euv","engine/hcImageFITS"],["src/flares","engine/hcImage"],["src/footpointData","engine/imageStatistics"],["src/instrument","engine/hcImage"],["src/instrument","engine/hcImageFITS"]]},"obs>magfield":{"w":3,"edges":[["src/euv","src/DMagMapping"],["src/euv","src/helioMagfield"],["src/instrument","src/magline"]]},"obs>scenegraph":{"w":2,"edges":[["src/flares","engine/hcDFragment3D"],["src/flares","engine/hcDObject3D"]]},"obs>ui":{"w":1,"edges":[["src/flares","engine/hcMenu"]]},"magfield>delaunay":{"w":4,"edges":[["src/fluxtube","src/delaunayTriangulationSpherical"],["src/fluxtube","src/delaunayTriangulationUtils"],["src/fluxtube","src/delaunayVertex"],["src/visMagfield","src/delaunayTriangulationSpherical"]]},"magfield>grid":{"w":5,"edges":[["src/fluxtube","src/grids"],["src/magMapping","src/ellipticalGrid"],["src/magline","src/ellipticalGrid"],["src/magline","src/grids"],["src/synPhotMagfield","src/grids"]]},"grid>pfss":{"w":1,"edges":[["src/grids","src/pfss"]]},"magfield>world":{"w":4,"edges":[["src/helioMagfield","engine/hcSSObjects"],["src/interpMagField","engine/hcSpacecraft"],["src/interpMagField","engine/hcStarSystem"],["src/magMapping","engine/hcOrbit"]]},"magfield>obs":{"w":18,"edges":[["src/helioMagfield","src/carRotInfo"],["src/helioMagfield","src/enum"],["src/helioMagfield","src/filenames"],["src/interpMagField","src/XuBorovskyCompare"],["src/interpMagField","src/enum"],["src/interpMagField","src/euv"],["src/interpMagField","src/filenames"],["src/interpMagField","src/flares"],["src/interpMagField","src/instrumentsACE"],["src/interpMagField","src/instrumentsSTEREO"],["src/interpMagField","src/instrumentsUlysses"],["src/interpMagField","src/swregimes"],["src/magMapping","src/filenames"],["src/magMapping","src/instrument"],["src/synPhotMagfield","src/carRotInfo"],["src/synPhotMagfield","src/enum"],["src/synPhotMagfield","src/filenames"],["src/visMagfield","src/carRotInfo"]]},"magfield>image":{"w":4,"edges":[["src/interpMagField","engine/hcImage"],["src/magMapping","engine/hcImage"],["src/synPhotMagfield","engine/hcImageFITS"],["src/visMagfield","engine/hcImage"]]},"magfield>ui":{"w":2,"edges":[["src/interpMagField","engine/hcMenu"],["src/visMagfield","engine/overlay"]]},"magfield>solar":{"w":1,"edges":[["src/interpMagField","src/solarRotation"]]},"pfss>ui":{"w":1,"edges":[["src/pfss","engine/overlay"]]},"solar>math":{"w":3,"edges":[["src/solarRotation","engine/math/hcCoordTransform"],["src/solarRotation","engine/math/hcMath"],["src/solarRotation","engine/math/hcVec"]]},"solar>core":{"w":3,"edges":[["src/solarRotation","extern/hcCore/engine/hcConstants"],["src/solarRotation","extern/hcCore/engine/hcTime"],["src/solarRotation","extern/hcCore/engine/hcTools"]]},"delaunay>extern":{"w":1,"edges":[["src/wrTriangle","extern/triangle/triangle"]]}},"violations":[{"from":"obs","to":"pfss","w":6,"edges":[["src/XuBorovskyCompare","src/pfssSolution"],["src/XuBorovskyCompare","src/pfssSolutionInfo"],["src/euv","src/DPFSSsolution"],["src/euv","src/pfssSolution"],["src/filenames","src/pfssSolutionInfo"],["src/footpointData","src/pfssSolutionInfo"]]},{"from":"pfss","to":"magfield","w":5,"edges":[["src/DPFSSsolution","src/DMagMapping"],["src/pfss","src/synPhotMagfield"],["src/pfssSolution","src/magMapping"],["src/pfssSolution","src/synPhotMagfield"],["src/pfssSolutionInfo","src/synPhotMagfield"]]},{"from":"render","to":"ui","w":4,"edges":[["engine/drawfunc","engine/application"],["engine/drawfunc","engine/applicationManager"],["engine/drawfunc","engine/hcEngine"],["engine/drawfunc","engine/hcMenu"]]},{"from":"obs","to":"magfield","w":3,"edges":[["src/euv","src/DMagMapping"],["src/euv","src/helioMagfield"],["src/instrument","src/magline"]]},{"from":"scenegraph","to":"physics","w":3,"edges":[["engine/hcDObject3D","engine/physicsWrapper"],["engine/hcDObject3D","engine/skeleton"],["engine/hcScene3D","engine/physicsWrapper"]]},{"from":"ui","to":"delaunay","w":2,"edges":[["engine/application","src/delaunayTriangulationSpherical"],["engine/application","src/delaunayTriangulationUtils"]]},{"from":"ui","to":"magfield","w":2,"edges":[["engine/application","src/helioMagfield"],["engine/application","src/interpMagField"]]},{"from":"world","to":"obs","w":2,"edges":[["engine/hcSpacecraft","src/enum"],["engine/hcSpacecraft","src/instrument"]]},{"from":"delaunay","to":"magfield","w":1,"edges":[["src/delaunayTriangulationUtils","src/DMagline"]]},{"from":"grid","to":"magfield","w":1,"edges":[["src/ellipticalGrid","src/magMapping"]]},{"from":"grid","to":"pfss","w":1,"edges":[["src/grids","src/pfss"]]},{"from":"physics","to":"grid","w":1,"edges":[["engine/cuda_testEnv","src/cuda_interface"]]},{"from":"physics","to":"obs","w":1,"edges":[["engine/testEnv","src/carRotInfo"]]},{"from":"physics","to":"world","w":1,"edges":[["engine/testEnv","engine/hcOrbit"]]},{"from":"render","to":"scenegraph","w":1,"edges":[["engine/drawfunc","engine/hcScene2D"]]}],"down":442,"up":34,"scc":10,"srcToEngine":110,"engineToSrc":9,"generated":"2026-12-12","head":"9f36047"}</script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById("data").textContent);
+
+  // figures quoted in the prose come from the data, so regenerating cannot leave them stale
+  {
+    const total = D.down + D.up, pct = (100 * D.up / total).toFixed(1);
+    const put = (id, s) => { const e = document.getElementById(id); if (e) e.textContent = s; };
+    put("k-down",  `${D.down} of ${total}`);
+    put("k-up",    `${D.up} of ${total} (${pct} %)`);
+    put("k-nviol", String(D.violations.length));
+    put("k-scc",   `${D.scc} of the ${D.modules.length} modules`);
+    put("k-s2e",   String(D.srcToEngine));
+    put("k-e2s",   String(D.engineToSrc));
+    put("k-units", String(D.modules.reduce((n, m) => n + m.n, 0)));
+    put("k-nmods", String(D.modules.length));
+    put("k-nmods2", String(D.modules.length));
+    put("k-lmax",  String(D.modules.length - 1));
+    put("k-gen",   D.generated ? `regenerated ${D.generated} @ ${D.head}` : "as of pass 1");
+  }
+  const COL = {extern:"#9AA4B0",core:"#3B7A56",math:"#2F6296",solar:"#B8860B",image:"#4E8FA0",
+    render:"#C06A2A",scenegraph:"#B79021",physics:"#8A6A55",world:"#8A5E8F",
+    ui:"#A63D2F",grid:"#5B5A9E",obs:"#7C8794",pfss:"#26618E",delaunay:"#77808C",
+    magfield:"#A8402F",main:"#151A21"};
+  const ABBR = {extern:"EXT",core:"CORE",math:"MATH",solar:"SOLAR",image:"IMG",render:"RNDR",
+    scenegraph:"SCENE",physics:"PHYS",world:"WORLD",ui:"UI",grid:"GRID",obs:"OBS",
+    pfss:"PFSS",delaunay:"DELN",magfield:"MAGF",main:"MAIN"};
+  const order = D.order, M = {};
+  D.modules.forEach(m => M[m.key] = m);
+  const rank = {}; order.forEach((k,i) => rank[k] = i);
+
+  /* ---- layer stack ---- */
+  document.getElementById("stack").innerHTML = order.map((k,i) => {
+    const m = M[k];
+    return `<div class="layer">
+      <span class="lidx">L${String(i).padStart(2,"0")}</span>
+      <span class="lname"><i class="swatch" style="background:${COL[k]}"></i>${m.title}</span>
+      <span class="ldesc">${m.desc}</span>
+      <span class="lnum">${m.n} units</span>
+      <span class="lnum">${m.loc.toLocaleString("en-US").replace(/,/g," ")}</span>
+    </div>`;
+  }).join("");
+
+  /* ---- matrix ---- */
+  const maxW = Math.max(...Object.values(D.cells).map(c => c.w));
+  function tint(w, up){
+    const t = 0.18 + 0.82 * Math.sqrt(w / maxW);
+    return `color-mix(in srgb, var(--${up ? "pos" : "neg"}) ${Math.round(t*100)}%, var(--surface))`;
+  }
+  let html = "<tr><th></th>" + order.map(k =>
+      `<th class="col"><span>${ABBR[k]}</span></th>`).join("") + "</tr>";
+  order.forEach((r,ri) => {
+    html += `<tr><th class="row">${M[r].title}</th>`;
+    order.forEach((c,ci) => {
+      if (r === c){ html += `<td class="diag">${M[r].n}</td>`; return; }
+      const cell = D.cells[r + ">" + c];
+      if (!cell){ html += "<td></td>"; return; }
+      const up = ri < ci;
+      html += `<td class="cell" tabindex="0" role="button" data-k="${r}>${c}"
+        title="${M[r].title} → ${M[c].title}: ${cell.w}"
+        style="background:${tint(cell.w, up)};color:${cell.w/maxW>0.45?"#fff":"var(--ink)"}"
+        >${cell.w}</td>`;
+    });
+    html += "</tr>";
+  });
+  document.getElementById("dsm").innerHTML = html;
+
+  /* ---- detail panel ---- */
+  const panel = document.getElementById("panel");
+  function show(key){
+    const cell = D.cells[key];
+    if (!cell) return;
+    const [a,b] = key.split(">");
+    const up = rank[a] < rank[b];
+    panel.innerHTML =
+      `<span class="verdict ${up ? "v-up" : "v-down"}">${up ? "upward — in a cycle" : "downward"}</span>
+       <h4>${M[a].title} → ${M[b].title}</h4>
+       <p class="sub">L${rank[a]} → L${rank[b]} · ${cell.w} file${cell.w>1?"s":""}</p>
+       <ul>${cell.edges.map(e =>
+         `<li><b>${e[0].split("/").pop()}</b> → ${e[1]}</li>`).join("")}</ul>`;
+    document.querySelectorAll("td.sel").forEach(t => t.classList.remove("sel"));
+    const td = document.querySelector(`td[data-k="${key}"]`);
+    if (td) td.classList.add("sel");
+  }
+  document.getElementById("dsm").addEventListener("click", e => {
+    const td = e.target.closest("td.cell"); if (td) show(td.dataset.k);
+  });
+  document.getElementById("dsm").addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " "){
+      const td = e.target.closest("td.cell");
+      if (td){ e.preventDefault(); show(td.dataset.k); }
+    }
+  });
+  show(D.violations[0].from + ">" + D.violations[0].to);
+
+  /* ---- violations ---- */
+  document.getElementById("viol").innerHTML = D.violations.map(v =>
+    `<div class="vrow">
+       <span class="vpair">${M[v.from].title}<em>↑</em>${M[v.to].title}</span>
+       <span class="vw">${v.w} file${v.w>1?"s":""}</span>
+       <span class="vedges">${v.edges.map(e =>
+         `<span>${e[0]} → ${e[1]}</span>`).join("")}</span>
+     </div>`).join("");
+
+  /* ---- engine -> src ---- */
+  const E2S = [
+    ["engine/hcSpacecraft.h","src/instrument.h","header — spacecraft carries an Instrument"],
+    ["engine/hcSpacecraft.h","src/enum.h","header — spacecraftID / instrumentID enums"],
+    ["engine/hcImageFITS.h","src/imageStatistics.h","header — ImageStatistics member"],
+    ["engine/application.h","src/interpMagField.h","header — starSystemApp holds the star system"],
+    ["engine/application.h","src/delaunayTriangulationSpherical.h","header — the Delaunay demo app"],
+    ["engine/application.h","src/delaunayTriangulationUtils.h","header — the Delaunay demo app"],
+    ["engine/application.cpp","src/helioMagfield.h","source — contained"],
+    ["engine/hcTrajectory.cpp","src/spice.h","source — SPICE ephemeris lookup"],
+    ["engine/math/hcCoordTransform.cpp","src/spice.h","source — SPICE frame transforms"],
+    ["engine/cuda_testEnv.cu","src/cuda_interface.h","source — device-side test kernels"],
+    ["engine/testEnv.cpp","src/carRotInfo.h","source — Carrington-rotation test data"],
+    ["engine/negotiator.cpp","src/solarRotation.h","source — the Parker-spiral back-mapping"],
+    ["engine/hcSSObjects.cpp","src/solarRotation.h","source — the Parker-spiral back-mapping"]
+  ];
+  {
+    const inHeaders = E2S.filter(r => r[0].endsWith(".h")).length;
+    const put = (id, s) => { const e = document.getElementById(id); if (e) e.textContent = s; };
+    put("k-e2s-h", String(inHeaders));
+    put("k-e2s-c", String(E2S.length - inHeaders));
+  }
+  document.getElementById("e2s").innerHTML = E2S.map(r =>
+    `<tr><td class="n">${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+  /* ---- findings ---- */
+  const F = [
+    ["Linking always reruns","warn",
+     "The rule is <code>$(TARGET):</code> but the recipe writes <code>./bin/hyperpac</code>, so make never finds the file it was asked to build and relinks a 42 MB binary on every invocation. Naming the rule <code>$(DST_DIR)$(TARGET)</code> and pointing <code>all:</code> at it fixes it."],
+    ["$(CC) and $(CFLAGS) are never defined","warn",
+     "The four SOIL C files compile through make's built-in <code>cc</code> with an empty flag set — no <code>-g</code>, no <code>-O</code>, no <code>$(DEFINES)</code>. <code>triangle.o</code> instead passes <code>$(CXXFLAGS)</code> to a C compiler, so <code>-std=c++20</code> is parsed and ignored."],
+    ["make test cannot link","warn",
+     "The rule compiles <code>$(TEST_DIR)test_hcMatrix.cpp</code>, which is no longer in the tree, so it fails immediately. Even with the file present it could not link: it pulls in <code>$(OBJECTS_IN_DIR)</code>, which contains <code>main.o</code>, against a test carrying its own <code>main()</code>. It also declares no prerequisites, so it never rebuilds on its own."],
+    ["delaunayStereographic is not built","note",
+     "Neither <code>.cpp</code> nor <code>.o</code> appears in <code>OBJECTS</code>, and after the cleanup nothing includes the header. It is an umbrella header whose three includes are its whole content — those were restored rather than stripped, so the file still does its job if you wire it back in."],
+    ["uint is typedef'd in 21 headers","note",
+     "<code>typedef unsigned int uint;</code> appears independently in 21 project headers, and glibc declares it too. Harmless today, but it means no file can be said to depend on any particular header <em>for</em> <code>uint</code>."],
+    ["strParser and numTabEntries are declared twice","note",
+     "Both <code>engine/hcTools.h</code> and <code>engine/hcItem.h</code> declare them; only <code>hcTools.cpp</code> defines them — the copy in <code>hcItem.cpp</code> is commented out. The declarations in <code>hcItem.h</code> are dead."],
+    ["_Atomic_word is redefined in src/magMapping.h","note",
+     "<code>typedef int _Atomic_word;</code> shadows a libstdc++ internal name, and four files use it without including that header. It compiles only because the two definitions happen to agree."],
+    ["Math depends on Core, and Core on Rendering","warn",
+     "<code>hcVec.h</code> declares coordinate transforms taking an <code>hcDate</code>, so the vector class pulls in the time system; <code>negotiator.h</code>, the global-state header, pulls in camera, projection and light source. Those two edges alone account for much of the module-level tangle."]
+  ];
+  document.getElementById("findings").innerHTML = F.map(f =>
+    `<div class="finding ${f[1]==="note"?"note":""}">
+       <h4>${f[0]}</h4><p>${f[2]}</p></div>`).join("");
+})();
+</script>
+</body>
+</html>

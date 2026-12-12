@@ -1,0 +1,36 @@
+# doxygen warnings for src/spice.h, src/spice.cpp: 24 (config 2, incomplete 13, stale-doc 2, undocumented 7)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (7)
+- `src/spice.h:12` Compound Spicer is not documented.
+- `src/spice.h:16` Member Spicer(const Spicer &other) (function) of class Spicer is not documented.
+- `src/spice.h:18` Member operator=(const Spicer &other) (function) of class Spicer is not documented.
+- `src/spice.h:41` Member testfunc() (function) of class Spicer is not documented.
+- `src/spice.h:43` Member checkError() (function) of class Spicer is not documented.
+- `src/spice.h:45` Member initialize() (function) of class Spicer is not documented.
+- `src/spice.h:47` Member loadKernel(std::string filename) (function) of class Spicer is not documented.
+
+## incomplete (13)
+- `src/spice.cpp:72` return type of member Spicer::getPos is not documented
+- `src/spice.h:21` parameters of member Spicer::getPosHAE_J2000 are not documented
+- `src/spice.h:21` return type of member Spicer::getPosHAE_J2000 is not documented
+- `src/spice.h:24` parameters of member Spicer::getPosHAE_ofDate are not documented
+- `src/spice.h:24` return type of member Spicer::getPosHAE_ofDate is not documented
+- `src/spice.h:30` parameters of member Spicer::getHGCpos are not documented
+- `src/spice.h:30` return type of member Spicer::getHGCpos is not documented
+- `src/spice.h:33` parameters of member Spicer::HAE2HGC are not documented
+- `src/spice.h:33` return type of member Spicer::HAE2HGC is not documented
+- `src/spice.h:36` parameters of member Spicer::transformFrame are not documented
+- `src/spice.h:36` return type of member Spicer::transformFrame is not documented
+- `src/spice.h:39` parameters of member Spicer::transformFrame are not documented
+- `src/spice.h:39` return type of member Spicer::transformFrame is not documented
+
+## stale-doc (2)
+- `src/spice.cpp:180` no matching class member found for
+- `src/spice.cpp:200` no matching class member found for
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

@@ -1,0 +1,3209 @@
+{
+  "command": "/usr/bin/clang-tidy engine/math/hcCoordTransform.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcCoordTransform\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 50,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'hcTFcelCoords' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 96,
+      "col": 15,
+      "kind": "warning",
+      "message": "parameter 'posGSE' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions",
+      "check": "readability-avoid-const-params-in-decls"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 99,
+      "col": 15,
+      "kind": "warning",
+      "message": "parameter 'posHAE' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions",
+      "check": "readability-avoid-const-params-in-decls"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 105,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'HGC2GEI_c' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 122,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'HGC2HAE_c2' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 139,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'HAE2HGRTN' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.h",
+      "line": 149,
+      "col": 7,
+      "kind": "warning",
+      "message": "function 'HEEQ2HAE2' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 8,
+      "col": 16,
+      "kind": "warning",
+      "message": "variable 'spicer' is non-const and globally accessible, consider making it const",
+      "check": "cppcoreguidelines-avoid-non-const-global-variables"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 13,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 26,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 't' of type 'long double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 26,
+      "col": 46,
+      "kind": "warning",
+      "message": "2451545.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 26,
+      "col": 57,
+      "kind": "warning",
+      "message": "3652500 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 27,
+      "col": 23,
+      "kind": "warning",
+      "message": "84381.448 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 27,
+      "col": 35,
+      "kind": "warning",
+      "message": "4680.93 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 27,
+      "col": 47,
+      "kind": "warning",
+      "message": "1.55 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 27,
+      "col": 58,
+      "kind": "warning",
+      "message": "1999.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 27,
+      "col": 74,
+      "kind": "warning",
+      "message": "51.38 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 28,
+      "col": 6,
+      "kind": "warning",
+      "message": "249.67 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 28,
+      "col": 25,
+      "kind": "warning",
+      "message": "39.05 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 28,
+      "col": 45,
+      "kind": "warning",
+      "message": "7.12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 28,
+      "col": 66,
+      "kind": "warning",
+      "message": "27.87 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 28,
+      "col": 90,
+      "kind": "warning",
+      "message": "5.79 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 29,
+      "col": 6,
+      "kind": "warning",
+      "message": "2.45 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 31,
+      "col": 18,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 32,
+      "col": 9,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 34,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'test' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 50,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'alpha' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 51,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'delta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 52,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'alphaO' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 53,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'deltaO' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 54,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'alphaP' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 55,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'deltaP' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 57,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sbo' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 57,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 58,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cbo' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 58,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 59,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sbp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 59,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 60,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cbp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 60,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 61,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sb1' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 61,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 62,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cb1' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 62,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 64,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sb2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 64,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 65,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'b2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 65,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 66,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cb2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 66,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 67,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'saa' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 67,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 68,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'caa' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 69,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'cbb' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 70,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sbb' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 70,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 72,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ta202' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 73,
+      "col": 16,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 73,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 82,
+      "col": 20,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 82,
+      "col": 25,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 83,
+      "col": 21,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 83,
+      "col": 26,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 83,
+      "col": 37,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 84,
+      "col": 16,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 84,
+      "col": 21,
+      "kind": "warning",
+      "message": "360 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 84,
+      "col": 32,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 84,
+      "col": 42,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 99,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'epsilon' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 100,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'alpha' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 101,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'delta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 102,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 103,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 122,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'epsilon' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 123,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'lambda' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 124,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'beta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 126,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 127,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 143,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pole' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 143,
+      "col": 13,
+      "kind": "warning",
+      "message": "192.85 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 143,
+      "col": 29,
+      "kind": "warning",
+      "message": "27.13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 144,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'origin' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 144,
+      "col": 15,
+      "kind": "warning",
+      "message": "266.4 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 144,
+      "col": 31,
+      "kind": "warning",
+      "message": "28.94 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 158,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pole' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 158,
+      "col": 46,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 159,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'origin' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 174,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'coordsEQU' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 175,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pole' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 175,
+      "col": 13,
+      "kind": "warning",
+      "message": "286.13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 175,
+      "col": 29,
+      "kind": "warning",
+      "message": "63.87 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 176,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'origin' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 176,
+      "col": 18,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 176,
+      "col": 24,
+      "kind": "warning",
+      "message": "286.13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 179,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 179,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 179,
+      "col": 29,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 180,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'w0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 180,
+      "col": 23,
+      "kind": "warning",
+      "message": "84.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 180,
+      "col": 30,
+      "kind": "warning",
+      "message": "14.1844 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 199,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pole_ECL' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 199,
+      "col": 48,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 200,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'origin_ECL' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 225,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'poleEQU' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 225,
+      "col": 16,
+      "kind": "warning",
+      "message": "286.13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 225,
+      "col": 32,
+      "kind": "warning",
+      "message": "63.87 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 226,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'poleECL' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 227,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'origin' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 227,
+      "col": 15,
+      "kind": "warning",
+      "message": "75.76 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 242,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pole' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 242,
+      "col": 17,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 242,
+      "col": 28,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 243,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'origin' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 255,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pole' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 255,
+      "col": 46,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 256,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'origin' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 268,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunGSE_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 269,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posVec' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 270,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHAE_ofDate_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 281,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'earthHAE_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 282,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posVec' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 298,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'earthHAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 318,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'earthHAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 319,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunECL_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 320,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunECL_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 321,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunECL2D' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 321,
+      "col": 51,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 322,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunEQU2D' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 323,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunEQU_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 323,
+      "col": 51,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 324,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunEQU_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 346,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'earthHAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 347,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunECL_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 348,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunECL_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 349,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunECL2D' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 349,
+      "col": 51,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 350,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunEQU2D' of type 'Vec2D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 351,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunEQU_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 351,
+      "col": 51,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 352,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'sunEQU_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 356,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 356,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 356,
+      "col": 29,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 357,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'delta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 357,
+      "col": 17,
+      "kind": "warning",
+      "message": "63.87 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 358,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'alpha' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 358,
+      "col": 17,
+      "kind": "warning",
+      "message": "286.13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 359,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'w0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 359,
+      "col": 23,
+      "kind": "warning",
+      "message": "84.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 359,
+      "col": 30,
+      "kind": "warning",
+      "message": "14.1844 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 360,
+      "col": 39,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 360,
+      "col": 47,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 377,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'earthHAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 378,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'earthHGC' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 382,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 382,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 382,
+      "col": 29,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 383,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'delta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 383,
+      "col": 17,
+      "kind": "warning",
+      "message": "63.87 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 384,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'alpha' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 384,
+      "col": 17,
+      "kind": "warning",
+      "message": "286.13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 385,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'w0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 385,
+      "col": 23,
+      "kind": "warning",
+      "message": "84.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 385,
+      "col": 30,
+      "kind": "warning",
+      "message": "14.1844 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 386,
+      "col": 39,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 386,
+      "col": 47,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 421,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 421,
+      "col": 23,
+      "kind": "warning",
+      "message": "300 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 443,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 443,
+      "col": 23,
+      "kind": "warning",
+      "message": "2200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 469,
+      "col": 6,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 475,
+      "col": 11,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 480,
+      "col": 21,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 486,
+      "col": 6,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 492,
+      "col": 11,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 497,
+      "col": 21,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 519,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 't' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 519,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 519,
+      "col": 28,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 519,
+      "col": 51,
+      "kind": "warning",
+      "message": "36525 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 521,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pi' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 521,
+      "col": 15,
+      "kind": "warning",
+      "message": "47.0029 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 521,
+      "col": 27,
+      "kind": "warning",
+      "message": "0.03302 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 521,
+      "col": 41,
+      "kind": "warning",
+      "message": "0.00006 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 521,
+      "col": 61,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'D' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 14,
+      "kind": "warning",
+      "message": "174 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 18,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 23,
+      "kind": "warning",
+      "message": "52 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 26,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 29,
+      "kind": "warning",
+      "message": "34.982 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 38,
+      "kind": "warning",
+      "message": "869.8089 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 51,
+      "kind": "warning",
+      "message": "0.03536 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 522,
+      "col": 66,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 523,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 523,
+      "col": 14,
+      "kind": "warning",
+      "message": "5029.0966 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 523,
+      "col": 28,
+      "kind": "warning",
+      "message": "1.11113 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 523,
+      "col": 42,
+      "kind": "warning",
+      "message": "0.000006 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 523,
+      "col": 62,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 547,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 't' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 547,
+      "col": 14,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 547,
+      "col": 28,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 547,
+      "col": 51,
+      "kind": "warning",
+      "message": "36525 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 549,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pi' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 549,
+      "col": 15,
+      "kind": "warning",
+      "message": "47.0029 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 549,
+      "col": 27,
+      "kind": "warning",
+      "message": "0.03302 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 549,
+      "col": 41,
+      "kind": "warning",
+      "message": "0.00006 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 549,
+      "col": 61,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'D' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 14,
+      "kind": "warning",
+      "message": "174 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 18,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 23,
+      "kind": "warning",
+      "message": "52 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 26,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 29,
+      "kind": "warning",
+      "message": "34.982 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 38,
+      "kind": "warning",
+      "message": "869.8089 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 51,
+      "kind": "warning",
+      "message": "0.03536 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 550,
+      "col": 66,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 551,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 551,
+      "col": 14,
+      "kind": "warning",
+      "message": "5029.0966 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 551,
+      "col": 28,
+      "kind": "warning",
+      "message": "1.11113 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 551,
+      "col": 42,
+      "kind": "warning",
+      "message": "0.000006 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 551,
+      "col": 62,
+      "kind": "warning",
+      "message": "3600 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 572,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 572,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 572,
+      "col": 29,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 573,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'T0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 573,
+      "col": 19,
+      "kind": "warning",
+      "message": "36525.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 574,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'inc' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 574,
+      "col": 16,
+      "kind": "warning",
+      "message": "7.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 575,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'omega' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 575,
+      "col": 18,
+      "kind": "warning",
+      "message": "75.76 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 575,
+      "col": 26,
+      "kind": "warning",
+      "message": "1.397 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 576,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'w0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 576,
+      "col": 21,
+      "kind": "warning",
+      "message": "2451545.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 576,
+      "col": 33,
+      "kind": "warning",
+      "message": "2398220.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 576,
+      "col": 44,
+      "kind": "warning",
+      "message": "25.38 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 597,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 597,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 597,
+      "col": 29,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 598,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'T0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 598,
+      "col": 19,
+      "kind": "warning",
+      "message": "36525.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 599,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'inc' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 599,
+      "col": 16,
+      "kind": "warning",
+      "message": "7.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 600,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'omega' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 600,
+      "col": 18,
+      "kind": "warning",
+      "message": "75.76 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 600,
+      "col": 26,
+      "kind": "warning",
+      "message": "1.397 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 601,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'w0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 601,
+      "col": 21,
+      "kind": "warning",
+      "message": "2451545.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 601,
+      "col": 33,
+      "kind": "warning",
+      "message": "2398220.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 601,
+      "col": 44,
+      "kind": "warning",
+      "message": "25.38 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 620,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 620,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 620,
+      "col": 29,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 621,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'T0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 621,
+      "col": 19,
+      "kind": "warning",
+      "message": "36525.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 622,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'inc' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 622,
+      "col": 16,
+      "kind": "warning",
+      "message": "7.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 623,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'omega' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 623,
+      "col": 18,
+      "kind": "warning",
+      "message": "75.76 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 623,
+      "col": 26,
+      "kind": "warning",
+      "message": "1.397 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 641,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 641,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 641,
+      "col": 29,
+      "kind": "warning",
+      "message": "2451545 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 642,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'T0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 642,
+      "col": 19,
+      "kind": "warning",
+      "message": "36525.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 643,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'inc' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 643,
+      "col": 16,
+      "kind": "warning",
+      "message": "7.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 644,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'omega' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 644,
+      "col": 18,
+      "kind": "warning",
+      "message": "75.76 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 644,
+      "col": 26,
+      "kind": "warning",
+      "message": "1.397 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 660,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posSC_HCD_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 661,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'longitude' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 662,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'latitude' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 662,
+      "col": 24,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 665,
+      "col": 51,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 665,
+      "col": 80,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 669,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHCD' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 670,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHAED' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 684,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posSC_HCD_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 685,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'longitude' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 686,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'latitude' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 686,
+      "col": 24,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 689,
+      "col": 51,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 689,
+      "col": 80,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 691,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHAED' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 692,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'posHCD' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 705,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'UT' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 705,
+      "col": 34,
+      "kind": "warning",
+      "message": "60.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 706,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'T0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 706,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 706,
+      "col": 27,
+      "kind": "warning",
+      "message": "51544.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 706,
+      "col": 38,
+      "kind": "warning",
+      "message": "36525.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 707,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'gamma' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 707,
+      "col": 18,
+      "kind": "warning",
+      "message": "280.460 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 707,
+      "col": 28,
+      "kind": "warning",
+      "message": "36000.772 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 707,
+      "col": 45,
+      "kind": "warning",
+      "message": "0.04107 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 707,
+      "col": 66,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 708,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'M' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 708,
+      "col": 15,
+      "kind": "warning",
+      "message": "357.528 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 708,
+      "col": 25,
+      "kind": "warning",
+      "message": "35999.050 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 708,
+      "col": 42,
+      "kind": "warning",
+      "message": "0.04107 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 708,
+      "col": 63,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 709,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'lambda' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 709,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 709,
+      "col": 26,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 709,
+      "col": 32,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 709,
+      "col": 43,
+      "kind": "warning",
+      "message": "1.915 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 709,
+      "col": 49,
+      "kind": "warning",
+      "message": "0.0048 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 709,
+      "col": 70,
+      "kind": "warning",
+      "message": "0.02 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 709,
+      "col": 93,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 710,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'omega' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 710,
+      "col": 18,
+      "kind": "warning",
+      "message": "73.6667 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 710,
+      "col": 28,
+      "kind": "warning",
+      "message": "0.013958 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 710,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 710,
+      "col": 48,
+      "kind": "warning",
+      "message": "3242 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 710,
+      "col": 56,
+      "kind": "warning",
+      "message": "365.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 710,
+      "col": 71,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 711,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ang' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 711,
+      "col": 16,
+      "kind": "warning",
+      "message": "7.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 711,
+      "col": 28,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 712,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'lm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 713,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 715,
+      "col": 13,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 715,
+      "col": 25,
+      "kind": "warning",
+      "message": "3.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 715,
+      "col": 29,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 716,
+      "col": 16,
+      "kind": "warning",
+      "message": "3.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 716,
+      "col": 20,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 749,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'd' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 750,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mjd_epoch' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 750,
+      "col": 19,
+      "kind": "warning",
+      "message": "1858 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 750,
+      "col": 25,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 750,
+      "col": 29,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 752,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'UT' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 752,
+      "col": 34,
+      "kind": "warning",
+      "message": "60.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 753,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'T0' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 753,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 753,
+      "col": 27,
+      "kind": "warning",
+      "message": "51544.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 753,
+      "col": 38,
+      "kind": "warning",
+      "message": "36525.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 754,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'gamma' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 754,
+      "col": 18,
+      "kind": "warning",
+      "message": "280.460 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 754,
+      "col": 28,
+      "kind": "warning",
+      "message": "36000.772 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 754,
+      "col": 45,
+      "kind": "warning",
+      "message": "0.04107 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 754,
+      "col": 66,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 755,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'M' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 755,
+      "col": 15,
+      "kind": "warning",
+      "message": "357.528 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 755,
+      "col": 25,
+      "kind": "warning",
+      "message": "35999.050 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 755,
+      "col": 42,
+      "kind": "warning",
+      "message": "0.04107 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 755,
+      "col": 63,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 756,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'lambda' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 756,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 756,
+      "col": 26,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 756,
+      "col": 32,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 756,
+      "col": 43,
+      "kind": "warning",
+      "message": "1.915 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 756,
+      "col": 49,
+      "kind": "warning",
+      "message": "0.0048 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 756,
+      "col": 70,
+      "kind": "warning",
+      "message": "0.02 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 756,
+      "col": 93,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 757,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'omega' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 757,
+      "col": 18,
+      "kind": "warning",
+      "message": "73.6667 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 757,
+      "col": 28,
+      "kind": "warning",
+      "message": "0.013958 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 757,
+      "col": 39,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 757,
+      "col": 48,
+      "kind": "warning",
+      "message": "3242 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 757,
+      "col": 56,
+      "kind": "warning",
+      "message": "365.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 757,
+      "col": 71,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 758,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ang' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 758,
+      "col": 16,
+      "kind": "warning",
+      "message": "7.25 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 758,
+      "col": 28,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 759,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'lm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 760,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'long double' to 'double'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 762,
+      "col": 13,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 762,
+      "col": 25,
+      "kind": "warning",
+      "message": "3.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 762,
+      "col": 29,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 763,
+      "col": 16,
+      "kind": "warning",
+      "message": "3.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 763,
+      "col": 20,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 788,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_HAE_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 789,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_HGC_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 790,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_HGC_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 792,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dr' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 793,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'omega' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 793,
+      "col": 28,
+      "kind": "warning",
+      "message": "24.47 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 793,
+      "col": 34,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 793,
+      "col": 37,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 793,
+      "col": 40,
+      "kind": "warning",
+      "message": "60 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 794,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'parkerAng' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 796,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'theta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 797,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'phi' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 799,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ex' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 805,
+      "col": 34,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 807,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'roter' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 808,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'rotet' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 809,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'rotep' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 811,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ex_HGC' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 812,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ey_HGC' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 813,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ez_HGC' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 815,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ex_HAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 816,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ey_HAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 817,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ez_HAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 819,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'e1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 820,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'e2' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/math/hcCoordTransform.cpp",
+      "line": 821,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'e3' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 203,
+    "misc-const-correctness": 153,
+    "cppcoreguidelines-narrowing-conversions": 34,
+    "readability-inconsistent-declaration-parameter-name": 5,
+    "readability-avoid-const-params-in-decls": 2,
+    "cppcoreguidelines-avoid-non-const-global-variables": 1,
+    "google-build-using-namespace": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

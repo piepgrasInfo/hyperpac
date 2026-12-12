@@ -1,0 +1,1061 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcProjection.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcProjection\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcProjection.h",
+      "line": 20,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcProjection' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 37,
+      "col": 20,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial default constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 45,
+      "col": 20,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 77,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcProjectionStereo' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 107,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcOrthographicProjection3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 114,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'hcOrthographicProjection3D::hcOrthographicProjection3D' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 136,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcPerspectiveProjection3D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 167,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'hcPerspectiveProjection4D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 2,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 5,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 37,
+      "col": 2,
+      "kind": "warning",
+      "message": "'sphereRadius' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 46,
+      "col": 2,
+      "kind": "warning",
+      "message": "'sphereRadius' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 49,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: sphereRadius",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 54,
+      "col": 21,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 111,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'T' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 117,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'C' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 119,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'r' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 120,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'u' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 122,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Tr' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 123,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Tu' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 125,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Kr' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 126,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Ku' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 128,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'K2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 130,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Cr' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 131,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Cu' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 132,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'KC' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 133,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'KT' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 135,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 136,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 137,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 138,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 140,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 141,
+      "col": 19,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 141,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 142,
+      "col": 19,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 142,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 143,
+      "col": 19,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 143,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 145,
+      "col": 19,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 146,
+      "col": 19,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 147,
+      "col": 19,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 148,
+      "col": 19,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 150,
+      "col": 19,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 150,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 151,
+      "col": 19,
+      "kind": "warning",
+      "message": "13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 151,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 152,
+      "col": 19,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 152,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 153,
+      "col": 19,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 153,
+      "col": 25,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 185,
+      "col": 2,
+      "kind": "warning",
+      "message": "'left' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 186,
+      "col": 2,
+      "kind": "warning",
+      "message": "'right' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 187,
+      "col": 2,
+      "kind": "warning",
+      "message": "'bottom' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 188,
+      "col": 2,
+      "kind": "warning",
+      "message": "'top' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 189,
+      "col": 2,
+      "kind": "warning",
+      "message": "'near' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 190,
+      "col": 2,
+      "kind": "warning",
+      "message": "'far' should be initialized in a member initializer of the constructor",
+      "check": "cppcoreguidelines-prefer-member-initializer"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 195,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: left, right, bottom, top, near, far",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 204,
+      "col": 12,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 208,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: left, right, bottom, top, near, far",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 214,
+      "col": 29,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 240,
+      "col": 19,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 244,
+      "col": 13,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 245,
+      "col": 13,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 246,
+      "col": 13,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 247,
+      "col": 13,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 248,
+      "col": 13,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 261,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: near, far, left, right, top, bottom, fov",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 266,
+      "col": 16,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 267,
+      "col": 16,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 271,
+      "col": 15,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 271,
+      "col": 16,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 272,
+      "col": 16,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 272,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 274,
+      "col": 15,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 275,
+      "col": 15,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 276,
+      "col": 14,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 278,
+      "col": 9,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 278,
+      "col": 14,
+      "kind": "warning",
+      "message": "100000.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 282,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: near, far, left, right, top, bottom, fov",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 290,
+      "col": 12,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 294,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: near, far, left, right, top, bottom, fov",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 300,
+      "col": 28,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 314,
+      "col": 30,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 328,
+      "col": 19,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 332,
+      "col": 13,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 333,
+      "col": 13,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 334,
+      "col": 13,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 335,
+      "col": 13,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 336,
+      "col": 13,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 345,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'temp' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 350,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'old_width' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 351,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'new_width' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 352,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'diff' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 383,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: near, far, left, right, top, bottom, ana, kata, fov",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 388,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 389,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 393,
+      "col": 21,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 393,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 394,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 394,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 397,
+      "col": 18,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 398,
+      "col": 18,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 399,
+      "col": 17,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 400,
+      "col": 12,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 400,
+      "col": 17,
+      "kind": "warning",
+      "message": "11000.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 401,
+      "col": 12,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 401,
+      "col": 18,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 402,
+      "col": 12,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 402,
+      "col": 17,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 406,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: near, far, left, right, top, bottom, ana, kata, fov",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 409,
+      "col": 59,
+      "kind": "warning",
+      "message": "parameter 'msg' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 416,
+      "col": 12,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 417,
+      "col": 12,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 418,
+      "col": 12,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 422,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: near, far, left, right, top, bottom, ana, kata, fov",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 428,
+      "col": 28,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 457,
+      "col": 26,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 458,
+      "col": 26,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 459,
+      "col": 26,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 463,
+      "col": 13,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 464,
+      "col": 13,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 465,
+      "col": 13,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 466,
+      "col": 13,
+      "kind": "warning",
+      "message": "13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 467,
+      "col": 13,
+      "kind": "warning",
+      "message": "18 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 468,
+      "col": 13,
+      "kind": "warning",
+      "message": "19 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 469,
+      "col": 13,
+      "kind": "warning",
+      "message": "23 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 475,
+      "col": 11,
+      "kind": "warning",
+      "message": "variable 'temp' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 483,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'old_width' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 484,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'new_width' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 486,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'diff' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 61,
+    "misc-const-correctness": 19,
+    "cppcoreguidelines-narrowing-conversions": 16,
+    "cppcoreguidelines-pro-type-member-init": 9,
+    "cppcoreguidelines-prefer-member-initializer": 8,
+    "modernize-use-equals-default": 6,
+    "cppcoreguidelines-special-member-functions": 5,
+    "modernize-deprecated-headers": 2,
+    "cppcoreguidelines-init-variables": 2,
+    "readability-inconsistent-declaration-parameter-name": 1,
+    "misc-unused-parameters": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

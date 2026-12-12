@@ -1,0 +1,725 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcTools.cpp -o <tmp>/hcTools.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 433,
+      "col": 44,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 433,
+      "col": 71,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 494,
+      "col": 47,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018float\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 54,
+      "col": 122,
+      "kind": "warning",
+      "message": "declaration of \u2018perc100\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 48,
+      "col": 37,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 54,
+      "col": 95,
+      "kind": "warning",
+      "message": "declaration of \u2018perc99\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 48,
+      "col": 29,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 54,
+      "col": 68,
+      "kind": "warning",
+      "message": "declaration of \u2018perc98\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 48,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 53,
+      "col": 149,
+      "kind": "warning",
+      "message": "declaration of \u2018perc95\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 48,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 53,
+      "col": 122,
+      "kind": "warning",
+      "message": "declaration of \u2018perc90\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 47,
+      "col": 45,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 53,
+      "col": 95,
+      "kind": "warning",
+      "message": "declaration of \u2018perc80\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 47,
+      "col": 37,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 53,
+      "col": 68,
+      "kind": "warning",
+      "message": "declaration of \u2018perc75\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 47,
+      "col": 29,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 52,
+      "col": 149,
+      "kind": "warning",
+      "message": "declaration of \u2018perc70\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 47,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 52,
+      "col": 122,
+      "kind": "warning",
+      "message": "declaration of \u2018perc60\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 47,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 52,
+      "col": 95,
+      "kind": "warning",
+      "message": "declaration of \u2018perc50\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 46,
+      "col": 45,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 52,
+      "col": 68,
+      "kind": "warning",
+      "message": "declaration of \u2018perc40\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 46,
+      "col": 37,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 51,
+      "col": 149,
+      "kind": "warning",
+      "message": "declaration of \u2018perc30\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 46,
+      "col": 29,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 51,
+      "col": 122,
+      "kind": "warning",
+      "message": "declaration of \u2018perc25\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 46,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 51,
+      "col": 95,
+      "kind": "warning",
+      "message": "declaration of \u2018perc20\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 46,
+      "col": 13,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 51,
+      "col": 68,
+      "kind": "warning",
+      "message": "declaration of \u2018perc10\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 45,
+      "col": 49,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 50,
+      "col": 133,
+      "kind": "warning",
+      "message": "declaration of \u2018perc05\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 45,
+      "col": 41,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 50,
+      "col": 106,
+      "kind": "warning",
+      "message": "declaration of \u2018perc02\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 45,
+      "col": 33,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 50,
+      "col": 79,
+      "kind": "warning",
+      "message": "declaration of \u2018perc01\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 45,
+      "col": 25,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 50,
+      "col": 52,
+      "kind": "warning",
+      "message": "declaration of \u2018perc00\u2019 shadows a member of \u2018percentileDataStruct\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.h",
+      "line": 45,
+      "col": 17,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 48,
+      "col": 59,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "col": 43,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "col": 58,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "col": 73,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "col": 88,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "col": 103,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "col": 117,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "col": 131,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "col": 145,
+      "kind": "warning",
+      "message": "conversion to \u2018uint\u2019 {aka \u2018unsigned int\u2019} from \u2018int\u2019 may change the sign of the result",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 62,
+      "col": 34,
+      "kind": "warning",
+      "message": "conversion from \u2018uint\u2019 {aka \u2018unsigned int\u2019} to \u2018unsigned char\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 227,
+      "col": 49,
+      "kind": "warning",
+      "message": "conversion from \u2018std::__cxx11::basic_string<char>::size_type\u2019 {aka \u2018long unsigned int\u2019} to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 228,
+      "col": 47,
+      "kind": "warning",
+      "message": "conversion from \u2018std::__cxx11::basic_string<char>::size_type\u2019 {aka \u2018long unsigned int\u2019} to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 246,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018uint\u2019 {aka \u2018unsigned int\u2019} to \u2018char\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 287,
+      "col": 49,
+      "kind": "warning",
+      "message": "conversion from \u2018std::__cxx11::basic_string<char>::size_type\u2019 {aka \u2018long unsigned int\u2019} to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 288,
+      "col": 47,
+      "kind": "warning",
+      "message": "conversion from \u2018std::__cxx11::basic_string<char>::size_type\u2019 {aka \u2018long unsigned int\u2019} to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 306,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018uint\u2019 {aka \u2018unsigned int\u2019} to \u2018char\u2019 may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 366,
+      "col": 54,
+      "kind": "warning",
+      "message": "conversion from \u2018int128\u2019 {aka \u2018__int128\u2019} to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wconversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 367,
+      "col": 58,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 368,
+      "col": 46,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018uint\u2019 {aka \u2018unsigned int\u2019} may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 462,
+      "col": 58,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 462,
+      "col": 120,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018double\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 462,
+      "col": 85,
+      "kind": "warning",
+      "message": "useless cast to type \u2018double\u2019",
+      "flag": "-Wuseless-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcTools.cpp",
+      "line": 445,
+      "col": 63,
+      "kind": "warning",
+      "message": "unused parameter \u2018date\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 446,
+      "col": 20,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 455,
+      "col": 20,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 329,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 336,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 343,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 329,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 336,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 343,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 329,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 336,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 343,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 329,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 336,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    },
+    {
+      "file": "engine/math/hcVec.h",
+      "line": 343,
+      "col": 16,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": false
+    }
+  ],
+  "counts": {
+    "warnings_target": 42,
+    "errors_target": 0,
+    "warnings_other": 17,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wshadow": 19,
+      "-Wsign-conversion": 9,
+      "-Wconversion": 8,
+      "-Wold-style-cast": 3,
+      "-Wfloat-conversion": 1,
+      "-Wuseless-cast": 1,
+      "-Wunused-parameter": 1
+    }
+  },
+  "how": "Makefile dry run",
+  "generated_tu": false
+}

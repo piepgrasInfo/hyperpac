@@ -1,0 +1,269 @@
+{
+  "files": [
+    "engine/hcTools.h",
+    "engine/hcTools.cpp"
+  ],
+  "classes": [
+    "percentileDataStruct"
+  ],
+  "score": 33,
+  "counts": {
+    "medium": 9,
+    "low": 15,
+    "info": 1
+  },
+  "documented": [
+    0,
+    26
+  ],
+  "tests": [
+    "tests/test_hcTools.cpp:14"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S08": 1,
+    "C01": 1,
+    "C05": 1,
+    "D01": 2,
+    "D04": 1,
+    "L08": 1,
+    "C04": 2,
+    "L04": 2,
+    "L06": 5,
+    "L10": 1,
+    "L01": 1,
+    "L03": 1,
+    "M03": 1,
+    "M02": 1,
+    "M04": 1,
+    "M05": 1,
+    "M07": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcTools.h",
+      "line": 43,
+      "subject": "percentileDataStruct",
+      "message": "rule of five incomplete: user-defined copy_assign; missing copy_ctor/dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 45,
+      "subject": "percentileDataStruct",
+      "message": "19 fundamental/pointer member(s) without default member initializer (perc00, perc01, perc02, perc05, perc10, perc20, perc25, perc30 \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcTools.h",
+      "line": 146,
+      "subject": "percentileDataStruct",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L146, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 133,
+      "subject": "percentileDataStruct",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (toString) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcTools.h",
+      "line": 43,
+      "subject": "percentileDataStruct",
+      "message": "class percentileDataStruct has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcTools.h",
+      "line": 45,
+      "subject": "percentileDataStruct",
+      "message": "26/26 public members undocumented: perc00 (L45), perc01 (L45), perc02 (L45), perc05 (L45), perc10 (L45), perc20 (L46), perc25 (L46), perc30 (L46), perc40 (L46), perc50 (L46), perc60 (L47), perc70 (L47) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/hcTools.h",
+      "line": 1,
+      "subject": "hcTools.h",
+      "message": "no `\\file` block although the header declares 24 free function(s) (genStreamMessage, toStr, char2RGBA8, printHexCodedInt, RGBA82char): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L08",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 34,
+      "subject": "hcTools.h",
+      "message": "1 typedef(s): `using X = ...;` (L34).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/hcTools.h",
+      "line": 13,
+      "subject": "hcTools.h",
+      "message": "`#define num_eps 1E-7`: an untyped macro \u2014 `inline constexpr <type> num_eps = 1E-7;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "engine/hcTools.h",
+      "line": 17,
+      "subject": "hcTools.h",
+      "message": "`#define VERBOSITY_LEVEL 0`: an untyped macro \u2014 `inline constexpr <type> VERBOSITY_LEVEL = 0;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 148,
+      "subject": "hcTools.h",
+      "message": "1 write(s) to std streams outside dump/print functions (L148): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 87,
+      "subject": "hcTools.h",
+      "message": "marker: TODO: does this even make sense?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 110,
+      "subject": "hcTools.h",
+      "message": "marker: TODO: does this even make sense?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 166,
+      "subject": "hcTools.h",
+      "message": "marker: TODO: retval?\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t*/",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 169,
+      "subject": "hcTools.h",
+      "message": "marker: TODO: param string\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t*/",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcTools.h",
+      "line": 50,
+      "subject": "percentileDataStruct::percentileDataStruct",
+      "message": "19 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcTools.cpp",
+      "line": 11,
+      "subject": "hcTools.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 4,
+      "subject": "hcTools.cpp",
+      "message": "1 C / quoted standard header include(s) (L4): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcTools.cpp",
+      "line": 115,
+      "subject": "hcTools.cpp",
+      "message": "2 call(s) to sprintf (L115, L119): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcTools.cpp",
+      "line": 246,
+      "subject": "hcTools.cpp",
+      "message": "2 `new` and 0 `delete` expression(s) (L246, L306): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 75,
+      "subject": "hcTools.cpp",
+      "message": "2 use(s) of NULL: `nullptr` (L75, L88).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 367,
+      "subject": "hcTools.cpp",
+      "message": "2 C-style cast(s) (L367, L462): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 107,
+      "subject": "hcTools.cpp",
+      "message": "3 fixed char buffer(s) (L107, L108, L206): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 54,
+      "subject": "hcTools.cpp",
+      "message": "15 write(s) to std streams outside dump/print functions (L54, L168, L198, L236, L242, L296 \u2026 (+9)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcTools.cpp",
+      "line": 42,
+      "subject": "hcTools.cpp",
+      "message": "marker: TODO should be cerr",
+      "verify": false
+    }
+  ]
+}

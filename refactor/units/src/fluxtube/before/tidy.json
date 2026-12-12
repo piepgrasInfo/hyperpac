@@ -1,0 +1,1937 @@
+{
+  "command": "/usr/bin/clang-tidy src/fluxtube.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/fluxtube\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/fluxtube.h",
+      "line": 13,
+      "col": 9,
+      "kind": "warning",
+      "message": "macro 'maglineStepSize' used to declare a constant; consider using a 'constexpr' constant",
+      "check": "cppcoreguidelines-macro-usage"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 23,
+      "col": 5,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: threadID, workID, fluxtube, threadRunning",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 23,
+      "col": 5,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial default constructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 38,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 42,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Fluxtube' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 64,
+      "col": 5,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 67,
+      "col": 5,
+      "kind": "warning",
+      "message": "annotate this function with 'override' or (rarely) 'final'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 69,
+      "col": 5,
+      "kind": "warning",
+      "message": "'Fluxtube::clear' shadows method with the same name in class 'hcDObjectND<3, 9>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 70,
+      "col": 5,
+      "kind": "warning",
+      "message": "'Fluxtube::initNULL' shadows method with the same name in class 'hcSet<hcDFragmentND<3, 9>>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/fluxtube.h",
+      "line": 71,
+      "col": 5,
+      "kind": "warning",
+      "message": "'Fluxtube::init' shadows method with the same name in class 'hcDObjectND<3, 9>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 19,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: delPointStorage, triangulations, triangulationsValid, triangulationsVisible, area, flux, numMaxVisVertices, numMaxVisIndices, runningMutex, numRunningThreads",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 30,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: delPointStorage, triangulations, triangulationsValid, triangulationsVisible, area, flux, numMaxVisVertices, numMaxVisIndices, runningMutex, numRunningThreads",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 49,
+      "col": 27,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 52,
+      "col": 13,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSetStorage<DelPoint>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 67,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 69,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 69,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 70,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 70,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 73,
+      "col": 26,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 76,
+      "col": 13,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 77,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 77,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 77,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'MaglineTriangulation **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 78,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 78,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 79,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 79,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 90,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 91,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 92,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 93,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 94,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 95,
+      "col": 31,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 103,
+      "col": 27,
+      "kind": "warning",
+      "message": "512 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 104,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'float *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 104,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 104,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 105,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'float *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 105,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 105,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 106,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcSetStorage<DelPoint> *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 108,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'MaglineTriangulation **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 108,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 108,
+      "col": 55,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 109,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'bool *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 109,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 109,
+      "col": 38,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 110,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'bool *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 110,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 110,
+      "col": 38,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 114,
+      "col": 9,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSetStorage<DelPoint>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 114,
+      "col": 33,
+      "kind": "warning",
+      "message": "10000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 115,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 136,
+      "col": 9,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 137,
+      "col": 9,
+      "kind": "warning",
+      "message": "initializing non-owner 'Magline3D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 137,
+      "col": 9,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 142,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 145,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 150,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec3D **' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 150,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 150,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 150,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 151,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec3D **' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 151,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 151,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 151,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 152,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'float *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 152,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 152,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 153,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'float *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 153,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 153,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 154,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'hcSetStorage<DelPoint> *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 156,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'Magline3D **' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 156,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 156,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 156,
+      "col": 45,
+      "kind": "warning",
+      "message": "Result of 'malloc' is converted to a pointer of type 'Magline3D *', which is incompatible with sizeof operand type 'Magline3D **'",
+      "check": "clang-analyzer-unix.MallocSizeof"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 156,
+      "col": 45,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 162,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 163,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 168,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'height' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 168,
+      "col": 32,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 177,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'MaglineTriangulation **'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 177,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 177,
+      "col": 55,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 178,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'bool *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 178,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 178,
+      "col": 38,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 179,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'bool *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 179,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 179,
+      "col": 38,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 183,
+      "col": 9,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSetStorage<DelPoint>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 183,
+      "col": 33,
+      "kind": "warning",
+      "message": "10000 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 184,
+      "col": 39,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 193,
+      "col": 13,
+      "kind": "warning",
+      "message": "initializing non-owner 'FILE *' (aka 'struct _IO_FILE *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 194,
+      "col": 13,
+      "kind": "warning",
+      "message": "Null pointer passed to 1st parameter expecting 'nonnull'",
+      "check": "clang-analyzer-core.NonNullParamChecker"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 194,
+      "col": 13,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 195,
+      "col": 13,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 195,
+      "col": 13,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 199,
+      "col": 13,
+      "kind": "warning",
+      "message": "initializing non-owner 'DelPoint *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 199,
+      "col": 13,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 200,
+      "col": 82,
+      "kind": "warning",
+      "message": "Assigned value is uninitialized",
+      "check": "clang-analyzer-core.uninitialized.Assign"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 201,
+      "col": 13,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSetStorage<DelPoint>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 204,
+      "col": 9,
+      "kind": "warning",
+      "message": "Out of bound access to memory after the end of the heap area",
+      "check": "clang-analyzer-security.ArrayBound"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 204,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'MaglineTriangulation *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 204,
+      "col": 74,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 207,
+      "col": 74,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSetStorage<DelPoint>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 214,
+      "col": 9,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 215,
+      "col": 9,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 217,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 217,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 217,
+      "col": 10,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'Vec3D **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 218,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 218,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 218,
+      "col": 10,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'Vec3D **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 219,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 219,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 219,
+      "col": 10,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'Magline3D **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 228,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'scaleFacLower' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 228,
+      "col": 27,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 229,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'scaleFacUpper' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 229,
+      "col": 27,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 234,
+      "col": 28,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 235,
+      "col": 28,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 241,
+      "col": 108,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 248,
+      "col": 39,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 254,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'distUpper' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 254,
+      "col": 31,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 277,
+      "col": 21,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 283,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 284,
+      "col": 23,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 293,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 293,
+      "col": 54,
+      "kind": "warning",
+      "message": "Called C++ object pointer is null",
+      "check": "clang-analyzer-core.CallAndMessage"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 294,
+      "col": 17,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 299,
+      "col": 16,
+      "kind": "warning",
+      "message": "redundant boolean literal in conditional return statement",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 313,
+      "col": 30,
+      "kind": "warning",
+      "message": "2048 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 320,
+      "col": 13,
+      "kind": "warning",
+      "message": "initializing non-owner 'Magline3D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 320,
+      "col": 13,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 321,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'result' of type 'unsigned char' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 331,
+      "col": 25,
+      "kind": "warning",
+      "message": "variable 'height' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 331,
+      "col": 40,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 337,
+      "col": 29,
+      "kind": "warning",
+      "message": "initializing non-owner 'DelPoint *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 337,
+      "col": 29,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 339,
+      "col": 34,
+      "kind": "warning",
+      "message": "variable 'valid' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 364,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'height' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 364,
+      "col": 28,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 370,
+      "col": 17,
+      "kind": "warning",
+      "message": "initializing non-owner 'DelPoint *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 370,
+      "col": 17,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 373,
+      "col": 22,
+      "kind": "warning",
+      "message": "variable 'valid' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 376,
+      "col": 21,
+      "kind": "warning",
+      "message": "pointer arithmetic on polymorphic object of type 'hcSetStorage<DelPoint>' can result in undefined behavior if the dynamic type differs from the pointer type",
+      "check": "bugprone-pointer-arithmetic-on-polymorphic-object"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 405,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'angStepSize' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 405,
+      "col": 25,
+      "kind": "warning",
+      "message": "0.01 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 418,
+      "col": 9,
+      "kind": "warning",
+      "message": "initializing non-owner 'DelVert **' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 418,
+      "col": 9,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 418,
+      "col": 32,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 418,
+      "col": 43,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 419,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not use 'memcpy' to cast between pointers",
+      "check": "bugprone-bitwise-pointer-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 419,
+      "col": 16,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 419,
+      "col": 28,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'DelVert **' to 'const void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 420,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'numBoundaryVertices' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 425,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'vertex' of type 'DelVert &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 427,
+      "col": 34,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 430,
+      "col": 32,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 432,
+      "col": 17,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Magline3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 433,
+      "col": 90,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 436,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'result' of type 'unsigned char' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 441,
+      "col": 32,
+      "kind": "warning",
+      "message": "Potential leak of memory pointed to by 'vertexList'",
+      "check": "clang-analyzer-unix.Malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 444,
+      "col": 21,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 447,
+      "col": 32,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 449,
+      "col": 17,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Magline3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 450,
+      "col": 90,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 453,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'result' of type 'unsigned char' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 461,
+      "col": 21,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 464,
+      "col": 32,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 466,
+      "col": 17,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Magline3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 467,
+      "col": 90,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 470,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'result' of type 'unsigned char' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 478,
+      "col": 21,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 481,
+      "col": 9,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 481,
+      "col": 9,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 481,
+      "col": 14,
+      "kind": "warning",
+      "message": "multilevel pointer conversion from 'DelVert **' to 'void *', please use explicit cast",
+      "check": "bugprone-multi-level-implicit-pointer-conversion"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 486,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'comCart' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 491,
+      "col": 102,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 515,
+      "col": 31,
+      "kind": "warning",
+      "message": "variable 'error' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 516,
+      "col": 62,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'bool'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 518,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'pos' of type 'Vec3D &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 519,
+      "col": 17,
+      "kind": "warning",
+      "message": "initializing non-owner 'Magline3D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 519,
+      "col": 17,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 520,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'result' of type 'unsigned char' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 529,
+      "col": 21,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 540,
+      "col": 16,
+      "kind": "warning",
+      "message": "method 'edgeInsideFT' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 544,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 545,
+      "col": 22,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 548,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'Magline3D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 548,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 553,
+      "col": 65,
+      "kind": "warning",
+      "message": "parameter 'edge0inFT' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 553,
+      "col": 82,
+      "kind": "warning",
+      "message": "parameter 'edge1inFT' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 553,
+      "col": 99,
+      "kind": "warning",
+      "message": "parameter 'edge2inFT' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 561,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 564,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 567,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 576,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'result' of type 'unsigned char' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 579,
+      "col": 16,
+      "kind": "warning",
+      "message": "redundant boolean literal in conditional return statement",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 634,
+      "col": 5,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 634,
+      "col": 26,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 636,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 641,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'id' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 642,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'i' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 644,
+      "col": 5,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 650,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'vertex' of type 'DelVert &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 654,
+      "col": 93,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 661,
+      "col": 93,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 668,
+      "col": 93,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 675,
+      "col": 86,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 683,
+      "col": 86,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 691,
+      "col": 86,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 709,
+      "col": 18,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 722,
+      "col": 21,
+      "kind": "warning",
+      "message": "variable 'vertex' of type 'DelVert &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 726,
+      "col": 101,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 733,
+      "col": 101,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 740,
+      "col": 101,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 747,
+      "col": 94,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 755,
+      "col": 94,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 763,
+      "col": 94,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 780,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C VLA arrays, use 'std::vector' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 781,
+      "col": 14,
+      "kind": "warning",
+      "message": "do not declare C VLA arrays, use 'std::vector' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 782,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not declare C VLA arrays, use 'std::vector' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 791,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'bool *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 791,
+      "col": 24,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 791,
+      "col": 31,
+      "kind": "warning",
+      "message": "do not manage memory manually; consider a container or a smart pointer",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 821,
+      "col": 33,
+      "kind": "warning",
+      "message": "variable 'rc' of type 'int' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 821,
+      "col": 70,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 854,
+      "col": 5,
+      "kind": "warning",
+      "message": "calling legacy resource function without passing a 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 854,
+      "col": 5,
+      "kind": "warning",
+      "message": "do not manage memory manually; use RAII",
+      "check": "cppcoreguidelines-no-malloc"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 860,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'drawscale' of type 'float' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/fluxtube.cpp",
+      "line": 860,
+      "col": 28,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-owning-memory": 49,
+    "modernize-use-nullptr": 31,
+    "cppcoreguidelines-no-malloc": 25,
+    "misc-const-correctness": 23,
+    "cppcoreguidelines-avoid-magic-numbers": 20,
+    "cppcoreguidelines-pro-type-cstyle-cast": 16,
+    "modernize-use-auto": 12,
+    "cppcoreguidelines-narrowing-conversions": 11,
+    "bugprone-multi-level-implicit-pointer-conversion": 7,
+    "bugprone-pointer-arithmetic-on-polymorphic-object": 6,
+    "cert-err33-c": 6,
+    "cppcoreguidelines-pro-type-member-init": 3,
+    "bugprone-derived-method-shadowing-base-method": 3,
+    "cppcoreguidelines-init-variables": 3,
+    "misc-unused-parameters": 3,
+    "modernize-avoid-c-arrays": 3,
+    "readability-simplify-boolean-expr": 2,
+    "cppcoreguidelines-macro-usage": 1,
+    "modernize-use-equals-default": 1,
+    "modernize-use-using": 1,
+    "cppcoreguidelines-special-member-functions": 1,
+    "google-explicit-constructor": 1,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 1,
+    "clang-analyzer-unix.MallocSizeof": 1,
+    "clang-analyzer-core.NonNullParamChecker": 1,
+    "clang-analyzer-core.uninitialized.Assign": 1,
+    "clang-analyzer-security.ArrayBound": 1,
+    "clang-analyzer-core.CallAndMessage": 1,
+    "bugprone-bitwise-pointer-cast": 1,
+    "clang-analyzer-unix.Malloc": 1,
+    "readability-make-member-function-const": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

@@ -1,0 +1,390 @@
+{
+  "files": [
+    "engine/hcSSObjects.h",
+    "engine/hcSSObjects.cpp"
+  ],
+  "classes": [
+    "hcSSobject",
+    "hcPlanet"
+  ],
+  "score": 53,
+  "counts": {
+    "medium": 12,
+    "low": 24,
+    "info": 1,
+    "high": 1
+  },
+  "documented": [
+    27,
+    50
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 4,
+    "S04": 1,
+    "S06": 2,
+    "S07": 2,
+    "S08": 1,
+    "S09": 2,
+    "C01": 2,
+    "M06": 1,
+    "M08": 2,
+    "D01": 4,
+    "C05": 1,
+    "D05": 1,
+    "D04": 1,
+    "M04": 2,
+    "M07": 1,
+    "L06": 3,
+    "L01": 1,
+    "M03": 1,
+    "M02": 1,
+    "L04": 1,
+    "L05": 3,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 23,
+      "subject": "hcSSobject",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 33,
+      "subject": "hcSSobject",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 36,
+      "subject": "hcSSobject",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 44,
+      "subject": "hcSSobject",
+      "message": "7 virtual function(s) in a derived class without `override` (getPos, getOrientation, update, appendModel, appendCoordinateSystem, plotTrajectory): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 40,
+      "subject": "hcSSobject",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "subject": "hcSSobject",
+      "message": "3 fundamental/pointer member(s) without default member initializer (name, mass, radius): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "subject": "hcSSobject",
+      "message": "5 public data member(s) (name, orbit, mass, radius, orientation) next to 20 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 66,
+      "subject": "hcSSobject",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): setVisible_coordinateSystem (L66, body reads only), setVisibility (L68, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "subject": "hcSSobject",
+      "message": "raw fixed-size array member(s) (name[1000]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 50,
+      "subject": "hcSSobject",
+      "message": "1 raw pointer parameter(s) in the public API (update(hcCamera3D *cam=NULL)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 23,
+      "subject": "hcSSobject",
+      "message": "class hcSSobject has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 34,
+      "subject": "hcSSobject",
+      "message": "20/30 public members undocumented: hcSSobject (L34), ~hcSSobject (L36), operator= (L38), initNULL (L40), clear (L41), init (L42), update (L50), appendModel (L51), appendCoordinateSystem (L52), plotTrajectory (L53), setName (L57), setOrbit (L58) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 73,
+      "subject": "hcPlanet",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 85,
+      "subject": "hcPlanet",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 111,
+      "subject": "hcPlanet",
+      "message": "6 virtual function(s) in a derived class without `override` (getPos, getOrientation, update, appendModel, appendCoordinateSystem, plotTrajectory): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 88,
+      "subject": "hcPlanet",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 76,
+      "subject": "hcPlanet",
+      "message": "1 public data member(s) (rotAxis) next to 14 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 96,
+      "subject": "hcPlanet",
+      "message": "4 member function(s) look const-correct but are not declared const (verify each): setActiveTexture (L96, body reads only), addTexture (L99, body reads only), addTexture (L102, body reads only), addTexture (L105, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 96,
+      "subject": "hcPlanet",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (setActiveTexture) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 117,
+      "subject": "hcPlanet",
+      "message": "1 raw pointer parameter(s) in the public API (update(hcCamera3D *cam=NULL)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 73,
+      "subject": "hcPlanet",
+      "message": "class hcPlanet has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.h",
+      "line": 88,
+      "subject": "hcPlanet",
+      "message": "3/20 public members undocumented: initNULL (L88), clear (L89), init (L90).",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 73,
+      "subject": "hcPlanet",
+      "message": "identical brief on several members ('adds a texture for the planet' \u00d73): say what each one does differently.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 1,
+      "subject": "hcSSObjects.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 50,
+      "subject": "hcSSObjects.h",
+      "message": "2 use(s) of NULL: `nullptr` (L50, L117).",
+      "verify": false
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 26,
+      "subject": "hcSSObjects.h",
+      "message": "1 fixed char buffer(s) (L26): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSSObjects.h",
+      "line": 16,
+      "subject": "hcSSObjects.h",
+      "message": "marker: TODO: try implementing the first fragment to be some arbitrary 3D model",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 7,
+      "subject": "hcSSObjects.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 47,
+      "subject": "hcSSObjects.cpp",
+      "message": "2 call(s) to sprintf (L47, L241): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 170,
+      "subject": "hcSSObjects.cpp",
+      "message": "12 `new` and 2 `delete` expression(s) (L170, L171, L172, L177, L204, L217 \u2026 (+8)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 108,
+      "subject": "hcSSObjects.cpp",
+      "message": "1 use(s) of NULL: `nullptr` (L108).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 89,
+      "subject": "hcSSObjects.cpp",
+      "message": "12 write(s) to std streams outside dump/print functions (L89, L136, L143, L153, L359, L365 \u2026 (+6)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 78,
+      "subject": "hcSSObjects.cpp",
+      "message": "commented-out code L78\u2013L79: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 416,
+      "subject": "hcSSObjects.cpp",
+      "message": "commented-out code L416\u2013L417: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 439,
+      "subject": "hcSSObjects.cpp",
+      "message": "commented-out code L439\u2013L441: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 167,
+      "subject": "hcSSObjects.cpp",
+      "message": "marker: TODO: what happens, if already appended?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcSSObjects.cpp",
+      "line": 272,
+      "subject": "hcSSObjects.cpp",
+      "message": "marker: TODO: not tested",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/hcSSObjects.h",
+      "line": 1,
+      "subject": "hcSSobject, hcPlanet",
+      "message": "no test file references hcSSobject, hcPlanet (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

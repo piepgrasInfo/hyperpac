@@ -1,0 +1,115 @@
+{
+  "unit": "engine/hcScene2D",
+  "files": [
+    "engine/hcScene2D.h",
+    "engine/hcScene2D.cpp"
+  ],
+  "classes": [
+    "hcScene2D"
+  ],
+  "status": "done",
+  "created": "2026-10-01T10:25:03",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-01T10:24:59",
+      "label": "",
+      "head": "a2b7c5e",
+      "dirty_files": 2,
+      "audit": {
+        "score": 23,
+        "high": 1,
+        "medium": 3,
+        "low": 12,
+        "info": 0,
+        "documented": 11,
+        "public_total": 11,
+        "tests": []
+      },
+      "warnings": {
+        "target": 7,
+        "other": 14,
+        "errors": 0,
+        "by_flag": {
+          "-Wsign-conversion": 2,
+          "-Wunused-parameter": 2,
+          "-Wsign-compare": 1,
+          "-Wold-style-cast": 1,
+          "-Wshadow": 1
+        }
+      },
+      "tidy": {
+        "total": 31,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 9,
+          "misc-const-correctness": 8,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 4,
+          "misc-unused-parameters": 3,
+          "cppcoreguidelines-special-member-functions": 1,
+          "modernize-use-equals-default": 1,
+          "modernize-deprecated-headers": 1,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+          "cppcoreguidelines-narrowing-conversions": 1,
+          "cppcoreguidelines-pro-type-cstyle-cast": 1,
+          "performance-no-int-to-ptr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 13,
+        "by_category": {
+          "config": 2,
+          "incomplete": 10,
+          "undocumented": 1
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-01T13:51:26",
+      "label": "",
+      "head": "6a6f4eb",
+      "dirty_files": 0,
+      "audit": {
+        "score": 5,
+        "high": 0,
+        "medium": 0,
+        "low": 5,
+        "info": 0,
+        "documented": 9,
+        "public_total": 9,
+        "tests": [
+          "tests/test_hcScene2D.cpp:14"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 24,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 9,
+          "misc-const-correctness": 8,
+          "modernize-use-nodiscard": 3,
+          "clang-analyzer-security.ArrayBound": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "7124292"
+  ],
+  "notes": "",
+  "updated": "2026-10-01T13:54:58"
+}

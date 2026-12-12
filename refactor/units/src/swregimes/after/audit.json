@@ -1,0 +1,86 @@
+{
+  "files": [
+    "src/swregimes.h",
+    "src/swregimes.cpp"
+  ],
+  "classes": [
+    "SWstream",
+    "SWregime"
+  ],
+  "score": 6,
+  "counts": {
+    "low": 4,
+    "medium": 1,
+    "info": 1
+  },
+  "documented": [
+    15,
+    15
+  ],
+  "tests": [
+    "tests/test_swregimes.cpp:8"
+  ],
+  "by_id": {
+    "S09": 2,
+    "C01": 1,
+    "C05": 1,
+    "L01": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 34,
+      "subject": "SWstream",
+      "message": "3 public data member(s) (start, end, spacecraft) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 76,
+      "subject": "SWregime",
+      "message": "3 public data member(s) (spacecraft, filename, streams) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/swregimes.h",
+      "line": 100,
+      "subject": "SWregime",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): getStreamAt (L100, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/swregimes.h",
+      "line": 93,
+      "subject": "SWregime",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadFile) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/swregimes.cpp",
+      "line": 11,
+      "subject": "swregimes.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/swregimes.cpp",
+      "line": 35,
+      "subject": "SWstream::SWstream",
+      "message": "139-line function.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "command": "/usr/bin/clang-tidy src/DPFSSsolution.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/DPFSSsolution\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/DPFSSsolution.h",
+      "line": 35,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'DGrid' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/DPFSSsolution.h",
+      "line": 125,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'DPFSSsolution' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/DPFSSsolution.h",
+      "line": 208,
+      "col": 5,
+      "kind": "warning",
+      "message": "'DPFSSsolution::dump' shadows method with the same name in class 'PFSSsolution'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 11,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 39,
+      "col": 18,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 61,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 86,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 139,
+      "col": 21,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 164,
+      "col": 16,
+      "kind": "warning",
+      "message": "an exception may be thrown in function '~DPFSSsolution' which should not throw exceptions",
+      "check": "bugprone-exception-escape"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 196,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 196,
+      "col": 48,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 205,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 212,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 245,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 249,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 262,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 276,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 290,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 295,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 298,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'DMagMapping *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 311,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 316,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 319,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'DMagMapping *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 343,
+      "col": 19,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/DPFSSsolution.cpp",
+      "line": 348,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 14,
+    "cppcoreguidelines-avoid-magic-numbers": 3,
+    "cppcoreguidelines-special-member-functions": 2,
+    "cppcoreguidelines-owning-memory": 2,
+    "bugprone-derived-method-shadowing-base-method": 1,
+    "google-build-using-namespace": 1,
+    "bugprone-exception-escape": 1,
+    "performance-inefficient-string-concatenation": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

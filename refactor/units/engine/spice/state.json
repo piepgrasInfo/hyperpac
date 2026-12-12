@@ -1,0 +1,128 @@
+{
+  "unit": "engine/spice",
+  "files": [
+    "engine/spice.h",
+    "engine/spice.cpp"
+  ],
+  "classes": [
+    "Spicer"
+  ],
+  "status": "done",
+  "created": "2026-10-03T09:16:00",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-03T09:15:59",
+      "label": "",
+      "head": "cd731e7",
+      "dirty_files": 0,
+      "audit": {
+        "score": 22,
+        "high": 0,
+        "medium": 8,
+        "low": 6,
+        "info": 1,
+        "documented": 7,
+        "public_total": 14,
+        "tests": [
+          "tests/test_hcCoordTransform.cpp:22",
+          "tests/test_hcOrbit.cpp:15",
+          "tests/test_hcStarSystem.cpp:15",
+          "tests/test_hcTrajectory.cpp:19",
+          "tests/support/globals.cpp:23"
+        ]
+      },
+      "warnings": {
+        "target": 2,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wunused-parameter": 1,
+          "-Wold-style-cast": 1
+        }
+      },
+      "tidy": {
+        "total": 180,
+        "by_check": {
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 54,
+          "cppcoreguidelines-avoid-magic-numbers": 47,
+          "modernize-avoid-c-arrays": 30,
+          "cert-err33-c": 18,
+          "cppcoreguidelines-init-variables": 16,
+          "readability-convert-member-functions-to-static": 5,
+          "cppcoreguidelines-macro-usage": 3,
+          "readability-avoid-const-params-in-decls": 2,
+          "modernize-use-equals-default": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-build-using-namespace": 1,
+          "modernize-return-braced-init-list": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 24,
+        "by_category": {
+          "config": 2,
+          "undocumented": 7,
+          "stale-doc": 2,
+          "incomplete": 13
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-03T11:32:02",
+      "label": "",
+      "head": "e79a445",
+      "dirty_files": 0,
+      "audit": {
+        "score": 4,
+        "high": 0,
+        "medium": 0,
+        "low": 4,
+        "info": 1,
+        "documented": 11,
+        "public_total": 11,
+        "tests": [
+          "tests/test_hcCoordTransform.cpp:22",
+          "tests/test_hcOrbit.cpp:15",
+          "tests/test_hcStarSystem.cpp:15",
+          "tests/test_hcTrajectory.cpp:19",
+          "tests/test_spice.cpp:10",
+          "tests/support/globals.cpp:23"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 175,
+        "by_check": {
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 54,
+          "cppcoreguidelines-avoid-magic-numbers": 49,
+          "modernize-avoid-c-arrays": 30,
+          "cert-err33-c": 18,
+          "cppcoreguidelines-init-variables": 16,
+          "misc-const-correctness": 3,
+          "performance-inefficient-string-concatenation": 3,
+          "google-build-using-namespace": 1,
+          "modernize-return-braced-init-list": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "e79a445"
+  ],
+  "notes": "moved from src/spice in pass D, as decided; the before-snapshot is of src/",
+  "updated": "2026-10-03T11:40:52"
+}

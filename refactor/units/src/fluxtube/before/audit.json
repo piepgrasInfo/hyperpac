@@ -1,0 +1,417 @@
+{
+  "files": [
+    "src/fluxtube.h",
+    "src/fluxtube.cpp"
+  ],
+  "classes": [
+    "threadParameter",
+    "Fluxtube"
+  ],
+  "score": 64,
+  "counts": {
+    "low": 27,
+    "medium": 11,
+    "high": 3
+  },
+  "documented": [
+    17,
+    43
+  ],
+  "tests": [],
+  "by_id": {
+    "S08": 2,
+    "M08": 2,
+    "D01": 3,
+    "S01": 1,
+    "S02": 1,
+    "S07": 1,
+    "S09": 1,
+    "C01": 1,
+    "C05": 1,
+    "M01": 1,
+    "D04": 1,
+    "C04": 1,
+    "L10": 4,
+    "L11": 2,
+    "M03": 3,
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L05": 7,
+    "L06": 2,
+    "L13": 2,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 18,
+      "subject": "threadParameter",
+      "message": "4 fundamental/pointer member(s) without default member initializer (threadID, workID, fluxtube, threadRunning): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 25,
+      "subject": "threadParameter",
+      "message": "2 raw pointer parameter(s) in the public API (init(volatile _Atomic_word *threadRunning), init(Fluxtube *fluxtube)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/fluxtube.h",
+      "line": 16,
+      "subject": "threadParameter",
+      "message": "class threadParameter has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/fluxtube.h",
+      "line": 18,
+      "subject": "threadParameter",
+      "message": "7/7 public members undocumented: threadID (L18), workID (L19), fluxtube (L20), threadRunning (L21), threadParameter (L23), init (L25), set (L33).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "src/fluxtube.h",
+      "line": 42,
+      "subject": "Fluxtube",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/fluxtube.h",
+      "line": 64,
+      "subject": "Fluxtube",
+      "message": "constructor `Fluxtube(SphericalGrid &grid)` is callable with one argument and not `explicit`: `Fluxtube x = grid;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/fluxtube.h",
+      "line": 69,
+      "subject": "Fluxtube",
+      "message": "two-phase initialisation (clear(), initNULL(), init(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 51,
+      "subject": "Fluxtube",
+      "message": "9 fundamental/pointer member(s) without default member initializer (delPointStorage, triangulations, triangulationsValid, triangulationsVisible, area, flux, numMaxVisVertices, numMaxVisIndices \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 45,
+      "subject": "Fluxtube",
+      "message": "15 public data member(s) (numHeightLevels, numMaxMaglines, numMaglines, grid, maglineContainer, delPointStorage \u2026) next to 18 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/fluxtube.h",
+      "line": 87,
+      "subject": "Fluxtube",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): edgeInsideFT (L87, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 77,
+      "subject": "Fluxtube",
+      "message": "7 function(s) whose result is the point of calling them lack `[[nodiscard]]` (isMaglinePartOfFluxtube, refineTriangulationLevel, appendMagline, expandFluxtube, edgeInsideFT, checkBoundaryVertex, isPointInsideFluxtube) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/fluxtube.h",
+      "line": 51,
+      "subject": "Fluxtube",
+      "message": "owning raw pointer member(s): delPointStorage (hcSetStorage<DelPoint> *), triangulations (MaglineTriangulation **), triangulationsValid (bool *), triangulationsVisible (bool *), area (float *), flux (float *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 73,
+      "subject": "Fluxtube",
+      "message": "5 raw pointer parameter(s) in the public API (init(Vec3D **poslines), init(Vec3D **maglines), init(uint *numSamples), threadEntryPoint(void *parameter), checkLevel(threadParam *parameter)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/fluxtube.h",
+      "line": 58,
+      "subject": "Fluxtube",
+      "message": "19/36 public members undocumented: numMaxVisVertices (L58), numMaxVisIndices (L59), runningMutex (L61), numRunningThreads (L62), Fluxtube (L64), Fluxtube (L65), ~Fluxtube (L67), clear (L69), initNULL (L70), init (L71), initFromContainer (L72), init (L73) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 1,
+      "subject": "fluxtube.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/fluxtube.h",
+      "line": 13,
+      "subject": "fluxtube.h",
+      "message": "`#define maglineStepSize 10000000`: an untyped macro \u2014 `inline constexpr <type> maglineStepSize = 10000000;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 65,
+      "subject": "Fluxtube::Fluxtube",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 73,
+      "subject": "Fluxtube::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/fluxtube.h",
+      "line": 90,
+      "subject": "Fluxtube::checkBoundaryVertex",
+      "message": "3 bool parameters (edge0inFT, edge1inFT, edge2inFT).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/fluxtube.cpp",
+      "line": 104,
+      "subject": "fluxtube.cpp",
+      "message": "15 call(s) to malloc (L104, L105, L108, L109 \u2026 (+11)): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/fluxtube.cpp",
+      "line": 69,
+      "subject": "fluxtube.cpp",
+      "message": "10 call(s) to free (L69, L70, L77, L78 \u2026 (+6)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 419,
+      "subject": "fluxtube.cpp",
+      "message": "1 call(s) to memcpy (L419): std::copy / assignment (memcpy on non-trivial types is UB).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/fluxtube.cpp",
+      "line": 106,
+      "subject": "fluxtube.cpp",
+      "message": "15 `new` and 8 `delete` expression(s) (L106, L137, L154, L162, L163, L199 \u2026 (+17)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 49,
+      "subject": "fluxtube.cpp",
+      "message": "31 use(s) of NULL: `nullptr` (L49, L67, L73, L90 \u2026 (+27)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 135,
+      "subject": "fluxtube.cpp",
+      "message": "24 write(s) to std streams outside dump/print functions (L135, L141, L144, L160, L194, L243 \u2026 (+18)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 434,
+      "subject": "fluxtube.cpp",
+      "message": "commented-out code L434\u2013L435: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 451,
+      "subject": "fluxtube.cpp",
+      "message": "commented-out code L451\u2013L452: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 468,
+      "subject": "fluxtube.cpp",
+      "message": "commented-out code L468\u2013L469: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 496,
+      "subject": "fluxtube.cpp",
+      "message": "commented-out code L496\u2013L497: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 511,
+      "subject": "fluxtube.cpp",
+      "message": "commented-out code L511\u2013L512: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 802,
+      "subject": "fluxtube.cpp",
+      "message": "commented-out code L802\u2013L803: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 862,
+      "subject": "fluxtube.cpp",
+      "message": "commented-out code L862\u2013L863: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 169,
+      "subject": "fluxtube.cpp",
+      "message": "marker: TODO: trouble",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 516,
+      "subject": "fluxtube.cpp",
+      "message": "marker: TODO: what does this do? -> remove",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/fluxtube.cpp",
+      "line": 825,
+      "subject": "fluxtube.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (2, L825, L834).",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 852,
+      "subject": "fluxtube.cpp",
+      "message": "sleep() (1, L852).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 30,
+      "subject": "Fluxtube::Fluxtube",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 127,
+      "subject": "Fluxtube::init",
+      "message": "6 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 392,
+      "subject": "Fluxtube::expandFluxtube",
+      "message": "147-line function.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/fluxtube.cpp",
+      "line": 553,
+      "subject": "Fluxtube::checkBoundaryVertex",
+      "message": "3 bool parameters (edge0inFT, edge1inFT, edge2inFT): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/fluxtube.h",
+      "line": 1,
+      "subject": "threadParameter, Fluxtube",
+      "message": "no test file references threadParameter, Fluxtube (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

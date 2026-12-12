@@ -1,0 +1,144 @@
+{
+  "files": [
+    "engine/math/hcCylinder.h",
+    "engine/math/hcCylinder.cpp"
+  ],
+  "classes": [
+    "hcCylinder"
+  ],
+  "score": 21,
+  "counts": {
+    "medium": 5,
+    "low": 6,
+    "high": 1
+  },
+  "documented": [
+    2,
+    7
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S02": 1,
+    "S04": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "C01": 1,
+    "D01": 1,
+    "L02": 1,
+    "D04": 1,
+    "L03": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcCylinder.h",
+      "line": 7,
+      "subject": "hcCylinder",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcCylinder.h",
+      "line": 13,
+      "subject": "hcCylinder",
+      "message": "constructor `hcCylinder(hcFloat radius = 1.0, hcFloat height = 1.0)` is callable with one argument and not `explicit`: `hcCylinder x = radius;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/math/hcCylinder.h",
+      "line": 14,
+      "subject": "hcCylinder",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/math/hcCylinder.h",
+      "line": 18,
+      "subject": "hcCylinder",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/math/hcCylinder.h",
+      "line": 10,
+      "subject": "hcCylinder",
+      "message": "2 fundamental/pointer member(s) without default member initializer (radius, height): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcCylinder.h",
+      "line": 10,
+      "subject": "hcCylinder",
+      "message": "2 public data member(s) (radius, height) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/math/hcCylinder.h",
+      "line": 20,
+      "subject": "hcCylinder",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): dump (L20, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcCylinder.h",
+      "line": 10,
+      "subject": "hcCylinder",
+      "message": "5/7 public members undocumented: radius (L10), height (L11), operator= (L16), init (L18), dump (L20).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/math/hcCylinder.h",
+      "line": 1,
+      "subject": "hcCylinder.h",
+      "message": "include guard `CYLINDERS_H` does not contain the file name `hcCylinder`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/math/hcCylinder.h",
+      "line": 1,
+      "subject": "hcCylinder.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/math/hcCylinder.cpp",
+      "line": 2,
+      "subject": "hcCylinder.cpp",
+      "message": "1 C / quoted standard header include(s) (L2): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/math/hcCylinder.h",
+      "line": 1,
+      "subject": "hcCylinder",
+      "message": "no test file references hcCylinder (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

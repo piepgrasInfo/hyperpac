@@ -1,0 +1,107 @@
+# engine/hcCamera
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcCamera.cpp -o <tmp>/hcCamera.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcCamera.cpp:363:9: warning: ‘/*’ within comment [-Wcomment]
+  363 |         /* TODO: here something has to be thought of
+In file included from engine/hcCamera.cpp:1:
+./engine/hcCamera.h:93:53: warning: declaration of ‘pos’ shadows a member of ‘hcCameraND<dim>’ [-Wshadow]
+   93 | void hcCameraND<dim>::setPos(const Vec<dim, float> &pos)
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~^~~
+   28 |     Vec<dim, float> pos;                        /*!< \brief position of camera in world-coordinates                                     */
+      |                     ^~~
+engine/hcCamera.cpp:19:76: warning: declaration of ‘pos’ shadows a member of ‘hcCamera3D’ [-Wshadow]
+   19 | hcCamera3D::hcCamera3D(const hcPerspectiveProjection3D &proj, const Vec3D &pos) :
+      |                                                               ~~~~~~~~~~~~~^~~
+   28 |     Vec<dim, float> pos;                        /*!< \brief position of camera in world-coordinates                                     */
+      |                     ^~~
+engine/hcCamera.cpp:29:1: warning: base class ‘class hcCameraND<3>’ should be explicitly initialized in the copy constructor [-Wextra]
+   29 | hcCamera3D::hcCamera3D(const hcCamera3D &other){
+      | ^~~~~~~~~~
+engine/hcCamera.cpp:78:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   78 |                 orientation(i, 0) = right[i];
+      |                                     ~~~~~~~^
+engine/hcCamera.cpp:79:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   79 |                 orientation(i, 1) = up[i];
+      |                                     ~~~~^
+engine/hcCamera.cpp:80:43: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   80 |                 orientation(i, 2) = back[i];
+      |                                     ~~~~~~^
+engine/hcCamera.cpp:90:20: warning: use of old-style cast to ‘class Matrix<4, 4, float>*’ [-Wold-style-cast]
+   90 |         *((Matrix*)this) = inv_orientation;
+      |                    ^~~~
+      |           -------------
+      |           static_cast<Matrix*> (this)
+engine/hcCamera.cpp:98:38: warning: declaration of ‘pos’ shadows a member of ‘hcCamera3D’ [-Wshadow]
+   98 | void hcCamera3D::lookat(const Vec3D &pos, Vec3D upDir)
+      |                         ~~~~~~~~~~~~~^~~
+   28 |     Vec<dim, float> pos;                        /*!< \brief position of camera in world-coordinates                                     */
+      |                     ^~~
+engine/hcCamera.cpp:100:42: warning: use of old-style cast to ‘class Vec3D’ [-Wold-style-cast]
+  100 |         Vec3D dir   = pos - (Vec3D)this->pos;
+      |                                          ^~~
+      |                             ----------------
+      |                             static_cast<Vec3D> (this->pos)
+engine/hcCamera.cpp:246:64: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  246 |     if(scrollY > 0)        projection.changeFOV(projection.fov + zoomSensitivity);
+      |                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/hcCamera.cpp:247:64: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  247 |     if(scrollY < 0)        projection.changeFOV(projection.fov - zoomSensitivity);
+      |                                                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/hcCamera.cpp:252:27: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  252 |         translate(-deltaX * panFactor, 0.0, 0.0);
+      |                   ~~~~~~~~^~~~~~~~~~~
+engine/hcCamera.cpp:253:31: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  253 |         translate(0.0, deltaY * panFactor, 0.0);
+      |                        ~~~~~~~^~~~~~~~~~~
+engine/hcCamera.cpp:257:15: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  257 |         yaw  (deltaX);
+      |               ^~~~~~
+engine/hcCamera.cpp:258:15: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  258 |         pitch(deltaY);
+      |               ^~~~~~
+engine/hcCamera.cpp:223:61: warning: unused parameter ‘scrollX’ [-Wunused-parameter]
+  223 | void hcCamera3D::control(float delta, float rollang, double scrollX, double scrollY, GLFWwindow *window)
+      |                                                      ~~~~~~~^~~~~~~
+engine/hcCamera.cpp:296:84: warning: declaration of ‘pos’ shadows a member of ‘hcCamera4D’ [-Wshadow]
+  296 | hcCamera4D::hcCamera4D(const hcPerspectiveProjection4D &proj, const Vec<4, float> &pos) :
+      |                                                               ~~~~~~~~~~~~~~~~~~~~~^~~
+   28 |     Vec<dim, float> pos;                        /*!< \brief position of camera in world-coordinates                                     */
+      |                     ^~~
+engine/hcCamera.cpp:346:25: warning: use of old-style cast to ‘class hcCameraND<4>*’ [-Wold-style-cast]
+  346 |     *((hcCameraND*)(this)) = cam;
+      |                         ^
+      |       -
+      |       static_cast<-
+      |                   > (    )
+engine/hcCamera.cpp:407:44: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  407 |                 orientation(i, 0) = right[i];
+      |                                     ~~~~~~~^
+engine/hcCamera.cpp:408:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  408 |                 orientation(i, 1) = up[i];
+      |                                     ~~~~^
+engine/hcCamera.cpp:409:43: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  409 |                 orientation(i, 2) = back[i];
+      |                                     ~~~~~~^
+engine/hcCamera.cpp:410:43: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  410 |                 orientation(i, 3) = over[i];
+      |                                     ~~~~~~^
+engine/hcCamera.cpp:411:43: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  411 |                 orientation(i, 4) = temp[i];
+      |                                     ~~~~~~^
+engine/hcCamera.cpp:423:20: warning: use of old-style cast to ‘class Matrix<5, 5, float>*’ [-Wold-style-cast]
+  423 |         *((Matrix*)this) = inv_orientation;
+      |                    ^~~~
+      |           -------------
+      |           static_cast<Matrix*> (this)
+engine/hcCamera.cpp:426:38: warning: declaration of ‘pos’ shadows a member of ‘hcCamera4D’ [-Wshadow]
+  426 | void hcCamera4D::lookat(const Vec4D &pos){
+      |                         ~~~~~~~~~~~~~^~~
+   28 |     Vec<dim, float> pos;                        /*!< \brief position of camera in world-coordinates                                     */
+      |                     ^~~
+In file included from ./engine/math/hcMatrix.h:24,
+                 from ./engine/hcCamera.h:4:
+   23 |         this->pos       = pos;
+      |                           ^~~
+
+check: 26 warning(s), 0 error(s) in the target files; 3 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

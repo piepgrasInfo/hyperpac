@@ -1,0 +1,422 @@
+# engine/hcMenu
+$ /usr/bin/clang-tidy engine/hcMenu.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcMenu\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 456 diagnostic(s) in 30 check(s)
+
+## cppcoreguidelines-narrowing-conversions (88)
+- `engine/hcMenu.cpp:79` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:97` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:105` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:113` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:197` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:208` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:874` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcMenu.cpp:874` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcMenu.cpp:948` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:958` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:977` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:977` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcMenu.cpp:1004` narrowing conversion from 'double' to 'float'
+- `engine/hcMenu.cpp:1010` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1010` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcMenu.cpp:1029` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1029` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcMenu.cpp:1030` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1030` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcMenu.cpp:1032` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcMenu.cpp:1039` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1039` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcMenu.cpp:1040` narrowing conversion from 'float' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1040` narrowing conversion from 'uint' (aka 'unsigned int') to 'float'
+- `engine/hcMenu.cpp:1043` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcMenu.cpp:1149` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1150` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1152` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1153` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1189` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1190` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1194` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1195` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1218` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1219` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1240` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1241` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+- `engine/hcMenu.cpp:1242` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcMenu.cpp:1242` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- `engine/hcMenu.cpp:1245` narrowing conversion from 'uint' (aka 'unsigned int') to signed type 'int' is implementation-defined
+- … +48 more
+
+## misc-const-correctness (75)
+- `engine/hcMenu.cpp:341` variable 'aspectRatio' of type 'double' can be declared 'const'
+- `engine/hcMenu.cpp:342` variable 'minRelWidth' of type 'double' can be declared 'const'
+- `engine/hcMenu.cpp:368` variable 'oldsize' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:370` variable 'scaleFactorWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:371` variable 'scaleFactorHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:549` variable 'aspectRatio' of type 'double' can be declared 'const'
+- `engine/hcMenu.cpp:559` variable 'aspectRatio' of type 'double' can be declared 'const'
+- `engine/hcMenu.cpp:685` variable 'pos' of type 'int' can be declared 'const'
+- `engine/hcMenu.cpp:795` variable 'oldValue' of type 'bool' can be declared 'const'
+- `engine/hcMenu.cpp:977` variable 'scrollerVertHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1010` variable 'scrollerHorWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1029` variable 'scrollerVertHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1030` variable 'insertPosY' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1031` variable 'scrollbarImage' of type 'hcImageRGBA' can be declared 'const'
+- `engine/hcMenu.cpp:1039` variable 'scrollerHorWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1040` variable 'insertPosX' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1042` variable 'scrollbarImage' of type 'hcImageRGBA' can be declared 'const'
+- `engine/hcMenu.cpp:1122` variable 'posX' of type 'double' can be declared 'const'
+- `engine/hcMenu.cpp:1123` variable 'posY' of type 'double' can be declared 'const'
+- `engine/hcMenu.cpp:1149` variable 'leftBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1150` variable 'rightBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1152` variable 'lowerBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1153` variable 'upperBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1168` variable 'relWidth' of type 'double' can be declared 'const'
+- `engine/hcMenu.cpp:1169` variable 'aspectRatio' of type 'double' can be declared 'const'
+- `engine/hcMenu.cpp:1189` variable 'leftBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1190` variable 'rightBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1191` variable 'widthMaxBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1192` variable 'widthMinBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1194` variable 'lowerBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1195` variable 'upperBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1196` variable 'heightMaxBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1197` variable 'heightMinBound' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1218` variable 'pixLabelHeight' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1219` variable 'pixLabelWidth' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1240` variable 'insertPosX' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1241` variable 'insertPosY' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1340` variable 'numRows' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1341` variable 'numCols' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcMenu.cpp:1564` variable 'rspan' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- … +35 more
+
+## cppcoreguidelines-avoid-magic-numbers (50)
+- `engine/hcMenu.h:138` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:138` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:138` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:138` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:143` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:143` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:143` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.h:143` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:197` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:208` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:458` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:458` 0.5 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:458` 3.33 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:776` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:776` 0.1 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:809` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:812` 1000 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:863` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:864` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:869` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:870` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:930` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:931` 50 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:948` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:958` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1004` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1027` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1031` 155 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1031` 155 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1037` 20 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1042` 155 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1042` 155 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1098` 0.07 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1218` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1340` 10 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1341` 9 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1344` 0.01 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1359` 100 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1738` 255 is a magic number; consider replacing it with a named constant
+- `engine/hcMenu.cpp:1738` 255 is a magic number; consider replacing it with a named constant
+- … +10 more
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (49)
+- `engine/hcMenu.h:114` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:118` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:122` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:123` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:125` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:145` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:149` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:153` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:154` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:155` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:160` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:173` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:178` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:181` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:184` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:193` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:203` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:208` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:222` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:223` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:225` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:249` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:253` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:257` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:259` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:260` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:262` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:287` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:291` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:302` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:303` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:307` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:319` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:323` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:327` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:329` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:331` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:333` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:339` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcMenu.h:363` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- … +9 more
+
+## modernize-use-nullptr (27)
+- `engine/hcMenu.h:388` use nullptr
+- `engine/hcMenu.cpp:150` use nullptr
+- `engine/hcMenu.cpp:151` use nullptr
+- `engine/hcMenu.cpp:255` use nullptr
+- `engine/hcMenu.cpp:320` use nullptr
+- `engine/hcMenu.cpp:356` use nullptr
+- `engine/hcMenu.cpp:393` use nullptr
+- `engine/hcMenu.cpp:401` use nullptr
+- `engine/hcMenu.cpp:478` use nullptr
+- `engine/hcMenu.cpp:884` use nullptr
+- `engine/hcMenu.cpp:1216` use nullptr
+- `engine/hcMenu.cpp:1481` use nullptr
+- `engine/hcMenu.cpp:1482` use nullptr
+- `engine/hcMenu.cpp:1483` use nullptr
+- `engine/hcMenu.cpp:1484` use nullptr
+- `engine/hcMenu.cpp:1485` use nullptr
+- `engine/hcMenu.cpp:1486` use nullptr
+- `engine/hcMenu.cpp:1487` use nullptr
+- `engine/hcMenu.cpp:1488` use nullptr
+- `engine/hcMenu.cpp:1494` use nullptr
+- `engine/hcMenu.cpp:1905` use nullptr
+- `engine/hcMenu.cpp:1913` use nullptr
+- `engine/hcMenu.cpp:1987` use nullptr
+- `engine/hcMenu.cpp:1988` use nullptr
+- `engine/hcMenu.cpp:2210` use nullptr
+- `engine/hcMenu.cpp:2221` use nullptr
+- `engine/hcMenu.cpp:2221` use nullptr
+
+## cppcoreguidelines-pro-type-member-init (23)
+- `engine/hcMenu.cpp:22` constructor does not initialize these fields: aspectRatio, maxRelWidth, minRelWidth
+- `engine/hcMenu.cpp:28` constructor does not initialize these fields: aspectRatio, maxRelWidth, minRelWidth
+- `engine/hcMenu.cpp:34` constructor does not initialize these fields: aspectRatio, maxRelWidth, minRelWidth
+- `engine/hcMenu.cpp:279` constructor does not initialize these fields: bgColor, textColor, text
+- `engine/hcMenu.cpp:285` constructor does not initialize these fields: bgColor, textColor, text
+- `engine/hcMenu.cpp:291` constructor does not initialize these fields: bgColor, textColor, text
+- `engine/hcMenu.cpp:425` constructor does not initialize these fields: pos
+- `engine/hcMenu.cpp:432` constructor does not initialize these fields: pos
+- `engine/hcMenu.cpp:497` constructor does not initialize these fields: actual
+- `engine/hcMenu.cpp:503` constructor does not initialize these fields: actual
+- `engine/hcMenu.cpp:740` constructor does not initialize these fields: active, checked, checked_last
+- `engine/hcMenu.cpp:747` constructor does not initialize these fields: active, checked, checked_last
+- `engine/hcMenu.cpp:754` constructor does not initialize these fields: checked, checked_last
+- `engine/hcMenu.cpp:906` constructor does not initialize these fields: activeCursor, scrollVert, scrollHorz, relPosSBVert, relPosSBHor, relPosSBVertLast, relPosSBHorLast, pixWidthSBVert, pixHeightSBHor
+- `engine/hcMenu.cpp:1062` constructor does not initialize these fields: relLabelHeight
+- `engine/hcMenu.cpp:1067` constructor does not initialize these fields: relLabelHeight
+- `engine/hcMenu.cpp:1295` constructor does not initialize these fields: padding, numRows, numCols, pixWidthCellsReq, pixHeightCellsReq, pixWidthColsReq, pixHeightRowsReq, pixWidthColsActual, pixHeightRowsActual, colspan, rowspan, commonCheckboxSize
+- `engine/hcMenu.cpp:1338` constructor does not initialize these fields: padding, numRows, numCols, pixWidthCellsReq, pixHeightCellsReq, pixWidthColsReq, pixHeightRowsReq, pixWidthColsActual, pixHeightRowsActual, colspan, rowspan, commonCheckboxSize
+- `engine/hcMenu.cpp:1956` constructor does not initialize these fields: root, activeCursor
+- `engine/hcMenu.cpp:1962` constructor does not initialize these fields: root, activeCursor
+- `engine/hcMenu.cpp:2014` constructor does not initialize these fields: pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, window, frameID, canvasID
+- `engine/hcMenu.cpp:2021` constructor does not initialize these fields: pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, window, frameID, canvasID
+- `engine/hcMenu.cpp:2028` constructor does not initialize these fields: pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, window, frameID, canvasID
+
+## cppcoreguidelines-init-variables (19)
+- `engine/hcMenu.cpp:338` variable 'pixWidth' is not initialized
+- `engine/hcMenu.cpp:339` variable 'pixHeight' is not initialized
+- `engine/hcMenu.cpp:855` variable 'insertPosX' is not initialized
+- `engine/hcMenu.cpp:855` variable 'insertPosY' is not initialized
+- `engine/hcMenu.cpp:856` variable 'subImage' is not initialized
+- `engine/hcMenu.cpp:976` variable 'relDelta' is not initialized
+- `engine/hcMenu.cpp:1009` variable 'relDelta' is not initialized
+- `engine/hcMenu.cpp:1839` variable 'oldMinValue' is not initialized
+- `engine/hcMenu.cpp:1840` variable 'oldMaxValue' is not initialized
+- `engine/hcMenu.cpp:1841` variable 'newMinValue' is not initialized
+- `engine/hcMenu.cpp:1842` variable 'newMaxValue' is not initialized
+- `engine/hcMenu.cpp:2130` variable 'mouseAbsX' is not initialized
+- `engine/hcMenu.cpp:2130` variable 'mouseAbsY' is not initialized
+- `engine/hcMenu.cpp:2131` variable 'mouseRelX' is not initialized
+- `engine/hcMenu.cpp:2131` variable 'mouseRelY' is not initialized
+- `engine/hcMenu.cpp:2154` variable 'mouseAbsX' is not initialized
+- `engine/hcMenu.cpp:2154` variable 'mouseAbsY' is not initialized
+- `engine/hcMenu.cpp:2211` variable 'dummy0' is not initialized
+- `engine/hcMenu.cpp:2211` variable 'dummy1' is not initialized
+
+## cppcoreguidelines-owning-memory (18)
+- `engine/hcMenu.cpp:327` assigning newly created 'gsl::owner<>' to non-owner 'char *'
+- `engine/hcMenu.cpp:678` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcMenu.cpp:1442` assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')
+- `engine/hcMenu.cpp:1443` assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')
+- `engine/hcMenu.cpp:1444` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcMenu.cpp:1445` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcMenu.cpp:1446` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcMenu.cpp:1447` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcMenu.cpp:1448` assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')
+- `engine/hcMenu.cpp:1449` assigning newly created 'gsl::owner<>' to non-owner 'uint **' (aka 'unsigned int **')
+- `engine/hcMenu.cpp:1453` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcMenu.cpp:1454` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcMenu.cpp:1455` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcMenu.cpp:1456` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcMenu.cpp:1498` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcMenu.cpp:1499` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcMenu.cpp:1500` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+- `engine/hcMenu.cpp:1501` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## misc-unused-parameters (17)
+- `engine/hcMenu.cpp:218` parameter 'width' is unused
+- `engine/hcMenu.cpp:218` parameter 'height' is unused
+- `engine/hcMenu.cpp:242` parameter 'pixDelta' is unused
+- `engine/hcMenu.cpp:247` parameter 'pixDelta' is unused
+- `engine/hcMenu.cpp:253` parameter 'width' is unused
+- `engine/hcMenu.cpp:253` parameter 'height' is unused
+- `engine/hcMenu.cpp:425` parameter 'other' is unused
+- `engine/hcMenu.cpp:476` parameter 'width' is unused
+- `engine/hcMenu.cpp:476` parameter 'height' is unused
+- `engine/hcMenu.cpp:503` parameter 'other' is unused
+- `engine/hcMenu.cpp:607` parameter 'other' is unused
+- `engine/hcMenu.cpp:747` parameter 'other' is unused
+- `engine/hcMenu.cpp:765` parameter 'other' is unused
+- `engine/hcMenu.cpp:1067` parameter 'other' is unused
+- `engine/hcMenu.cpp:1962` parameter 'other' is unused
+- `engine/hcMenu.cpp:2021` parameter 'other' is unused
+- `engine/hcMenu.cpp:2115` parameter 'programID' is unused
+
+## bugprone-derived-method-shadowing-base-method (15)
+- `engine/hcMenu.h:119` 'hcSlider::initNULL' shadows method with the same name in class 'hcMenuPayload'
+- `engine/hcMenu.h:150` 'hcMenuLabel::initNULL' shadows method with the same name in class 'hcMenuPayload'
+- `engine/hcMenu.h:177` 'hcMenuImage::initNULL' shadows method with the same name in class 'hcMenuPayload'
+- `engine/hcMenu.h:179` 'hcMenuImage::init' shadows method with the same name in class 'hcMenuPayload'
+- `engine/hcMenu.h:207` 'hcMenuScribbleImage::initNULL' shadows method with the same name in class 'hcMenuImage'
+- `engine/hcMenu.h:209` 'hcMenuScribbleImage::init' shadows method with the same name in class 'hcMenuImage'
+- `engine/hcMenu.h:211` 'hcMenuScribbleImage::loadFromFile' shadows method with the same name in class 'hcMenuImage'
+- `engine/hcMenu.h:212` 'hcMenuScribbleImage::loadSingleColor' shadows method with the same name in class 'hcMenuImage'
+- `engine/hcMenu.h:254` 'hcCheckbox::initNULL' shadows method with the same name in class 'hcMenuPayload'
+- `engine/hcMenu.h:290` 'hcMenuEntry::initNULL' shadows method with the same name in class 'hcMenuPayload'
+- `engine/hcMenu.h:324` 'hcMenuLooseCollection::initNULL' shadows method with the same name in class 'hcMenuEntry'
+- `engine/hcMenu.h:325` 'hcMenuLooseCollection::init' shadows method with the same name in class 'hcMenuEntry'
+- `engine/hcMenu.h:366` 'hcTable::initNULL' shadows method with the same name in class 'hcMenuEntry'
+- `engine/hcMenu.h:421` 'hcMenu2D::initNULL' shadows method with the same name in class 'hcMenu'
+- `engine/hcMenu.h:422` 'hcMenu2D::clear' shadows method with the same name in class 'hcMenu'
+
+## cppcoreguidelines-special-member-functions (12)
+- `engine/hcMenu.h:16` class 'hcMenuSizeStruct' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:47` class 'hcMenuPayload' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:107` class 'hcSlider' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:128` class 'hcMenuLabel' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:165` class 'hcMenuImage' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:196` class 'hcMenuScribbleImage' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:228` class 'hcCheckbox' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:267` class 'hcMenuEntry' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcMenu.h:310` class 'hcMenuLooseCollection' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:343` class 'hcTable' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcMenu.h:382` class 'hcMenu' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcMenu.h:400` class 'hcMenu2D' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (9)
+- `engine/hcMenu.cpp:811` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcMenu.cpp:814` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcMenu.cpp:816` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcMenu.cpp:817` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcMenu.cpp:1367` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcMenu.cpp:1382` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcMenu.cpp:1389` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcMenu.cpp:1400` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `engine/hcMenu.cpp:1413` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## modernize-redundant-void-arg (7)
+- `engine/hcMenu.h:52` redundant void argument list
+- `engine/hcMenu.h:53` redundant void argument list
+- `engine/hcMenu.h:248` redundant void argument list
+- `engine/hcMenu.h:248` redundant void argument list
+- `engine/hcMenu.cpp:754` redundant void argument list
+- `engine/hcMenu.cpp:754` redundant void argument list
+- `engine/hcMenu.cpp:1301` redundant void argument list
+
+## bugprone-copy-constructor-init (7)
+- `engine/hcMenu.cpp:285` calling a base constructor other than the copy constructor
+- `engine/hcMenu.cpp:425` calling a base constructor other than the copy constructor
+- `engine/hcMenu.cpp:503` calling a base constructor other than the copy constructor
+- `engine/hcMenu.cpp:607` calling a base constructor other than the copy constructor
+- `engine/hcMenu.cpp:747` calling a base constructor other than the copy constructor
+- `engine/hcMenu.cpp:1067` calling a base constructor other than the copy constructor
+- `engine/hcMenu.cpp:2021` calling a base constructor other than the copy constructor
+
+## google-explicit-constructor (6)
+- `engine/hcMenu.h:112` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcMenu.h:137` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcMenu.h:142` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcMenu.h:317` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcMenu.h:362` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcMenu.h:388` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## cert-err33-c (6)
+- `engine/hcMenu.cpp:311` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcMenu.cpp:811` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcMenu.cpp:814` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcMenu.cpp:1367` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcMenu.cpp:1382` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `engine/hcMenu.cpp:1389` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## readability-make-member-function-const (5)
+- `engine/hcMenu.cpp:77` method 'getMinPixWidth' can be made const
+- `engine/hcMenu.cpp:95` method 'getMinPixHeight' can be made const
+- `engine/hcMenu.cpp:100` method 'getMaxPixWidth' can be made const
+- `engine/hcMenu.cpp:108` method 'getMaxPixHeight' can be made const
+- `engine/hcMenu.cpp:2152` method 'getAbsPosMouse' can be made const
+
+## readability-simplify-boolean-expr (5)
+- `engine/hcMenu.cpp:566` redundant boolean literal supplied to boolean operator
+- `engine/hcMenu.cpp:707` redundant boolean literal supplied to boolean operator
+- `engine/hcMenu.cpp:964` redundant boolean literal in conditional assignment
+- `engine/hcMenu.cpp:969` redundant boolean literal in conditional assignment
+- `engine/hcMenu.cpp:1237` redundant boolean literal supplied to boolean operator
+
+## modernize-avoid-c-arrays (3)
+- `engine/hcMenu.cpp:809` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcMenu.cpp:812` do not declare C-style arrays, use 'std::array' instead
+- `engine/hcMenu.cpp:1359` do not declare C-style arrays, use 'std::array' instead
+
+## readability-inconsistent-declaration-parameter-name (2)
+- `engine/hcMenu.h:25` function 'hcMenuSizeStruct::hcMenuSizeStruct' has a definition with different parameter names
+- `engine/hcMenu.h:32` function 'hcMenuSizeStruct::init' has a definition with different parameter names
+
+## clang-analyzer-core.DivideZero (2)
+- `engine/hcMenu.cpp:371` Division by zero
+- `engine/hcMenu.cpp:372` Division by zero
+
+## modernize-use-equals-default (2)
+- `engine/hcMenu.cpp:763` use '= default' to define a trivial destructor
+- `engine/hcMenu.cpp:1074` use '= default' to define a trivial destructor
+
+## bugprone-integer-division (2)
+- `engine/hcMenu.cpp:1240` result of integer division used in a floating point context; possible loss of precision
+- `engine/hcMenu.cpp:1241` result of integer division used in a floating point context; possible loss of precision
+
+## google-build-using-namespace (1)
+- `engine/hcMenu.cpp:10` do not use namespace using-directives; use using-declarations instead
+
+## clang-analyzer-deadcode.DeadStores (1)
+- `engine/hcMenu.cpp:377` Value stored to 'residualPixels' is never read
+
+## cppcoreguidelines-prefer-member-initializer (1)
+- `engine/hcMenu.cpp:760` 'active' should be initialized in a member initializer of the constructor
+
+## bugprone-unhandled-self-assignment (1)
+- `engine/hcMenu.cpp:765` operator=() does not handle self-assignment properly
+
+## readability-convert-member-functions-to-static (1)
+- `engine/hcMenu.cpp:824` method 'redrawImages' can be made static
+
+## modernize-use-auto (1)
+- `engine/hcMenu.cpp:1214` use auto when initializing with a cast to avoid duplicating the type name
+
+## bugprone-branch-clone (1)
+- `engine/hcMenu.cpp:1399` repeated branch body in conditional chain

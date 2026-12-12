@@ -1,0 +1,78 @@
+{
+  "files": [
+    "src/DMagline.h",
+    "src/DMagline.cpp"
+  ],
+  "classes": [
+    "Magline3D"
+  ],
+  "score": 7,
+  "counts": {
+    "medium": 2,
+    "low": 3
+  },
+  "documented": [
+    9,
+    9
+  ],
+  "tests": [
+    "tests/test_DMagline.cpp:9",
+    "tests/test_delaunayTriangulationSpherical.cpp:11",
+    "tests/test_delaunayTriangulationUtils.cpp:8",
+    "tests/support/globals.cpp:20"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S07": 1,
+    "S10": 1,
+    "M08": 1,
+    "L05": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/DMagline.h",
+      "line": 26,
+      "subject": "Magline3D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/DMagline.h",
+      "line": 61,
+      "subject": "Magline3D",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "src/DMagline.h",
+      "line": 29,
+      "subject": "Magline3D",
+      "message": "mutable static data (textureContainer): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/DMagline.h",
+      "line": 61,
+      "subject": "Magline3D",
+      "message": "2 raw pointer parameter(s) in the public API (init(const Vec3D *magdataIn), init(const Vec3D *posdataIn)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/DMagline.cpp",
+      "line": 93,
+      "subject": "DMagline.cpp",
+      "message": "commented-out code L93\u2013L94: delete it (git remembers).",
+      "verify": false
+    }
+  ]
+}

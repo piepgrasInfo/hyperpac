@@ -1,0 +1,94 @@
+{
+  "files": [
+    "src/wrTriangle.h",
+    "src/wrTriangle.cpp"
+  ],
+  "classes": [
+    "hcWrapTriangle"
+  ],
+  "score": 12,
+  "counts": {
+    "medium": 5,
+    "low": 2
+  },
+  "documented": [
+    11,
+    11
+  ],
+  "tests": [
+    "tests/test_wrTriangle.cpp:7"
+  ],
+  "by_id": {
+    "S01": 1,
+    "S07": 1,
+    "S09": 1,
+    "C01": 1,
+    "M03": 2,
+    "L05": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/wrTriangle.h",
+      "line": 43,
+      "subject": "hcWrapTriangle",
+      "message": "rule of five incomplete: user-defined dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/wrTriangle.h",
+      "line": 62,
+      "subject": "hcWrapTriangle",
+      "message": "two-phase initialisation (init(), initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/wrTriangle.h",
+      "line": 46,
+      "subject": "hcWrapTriangle",
+      "message": "4 public data member(s) (in, out, vorout, delPointArray) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/wrTriangle.h",
+      "line": 64,
+      "subject": "hcWrapTriangle",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): triang (L64, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/wrTriangle.cpp",
+      "line": 121,
+      "subject": "wrTriangle.cpp",
+      "message": "1 call(s) to malloc (L121): std::vector / std::make_unique.",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/wrTriangle.cpp",
+      "line": 66,
+      "subject": "wrTriangle.cpp",
+      "message": "14 call(s) to free (L66, L69, L72, L75 \u2026 (+10)): RAII owner instead.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/wrTriangle.cpp",
+      "line": 184,
+      "subject": "wrTriangle.cpp",
+      "message": "commented-out code L184\u2013L191: delete it (git remembers).",
+      "verify": false
+    }
+  ]
+}

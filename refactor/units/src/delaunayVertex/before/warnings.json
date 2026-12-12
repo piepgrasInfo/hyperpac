@@ -1,0 +1,404 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/delaunayVertex.cpp -o <tmp>/delaunayVertex.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 122,
+      "col": 7,
+      "kind": "warning",
+      "message": "\u2018class DelVertPayload\u2019 has virtual functions and accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 133,
+      "col": 7,
+      "kind": "warning",
+      "message": "base class \u2018class DelVertPayload\u2019 has accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 133,
+      "col": 7,
+      "kind": "warning",
+      "message": "\u2018class DelVertPayloadMag\u2019 has virtual functions and accessible non-virtual destructor",
+      "flag": "-Wnon-virtual-dtor",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 20,
+      "col": 1,
+      "kind": "warning",
+      "message": "base class \u2018class Vec3D\u2019 should be explicitly initialized in the copy constructor",
+      "flag": "-Wextra",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 20,
+      "col": 33,
+      "kind": "warning",
+      "message": "unused parameter \u2018other\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 25,
+      "col": 64,
+      "kind": "warning",
+      "message": "declaration of \u2018point2\u2019 shadows a member of \u2018DelVert\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 37,
+      "col": 15,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 25,
+      "col": 46,
+      "kind": "warning",
+      "message": "declaration of \u2018point1\u2019 shadows a member of \u2018DelVert\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 36,
+      "col": 15,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 25,
+      "col": 28,
+      "kind": "warning",
+      "message": "declaration of \u2018point0\u2019 shadows a member of \u2018DelVert\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 35,
+      "col": 15,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 31,
+      "col": 41,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 63,
+      "col": 32,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 67,
+      "col": 29,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class Vec3D*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 70,
+      "col": 36,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 104,
+      "col": 9,
+      "kind": "warning",
+      "message": "deleting object of polymorphic class type \u2018DelVertPayload\u2019 which has non-virtual destructor might cause undefined behavior",
+      "flag": "-Wdelete-non-virtual-dtor",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 131,
+      "col": 29,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class Vec3D*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 133,
+      "col": 34,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 311,
+      "col": 55,
+      "kind": "warning",
+      "message": "declaration of \u2018point2\u2019 shadows a member of \u2018DelVert\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 37,
+      "col": 15,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 311,
+      "col": 36,
+      "kind": "warning",
+      "message": "declaration of \u2018point1\u2019 shadows a member of \u2018DelVert\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 36,
+      "col": 15,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 555,
+      "col": 31,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 562,
+      "col": 87,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 569,
+      "col": 29,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class Vec3D*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 575,
+      "col": 58,
+      "kind": "warning",
+      "message": "unsigned conversion from \u2018int\u2019 to \u2018unsigned int\u2019 changes value from \u2018-1\u2019 to \u20184294967295\u2019",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 575,
+      "col": 90,
+      "kind": "warning",
+      "message": "unsigned conversion from \u2018int\u2019 to \u2018unsigned int\u2019 changes value from \u2018-1\u2019 to \u20184294967295\u2019",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 575,
+      "col": 122,
+      "kind": "warning",
+      "message": "unsigned conversion from \u2018int\u2019 to \u2018unsigned int\u2019 changes value from \u2018-1\u2019 to \u20184294967295\u2019",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 587,
+      "col": 65,
+      "kind": "warning",
+      "message": "unsigned conversion from \u2018int\u2019 to \u2018unsigned int\u2019 changes value from \u2018-1\u2019 to \u20184294967295\u2019",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 587,
+      "col": 97,
+      "kind": "warning",
+      "message": "unsigned conversion from \u2018int\u2019 to \u2018unsigned int\u2019 changes value from \u2018-1\u2019 to \u20184294967295\u2019",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 587,
+      "col": 129,
+      "kind": "warning",
+      "message": "unsigned conversion from \u2018int\u2019 to \u2018unsigned int\u2019 changes value from \u2018-1\u2019 to \u20184294967295\u2019",
+      "flag": "-Wsign-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 601,
+      "col": 41,
+      "kind": "warning",
+      "message": "declaration of \u2018parent\u2019 shadows a member of \u2018DelVertPayload\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 125,
+      "col": 14,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 611,
+      "col": 47,
+      "kind": "warning",
+      "message": "declaration of \u2018parent\u2019 shadows a member of \u2018DelVertPayloadMag\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.h",
+      "line": 125,
+      "col": 14,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 628,
+      "col": 41,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 638,
+      "col": 32,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018class Vec3D*\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 651,
+      "col": 62,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 652,
+      "col": 62,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 653,
+      "col": 62,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 246,
+      "col": 1,
+      "kind": "warning",
+      "message": "control reaches end of non-void function",
+      "flag": "-Wreturn-type",
+      "in_focus": true
+    },
+    {
+      "file": "src/delaunayVertex.cpp",
+      "line": 618,
+      "col": 27,
+      "kind": "warning",
+      "message": "\u2018*this.DelVertPayloadMag::DelVertPayload.DelVertPayload::parent\u2019 is used uninitialized",
+      "flag": "-Wuninitialized",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 35,
+    "errors_target": 0,
+    "warnings_other": 0,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wfloat-conversion": 10,
+      "-Wshadow": 7,
+      "-Wsign-conversion": 6,
+      "-Wold-style-cast": 4,
+      "-Wnon-virtual-dtor": 3,
+      "-Wextra": 1,
+      "-Wunused-parameter": 1,
+      "-Wdelete-non-virtual-dtor": 1,
+      "-Wreturn-type": 1,
+      "-Wuninitialized": 1
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

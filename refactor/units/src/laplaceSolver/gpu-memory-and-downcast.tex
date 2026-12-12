@@ -1,0 +1,145 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/laplaceSolver · 2026-10-04}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} A solve that leaves memory behind, and a cast that is not one}\\[2pt]
+{\large laplaceSolver, LS2 and LS3: the GPU solve's memory, the CPU solver's downcast to EllipticalGrid}
+
+\section{The solver}
+
+\cmd{LaplaceSolver} owns the PFSS model's grid - a \cmd{SphericalGrid}, or an \cmd{EllipticalGrid} for an ellipticity
+other than 1 - and solves Laplace's equation on it by Jacobi sweeps: the photosphere's field fixes the lower shell's
+potential, every sweep computes each inner point from its neighbours, until the largest relative change is below the
+threshold. The build defines \cmd{CUDA}, so \cmd{computeSolution} runs the GPU solver (\cmd{cuda\_laplaceSolver.cu});
+the CPU solver (\cmd{laplaceSolver.cpp}) runs in a build without it. Both solve the same scheme: with the GPU's sine
+in double (LS5, fixed) they agree to $10^{-15}$ on the test grids.
+
+The kernels read the solver itself: \cmd{pushToDevice} copies the whole object to the device (\cmd{d\_solver}), then
+overwrites three of its fields there - the boundary's device array, the grid's device copy, and \cmd{d\_solver}.
+
+\section{LS2, the GPU solve's memory (\cmd{pushToDevice}, \cmd{cuda\_laplaceSolver.cu:451-479})}
+
+\begin{tabularx}{\linewidth}{@{}P{3.0cm}P{4.6cm}L@{}}
+\toprule
+\textbf{Where} & \textbf{What} & \textbf{Seen by, and what it costs}\\
+\midrule
+\cmd{:459} & the boundary's host copy, \cmd{new hcFloat[]} of width $\times$ height, is never deleted & LeakSanitizer: 6400 bytes
+on the test grid's 40 $\times$ 20 - 8 bytes per boundary pixel, every solve, and a batch solves ten times in one process
+(\cmd{pfssSolution\_batches.cpp:463-468})\\
+\cmd{:456} & the solver's device copy, \cmd{cudaMalloc}'d with \cmd{sizeof(LaplaceSolver)}, is never freed & compute-sanitizer
+(the grids unit): 56 bytes of device memory per solve; pinned by a test, \cmd{TheSolversDeviceCopy}\-\cmd{OutlivesTheSolve}\\
+\cmd{:473-474} & \cmd{uint null = 0;} copied with \cmd{sizeof(uint *)}: 8 bytes from a 4-byte variable & by reading -
+\cmd{libcudart} is not instrumented. Four bytes of the host's stack go into the device copy's \cmd{d\_solver}, which
+no kernel reads\\
+\bottomrule
+\end{tabularx}
+
+\textbf{The cause} is one design: the device gets a byte copy of a host object that has a destructor and owns a grid.
+Nothing frees that copy because nothing on the host owns it, and the one field that points at itself has to be
+patched by hand. The same design keeps the solver's grid a raw owning pointer: device code cannot call
+\cmd{std::unique\_ptr}'s accessors, so a \cmd{unique\_ptr} member could not be read by the kernels.
+
+\begin{note}
+\textbf{CUDA does start under AddressSanitizer} with \cmd{ASAN\_OPTIONS=protect\_shadow\_gap=0}, which the project
+already sets: a probe ran the GPU solve under ASan, and LeakSanitizer reported the boundary's copy, \cmd{6400 byte(s)
+leaked in 1 allocation(s)} at \cmd{pushToDevice}, \cmd{:459}. The project's device tests skip under the sanitizers
+today; the fix can be checked there.
+\end{note}
+
+\newpage
+\section{The proposed fix for LS2: a device view the kernels take by value}
+
+\begin{Verbatim}
+struct LaplaceSolverView            // what the kernels read: trivially copyable
+{
+    SphericalGrid *grid  = nullptr; // the grid's device copy
+    const hcFloat *image = nullptr; // the boundary on the device, row by row from the south
+};
+static_assert(std::is_trivially_copyable_v<LaplaceSolverView>);
+
+__global__ void kernel_iterate_elliptic(LaplaceSolverView solver, uint prevBlocks);
+\end{Verbatim}
+
+\begin{itemize}
+\item \textbf{No device copy of the solver at all.} A kernel's parameters are passed by value in the launch, so the
+  view needs no allocation - nothing to free, nothing to patch. \cmd{d\_solver} and its 8-byte copy go.
+\item \textbf{The boundary on the device owned by the solver}: a \cmd{std::unique\_ptr<hcFloat, CudaFree>}, freed by
+  \cmd{clear\_GPU} and by the destructor, reporting a failure as LS4's fix does. Its host copy a
+  \cmd{std::vector<hcFloat>} that ends with \cmd{pushToDevice}.
+\item \textbf{The grid a \cmd{std::unique\_ptr<SphericalGrid>}}: once the device reads the view, not the solver, the
+  solver is a plain host object - its moves generated, rule of zero. Eleven lines take \cmd{.get()}, casts to
+  \cmd{EllipticalGrid} and raw pointers: \cmd{pfssSolution.cpp} (5), \cmd{magMapping.cpp} (4),
+  \cmd{DMagMapping.cpp}, \cmd{XuBorovskyCompare.cpp}; the other callers read through \cmd{->} and \cmd{*}.
+\end{itemize}
+
+\textbf{Tests:} a GPU solve under ASan with no leak; the view's \cmd{static\_assert}; compute-sanitizer's leak check
+over the solver's tests clean; the solutions unchanged to the last digit (the GPU tests' pinned sums).
+\textbf{Cost:} the four kernels' first parameter, \cmd{pushToDevice}, \cmd{clear\_GPU}; the device members
+\cmd{d\_solver} and \cmd{d\_image} become private. No change outside the unit but the eleven \cmd{.get()}.
+
+\section{LS3, the CPU solver's downcast (\cmd{computeLowerBoundary\_CPU}, \cmd{laplaceSolver.cpp:500})}
+
+\begin{Verbatim}
+EllipticalGrid &gr = *(EllipticalGrid*)grid;        // a SphericalGrid for an ellipticity of 1
+\end{Verbatim}
+
+The C-style cast is a \cmd{static\_cast} to a derived class. For an ellipticity of 1 the object is a plain
+\cmd{SphericalGrid}, and binding it as an \cmd{EllipticalGrid} is undefined behaviour ([expr.static.cast]). The function
+reads only the base's members - \cmd{pos}, \cmd{psi}, the sizes - so today's compilers produce the right numbers, and
+the GPU's kernel has no cast at all. But UBSan stops the CPU solver on its first step:
+
+\begin{Verbatim}
+src/laplaceSolver.cpp:500:24: runtime error: downcast of address 0x7c4e8abe0800
+which does not point to an object of type 'EllipticalGrid'
+\end{Verbatim}
+
+so the CPU solver cannot be run under the sanitizers at all: its tests skip there, and the sweeps' threads are not
+checked by them either.
+
+\textbf{The proposed fix:} \cmd{SphericalGrid \&gr = *grid;} - one line; the function needs nothing of the derived
+class. \textbf{Tests:} the CPU solver's tests stop skipping under ASan and UBSan; their pinned sums stay to the last
+digit. \textbf{Cost:} one line, no API.
+
+\section{Until then}
+
+LS2 is pinned by \cmd{TheSolversDeviceCopyOutlivesTheSolve}; the host copy's leak shows only under LeakSanitizer,
+which the device tests do not run under. LS3 is named in the CPU tests' skip under the sanitizers. Both are marked in
+the code where they act, and open in \cmd{refactor/BUGS.md}.
+
+\end{document}

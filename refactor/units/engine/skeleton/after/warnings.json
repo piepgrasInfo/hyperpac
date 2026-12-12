@@ -1,0 +1,33 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/skeleton.cpp -o <tmp>/skeleton.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcCamera.h",
+      "line": 93,
+      "col": 53,
+      "kind": "warning",
+      "message": "declaration of \u2018pos\u2019 shadows a member of \u2018hcCameraND<dim>\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcCamera.h",
+      "line": 28,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    }
+  ],
+  "counts": {
+    "warnings_target": 0,
+    "errors_target": 0,
+    "warnings_other": 1,
+    "errors_other": 0,
+    "by_flag_target": {}
+  },
+  "how": "Makefile dry run",
+  "generated_tu": false
+}

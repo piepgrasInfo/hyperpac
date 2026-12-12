@@ -1,0 +1,74 @@
+{
+  "files": [
+    "engine/hcScene2D.h",
+    "engine/hcScene2D.cpp"
+  ],
+  "classes": [
+    "hcScene2D"
+  ],
+  "score": 5,
+  "counts": {
+    "low": 5
+  },
+  "documented": [
+    9,
+    9
+  ],
+  "tests": [
+    "tests/test_hcScene2D.cpp:14"
+  ],
+  "by_id": {
+    "C02": 1,
+    "C05": 1,
+    "M08": 1,
+    "D02": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 75,
+      "subject": "hcScene2D",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 53,
+      "subject": "hcScene2D",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (objectClicked, isOccupied, lastOccSlot) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 53,
+      "subject": "hcScene2D",
+      "message": "1 raw pointer parameter(s) in the public API (objectClicked(hcDObject2D *&objectHit)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/hcScene2D.h",
+      "line": 81,
+      "subject": "hcScene2D",
+      "message": "2 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcScene2D.cpp",
+      "line": 47,
+      "subject": "hcScene2D::draw",
+      "message": "102-line function.",
+      "verify": false
+    }
+  ]
+}

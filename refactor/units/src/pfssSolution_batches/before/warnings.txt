@@ -1,0 +1,42 @@
+# src/pfssSolution_batches
+# from: compile_commands.json
+$ g++ -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c src/pfssSolution_batches.cpp -o <tmp>/pfssSolution_batches.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./src/pfssSolution.h:8,
+                 from src/pfssSolution_batches.cpp:1:
+src/pfssSolution_batches.cpp:164:108: warning: declaration of ‘method’ shadows a member of ‘PFSSsolution’ [-Wshadow]
+  164 | bool PFSSsolution::batchFootpointAnalysis(      const string &inDir, hcFloat r_ss, uint compResR, methodID method,
+      |                                                                                                   ~~~~~~~~~^~~~~~
+   26 |         methodID method;                                /*!< \brief SHC, numeric spheric or numeric elliptic                                            */
+      |                  ^~~~~~
+src/pfssSolution_batches.cpp:382:42: warning: unused parameter ‘compThetaRes’ [-Wunused-parameter]
+  382 |                 uint compRadialRes, uint compThetaRes, uint compPhiRes, bool rDistribution, hcFloat geomIncFactor,
+      |                                     ~~~~~^~~~~~~~~~~~
+src/pfssSolution_batches.cpp:382:61: warning: unused parameter ‘compPhiRes’ [-Wunused-parameter]
+  382 |                 uint compRadialRes, uint compThetaRes, uint compPhiRes, bool rDistribution, hcFloat geomIncFactor,
+      |                                                        ~~~~~^~~~~~~~~~
+src/pfssSolution_batches.cpp:382:78: warning: unused parameter ‘rDistribution’ [-Wunused-parameter]
+  382 |                 uint compRadialRes, uint compThetaRes, uint compPhiRes, bool rDistribution, hcFloat geomIncFactor,
+      |                                                                         ~~~~~^~~~~~~~~~~~~
+src/pfssSolution_batches.cpp:382:101: warning: unused parameter ‘geomIncFactor’ [-Wunused-parameter]
+  382 |                 uint compRadialRes, uint compThetaRes, uint compPhiRes, bool rDistribution, hcFloat geomIncFactor,
+src/pfssSolution_batches.cpp:477:69: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  477 |                 uint numR                       = (upperR - lowerR) / minLowerDist;
+      |                                                   ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+src/pfssSolution_batches.cpp:436:96: warning: unused parameter ‘compPhiRes’ [-Wunused-parameter]
+  436 | void PFSSsolution::compareRdist(const char *inDir, uint compRadialRes, uint compThetaRes, uint compPhiRes,
+      |                                                                                           ~~~~~^~~~~~~~~~
+src/pfssSolution_batches.cpp:603:84: warning: unused parameter ‘compThetaRes’ [-Wunused-parameter]
+  603 | void PFSSsolution::paramStudyThresh(const char *filename, uint compRadialRes, uint compThetaRes, uint compPhiRes,
+      |                                                                               ~~~~~^~~~~~~~~~~~
+src/pfssSolution_batches.cpp:603:103: warning: unused parameter ‘compPhiRes’ [-Wunused-parameter]
+  603 | void PFSSsolution::paramStudyThresh(const char *filename, uint compRadialRes, uint compThetaRes, uint compPhiRes,
+      |                                                                                                  ~~~~~^~~~~~~~~~
+src/pfssSolution_batches.cpp:645:78: warning: unused parameter ‘compThetaRes’ [-Wunused-parameter]
+  645 | void PFSSsolution::paramStudyRss(const char *inDir, uint compRadialRes, uint compThetaRes, uint compPhiRes,
+      |                                                                         ~~~~~^~~~~~~~~~~~
+src/pfssSolution_batches.cpp:645:97: warning: unused parameter ‘compPhiRes’ [-Wunused-parameter]
+  645 | void PFSSsolution::paramStudyRss(const char *inDir, uint compRadialRes, uint compThetaRes, uint compPhiRes,
+      |                                                                                            ~~~~~^~~~~~~~~~
+
+check: 11 warning(s), 0 error(s) in the target files; 7 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

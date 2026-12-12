@@ -1,0 +1,1393 @@
+{
+  "files": [
+    "engine/hcMenu.h",
+    "engine/hcMenu.cpp"
+  ],
+  "classes": [
+    "hcMenuSizeStruct",
+    "hcMenuPayload",
+    "hcSlider",
+    "hcMenuLabel",
+    "hcMenuImage",
+    "hcMenuScribbleImage",
+    "hcCheckbox",
+    "hcMenuEntry",
+    "hcMenuLooseCollection",
+    "hcTable",
+    "hcMenu",
+    "hcMenu2D"
+  ],
+  "score": 223,
+  "counts": {
+    "medium": 61,
+    "low": 81,
+    "high": 4,
+    "info": 1
+  },
+  "documented": [
+    86,
+    225
+  ],
+  "tests": [
+    "tests/test_drawfunc.cpp:12",
+    "tests/test_hcMenu.cpp:14",
+    "tests/support/globals.cpp:14"
+  ],
+  "by_id": {
+    "S01": 14,
+    "S04": 5,
+    "S07": 12,
+    "S08": 10,
+    "S09": 12,
+    "C01": 3,
+    "D01": 24,
+    "C05": 7,
+    "S02": 6,
+    "S06": 8,
+    "C03": 3,
+    "S10": 2,
+    "M01": 3,
+    "M08": 3,
+    "S05": 1,
+    "C02": 1,
+    "D05": 1,
+    "L02": 1,
+    "D04": 1,
+    "M04": 2,
+    "L06": 14,
+    "L11": 6,
+    "L01": 1,
+    "M03": 1,
+    "M02": 1,
+    "M05": 1,
+    "M07": 1,
+    "L04": 1,
+    "L13": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 16,
+      "subject": "hcMenuSizeStruct",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 24,
+      "subject": "hcMenuSizeStruct",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 30,
+      "subject": "hcMenuSizeStruct",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 19,
+      "subject": "hcMenuSizeStruct",
+      "message": "3 fundamental/pointer member(s) without default member initializer (aspectRatio, maxRelWidth, minRelWidth): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 19,
+      "subject": "hcMenuSizeStruct",
+      "message": "3 public data member(s) (aspectRatio, maxRelWidth, minRelWidth) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 34,
+      "subject": "hcMenuSizeStruct",
+      "message": "4 member function(s) look const-correct but are not declared const (verify each): getMinPixWidth (L34, body reads only), getMinPixHeight (L37, body reads only), getMaxPixWidth (L40, body reads only), getMaxPixHeight (L43, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 16,
+      "subject": "hcMenuSizeStruct",
+      "message": "class hcMenuSizeStruct has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 25,
+      "subject": "hcMenuSizeStruct",
+      "message": "6/15 public members undocumented: hcMenuSizeStruct (L25), ~hcMenuSizeStruct (L26), operator= (L28), initNULL (L30), clear (L31), init (L32).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 47,
+      "subject": "hcMenuPayload",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 57,
+      "subject": "hcMenuPayload",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 62,
+      "subject": "hcMenuPayload",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 50,
+      "subject": "hcMenuPayload",
+      "message": "5 public data member(s) (position, size, externPrepare, externUpdate, imgDraw) next to 17 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 94,
+      "subject": "hcMenuPayload",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): getRelWidth_act (L94, body reads only), getRelHeight_act (L97, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 71,
+      "subject": "hcMenuPayload",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn, checkSizes) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 47,
+      "subject": "hcMenuPayload",
+      "message": "class hcMenuPayload has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 56,
+      "subject": "hcMenuPayload",
+      "message": "11/26 public members undocumented: hcMenuPayload (L56), hcMenuPayload (L57), ~hcMenuPayload (L58), operator= (L60), initNULL (L62), clear (L63), init (L64), action (L66), incrementVerticallScroll (L81), incrementHorizontalScroll (L83), dump (L104).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 107,
+      "subject": "hcSlider",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 112,
+      "subject": "hcSlider",
+      "message": "constructor `hcSlider(float pos=0.0)` is callable with one argument and not `explicit`: `hcSlider x = pos;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 118,
+      "subject": "hcSlider",
+      "message": "4 virtual function(s) in a derived class without `override` (clear, action, draw, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 118,
+      "subject": "hcSlider",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 110,
+      "subject": "hcSlider",
+      "message": "1 fundamental/pointer member(s) without default member initializer (pos): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 110,
+      "subject": "hcSlider",
+      "message": "1 public data member(s) (pos) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 119,
+      "subject": "hcSlider",
+      "message": "1 member function(s) use no instance state (initNULL (L119)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 107,
+      "subject": "hcSlider",
+      "message": "class hcSlider has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 110,
+      "subject": "hcSlider",
+      "message": "9/11 public members undocumented: pos (L110), ~hcSlider (L114), operator= (L116), clear (L118), initNULL (L119), init (L120), action (L122), draw (L123), dump (L125).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 128,
+      "subject": "hcMenuLabel",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 137,
+      "subject": "hcMenuLabel",
+      "message": "constructor `hcMenuLabel(uint bgColor=char2RGBA8(0, 0, 0, 0), uint textColor=char2RGBA8(255, 255, 255, 255))` is callable with one argument and not `explicit`: `hcMenuLabel x = bgColor;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 142,
+      "subject": "hcMenuLabel",
+      "message": "constructor `hcMenuLabel(const char *text, uint bgColor=char2RGBA8(0, 0, 0, 0), uint textColor=char2RGBA8(255, 255, 255, 255))` is callable with one argument and not `explicit`: `hcMenuLabel x = text;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 147,
+      "subject": "hcMenuLabel",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 140,
+      "subject": "hcMenuLabel",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 149,
+      "subject": "hcMenuLabel",
+      "message": "5 virtual function(s) in a derived class without `override` (clear, action, hasToBeRedrawn, draw, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 149,
+      "subject": "hcMenuLabel",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 132,
+      "subject": "hcMenuLabel",
+      "message": "3 fundamental/pointer member(s) without default member initializer (bgColor, textColor, text): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 132,
+      "subject": "hcMenuLabel",
+      "message": "3 public data member(s) (bgColor, textColor, text) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 131,
+      "subject": "hcMenuLabel",
+      "message": "mutable static data (font): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 154,
+      "subject": "hcMenuLabel",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn, setText) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcMenu.h",
+      "line": 135,
+      "subject": "hcMenuLabel",
+      "message": "owning raw pointer member(s): text (char *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 128,
+      "subject": "hcMenuLabel",
+      "message": "class hcMenuLabel has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 131,
+      "subject": "hcMenuLabel",
+      "message": "14/17 public members undocumented: font (L131), bgColor (L132), textColor (L133), text (L135), hcMenuLabel (L142), ~hcMenuLabel (L145), operator= (L147), clear (L149), initNULL (L150), init (L151), action (L153), hasToBeRedrawn (L154) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 165,
+      "subject": "hcMenuImage",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 178,
+      "subject": "hcMenuImage",
+      "message": "4 virtual function(s) in a derived class without `override` (clear, hasToBeRedrawn, draw, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 177,
+      "subject": "hcMenuImage",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 169,
+      "subject": "hcMenuImage",
+      "message": "1 fundamental/pointer member(s) without default member initializer (actual): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 168,
+      "subject": "hcMenuImage",
+      "message": "2 public data member(s) (original, actual) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 181,
+      "subject": "hcMenuImage",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn, loadFromFile) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 165,
+      "subject": "hcMenuImage",
+      "message": "class hcMenuImage has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 168,
+      "subject": "hcMenuImage",
+      "message": "10/14 public members undocumented: original (L168), actual (L169), hcMenuImage (L171), hcMenuImage (L172), ~hcMenuImage (L173), operator= (L175), initNULL (L177), clear (L178), init (L179), dump (L193).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 196,
+      "subject": "hcMenuScribbleImage",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 208,
+      "subject": "hcMenuScribbleImage",
+      "message": "4 virtual function(s) in a derived class without `override` (clear, hasToBeRedrawn, draw, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 207,
+      "subject": "hcMenuScribbleImage",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 199,
+      "subject": "hcMenuScribbleImage",
+      "message": "1 public data member(s) (scribbles) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 207,
+      "subject": "hcMenuScribbleImage",
+      "message": "1 member function(s) use no instance state (initNULL (L207)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 211,
+      "subject": "hcMenuScribbleImage",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadFromFile, removeScribble, extractScribble, hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 196,
+      "subject": "hcMenuScribbleImage",
+      "message": "class hcMenuScribbleImage has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 199,
+      "subject": "hcMenuScribbleImage",
+      "message": "13/16 public members undocumented: scribbles (L199), hcMenuScribbleImage (L201), hcMenuScribbleImage (L202), ~hcMenuScribbleImage (L203), operator= (L205), initNULL (L207), clear (L208), init (L209), loadFromFile (L211), loadSingleColor (L212), hasToBeRedrawn (L222), draw (L223) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 228,
+      "subject": "hcCheckbox",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 249,
+      "subject": "hcCheckbox",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 253,
+      "subject": "hcCheckbox",
+      "message": "5 virtual function(s) in a derived class without `override` (clear, action, hasToBeRedrawn, draw, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 253,
+      "subject": "hcCheckbox",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 242,
+      "subject": "hcCheckbox",
+      "message": "3 fundamental/pointer member(s) without default member initializer (active, checked, checked_last): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 242,
+      "subject": "hcCheckbox",
+      "message": "3 public data member(s) (active, checked, checked_last) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 231,
+      "subject": "hcCheckbox",
+      "message": "mutable static data (imageUnchecked, imageChecked, drawImageUnchecked, drawImageChecked, imageOutputWidthUnchecked, imageOutputHeightUnchecked): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 254,
+      "subject": "hcCheckbox",
+      "message": "1 member function(s) use no instance state (initNULL (L254)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 259,
+      "subject": "hcCheckbox",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 255,
+      "subject": "hcCheckbox",
+      "message": "1 raw pointer parameter(s) in the public API (init(bool *checked)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 228,
+      "subject": "hcCheckbox",
+      "message": "class hcCheckbox has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 240,
+      "subject": "hcCheckbox",
+      "message": "12/25 public members undocumented: sizeChange (L240), hcCheckbox (L248), ~hcCheckbox (L249), operator= (L251), clear (L253), initNULL (L254), init (L255), action (L257), redrawImages (L258), hasToBeRedrawn (L259), draw (L260), dump (L262).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 267,
+      "subject": "hcMenuEntry",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 291,
+      "subject": "hcMenuEntry",
+      "message": "4 virtual function(s) in a derived class without `override` (clear, incrementVerticallScroll, incrementHorizontalScroll, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 289,
+      "subject": "hcMenuEntry",
+      "message": "two-phase initialisation (init(), initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 271,
+      "subject": "hcMenuEntry",
+      "message": "9 fundamental/pointer member(s) without default member initializer (activeCursor, scrollVert, scrollHorz, relPosSBVert, relPosSBHor, relPosSBVertLast, relPosSBHorLast, pixWidthSBVert \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 270,
+      "subject": "hcMenuEntry",
+      "message": "13 public data member(s) (payloads, activeCursor, scrollVert, scrollHorz, relPosSBVert, relPosSBHor \u2026) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 293,
+      "subject": "hcMenuEntry",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): getRelWidth_real (L293, body reads only), getRelHeight_real (L296, body reads only), getRelWidth_scroll (L301, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 267,
+      "subject": "hcMenuEntry",
+      "message": "class hcMenuEntry has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 286,
+      "subject": "hcMenuEntry",
+      "message": "13/28 public members undocumented: hcMenuEntry (L286), ~hcMenuEntry (L287), init (L289), initNULL (L290), clear (L291), determineScrollability (L299), getRelHeight_scroll (L300), getRelWidth_scroll (L301), incrementVerticallScroll (L302), incrementHorizontalScroll (L303), printVerticalScrollbar (L304), printHorizontalScrollbar (L305) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 310,
+      "subject": "hcMenuLooseCollection",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 317,
+      "subject": "hcMenuLooseCollection",
+      "message": "constructor `hcMenuLooseCollection(uint numPayloads)` is callable with one argument and not `explicit`: `hcMenuLooseCollection x = numPayloads;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 319,
+      "subject": "hcMenuLooseCollection",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 323,
+      "subject": "hcMenuLooseCollection",
+      "message": "6 virtual function(s) in a derived class without `override` (clear, action, determineRequiredSize, hasToBeRedrawn, draw, dump): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 323,
+      "subject": "hcMenuLooseCollection",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 313,
+      "subject": "hcMenuLooseCollection",
+      "message": "1 fundamental/pointer member(s) without default member initializer (relLabelHeight): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 313,
+      "subject": "hcMenuLooseCollection",
+      "message": "1 public data member(s) (relLabelHeight) next to 10 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 331,
+      "subject": "hcMenuLooseCollection",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 310,
+      "subject": "hcMenuLooseCollection",
+      "message": "class hcMenuLooseCollection has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 317,
+      "subject": "hcMenuLooseCollection",
+      "message": "13/16 public members undocumented: hcMenuLooseCollection (L317), ~hcMenuLooseCollection (L319), operator= (L321), clear (L323), initNULL (L324), init (L325), action (L327), determineRequiredSize (L329), hasToBeRedrawn (L331), draw (L333), appendPayload (L335), removePayload (L337) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "engine/hcMenu.h",
+      "line": 343,
+      "subject": "hcTable",
+      "message": "rule of five incomplete: user-defined dtor; missing copy_assign/copy_ctor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 362,
+      "subject": "hcTable",
+      "message": "constructor `hcTable(bool tester)` is callable with one argument and not `explicit`: `hcTable x = tester;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 367,
+      "subject": "hcTable",
+      "message": "7 virtual function(s) in a derived class without `override` (clear, action, hasToBeRedrawn, draw, determineRequiredSize, clickHitPayload): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 365,
+      "subject": "hcTable",
+      "message": "two-phase initialisation (init(), initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 346,
+      "subject": "hcTable",
+      "message": "12 fundamental/pointer member(s) without default member initializer (padding, numRows, numCols, pixWidthCellsReq, pixHeightCellsReq, pixWidthColsReq, pixHeightRowsReq, pixWidthColsActual \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 346,
+      "subject": "hcTable",
+      "message": "12 public data member(s) (padding, numRows, numCols, pixWidthCellsReq, pixHeightCellsReq, pixWidthColsReq \u2026) next to 11 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 370,
+      "subject": "hcTable",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (hasToBeRedrawn) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcMenu.h",
+      "line": 349,
+      "subject": "hcTable",
+      "message": "owning raw pointer member(s): pixWidthCellsReq (uint **), pixHeightCellsReq (uint **), pixWidthColsReq (uint *), pixHeightRowsReq (uint *), pixWidthColsActual (uint *), pixHeightRowsActual (uint *), colspan (uint **), rowspan (uint **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 343,
+      "subject": "hcTable",
+      "message": "class hcTable has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 347,
+      "subject": "hcTable",
+      "message": "15/26 public members undocumented: numRows (L347), hcTable (L360), hcTable (L362), ~hcTable (L363), init (L365), initNULL (L366), clear (L367), action (L369), hasToBeRedrawn (L370), draw (L371), determineRequiredSize (L372), determinePayloadPositions (L373) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 382,
+      "subject": "hcMenu",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 388,
+      "subject": "hcMenu",
+      "message": "constructor `hcMenu(hcMenuEntry *root=NULL)` is callable with one argument and not `explicit`: `hcMenu x = root;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 392,
+      "subject": "hcMenu",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 390,
+      "subject": "hcMenu",
+      "message": "virtual destructor but no other virtual member and nothing derives from hcMenu in the project: the class is not polymorphic; drop `virtual` (keeps the type trivially destructible-friendly) or document the intended inheritance.",
+      "verify": true
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 394,
+      "subject": "hcMenu",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 385,
+      "subject": "hcMenu",
+      "message": "2 fundamental/pointer member(s) without default member initializer (root, activeCursor): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 385,
+      "subject": "hcMenu",
+      "message": "2 public data member(s) (root, activeCursor) next to 3 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "engine/hcMenu.h",
+      "line": 385,
+      "subject": "hcMenu",
+      "message": "owning raw pointer member(s): root (hcMenuEntry *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 396,
+      "subject": "hcMenu",
+      "message": "1 raw pointer parameter(s) in the public API (init(hcMenuEntry *root)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 382,
+      "subject": "hcMenu",
+      "message": "class hcMenu has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 390,
+      "subject": "hcMenu",
+      "message": "5/9 public members undocumented: ~hcMenu (L390), operator= (L392), initNULL (L394), clear (L395), init (L396).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 400,
+      "subject": "hcMenu2D",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 421,
+      "subject": "hcMenu2D",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 403,
+      "subject": "hcMenu2D",
+      "message": "7 fundamental/pointer member(s) without default member initializer (pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, window, frameID, canvasID): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 403,
+      "subject": "hcMenu2D",
+      "message": "9 public data member(s) (pixWidthReq, pixHeightReq, pixWidthActual, pixHeightActual, relPosition, font \u2026) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 426,
+      "subject": "hcMenu2D",
+      "message": "1 class-type parameter(s) passed by value (draw(GLuint programID)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 423,
+      "subject": "hcMenu2D",
+      "message": "2 raw pointer parameter(s) in the public API (init(hcMenuEntry *root), init(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 400,
+      "subject": "hcMenu2D",
+      "message": "class hcMenu2D has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 403,
+      "subject": "hcMenu2D",
+      "message": "18/22 public members undocumented: pixWidthReq (L403), pixHeightReq (L404), pixWidthActual (L405), pixHeightActual (L406), relPosition (L407), font (L408), window (L409), frameID (L411), canvasID (L412), hcMenu2D (L416), ~hcMenu2D (L417), operator= (L419) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 425,
+      "subject": "hcMenu2D",
+      "message": "2 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (draw, draw).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 1,
+      "subject": "hcMenu.h",
+      "message": "include guard `MENU_H` does not contain the file name `hcMenu`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/hcMenu.h",
+      "line": 1,
+      "subject": "hcMenu.h",
+      "message": "no `\\file` block although the header declares 3 free function(s) (initLabelFont, initCheckboxImages, freeCheckboxImages): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 388,
+      "subject": "hcMenu.h",
+      "message": "1 use(s) of NULL: `nullptr` (L388).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 74,
+      "subject": "hcMenu.h",
+      "message": "marker: TODO: this should be guaranteed to return an array with dimensions width*height",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 271,
+      "subject": "hcMenu.h",
+      "message": "marker: TODO: move this down to MenuPayload       */",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 77,
+      "subject": "hcMenuPayload::clickHitPayload",
+      "message": "2 bool parameters (clickHitVerticalScrollbar, clickHitHorizontalScrollbar).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 248,
+      "subject": "hcCheckbox::hcCheckbox",
+      "message": "2 bool parameters (checked, active).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.h",
+      "line": 374,
+      "subject": "hcTable::clickHitPayload",
+      "message": "2 bool parameters (clickHitVerticalScrollbar, clickHitHorizontalScrollbar).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/hcMenu.cpp",
+      "line": 10,
+      "subject": "hcMenu.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "engine/hcMenu.cpp",
+      "line": 311,
+      "subject": "hcMenu.cpp",
+      "message": "6 call(s) to sprintf (L311, L811, L814, L1367 \u2026 (+2)): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcMenu.cpp",
+      "line": 327,
+      "subject": "hcMenu.cpp",
+      "message": "16 `new` and 15 `delete` expression(s) (L327, L1394, L1400, L1413, L1442, L1443 \u2026 (+25)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 150,
+      "subject": "hcMenu.cpp",
+      "message": "24 use(s) of NULL: `nullptr` (L150, L151, L255, L320 \u2026 (+20)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "engine/hcMenu.cpp",
+      "line": 341,
+      "subject": "hcMenu.cpp",
+      "message": "15 C-style cast(s) (L341, L549, L559, L977 \u2026 (+11)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "M07",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 809,
+      "subject": "hcMenu.cpp",
+      "message": "3 fixed char buffer(s) (L809, L812, L1359): std::string / std::array<char, N>.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 193,
+      "subject": "hcMenu.cpp",
+      "message": "43 write(s) to std streams outside dump/print functions (L193, L204, L227, L244, L249, L361 \u2026 (+37)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 261,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 311,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO: init",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 484,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 505,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 519,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 893,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1049,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1394,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO: new bool creates memory leak",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1598,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO: weg?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1606,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO: weg?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1894,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO: here you have to take care of padding and stuff, the code above only identifies the correct ce",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1943,
+      "subject": "hcMenu.cpp",
+      "message": "marker: TODO!\\n\");",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "engine/hcMenu.cpp",
+      "line": 429,
+      "subject": "hcMenu.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (19, L429, L449, L506, L520 \u2026 (+15)).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 233,
+      "subject": "hcMenuPayload::clickHitPayload",
+      "message": "2 bool parameters (clickHitVerticalScrollbar, clickHitHorizontalScrollbar): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 754,
+      "subject": "hcCheckbox::hcCheckbox",
+      "message": "2 bool parameters (checked, active): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1648,
+      "subject": "hcTable::hasToBeRedrawn",
+      "message": "162-line function.",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcMenu.cpp",
+      "line": 1817,
+      "subject": "hcTable::clickHitPayload",
+      "message": "2 bool parameters (clickHitVerticalScrollbar, clickHitHorizontalScrollbar): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    }
+  ]
+}

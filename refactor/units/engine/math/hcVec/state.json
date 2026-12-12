@@ -1,0 +1,128 @@
+{
+  "unit": "engine/math/hcVec",
+  "files": [
+    "engine/math/hcVec.h",
+    "engine/math/hcVec.cpp"
+  ],
+  "classes": [
+    "Vec",
+    "Vec2D",
+    "Vec3D",
+    "Vec4D",
+    "Vec5D"
+  ],
+  "status": "done",
+  "created": "2026-09-26T15:57:55",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-26T16:05:40",
+      "label": "",
+      "head": "06bc5c8",
+      "dirty_files": 2,
+      "audit": {
+        "score": 64,
+        "high": 0,
+        "medium": 18,
+        "low": 28,
+        "info": 0,
+        "documented": 39,
+        "public_total": 89,
+        "tests": [
+          "tests/test_hcConstants.cpp:102",
+          "tests/test_negotiator.cpp:97",
+          "tests/test_solarRotation.cpp:45"
+        ]
+      },
+      "warnings": {
+        "target": 55,
+        "other": 77,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 49,
+          "-Wold-style-cast": 4,
+          "-Wuseless-cast": 1,
+          "-Wunused-variable": 1
+        }
+      },
+      "tidy": {
+        "total": 104,
+        "by_check": {
+          "misc-const-correctness": 36,
+          "modernize-use-nodiscard": 19,
+          "modernize-use-equals-default": 10,
+          "cppcoreguidelines-narrowing-conversions": 10,
+          "cppcoreguidelines-avoid-magic-numbers": 6,
+          "cppcoreguidelines-special-member-functions": 5,
+          "google-explicit-constructor": 5,
+          "readability-inconsistent-declaration-parameter-name": 3,
+          "modernize-deprecated-headers": 3,
+          "modernize-use-bool-literals": 2,
+          "modernize-use-using": 1,
+          "cppcoreguidelines-macro-usage": 1,
+          "modernize-avoid-c-arrays": 1,
+          "clang-analyzer-deadcode.DeadStores": 1,
+          "performance-unnecessary-value-param": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 221,
+        "by_category": {
+          "config": 2,
+          "stale-doc": 29,
+          "incomplete": 83,
+          "undocumented": 107
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-26T17:28:23",
+      "label": "",
+      "head": "0c06f78",
+      "dirty_files": 3,
+      "audit": {
+        "score": 16,
+        "high": 0,
+        "medium": 4,
+        "low": 8,
+        "info": 0,
+        "documented": 72,
+        "public_total": 72,
+        "tests": [
+          "tests/test_hcConstants.cpp:102",
+          "tests/test_hcVec.cpp:24",
+          "tests/test_negotiator.cpp:97",
+          "tests/test_solarRotation.cpp:45"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 5,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 10,
+        "by_check": {
+          "google-explicit-constructor": 4,
+          "cppcoreguidelines-avoid-magic-numbers": 3,
+          "modernize-return-braced-init-list": 2,
+          "modernize-avoid-c-arrays": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "0c06f78"
+  ],
+  "notes": "",
+  "updated": "2026-09-26T17:31:40"
+}

@@ -1,0 +1,49 @@
+# doxygen warnings for src/delaunayTriangulationUtils.h, src/delaunayTriangulationUtils.cpp: 37 (config 2, incomplete 6, other 1, undocumented 28)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (28)
+- `src/delaunayTriangulationUtils.h:22` Member idCounter (variable) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:31` Member DelPoint(const Vec3D &pos, uint classID) (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:32` Member DelPoint(const DelPoint &other) (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:33` Member DelPoint(const Vec3D &pos, const Vec3D &magVec) (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:34` Member DelPoint(Vec3D *pos) (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:37` Member init(const Vec3D &pos, DelPointPayload *payload) (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:38` Member clear() (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:39` Member initNULL() (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:40` Member copy(const DelPoint &other) (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:42` Member operator==(const DelPoint &other) const (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:52` Member isOnList(DelPoint **list, uint numElements) (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:56` Member resetID() (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:58` Member dump() const (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:60` Member dumpToFile(FILE *file) (function) of class DelPoint is not documented.
+- `src/delaunayTriangulationUtils.h:64` Compound DelPointPr is not documented.
+- `src/delaunayTriangulationUtils.h:69` Member projection (variable) of class DelPointPr is not documented.
+- `src/delaunayTriangulationUtils.h:74` Member DelPointPr(DelPoint *parent, hcProjectionStereo *projection) (function) of class DelPointPr is not documented.
+- `src/delaunayTriangulationUtils.h:76` Member operator=(const DelPointPr &other) (function) of class DelPointPr is not documented.
+- `src/delaunayTriangulationUtils.h:78` Member dump() (function) of class DelPointPr is not documented.
+- `src/delaunayTriangulationUtils.h:85` Member parent (variable) of class DelPointPayload is not documented.
+- `src/delaunayTriangulationUtils.h:87` Member DelPointPayload(DelPoint *parent) (function) of class DelPointPayload is not documented.
+- `src/delaunayTriangulationUtils.h:88` Member DelPointPayload(const DelPointPayload &other) (function) of class DelPointPayload is not documented.
+- `src/delaunayTriangulationUtils.h:90` Member clone() (function) of class DelPointPayload is not documented.
+- `src/delaunayTriangulationUtils.h:102` Member magFieldStrength (variable) of class DelPointPayloadMag is not documented.
+- `src/delaunayTriangulationUtils.h:104` Member DelPointPayloadMag(const DelPointPayloadMag &payload) (function) of class DelPointPayloadMag is not documented.
+- `src/delaunayTriangulationUtils.h:105` Member DelPointPayloadMag(DelPoint *parent, const Vec3D &magVec) (function) of class DelPointPayloadMag is not documented.
+- `src/delaunayTriangulationUtils.h:107` Member clone() (function) of class DelPointPayloadMag is not documented.
+- `src/delaunayTriangulationUtils.h:109` Member determineCharacteristics(bool debug=false) (function) of class DelPointPayloadMag is not documented.
+
+## incomplete (6)
+- `src/delaunayTriangulationUtils.cpp:168` parameters of member DelPoint::sortPointsAround are not documented
+- `src/delaunayTriangulationUtils.h:46` parameters of member DelPoint::dist are not documented
+- `src/delaunayTriangulationUtils.h:46` return type of member DelPoint::dist is not documented
+- `src/delaunayTriangulationUtils.h:50` parameters of member DelPoint::isLeftOf are not documented
+- `src/delaunayTriangulationUtils.h:50` return type of member DelPoint::isLeftOf is not documented
+- `src/delaunayTriangulationUtils.h:73` parameters of member DelPointPr::DelPointPr are not documented
+
+## other (1)
+- `src/delaunayTriangulationUtils.cpp:354` Reached end of file while still inside a (nested) comment. Nesting level 1 (possible line reference(s): 337)
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

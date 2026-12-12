@@ -1,0 +1,598 @@
+{
+  "command": "/usr/bin/clang-tidy engine/hcDFragment2D.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcDFragment2D\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcDFragment2D.h",
+      "line": 38,
+      "col": 5,
+      "kind": "warning",
+      "message": "'hcDFragment2D::dump' shadows method with the same name in class 'hcDFragmentND<2, 5>'",
+      "check": "bugprone-derived-method-shadowing-base-method"
+    },
+    {
+      "file": "engine/hcDFragment2D.h",
+      "line": 142,
+      "col": 72,
+      "kind": "warning",
+      "message": "0.01f is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.h",
+      "line": 148,
+      "col": 25,
+      "kind": "warning",
+      "message": "0.01f is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.h",
+      "line": 172,
+      "col": 53,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.h",
+      "line": 172,
+      "col": 92,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 54,
+      "col": 42,
+      "kind": "warning",
+      "message": "233 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 54,
+      "col": 47,
+      "kind": "warning",
+      "message": "233 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 54,
+      "col": 52,
+      "kind": "warning",
+      "message": "233 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 54,
+      "col": 57,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 73,
+      "col": 22,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 96,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 97,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 102,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 103,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 111,
+      "col": 30,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 111,
+      "col": 34,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 111,
+      "col": 39,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 111,
+      "col": 44,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 115,
+      "col": 42,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 115,
+      "col": 46,
+      "kind": "warning",
+      "message": "233 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 115,
+      "col": 51,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 115,
+      "col": 55,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 147,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 148,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 155,
+      "col": 30,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 155,
+      "col": 34,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 155,
+      "col": 39,
+      "kind": "warning",
+      "message": "100 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 155,
+      "col": 44,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 191,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 192,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 244,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 245,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 247,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 253,
+      "col": 30,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 253,
+      "col": 34,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 253,
+      "col": 38,
+      "kind": "warning",
+      "message": "180 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 253,
+      "col": 43,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 290,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'VecVertexData2D *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 291,
+      "col": 5,
+      "kind": "warning",
+      "message": "initializing non-owner 'uint *' (aka 'unsigned int *') with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 292,
+      "col": 49,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 292,
+      "col": 53,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 292,
+      "col": 61,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 292,
+      "col": 65,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 293,
+      "col": 45,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 293,
+      "col": 49,
+      "kind": "warning",
+      "message": "9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 293,
+      "col": 52,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 293,
+      "col": 57,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 293,
+      "col": 60,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 293,
+      "col": 64,
+      "kind": "warning",
+      "message": "11 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 294,
+      "col": 44,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 294,
+      "col": 48,
+      "kind": "warning",
+      "message": "13 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 294,
+      "col": 52,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 294,
+      "col": 56,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 294,
+      "col": 60,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 294,
+      "col": 64,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 298,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 302,
+      "col": 11,
+      "kind": "warning",
+      "message": "do not declare C-style arrays, use 'std::array' instead",
+      "check": "modernize-avoid-c-arrays"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 307,
+      "col": 30,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 307,
+      "col": 35,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 307,
+      "col": 40,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 307,
+      "col": 44,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 395,
+      "col": 39,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData2D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 396,
+      "col": 9,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 404,
+      "col": 34,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 404,
+      "col": 39,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 404,
+      "col": 43,
+      "kind": "warning",
+      "message": "50 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 404,
+      "col": 47,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 412,
+      "col": 35,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'VecVertexData2D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 413,
+      "col": 35,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 427,
+      "col": 30,
+      "kind": "warning",
+      "message": "30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 427,
+      "col": 34,
+      "kind": "warning",
+      "message": "200 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 427,
+      "col": 39,
+      "kind": "warning",
+      "message": "40 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "engine/hcDFragment2D.cpp",
+      "line": 427,
+      "col": 43,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 53,
+    "cppcoreguidelines-owning-memory": 14,
+    "modernize-avoid-c-arrays": 5,
+    "bugprone-derived-method-shadowing-base-method": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

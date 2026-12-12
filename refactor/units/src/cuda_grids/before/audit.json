@@ -1,0 +1,126 @@
+{
+  "files": [
+    "src/cuda_grids.cu"
+  ],
+  "classes": [],
+  "score": 16,
+  "counts": {
+    "medium": 1,
+    "low": 9,
+    "high": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [],
+  "by_id": {
+    "M02": 1,
+    "M04": 1,
+    "L04": 1,
+    "L06": 3,
+    "L09": 4,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/cuda_grids.cu",
+      "line": 341,
+      "subject": "cuda_grids.cu",
+      "message": "4 `new` and 4 `delete` expression(s) (L341, L370, L692, L721, L361, L375 \u2026 (+2)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 21,
+      "subject": "cuda_grids.cu",
+      "message": "2 use(s) of NULL: `nullptr` (L21, L29).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 15,
+      "subject": "cuda_grids.cu",
+      "message": "3 write(s) to std streams outside dump/print functions (L15, L193, L540): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 182,
+      "subject": "cuda_grids.cu",
+      "message": "marker: TODO: unnecessary due to pushToGPU?",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 382,
+      "subject": "cuda_grids.cu",
+      "message": "marker: TODO: so much code duplication",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 391,
+      "subject": "cuda_grids.cu",
+      "message": "marker: TODO Vec3D* ?",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 41,
+      "subject": "SphericalGrid::initGPUmemStruct",
+      "message": "127-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 189,
+      "subject": "SphericalGrid::pushToGPU",
+      "message": "144-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 384,
+      "subject": "EllipticalGrid::initGPUmemStruct",
+      "message": "131-line function.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/cuda_grids.cu",
+      "line": 536,
+      "subject": "EllipticalGrid::pushToGPU",
+      "message": "148-line function.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/cuda_grids.cu",
+      "line": 1,
+      "subject": "src/cuda_grids.cu",
+      "message": "no test file references this file (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

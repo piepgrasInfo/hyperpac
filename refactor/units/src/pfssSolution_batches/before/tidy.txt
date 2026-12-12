@@ -1,0 +1,184 @@
+# src/pfssSolution_batches
+$ /usr/bin/clang-tidy src/pfssSolution_batches.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=^$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 205 diagnostic(s) in 14 check(s)
+
+## cppcoreguidelines-avoid-magic-numbers (69)
+- `src/pfssSolution_batches.cpp:63` 9 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:212` 9 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:225` 1916 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:225` 2186 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:225` 2055 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:225` 2097 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:234` 35 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:298` 1916 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:298` 2186 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:298` 2055 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:298` 2097 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:397` 9 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:397` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:403` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:426` 5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:426` 36 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:454` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:459` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:460` 1.07 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:461` 10 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:518` 9 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:518` 10 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:519` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:531` 100 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:532` 200 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:567` 9 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:567` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:618` 30 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:622` 1000 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:625` 10 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:625` 1E-4 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:626` 20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:626` 10 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:626` 1E-3 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:627` 20 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:627` 1E-2 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:631` 2.5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:670` 5 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:674` 1.50 is a magic number; consider replacing it with a named constant
+- `src/pfssSolution_batches.cpp:675` 2.00 is a magic number; consider replacing it with a named constant
+- … +29 more
+
+## misc-const-correctness (66)
+- `src/pfssSolution_batches.cpp:55` variable 'directory' of type 'std::filesystem::path' can be declared 'const'
+- `src/pfssSolution_batches.cpp:56` variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'
+- `src/pfssSolution_batches.cpp:61` variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:97` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:103` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:104` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:105` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:106` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:108` variable 'directory' of type 'std::filesystem::path' can be declared 'const'
+- `src/pfssSolution_batches.cpp:109` variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'
+- `src/pfssSolution_batches.cpp:114` variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:115` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:120` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:133` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:137` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:139` variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'
+- `src/pfssSolution_batches.cpp:153` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:169` variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:179` variable 'directory' of type 'std::filesystem::path' can be declared 'const'
+- `src/pfssSolution_batches.cpp:180` variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'
+- `src/pfssSolution_batches.cpp:212` variable 'solInf' of type 'PFSSsolutionInfo' can be declared 'const'
+- `src/pfssSolution_batches.cpp:224` variable 'cr' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/pfssSolution_batches.cpp:264` variable 'directory' of type 'std::filesystem::path' can be declared 'const'
+- `src/pfssSolution_batches.cpp:265` variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'
+- `src/pfssSolution_batches.cpp:273` variable 'filename' of type 'string' (aka 'basic_string<char>') can be declared 'const'
+- `src/pfssSolution_batches.cpp:297` variable 'cr' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/pfssSolution_batches.cpp:439` variable 'directory' of type 'std::filesystem::path' can be declared 'const'
+- `src/pfssSolution_batches.cpp:440` variable 'end_iter' of type 'std::filesystem::directory_iterator' can be declared 'const'
+- `src/pfssSolution_batches.cpp:460` variable 'highestFac' of type 'double' can be declared 'const'
+- `src/pfssSolution_batches.cpp:461` variable 'numRdists' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/pfssSolution_batches.cpp:465` variable 'rFactor' of type 'double' can be declared 'const'
+- `src/pfssSolution_batches.cpp:472` variable 'gr' of type 'SphericalGrid &' can be declared 'const'
+- `src/pfssSolution_batches.cpp:473` variable 'upperR' of type 'double' can be declared 'const'
+- `src/pfssSolution_batches.cpp:474` variable 'lowerR' of type 'double' can be declared 'const'
+- `src/pfssSolution_batches.cpp:475` variable 'dr' of type 'double' can be declared 'const'
+- `src/pfssSolution_batches.cpp:476` variable 'minLowerDist' of type 'double' can be declared 'const'
+- `src/pfssSolution_batches.cpp:477` variable 'numR' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `src/pfssSolution_batches.cpp:483` variable 'r' of type 'double' can be declared 'const'
+- `src/pfssSolution_batches.cpp:487` variable 'r_lo' of type 'double' can be declared 'const'
+- `src/pfssSolution_batches.cpp:488` variable 'r_hi' of type 'double' can be declared 'const'
+- … +26 more
+
+## cert-err33-c (16)
+- `src/pfssSolution_batches.cpp:53` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:62` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:291` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:455` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:557` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:629` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:668` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:718` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:744` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:745` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:746` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:747` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:748` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:749` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:750` the value returned by this function should not be disregarded; neglecting it may lead to errors
+- `src/pfssSolution_batches.cpp:751` the value returned by this function should not be disregarded; neglecting it may lead to errors
+
+## cppcoreguidelines-pro-bounds-array-to-pointer-decay (16)
+- `src/pfssSolution_batches.cpp:455` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:457` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:500` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:514` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:519` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:629` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:631` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:744` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:745` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:746` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:747` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:748` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:749` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:750` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:751` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+- `src/pfssSolution_batches.cpp:759` do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead
+
+## misc-unused-parameters (9)
+- `src/pfssSolution_batches.cpp:382` parameter 'compThetaRes' is unused
+- `src/pfssSolution_batches.cpp:382` parameter 'compPhiRes' is unused
+- `src/pfssSolution_batches.cpp:382` parameter 'rDistribution' is unused
+- `src/pfssSolution_batches.cpp:382` parameter 'geomIncFactor' is unused
+- `src/pfssSolution_batches.cpp:436` parameter 'compPhiRes' is unused
+- `src/pfssSolution_batches.cpp:603` parameter 'compThetaRes' is unused
+- `src/pfssSolution_batches.cpp:603` parameter 'compPhiRes' is unused
+- `src/pfssSolution_batches.cpp:645` parameter 'compThetaRes' is unused
+- `src/pfssSolution_batches.cpp:645` parameter 'compPhiRes' is unused
+
+## bugprone-unused-local-non-trivial-variable (7)
+- `src/pfssSolution_batches.cpp:55` unused local variable 'directory' of type 'std::filesystem::path'
+- `src/pfssSolution_batches.cpp:108` unused local variable 'directory' of type 'std::filesystem::path'
+- `src/pfssSolution_batches.cpp:179` unused local variable 'directory' of type 'std::filesystem::path'
+- `src/pfssSolution_batches.cpp:264` unused local variable 'directory' of type 'std::filesystem::path'
+- `src/pfssSolution_batches.cpp:439` unused local variable 'directory' of type 'std::filesystem::path'
+- `src/pfssSolution_batches.cpp:534` unused local variable 'directory' of type 'std::filesystem::path'
+- `src/pfssSolution_batches.cpp:648` unused local variable 'directory' of type 'std::filesystem::path'
+
+## cppcoreguidelines-init-variables (5)
+- `src/pfssSolution_batches.cpp:209` variable 'numT' is not initialized
+- `src/pfssSolution_batches.cpp:209` variable 'numP' is not initialized
+- `src/pfssSolution_batches.cpp:210` variable 'rfac' is not initialized
+- `src/pfssSolution_batches.cpp:624` variable 'thresh' is not initialized
+- `src/pfssSolution_batches.cpp:672` variable 'rSourceSurface' is not initialized
+
+## bugprone-swapped-arguments (5)
+- `src/pfssSolution_batches.cpp:631` argument with implicit conversion from 'bool' to 'double' followed by argument converted from 'double' to 'uint' (aka 'unsigned int'), potentially swapped arguments.
+- `src/pfssSolution_batches.cpp:682` argument with implicit conversion from 'bool' to 'double' followed by argument converted from 'double' to 'uint' (aka 'unsigned int'), potentially swapped arguments.
+- `src/pfssSolution_batches.cpp:759` argument with implicit conversion from 'bool' to 'double' followed by argument converted from 'double' to 'uint' (aka 'unsigned int'), potentially swapped arguments.
+- `src/pfssSolution_batches.cpp:789` argument with implicit conversion from 'bool' to 'double' followed by argument converted from 'double' to 'uint' (aka 'unsigned int'), potentially swapped arguments.
+- `src/pfssSolution_batches.cpp:790` argument with implicit conversion from 'bool' to 'double' followed by argument converted from 'double' to 'uint' (aka 'unsigned int'), potentially swapped arguments.
+
+## readability-inconsistent-declaration-parameter-name (4)
+- `src/pfssSolution.h:119` function 'PFSSsolution::batchMap' has a definition with different parameter names
+- `src/pfssSolution.h:122` function 'PFSSsolution::paramStudyThresh' has a definition with different parameter names
+- `src/pfssSolution.h:142` function 'PFSSsolution::compareSHCorders' has a definition with different parameter names
+- `src/pfssSolution.h:149` function 'PFSSsolution::compare2Stanford' has a definition with different parameter names
+
+## modernize-avoid-c-arrays (4)
+- `src/pfssSolution_batches.cpp:454` do not declare C-style arrays, use 'std::array' instead
+- `src/pfssSolution_batches.cpp:459` do not declare C-style arrays, use 'std::array' instead
+- `src/pfssSolution_batches.cpp:622` do not declare C-style arrays, use 'std::array' instead
+- `src/pfssSolution_batches.cpp:743` do not declare C-style arrays, use 'std::array' instead
+
+## google-build-using-namespace (1)
+- `src/pfssSolution_batches.cpp:20` do not use namespace using-directives; use using-declarations instead
+
+## cppcoreguidelines-avoid-non-const-global-variables (1)
+- `src/pfssSolution_batches.cpp:22` variable 'dirData' is non-const and globally accessible, consider making it const
+
+## cppcoreguidelines-narrowing-conversions (1)
+- `src/pfssSolution_batches.cpp:477` narrowing conversion from 'double' to 'uint' (aka 'unsigned int')
+
+## bugprone-inc-dec-in-conditions (1)
+- `src/pfssSolution_batches.cpp:485` incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings

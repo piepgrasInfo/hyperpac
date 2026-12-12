@@ -1,0 +1,441 @@
+{
+  "files": [
+    "src/instrumentsSTEREO.h",
+    "src/instrumentsSTEREO.cpp"
+  ],
+  "classes": [
+    "ObsSTEREO_PLASTIC_1min",
+    "ObsSTEREO_MAG_1min",
+    "InstSTEREO_PLASTIC_1min",
+    "InstSTEREO_MAG_1min"
+  ],
+  "score": 65,
+  "counts": {
+    "medium": 18,
+    "low": 24,
+    "info": 1,
+    "high": 1
+  },
+  "documented": [
+    4,
+    38
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 8,
+    "S02": 4,
+    "S04": 4,
+    "S06": 4,
+    "S09": 2,
+    "C02": 2,
+    "C05": 2,
+    "D01": 8,
+    "S08": 1,
+    "D04": 1,
+    "M04": 1,
+    "L01": 1,
+    "M02": 1,
+    "M09": 1,
+    "L04": 1,
+    "L05": 2,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 9,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 16,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "constructor `ObsSTEREO_PLASTIC_1min(std::string line=\"\")` is callable with one argument and not `explicit`: `ObsSTEREO_PLASTIC_1min x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 17,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 18,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 24,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "2 virtual function(s) in a derived class without `override` (operator/=, importBinary): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 13,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "1 public data member(s) (pos_HAE) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 16,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "1 class-type parameter(s) passed by value (ObsSTEREO_PLASTIC_1min(std::string line)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 27,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "4 function(s) whose result is the point of calling them lack `[[nodiscard]]` (clone, getSpeed, exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 9,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "class ObsSTEREO_PLASTIC_1min has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 13,
+      "subject": "ObsSTEREO_PLASTIC_1min",
+      "message": "11/12 public members undocumented: pos_HAE (L13), ObsSTEREO_PLASTIC_1min (L16), ObsSTEREO_PLASTIC_1min (L17), ~ObsSTEREO_PLASTIC_1min (L18), operator= (L20), operator+= (L22), clone (L27), getSpeed (L29), exportBinary (L31), importBinary (L33), dump (L35).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 68,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 74,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "constructor `ObsSTEREO_MAG_1min(std::string line=\"\")` is callable with one argument and not `explicit`: `ObsSTEREO_MAG_1min x = line;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 75,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 76,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 82,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "2 virtual function(s) in a derived class without `override` (operator/=, importBinary): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 71,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "1 fundamental/pointer member(s) without default member initializer (b_abs): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 71,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "2 public data member(s) (b_abs, pos_HAE) next to 4 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 74,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "1 class-type parameter(s) passed by value (ObsSTEREO_MAG_1min(std::string line)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 85,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (clone, exportBinary, importBinary) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 68,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "class ObsSTEREO_MAG_1min has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 71,
+      "subject": "ObsSTEREO_MAG_1min",
+      "message": "11/12 public members undocumented: b_abs (L71), pos_HAE (L72), ObsSTEREO_MAG_1min (L74), ObsSTEREO_MAG_1min (L75), ~ObsSTEREO_MAG_1min (L76), operator= (L78), operator+= (L80), clone (L85), exportBinary (L87), importBinary (L89), dump (L91).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 118,
+      "subject": "InstSTEREO_PLASTIC_1min",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 121,
+      "subject": "InstSTEREO_PLASTIC_1min",
+      "message": "constructor `InstSTEREO_PLASTIC_1min(const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstSTEREO_PLASTIC_1min x = directory;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 122,
+      "subject": "InstSTEREO_PLASTIC_1min",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 123,
+      "subject": "InstSTEREO_PLASTIC_1min",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 127,
+      "subject": "InstSTEREO_PLASTIC_1min",
+      "message": "1 virtual function(s) in a derived class without `override` (loadObservationsVirtual): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 118,
+      "subject": "InstSTEREO_PLASTIC_1min",
+      "message": "class InstSTEREO_PLASTIC_1min has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 121,
+      "subject": "InstSTEREO_PLASTIC_1min",
+      "message": "6/7 public members undocumented: InstSTEREO_PLASTIC_1min (L121), InstSTEREO_PLASTIC_1min (L122), ~InstSTEREO_PLASTIC_1min (L123), operator= (L125), loadObservationsVirtual (L127), dump (L132).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 135,
+      "subject": "InstSTEREO_MAG_1min",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 138,
+      "subject": "InstSTEREO_MAG_1min",
+      "message": "constructor `InstSTEREO_MAG_1min(const std::string &directory=\"\", hcSpacecraft *spacecraft=NULL)` is callable with one argument and not `explicit`: `InstSTEREO_MAG_1min x = directory;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 139,
+      "subject": "InstSTEREO_MAG_1min",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 140,
+      "subject": "InstSTEREO_MAG_1min",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 144,
+      "subject": "InstSTEREO_MAG_1min",
+      "message": "1 virtual function(s) in a derived class without `override` (loadObservationsVirtual): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 135,
+      "subject": "InstSTEREO_MAG_1min",
+      "message": "class InstSTEREO_MAG_1min has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 138,
+      "subject": "InstSTEREO_MAG_1min",
+      "message": "6/7 public members undocumented: InstSTEREO_MAG_1min (L138), InstSTEREO_MAG_1min (L139), ~InstSTEREO_MAG_1min (L140), operator= (L142), loadObservationsVirtual (L144), dump (L149).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 1,
+      "subject": "instrumentsSTEREO.h",
+      "message": "no `\\file` block although the header declares 1 free function(s) (unpackPlasticFiles): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 121,
+      "subject": "instrumentsSTEREO.h",
+      "message": "2 use(s) of NULL: `nullptr` (L121, L138).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 11,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 115,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "4 `new` and 0 `delete` expression(s) (L115, L435, L784, L903): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M09",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 443,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "2 byte-reinterpreting cast(s) for binary I/O (L443, L458): static_assert(std::is_trivially_copyable_v<T>), document the on-disk format and endianness, and version it.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 138,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "6 write(s) to std streams outside dump/print functions (L138, L372, L453, L731, L831, L890): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 205,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "commented-out code L205\u2013L206: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 394,
+      "subject": "instrumentsSTEREO.cpp",
+      "message": "commented-out code L394\u2013L395: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/instrumentsSTEREO.h",
+      "line": 1,
+      "subject": "ObsSTEREO_PLASTIC_1min, ObsSTEREO_MAG_1min, InstSTEREO_PLASTIC_1min, InstSTEREO_MAG_1min",
+      "message": "no test file references ObsSTEREO_PLASTIC_1min, ObsSTEREO_MAG_1min, InstSTEREO_PLASTIC_1min, InstSTEREO_MAG_1min (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

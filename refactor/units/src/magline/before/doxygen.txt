@@ -1,0 +1,38 @@
+# doxygen warnings for src/magline.h, src/magline.cpp: 26 (config 2, incomplete 14, param-mismatch 2, undocumented 8)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (8)
+- `src/magline.h:20` Compound Magline is not documented.
+- `src/magline.h:23` Member colorInvalid (variable) of class Magline is not documented.
+- `src/magline.h:24` Member colorClosed (variable) of class Magline is not documented.
+- `src/magline.h:25` Member colorPositive (variable) of class Magline is not documented.
+- `src/magline.h:26` Member colorNegative (variable) of class Magline is not documented.
+- `src/magline.h:42` Member init() (function) of class Magline is not documented.
+- `src/magline.h:43` Member initNULL() (function) of class Magline is not documented.
+- `src/magline.h:44` Member clear() (function) of class Magline is not documented.
+
+## incomplete (14)
+- `src/magline.cpp:398` return type of member Magline::getValuesAtHeight is not documented
+- `src/magline.h:37` parameters of member Magline::Magline are not documented
+- `src/magline.h:40` parameters of member Magline::operator= are not documented
+- `src/magline.h:40` return type of member Magline::operator= is not documented
+- `src/magline.h:47` parameters of member Magline::getMagVec are not documented
+- `src/magline.h:47` return type of member Magline::getMagVec is not documented
+- `src/magline.h:50` parameters of member Magline::getPosVec are not documented
+- `src/magline.h:50` return type of member Magline::getPosVec is not documented
+- `src/magline.h:66` parameters of member Magline::isInSameFluxtubeAs are not documented
+- `src/magline.h:66` return type of member Magline::isInSameFluxtubeAs is not documented
+- `src/magline.h:69` parameters of member Magline::exportBinary are not documented
+- `src/magline.h:69` return type of member Magline::exportBinary is not documented
+- `src/magline.h:72` parameters of member Magline::importBinary are not documented
+- `src/magline.h:72` return type of member Magline::importBinary is not documented
+
+## param-mismatch (2)
+- `src/magline.cpp:565` argument 'stepSize' of command @param is not found in the argument list of Magline::createMaglineThroughPos(SphericalGrid &grid, const Vec3D &posParam, bool debug, hcFloat epsMin=1E1, hcFloat epsMax=1E2)
+- `src/magline.cpp:565` The following parameters of Magline::createMaglineThroughPos(SphericalGrid &grid, const Vec3D &posParam, bool debug, hcFloat epsMin=1E1, hcFloat epsMax=1E2) are not documented:
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

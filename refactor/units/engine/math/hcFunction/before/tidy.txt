@@ -1,0 +1,117 @@
+# engine/math/hcFunction
+$ /usr/bin/clang-tidy engine/math/hcFunction.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/math/hcFunction\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 75 diagnostic(s) in 19 check(s)
+
+## misc-const-correctness (31)
+- `engine/math/hcFunction.cpp:50` variable 'eps' of type 'float' can be declared 'const'
+- `engine/math/hcFunction.cpp:64` variable 'theta1' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:65` variable 'theta2' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:66` variable 'phi1' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:67` variable 'phi2' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:70` variable 'h' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:71` variable 'result' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:81` variable 'theta1' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:82` variable 'theta2' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:83` variable 'phi1' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:84` variable 'phi2' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:87` variable 'h' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:88` variable 'result' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:99` variable 'eps' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:100` variable 'theta' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:101` variable 'phi' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:117` variable 'theta1' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:118` variable 'phi1' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:131` variable 'root' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:444` variable 'sign' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:445` variable 'retval' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:507` variable 'retval' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:537` variable 'retval' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:590` variable 'q' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:591` variable 'clm' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:592` variable 'retval' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:598` variable 'q' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:599` variable 'clm' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:600` variable 'term1' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:601` variable 'term2' of type 'double' can be declared 'const'
+- `engine/math/hcFunction.cpp:602` variable 'retval' of type 'double' can be declared 'const'
+
+## cppcoreguidelines-avoid-magic-numbers (7)
+- `engine/math/hcFunction.cpp:50` 1E-2 is a magic number; consider replacing it with a named constant
+- `engine/math/hcFunction.cpp:99` 1E-5 is a magic number; consider replacing it with a named constant
+- `engine/math/hcFunction.cpp:126` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcFunction.cpp:452` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcFunction.cpp:507` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcFunction.cpp:590` 2.0 is a magic number; consider replacing it with a named constant
+- `engine/math/hcFunction.cpp:598` 2.0 is a magic number; consider replacing it with a named constant
+
+## cppcoreguidelines-pro-type-member-init (5)
+- `engine/math/hcFunction.cpp:270` constructor does not initialize these fields: factor, n
+- `engine/math/hcFunction.cpp:276` constructor does not initialize these fields: factor, n
+- `engine/math/hcFunction.cpp:285` constructor does not initialize these fields: factor, n
+- `engine/math/hcFunction.cpp:474` constructor does not initialize these fields: l, m
+- `engine/math/hcFunction.cpp:482` constructor does not initialize these fields: l, m
+
+## cppcoreguidelines-special-member-functions (4)
+- `engine/math/hcFunction.h:42` class 'Polynomial' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcFunction.h:65` class 'LegendrePoly' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcFunction.h:82` class 'AssocLegendrePoly' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/math/hcFunction.h:108` class 'AssocLegendrePoly_sun' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## google-explicit-constructor (4)
+- `engine/math/hcFunction.h:48` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcFunction.h:68` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcFunction.h:90` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+- `engine/math/hcFunction.h:111` constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions
+
+## bugprone-derived-method-shadowing-base-method (3)
+- `engine/math/hcFunction.h:74` 'LegendrePoly::initNULL' shadows method with the same name in class 'Polynomial'
+- `engine/math/hcFunction.h:75` 'LegendrePoly::clear' shadows method with the same name in class 'Polynomial'
+- `engine/math/hcFunction.h:76` 'LegendrePoly::init' shadows method with the same name in class 'Polynomial'
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (3)
+- `engine/math/hcFunction.h:113` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/math/hcFunction.h:116` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/math/hcFunction.h:118` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+
+## modernize-deprecated-headers (3)
+- `engine/math/hcFunction.cpp:4` inclusion of deprecated C++ header 'math.h'; consider using 'cmath' instead
+- `engine/math/hcFunction.cpp:5` inclusion of deprecated C++ header 'stdlib.h'; consider using 'cstdlib' instead
+- `engine/math/hcFunction.cpp:6` inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead
+
+## readability-make-member-function-const (3)
+- `engine/math/hcFunction.cpp:308` method 'operator()' can be made const
+- `engine/math/hcFunction.cpp:377` method 'scale' can be made const
+- `engine/math/hcFunction.cpp:383` method 'dump' can be made const
+
+## cppcoreguidelines-owning-memory (3)
+- `engine/math/hcFunction.cpp:342` assigning newly created 'gsl::owner<>' to non-owner 'double *'
+- `engine/math/hcFunction.cpp:362` initializing non-owner 'double *' with a newly created 'gsl::owner<>'
+- `engine/math/hcFunction.cpp:372` deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead
+
+## readability-avoid-const-params-in-decls (1)
+- `engine/math/hcFunction.h:21` parameter 'pos1' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+
+## readability-inconsistent-declaration-parameter-name (1)
+- `engine/math/hcFunction.h:76` function 'LegendrePoly::init' has a definition with different parameter names
+
+## readability-non-const-parameter (1)
+- `engine/math/hcFunction.cpp:276` pointer parameter 'factor' can be pointer to const
+
+## modernize-use-nullptr (1)
+- `engine/math/hcFunction.cpp:329` use nullptr
+
+## modernize-use-auto (1)
+- `engine/math/hcFunction.cpp:362` use auto when initializing with new to avoid duplicating the type name
+
+## clang-analyzer-core.uninitialized.Assign (1)
+- `engine/math/hcFunction.cpp:370` Assigned value is uninitialized
+
+## clang-analyzer-security.ArrayBound (1)
+- `engine/math/hcFunction.cpp:370` Out of bound access to memory after the end of the heap area
+
+## modernize-use-equals-default (1)
+- `engine/math/hcFunction.cpp:409` use '= default' to define a trivial copy constructor
+
+## bugprone-copy-constructor-init (1)
+- `engine/math/hcFunction.cpp:566` calling a base constructor other than the copy constructor

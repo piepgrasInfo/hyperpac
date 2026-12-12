@@ -1,0 +1,58 @@
+# engine/math/hcLine
+# from: Makefile dry run; nvcc command translated to g++ for the host compile
+$ g++ -g -O0 -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c engine/math/hcLine.cpp -o <tmp>/hcLine.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./engine/math/hcSphere.h:4,
+                 from engine/math/hcLine.cpp:3:
+engine/math/hcLine.cpp:99:23: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.9999999999999995e-7’ to ‘9.99999997e-7f’ [-Wfloat-conversion]
+   99 |     const float eps = 1E-6;
+      |                       ^~~~
+engine/math/hcLine.cpp:102:22: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  102 |     float dx    = d[0];
+      |                   ~~~^
+engine/math/hcLine.cpp:103:22: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  103 |     float dy    = d[1];
+      |                   ~~~^
+engine/math/hcLine.cpp:104:22: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  104 |     float dz    = d[2];
+      |                   ~~~^
+engine/math/hcLine.cpp:109:22: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  109 |     float px   = p0[0];
+      |                  ~~~~^
+engine/math/hcLine.cpp:110:22: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  110 |     float py   = p0[1];
+      |                  ~~~~^
+engine/math/hcLine.cpp:111:22: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  111 |     float pz   = p0[2];
+      |                  ~~~~^
+engine/math/hcLine.cpp:113:23: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  113 |     float d2    = d.sp(d);
+      |                   ~~~~^~~
+engine/math/hcLine.cpp:115:24: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  115 |     float p2    = p0.sp(p0);
+      |                   ~~~~~^~~~
+engine/math/hcLine.cpp:121:23: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  121 |     float root  = sqrt((r2 - p2) / d2 + square);
+      |                   ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+engine/math/hcLine.cpp:126:8: error: ‘isnan’ was not declared in this scope; did you mean ‘std::isnan’?
+  126 |     if(isnan(result0))
+      |        ^~~~~
+      |        std::isnan
+In file included from ./engine/math/hcVec.h:38,
+                 from ./engine/math/hcLine.h:5,
+                 from engine/math/hcLine.cpp:1:
+      |     ^~~~~
+engine/math/hcLine.cpp:97:102: warning: unused parameter ‘getInsidePos’ [-Wunused-parameter]
+   97 | int hcLine3D::intersectsSphere3D(const hcSphere<3> &sphere, hcFloat &result0, hcFloat &result1, bool getInsidePos){
+      |                                                                                                 ~~~~~^~~~~~~~~~~~
+engine/math/hcLine.cpp:156:11: warning: suggest explicit braces to avoid ambiguous ‘else’ [-Wdangling-else]
+  156 |         if(fabs(sp) < 1E-6)             // plane and line are parallel
+      |           ^
+engine/math/hcLine.cpp:192:17: warning: conversion from ‘double’ to ‘float’ changes value from ‘9.9999999999999995e-7’ to ‘9.99999997e-7f’ [-Wfloat-conversion]
+  192 |     float eps = 1E-6;
+      |                 ^~~~
+engine/math/hcLine.cpp:124:17: warning: control reaches end of non-void function [-Wreturn-type]
+  124 |     result1     = first + root;
+      |     ~~~~~~~~~~~~^~~~~~~~~~~~~~
+
+check: 14 warning(s), 1 error(s) in the target files; 11 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 1

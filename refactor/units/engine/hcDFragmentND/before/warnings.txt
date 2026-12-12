@@ -1,0 +1,121 @@
+# engine/hcDFragmentND
+# from: compile_commands.json (flags of engine/application.cpp; header compiled alone)
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include <tmp>/hcDFragmentND_tu.cpp -o <tmp>/hcDFragmentND.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from <tmp>/hcDFragmentND_tu.cpp:1:
+./engine/hcDFragmentND.h:80:66: warning: declaration of ‘numIndices’ shadows a member of ‘hcDFragmentND<dim, vboDim>’ [-Wshadow]
+   80 | hcDFragmentND<dim, vboDim>::hcDFragmentND(uint numVertices, uint numIndices)
+      |                                                             ~~~~~^~~~~~~~~~
+   34 |     uint numIndices;
+      |          ^~~~~~~~~~
+./engine/hcDFragmentND.h:80:48: warning: declaration of ‘numVertices’ shadows a member of ‘hcDFragmentND<dim, vboDim>’ [-Wshadow]
+   80 | hcDFragmentND<dim, vboDim>::hcDFragmentND(uint numVertices, uint numIndices)
+      |                                           ~~~~~^~~~~~~~~~~
+   33 |     uint numVertices;
+      |          ^~~~~~~~~~~
+./engine/hcDFragmentND.h:205:19: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  205 |            (void*)0             // array buffer offset
+      |                   ^
+      |            --------
+      |            static_cast<void*> (0)
+./engine/hcDFragmentND.h:204:13: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  204 |            4*numFloatsPerVertex,// stride
+      |            ~^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:213:19: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  213 |            (void*)8             // array buffer offset
+      |                   ^
+      |            --------
+      |            reinterpret_cast<void*> (8)
+./engine/hcDFragmentND.h:212:13: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  212 |            4*numFloatsPerVertex,// stride
+      |            ~^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:247:19: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  247 |            (void*)0             // array buffer offset
+      |                   ^
+      |            --------
+      |            static_cast<void*> (0)
+./engine/hcDFragmentND.h:246:13: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  246 |            4*numFloatsPerVertex,// stride
+      |            ~^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:255:19: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  255 |            (void*)12            // array buffer offset
+      |                   ^~
+      |            ---------
+      |            reinterpret_cast<void*> (12)
+./engine/hcDFragmentND.h:254:13: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  254 |            4*numFloatsPerVertex,// stride
+      |            ~^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:263:19: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  263 |            (void*)20            // array buffer offset
+      |                   ^~
+      |            ---------
+      |            reinterpret_cast<void*> (20)
+./engine/hcDFragmentND.h:262:13: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  262 |            4*numFloatsPerVertex,// stride
+      |            ~^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:271:19: warning: use of old-style cast to ‘void*’ [-Wold-style-cast]
+  271 |            (void*)32            // array buffer offset
+      |                   ^~
+      |            ---------
+      |            reinterpret_cast<void*> (32)
+./engine/hcDFragmentND.h:270:13: warning: conversion to ‘GLsizei’ {aka ‘int’} from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  270 |            4*numFloatsPerVertex,// stride
+      |            ~^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:408:111: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+  408 |         printf("ERROR! hcDFragmentND<%u>::pushToGPU: VAO (%u) or VBO (%u) or IBO (%u) invalid!\n", dim, (uint)vao, (uint)vbo, (uint)ibo);
+      |                                                                                                               ^~~
+./engine/hcDFragmentND.h:408:122: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+  408 |         printf("ERROR! hcDFragmentND<%u>::pushToGPU: VAO (%u) or VBO (%u) or IBO (%u) invalid!\n", dim, (uint)vao, (uint)vbo, (uint)ibo);
+      |                                                                                                                          ^~~
+./engine/hcDFragmentND.h:408:133: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+  408 |         printf("ERROR! hcDFragmentND<%u>::pushToGPU: VAO (%u) or VBO (%u) or IBO (%u) invalid!\n", dim, (uint)vao, (uint)vbo, (uint)ibo);
+      |                                                                                                                                     ^~~
+./engine/hcDFragmentND.h:501:78: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  501 |     printf("--- Dumping hcDFragmentND<%u> (%lX):\n", dim, (long unsigned int)this);
+      |                                                                              ^~~~
+  331 |         pushToGPU();
+      |         ~~~~~~~~~^~
+./engine/hcDFragmentND.h:415:87: warning: conversion to ‘GLsizeiptr’ {aka ‘long int’} from ‘long unsigned int’ may change the sign of the result [-Wsign-conversion]
+  415 |     glBufferData(GL_ARRAY_BUFFER,                       numVertices * sizeof(GLfloat) * numFloatsPerVertex, &vbo_GPU_data[0],  GL_STATIC_DRAW);
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+  508 | template class hcDFragmentND<2, 5>;
+      |                ^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:311:77: warning: unused parameter ‘vbo_data’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+./engine/hcDFragmentND.h:311:93: warning: unused parameter ‘ibo_data’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                                                       ~~~~~~^~~~~~~~
+./engine/hcDFragmentND.h:311:108: warning: unused parameter ‘numVert’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                                                                       ~~~~~^~~~~~~
+./engine/hcDFragmentND.h:311:122: warning: unused parameter ‘numInd’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                                                                                     ~~~~~^~~~~~
+./engine/hcDFragmentND.h:311:151: warning: unused parameter ‘draw’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~^~~~
+  508 | template class hcDFragmentND<2, 5>;
+      |                ^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:415:87: warning: conversion to ‘GLsizeiptr’ {aka ‘long int’} from ‘long unsigned int’ may change the sign of the result [-Wsign-conversion]
+  415 |     glBufferData(GL_ARRAY_BUFFER,                       numVertices * sizeof(GLfloat) * numFloatsPerVertex, &vbo_GPU_data[0],  GL_STATIC_DRAW);
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+  510 | template class hcDFragmentND<4, 7>;
+      |                ^~~~~~~~~~~~~~~~~~~
+./engine/hcDFragmentND.h:311:77: warning: unused parameter ‘vbo_data’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+./engine/hcDFragmentND.h:311:93: warning: unused parameter ‘ibo_data’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                                                       ~~~~~~^~~~~~~~
+./engine/hcDFragmentND.h:311:108: warning: unused parameter ‘numVert’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                                                                       ~~~~~^~~~~~~
+./engine/hcDFragmentND.h:311:122: warning: unused parameter ‘numInd’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                                                                                     ~~~~~^~~~~~
+./engine/hcDFragmentND.h:311:151: warning: unused parameter ‘draw’ [-Wunused-parameter]
+  311 | bool hcDFragmentND<dim, vboDim>::createFragment(VecVertexData<dim, vboDim> *vbo_data, uint *ibo_data, uint numVert, uint numInd, const hcDrawOptions &draw)
+      |                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~^~~~
+
+check: 30 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

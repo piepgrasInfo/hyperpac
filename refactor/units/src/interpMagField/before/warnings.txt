@@ -1,0 +1,307 @@
+# src/interpMagField
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/interpMagField.cpp -o <tmp>/interpMagField.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./engine/hcSceneND.h:4,
+                 from ./engine/hcScene3D.h:5,
+                 from ./engine/hcStarSystem.h:11,
+                 from ./src/interpMagField.h:4,
+                 from src/interpMagField.cpp:1:
+src/interpMagField.cpp:47:81: warning: declaration of ‘solution’ shadows a member of ‘TrackedMagline’ [-Wshadow]
+   47 | TrackedMagline::TrackedMagline(InterplanetaryMagField *magfield, DPFSSsolution *solution, const Vec3D &pos)
+      |                                                                  ~~~~~~~~~~~~~~~^~~~~~~~
+  151 |         DPFSSsolution *solution;                        /*!< \brief not-owning pointer so solution in which magline is tracked                  */
+      |                        ^~~~~~~~
+src/interpMagField.cpp:47:56: warning: declaration of ‘magfield’ shadows a member of ‘TrackedMagline’ [-Wshadow]
+   47 | TrackedMagline::TrackedMagline(InterplanetaryMagField *magfield, DPFSSsolution *solution, const Vec3D &pos)
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+  150 |         InterplanetaryMagField *magfield;       /*!< \brief visualization in which maglines are to be drawn                                             */
+      |                                 ^~~~~~~~
+src/interpMagField.cpp:71:76: warning: declaration of ‘solution’ shadows a member of ‘TrackedMagline’ [-Wshadow]
+   71 | void TrackedMagline::init(InterplanetaryMagField *magfield, DPFSSsolution *solution, const Vec3D &pos)
+      |                                                             ~~~~~~~~~~~~~~~^~~~~~~~
+  151 |         DPFSSsolution *solution;                        /*!< \brief not-owning pointer so solution in which magline is tracked                  */
+      |                        ^~~~~~~~
+src/interpMagField.cpp:71:51: warning: declaration of ‘magfield’ shadows a member of ‘TrackedMagline’ [-Wshadow]
+   71 | void TrackedMagline::init(InterplanetaryMagField *magfield, DPFSSsolution *solution, const Vec3D &pos)
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+  150 |         InterplanetaryMagField *magfield;       /*!< \brief visualization in which maglines are to be drawn                                             */
+      |                                 ^~~~~~~~
+src/interpMagField.cpp:87:42: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.2831853071795862e+0’ to ‘6.28318548e+0f’ [-Wfloat-conversion]
+   87 |         Vec2D posPhoIMG(posTransform(0, 2*PI, -1, 1, posPhot[2]), posTransform(minTheta, maxTheta, -1, 1, posPhot[1]));
+      |                                         ~^~~
+src/interpMagField.cpp:87:63: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   87 |         Vec2D posPhoIMG(posTransform(0, 2*PI, -1, 1, posPhot[2]), posTransform(minTheta, maxTheta, -1, 1, posPhot[1]));
+      |                                                      ~~~~~~~~~^
+src/interpMagField.cpp:87:80: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   87 |         Vec2D posPhoIMG(posTransform(0, 2*PI, -1, 1, posPhot[2]), posTransform(minTheta, maxTheta, -1, 1, posPhot[1]));
+      |                                                                                ^~~~~~~~
+src/interpMagField.cpp:87:90: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   87 |         Vec2D posPhoIMG(posTransform(0, 2*PI, -1, 1, posPhot[2]), posTransform(minTheta, maxTheta, -1, 1, posPhot[1]));
+      |                                                                                          ^~~~~~~~
+src/interpMagField.cpp:87:116: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   87 |         Vec2D posPhoIMG(posTransform(0, 2*PI, -1, 1, posPhot[2]), posTransform(minTheta, maxTheta, -1, 1, posPhot[1]));
+      |                                                                                                           ~~~~~~~~~^
+src/interpMagField.cpp:88:42: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.2831853071795862e+0’ to ‘6.28318548e+0f’ [-Wfloat-conversion]
+   88 |         Vec2D posSSIMG( posTransform(0, 2*PI, -1, 1, posSS[2]),   posTransform(minTheta, maxTheta, -1, 1, posSS[1]));
+      |                                         ~^~~
+src/interpMagField.cpp:88:61: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   88 |         Vec2D posSSIMG( posTransform(0, 2*PI, -1, 1, posSS[2]),   posTransform(minTheta, maxTheta, -1, 1, posSS[1]));
+      |                                                      ~~~~~~~^
+src/interpMagField.cpp:88:80: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   88 |         Vec2D posSSIMG( posTransform(0, 2*PI, -1, 1, posSS[2]),   posTransform(minTheta, maxTheta, -1, 1, posSS[1]));
+      |                                                                                ^~~~~~~~
+src/interpMagField.cpp:88:90: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   88 |         Vec2D posSSIMG( posTransform(0, 2*PI, -1, 1, posSS[2]),   posTransform(minTheta, maxTheta, -1, 1, posSS[1]));
+      |                                                                                          ^~~~~~~~
+src/interpMagField.cpp:88:114: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   88 |         Vec2D posSSIMG( posTransform(0, 2*PI, -1, 1, posSS[2]),   posTransform(minTheta, maxTheta, -1, 1, posSS[1]));
+      |                                                                                                           ~~~~~~~^
+src/interpMagField.cpp:89:24: warning: declaration of ‘ssScribble’ shadows a member of ‘TrackedMagline’ [-Wshadow]
+   89 |         hcScribbleDot *ssScribble       = new hcScribbleDot(char2RGBA8(255, 150, 255, 255), 0.03, posSSIMG[0],  posSSIMG[1],  NULL);
+      |                        ^~~~~~~~~~
+  155 |         hcScribbleDot *ssScribble;                      /*!< \brief semi-owning pointer to scribble in source surface image                             */
+      |                        ^~~~~~~~~~
+src/interpMagField.cpp:90:24: warning: declaration of ‘photScribble’ shadows a member of ‘TrackedMagline’ [-Wshadow]
+   90 |         hcScribbleDot *photScribble     = new hcScribbleDot(char2RGBA8(255, 150, 255, 255), 0.03, posPhoIMG[0], posPhoIMG[1], NULL);
+      |                        ^~~~~~~~~~~~
+  154 |         hcScribbleDot *photScribble;            /*!< \brief semi-owning pointer to scribble in photospheric image                               */
+      |                        ^~~~~~~~~~~~
+src/interpMagField.cpp:177:134: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  177 |                         printf("ERROR! retPhot:\t%u,photScribble:\t%lX,photCanvas:\t%lX\n", retPhot, (long unsigned int)(photScribble), (long unsigned int)(photScribble->canvas));
+      |                                                                                                                                      ^
+      |                                                                                                      -
+      |                                                                                                      reinterpret_cast< -
+      |                                                                                                                        > (            )
+src/interpMagField.cpp:177:177: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  177 |                         printf("ERROR! retPhot:\t%u,photScribble:\t%lX,photCanvas:\t%lX\n", retPhot, (long unsigned int)(photScribble), (long unsigned int)(photScribble->canvas));
+      |                                                                                                                                                                                 ^
+      |                                                                                                                                         -
+      |                                                                                                                                         reinterpret_cast< -
+      |                                                                                                                                                           > (                    )
+src/interpMagField.cpp:178:126: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  178 |                         printf("ERROR! retSS:\t%u,ssScribble:\t%lX,photCanvas:\t%lX\n", retSS, (long unsigned int)(ssScribble), (long unsigned int)(ssScribble->canvas));
+      |                                                                                                                              ^
+      |                                                                                                -
+      |                                                                                                reinterpret_cast< -
+      |                                                                                                                  > (          )
+src/interpMagField.cpp:178:167: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  178 |                         printf("ERROR! retSS:\t%u,ssScribble:\t%lX,photCanvas:\t%lX\n", retSS, (long unsigned int)(ssScribble), (long unsigned int)(ssScribble->canvas));
+      |                                                                                                                                                                       ^
+      |                                                                                                                                 -
+      |                                                                                                                                 reinterpret_cast< -
+      |                                                                                                                                                   > (                  )
+src/interpMagField.cpp:188:68: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  188 |         printf("Solution:\t\t\t%lX\n", (long unsigned int)(solution));
+      |                                                                    ^
+      |                                        -
+      |                                        reinterpret_cast< -
+      |                                                          > (        )
+src/interpMagField.cpp:189:66: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  189 |         printf("Magline:\t\t\t%lX\n", (long unsigned int)(magline));
+      |                                                                  ^
+      |                                       -
+      |                                       reinterpret_cast< -
+      |                                                         > (       )
+src/interpMagField.cpp:192:74: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  192 |         printf("photScribble:\t\t%lX\n", (long unsigned int)(photScribble));
+      |                                                                          ^
+      |                                          -
+      |                                          reinterpret_cast< -
+      |                                                            > (            )
+src/interpMagField.cpp:193:72: warning: use of old-style cast to ‘long unsigned int’ [-Wold-style-cast]
+  193 |         printf("ssScribble:\t\t\t%lX\n", (long unsigned int)(ssScribble));
+      |                                                                        ^
+      |                                          -
+      |                                          reinterpret_cast< -
+      |                                                            > (          )
+src/interpMagField.cpp:280:72: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  280 |     sun                  = static_cast<hcPlanet*>(&ssObjects.elementAt(pos));
+      |                                                                        ^~~
+src/interpMagField.cpp:647:51: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  647 |                         for(int i=trackedMaglines.lastOccSlot; i>=0;--i)                                // extract markings of maglines
+      |                                   ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+src/interpMagField.cpp:648:67: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  648 |                                 if(trackedMaglines.isSlotOccupied(i))                                           // from photosphere/source surface images
+      |                                                                   ^
+src/interpMagField.cpp:649:57: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  649 |                                         trackedMaglines[i].extractScribbles();
+      |                                                         ^
+src/interpMagField.cpp:716:111: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  716 |                 pos2D_ECL                                                       = Vec2D(pos[2], (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                               ^
+      |                                                                                                 ---------------
+      |                                                                                                 static_cast<hcFloat> ((PI/2))
+src/interpMagField.cpp:716:97: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  716 |                 pos2D_ECL                                                       = Vec2D(pos[2], (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                 ^~~~~~~~~~~~~~~
+src/interpMagField.cpp:719:84: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.2831853071795862e+0’ to ‘6.28318548e+0f’ [-Wfloat-conversion]
+  719 |                 subSolarPoint->newRelPosX                       = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                                   ~^~~
+src/interpMagField.cpp:719:107: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  719 |                 subSolarPoint->newRelPosX                       = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                                                ~~~~~~~~~~~^
+src/interpMagField.cpp:724:127: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  724 |                 pos2D_ECL                                                       = Vec2D(cyclicPhi(pos[2]+dPhi), (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                                               ^
+      |                                                                                                                 ---------------
+      |                                                                                                                 static_cast<hcFloat> ((PI/2))
+src/interpMagField.cpp:724:113: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  724 |                 pos2D_ECL                                                       = Vec2D(cyclicPhi(pos[2]+dPhi), (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                                 ^~~~~~~~~~~~~~~
+src/interpMagField.cpp:726:72: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  726 |                 earthParkerBackmapped->newRelPosY       = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                        ^~~~~~~~
+src/interpMagField.cpp:726:82: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  726 |                 earthParkerBackmapped->newRelPosY       = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                                  ^~~~~~~~
+src/interpMagField.cpp:726:104: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  726 |                 earthParkerBackmapped->newRelPosY       = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                                                   ~~~~~^~~~~~~~~~~~~~
+src/interpMagField.cpp:727:76: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.2831853071795862e+0’ to ‘6.28318548e+0f’ [-Wfloat-conversion]
+  727 |                 earthParkerBackmapped->newRelPosX       = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                           ~^~~
+src/interpMagField.cpp:727:99: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  727 |                 earthParkerBackmapped->newRelPosX       = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                                        ~~~~~~~~~~~^
+src/interpMagField.cpp:735:127: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  735 |                 pos2D_ECL                                                       = Vec2D(cyclicPhi(pos[2]+dPhi), (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                                               ^
+      |                                                                                                                 ---------------
+      |                                                                                                                 static_cast<hcFloat> ((PI/2))
+src/interpMagField.cpp:735:113: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  735 |                 pos2D_ECL                                                       = Vec2D(cyclicPhi(pos[2]+dPhi), (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                                 ^~~~~~~~~~~~~~~
+src/interpMagField.cpp:737:68: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  737 |                 ulyssesParkerBackmapped->newRelPosY = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                    ^~~~~~~~
+src/interpMagField.cpp:737:78: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  737 |                 ulyssesParkerBackmapped->newRelPosY = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                              ^~~~~~~~
+src/interpMagField.cpp:737:100: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  737 |                 ulyssesParkerBackmapped->newRelPosY = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                                               ~~~~~^~~~~~~~~~~~~~
+src/interpMagField.cpp:738:72: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.2831853071795862e+0’ to ‘6.28318548e+0f’ [-Wfloat-conversion]
+  738 |                 ulyssesParkerBackmapped->newRelPosX = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                       ~^~~
+src/interpMagField.cpp:738:95: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  738 |                 ulyssesParkerBackmapped->newRelPosX = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                                    ~~~~~~~~~~~^
+src/interpMagField.cpp:746:127: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  746 |                 pos2D_ECL                                                       = Vec2D(cyclicPhi(pos[2]+dPhi), (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                                               ^
+      |                                                                                                                 ---------------
+      |                                                                                                                 static_cast<hcFloat> ((PI/2))
+src/interpMagField.cpp:746:113: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  746 |                 pos2D_ECL                                                       = Vec2D(cyclicPhi(pos[2]+dPhi), (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                                 ^~~~~~~~~~~~~~~
+src/interpMagField.cpp:748:72: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  748 |                 stereoAbackmapped->newRelPosY           = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                        ^~~~~~~~
+src/interpMagField.cpp:748:82: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  748 |                 stereoAbackmapped->newRelPosY           = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                                  ^~~~~~~~
+src/interpMagField.cpp:748:104: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  748 |                 stereoAbackmapped->newRelPosY           = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                                                   ~~~~~^~~~~~~~~~~~~~
+src/interpMagField.cpp:749:76: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.2831853071795862e+0’ to ‘6.28318548e+0f’ [-Wfloat-conversion]
+  749 |                 stereoAbackmapped->newRelPosX           = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                           ~^~~
+src/interpMagField.cpp:749:99: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  749 |                 stereoAbackmapped->newRelPosX           = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                                        ~~~~~~~~~~~^
+src/interpMagField.cpp:757:127: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  757 |                 pos2D_ECL                                                       = Vec2D(cyclicPhi(pos[2]+dPhi), (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                                               ^
+      |                                                                                                                 ---------------
+      |                                                                                                                 static_cast<hcFloat> ((PI/2))
+src/interpMagField.cpp:757:113: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  757 |                 pos2D_ECL                                                       = Vec2D(cyclicPhi(pos[2]+dPhi), (hcFloat)(PI/2)-pos[1]);
+      |                                                                                                                 ^~~~~~~~~~~~~~~
+src/interpMagField.cpp:759:72: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  759 |                 stereoBbackmapped->newRelPosY           = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                        ^~~~~~~~
+src/interpMagField.cpp:759:82: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  759 |                 stereoBbackmapped->newRelPosY           = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                                  ^~~~~~~~
+src/interpMagField.cpp:759:104: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  759 |                 stereoBbackmapped->newRelPosY           = posTransform(minTheta, maxTheta, -1, 1, PI/2 - pos2D_HGC[1]);
+      |                                                                                                   ~~~~~^~~~~~~~~~~~~~
+src/interpMagField.cpp:760:76: warning: conversion from ‘double’ to ‘float’ changes value from ‘6.2831853071795862e+0’ to ‘6.28318548e+0f’ [-Wfloat-conversion]
+  760 |                 stereoBbackmapped->newRelPosX           = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                           ~^~~
+src/interpMagField.cpp:760:99: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  760 |                 stereoBbackmapped->newRelPosX           = posTransform(0, 2*PI, -1, 1, pos2D_HGC[0]);
+      |                                                                                        ~~~~~~~~~~~^
+src/interpMagField.cpp:874:35: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  874 |         for(int i=trackedMaglines.lastOccSlot; i>=0; --i)               // descending order because scribbles overwrite each other and the canvas
+      |                   ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+src/interpMagField.cpp:875:51: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  875 |                 if(trackedMaglines.isSlotOccupied(i))
+      |                                                   ^
+src/interpMagField.cpp:877:67: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  877 |                         TrackedMagline &magl    = trackedMaglines[i];
+      |                                                                   ^
+src/interpMagField.cpp:881:41: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  881 |                         trackedMaglines[i].removeFromSolution();
+      |                                         ^
+src/interpMagField.cpp:882:71: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  882 |                         trackedMaglines.removeElement(trackedMaglines[i]);
+      |                                                                       ^
+src/interpMagField.cpp:897:76: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  897 |         Vec2D pos(cyclicPhi(posECL_s[2]+dPhi), (hcFloat)(PI/2.0-posECL_s[1]));
+      |                                                                            ^
+      |                                                ---------
+      |                                                static_cast<hcFloat> (       )
+src/interpMagField.cpp:897:48: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  897 |         Vec2D pos(cyclicPhi(posECL_s[2]+dPhi), (hcFloat)(PI/2.0-posECL_s[1]));
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/interpMagField.cpp:899:43: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  899 |         Vec3D posCar3D((hcFloat)(2.5*r_sol),(hcFloat)(PI/2.0-posCar2D[1]), posCar2D[0]);
+      |                                           ^
+      |                        --------------------
+      |                        static_cast<hcFloat> ((2.5*r_sol))
+src/interpMagField.cpp:899:24: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  899 |         Vec3D posCar3D((hcFloat)(2.5*r_sol),(hcFloat)(PI/2.0-posCar2D[1]), posCar2D[0]);
+      |                        ^~~~~~~~~~~~~~~~~~~~
+src/interpMagField.cpp:899:73: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  899 |         Vec3D posCar3D((hcFloat)(2.5*r_sol),(hcFloat)(PI/2.0-posCar2D[1]), posCar2D[0]);
+      |                                                                         ^
+      |                                             ---------
+      |                                             static_cast<hcFloat> (       )
+src/interpMagField.cpp:899:45: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  899 |         Vec3D posCar3D((hcFloat)(2.5*r_sol),(hcFloat)(PI/2.0-posCar2D[1]), posCar2D[0]);
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/interpMagField.cpp:901:93: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  901 |         crListElement *currCR   = hMagfield->crInfo.getcrListElement(crInfoList::getCRnumber(date));
+      |                                                                      ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+src/interpMagField.cpp:906:130: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  906 |         for(uint i=0; i<currCR->numWSO; ++i)            createMaglineBundle(posCar3D, hMagfield->solutions[currCR->WSO_solution[i]]);
+      |                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~^
+src/interpMagField.cpp:907:131: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  907 |         for(uint i=0; i<currCR->numKPVT; ++i)           createMaglineBundle(posCar3D, hMagfield->solutions[currCR->KPVT_solution[i]]);
+      |                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~^
+src/interpMagField.cpp:908:130: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  908 |         for(uint i=0; i<currCR->numMDI; ++i)            createMaglineBundle(posCar3D, hMagfield->solutions[currCR->MDI_solution[i]]);
+      |                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~^
+src/interpMagField.cpp:909:135: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  909 |         for(uint i=0; i<currCR->numMDIDAILY; ++i)       createMaglineBundle(posCar3D, hMagfield->solutions[currCR->MDIDAILY_solution[i]]);
+      |                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+src/interpMagField.cpp:910:131: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  910 |         for(uint i=0; i<currCR->numGONG; ++i)           createMaglineBundle(posCar3D, hMagfield->solutions[currCR->GONG_solution[i]]);
+      |                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~^
+src/interpMagField.cpp:911:130: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  911 |         for(uint i=0; i<currCR->numHMI; ++i)            createMaglineBundle(posCar3D, hMagfield->solutions[currCR->HMI_solution[i]]);
+      |                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~^
+src/interpMagField.cpp:930:76: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  930 |         Vec2D pos(cyclicPhi(posECL_s[2]+dPhi), (hcFloat)(PI/2.0-posECL_s[1]));
+      |                                                                            ^
+      |                                                ---------
+      |                                                static_cast<hcFloat> (       )
+src/interpMagField.cpp:930:48: warning: useless cast to type ‘double’ [-Wuseless-cast]
+  930 |         Vec2D pos(cyclicPhi(posECL_s[2]+dPhi), (hcFloat)(PI/2.0-posECL_s[1]));
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/interpMagField.cpp:932:43: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+… 47 more lines
+
+check: 95 warning(s), 0 error(s) in the target files; 4 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

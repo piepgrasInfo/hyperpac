@@ -1,0 +1,97 @@
+# src/delaunayTriangulationUtils
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/delaunayTriangulationUtils.cpp -o <tmp>/delaunayTriangulationUtils.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from src/delaunayTriangulationUtils.cpp:6:
+./src/delaunayTriangulationUtils.h:82:7: warning: ‘class DelPointPayload’ has virtual functions and accessible non-virtual destructor [-Wnon-virtual-dtor]
+   82 | class DelPointPayload{
+      |       ^~~~~~~~~~~~~~~
+./src/delaunayTriangulationUtils.h:95:7: warning: base class ‘class DelPointPayload’ has accessible non-virtual destructor [-Wnon-virtual-dtor]
+   95 | class DelPointPayloadMag : public DelPointPayload{
+      |       ^~~~~~~~~~~~~~~~~~
+./src/delaunayTriangulationUtils.h:95:7: warning: ‘class DelPointPayloadMag’ has virtual functions and accessible non-virtual destructor [-Wnon-virtual-dtor]
+src/delaunayTriangulationUtils.cpp:70:9: warning: deleting object of polymorphic class type ‘DelPointPayload’ which has non-virtual destructor might cause undefined behavior [-Wdelete-non-virtual-dtor]
+   70 |         delete payload;
+      |         ^~~~~~~~~~~~~~
+src/delaunayTriangulationUtils.cpp:80:56: warning: declaration of ‘payload’ shadows a member of ‘DelPoint’ [-Wshadow]
+   80 | void DelPoint::init(const Vec3D &pos, DelPointPayload *payload){
+      |                                       ~~~~~~~~~~~~~~~~~^~~~~~~
+   28 |     DelPointPayload *payload;/*!< \brief stuff not necessary for triangulation */
+      |                      ^~~~~~~
+src/delaunayTriangulationUtils.cpp:84:42: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   84 |     coordsCart          = Vec3D((hcFloat)1.0, coordsSpher[1], coordsSpher[2]);
+      |                                          ^~~
+      |                                 ------------
+      |                                 static_cast<hcFloat> (1.0)
+src/delaunayTriangulationUtils.cpp:84:33: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   84 |     coordsCart          = Vec3D((hcFloat)1.0, coordsSpher[1], coordsSpher[2]);
+      |                                 ^~~~~~~~~~~~
+src/delaunayTriangulationUtils.cpp:86:40: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   86 |     this->radius        = coordsSpher[0];
+      |                           ~~~~~~~~~~~~~^
+src/delaunayTriangulationUtils.cpp:109:28: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  109 |     return distOnUnitSphere(coordsSpher, p2.coordsSpher);
+      |            ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/delaunayTriangulationUtils.cpp:120:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  120 |     float angle = plane0.normal.getAngle(plane1.normal);
+      |                   ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+src/delaunayTriangulationUtils.cpp:122:15: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  122 |         angle -= PI;
+      |         ~~~~~~^~~~~
+src/delaunayTriangulationUtils.cpp:123:17: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  123 |     angle = fabs(angle);
+      |             ~~~~^~~~~~~
+src/delaunayTriangulationUtils.cpp:181:42: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  181 |     float theta0    = this->coordsSpher[1];
+      |                       ~~~~~~~~~~~~~~~~~~~^
+src/delaunayTriangulationUtils.cpp:182:42: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  182 |     float phi0      = this->coordsSpher[2];
+      |                       ~~~~~~~~~~~~~~~~~~~^
+src/delaunayTriangulationUtils.cpp:255:42: warning: unused parameter ‘other’ [-Wunused-parameter]
+  255 | DelPointPr::DelPointPr(const DelPointPr &other){
+      |                        ~~~~~~~~~~~~~~~~~~^~~~~
+src/delaunayTriangulationUtils.cpp:260:62: warning: declaration of ‘projection’ shadows a member of ‘DelPointPr’ [-Wshadow]
+  260 | DelPointPr::DelPointPr(DelPoint *parent, hcProjectionStereo *projection){
+      |                                          ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+   69 |     hcProjectionStereo *projection;
+      |                         ^~~~~~~~~~
+src/delaunayTriangulationUtils.cpp:260:34: warning: declaration of ‘parent’ shadows a member of ‘DelPointPr’ [-Wshadow]
+  260 | DelPointPr::DelPointPr(DelPoint *parent, hcProjectionStereo *projection){
+      |                        ~~~~~~~~~~^~~~~~
+   67 |     DelPoint *parent;   /*!< \brief Spherical Delaunay Point */
+      |               ^~~~~~
+src/delaunayTriangulationUtils.cpp:296:44: warning: declaration of ‘parent’ shadows a member of ‘DelPointPayload’ [-Wshadow]
+  296 | DelPointPayload::DelPointPayload(DelPoint *parent){
+      |                                  ~~~~~~~~~~^~~~~~
+   85 |     DelPoint *parent;
+      |               ^~~~~~
+src/delaunayTriangulationUtils.cpp:306:71: warning: declaration of ‘magVec’ shadows a member of ‘DelPointPayloadMag’ [-Wshadow]
+  306 | DelPointPayloadMag::DelPointPayloadMag(DelPoint *parent, const Vec3D &magVec)\
+      |                                                          ~~~~~~~~~~~~~^~~~~~
+   98 |     Vec3D magVec;       /*!< \brief magnetic field strength (spherical coordinates) at this position */
+      |           ^~~~~~
+src/delaunayTriangulationUtils.cpp:306:50: warning: declaration of ‘parent’ shadows a member of ‘DelPointPayloadMag’ [-Wshadow]
+  306 | DelPointPayloadMag::DelPointPayloadMag(DelPoint *parent, const Vec3D &magVec)\
+      |                                        ~~~~~~~~~~^~~~~~
+   85 |     DelPoint *parent;
+      |               ^~~~~~
+src/delaunayTriangulationUtils.cpp:328:41: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  328 |         magFieldStrength = magVec.length();
+      |                            ~~~~~~~~~~~~~^~
+src/delaunayTriangulationUtils.cpp:331:48: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  331 |         float r         = parent->coordsSpher[0];
+      |                           ~~~~~~~~~~~~~~~~~~~~~^
+src/delaunayTriangulationUtils.cpp:332:38: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  332 |         float magStr    = magVec[0]  * 1E-4;
+      |                           ~~~~~~~~~~~^~~~~~
+src/delaunayTriangulationUtils.cpp:333:38: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  333 |         float magStr_sol= magLower[0]* 1E-4 ;
+      |                           ~~~~~~~~~~~^~~~~~
+src/delaunayTriangulationUtils.cpp:335:45: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  335 |         fte         = r_sol*r_sol / (r * r) * ( magStr_sol * magStr_sol / (magStr * magStr) );
+      |                       ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/delaunayTriangulationUtils.cpp:336:29: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  336 |         swspeed     = 267.5 + 410 / pow(fte, 2.0 / 5.0);
+      |                       ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+check: 26 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

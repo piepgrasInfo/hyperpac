@@ -1,0 +1,23 @@
+# doxygen warnings for engine/hcScene2D.h, engine/hcScene2D.cpp: 13 (config 2, incomplete 10, undocumented 1)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (1)
+- `engine/hcScene2D.h:35` Member appendObject(hcDObject2D &object, const Matrix3x3 &worldTF=identity2D) (function) of class hcScene2D is not documented.
+
+## incomplete (10)
+- `engine/hcScene2D.h:30` parameters of member hcScene2D::operator[] are not documented
+- `engine/hcScene2D.h:30` return type of member hcScene2D::operator[] is not documented
+- `engine/hcScene2D.h:39` parameters of member hcScene2D::objectClicked are not documented
+- `engine/hcScene2D.h:39` return type of member hcScene2D::objectClicked is not documented
+- `engine/hcScene2D.h:42` parameters of member hcScene2D::isOccupied are not documented
+- `engine/hcScene2D.h:42` return type of member hcScene2D::isOccupied is not documented
+- `engine/hcScene2D.h:45` return type of member hcScene2D::lastOccSlot is not documented
+- `engine/hcScene2D.h:48` parameters of member hcScene2D::objectAt are not documented
+- `engine/hcScene2D.h:48` return type of member hcScene2D::objectAt is not documented
+- `engine/hcScene2D.h:51` parameters of member hcScene2D::draw are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

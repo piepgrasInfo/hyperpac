@@ -1,0 +1,119 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/src/instrumentsSTEREO · 2026-10-04}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} Short lines read as records, one bad time ends a load}\\[2pt]
+{\large instrumentsSTEREO, ST11 and ST6: how STEREO's files are read line by line}
+
+\section{ST11: the check that cannot fail}
+
+A record is made from one line of its instrument's file. Before reading, it checks that the line is long enough:
+
+\begin{Verbatim}
+if(line.length() == 0 || strParser(line, " \t", 17).length() == 0)   // PLASTIC, instrumentsSTEREO.cpp:32
+if(line.length() == 0 || strParser(line, " ", 14).length() == 0)     // MAG, :338
+\end{Verbatim}
+
+\cmd{strParser} returns \cmd{"\textbackslash n"} for a field past the last one, never an empty string - the lesson
+of IN9 and UL15. The check passes every line that is not empty. It also asks for the wrong field: PLASTIC reads up
+to field 39 (the craft's distance and HEEQ longitude and latitude are 35, 38, 39), MAG up to 24 (the position is
+22-24). The fields past the end read as 0.
+
+\section{What a short line becomes, measured}
+
+\begin{tabularx}{\linewidth}{@{}P{4.3cm}L@{}}
+\toprule
+\textbf{Line} & \textbf{The record}\\
+\midrule
+PLASTIC, 20 of its 40 fields & a PLASTIC record at the origin - distance 0 - its RTN velocity turned in the frame of
+  a craft at the Sun's centre: a velocity of 400\,km/s, its direction meaningless\\
+MAG, 16 of its 25 fields & a MAG record without a field (its RTN components missing) and at the origin\\
+a file's header line & a record dated from its words (PLASTIC's loader skips lines beginning with \cmd{\#}; the date
+  check below catches most others)\\
+\bottomrule
+\end{tabularx}
+
+\section{ST6: one bad time ends the magnetometer's load}
+
+MAG's loader reads each line's time of day with a regular expression; a line without a valid one ends the load:
+
+\begin{Verbatim}
+cerr << ... << time_od << "' is not a valid time of day stringINST.\n";   // :890
+return;                                                                    // :891
+\end{Verbatim}
+
+\begin{note}
+Measured: a file of two records with a line without a time between them loaded \textbf{one} record. Since the
+loader returns, no later file of the period is read either. A single damaged or unexpected line (a repeated header, a comment without
+\cmd{\#}) drops the rest of the period silently but for one line on stderr.
+\end{note}
+
+\newpage
+\section{Who reads it}
+
+\begin{itemize}
+\item \textbf{Nothing live:} STEREO's crafts are commented out in scene 2.
+\item \textbf{XuBorovskyCompare}'s batch would load STEREO's instruments for its analysis, through their loaders.
+  A short line puts a record at the origin among the real ones; a bad time cuts the
+  period short, and the analysis then runs on what was read before it.
+\item The compilations keep what was read, so a cut-short load stays cut short until the compilation is made again.
+\end{itemize}
+
+\section{The proposed fixes}
+
+\begin{itemize}
+\item \textbf{ST11 - the fields counted:} \cmd{numTabEntries} against the fields each record reads - 40 for PLASTIC,
+  25 for MAG - an empty line skipped quietly, a short one reported and left a record of nothing, as UL15 and AC8 were
+  fixed (\cmd{isRecord} in instrumentsACE).
+\item \textbf{ST6 - a bad line skipped:} the loader reports the line and goes on with the next, instead of returning.
+  The record's own constructor already rejects a line without a time; the loader would leave that to it, through the
+  same date function, as instrumentsUlysses' and ACE's loaders do.
+\item \textbf{Tests:} a 20-field PLASTIC line and a 16-field MAG line are no records; a file with a bad line between
+  two records loads both.
+\end{itemize}
+
+\textbf{Cost:} the two checks and one loader changed, three tests. No API change, no layout change. The loaders would be
+one loop, as in the other units (pass D does that anyway).
+
+\section{Status}
+
+Confirmed by a probe before instrumentsSTEREO's gate (2026-10-04); \textbf{deferred} at the gate, as asked; recorded in
+BUGS.md as ST11 and ST6.
+
+\end{document}

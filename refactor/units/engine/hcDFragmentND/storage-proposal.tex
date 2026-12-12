@@ -1,0 +1,160 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcommand{\bcmd}[1]{\texttt{\hyphenchar\font=-1 #1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/engine/hcDFragmentND · 2026-09-29}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} How a fragment stores its vertices}\\[2pt]
+{\large hcDFragmentND: the structure today, a proposal, and why the GPU copy is not needed}
+
+\section{The structure today}
+
+Every drawable object is made of fragments (\cmd{hcDFragment2D/3D/4D}, all derived from \cmd{hcDFragmentND}). A
+fragment holds its mesh three times over:
+
+\begin{tabularx}{\linewidth}{@{}P{3.1cm}P{3.6cm}LP{2.3cm}@{}}
+\toprule
+\textbf{Member} & \textbf{Type} & \textbf{Holds} & \textbf{Size, 3D}\\
+\midrule
+\cmd{vbo\_frag\_data} & \cmd{VecVertexData3D*}, \cmd{new[]} & the vertices, as the fragment makers built them with their setters & 36 bytes a vertex\\
+\cmd{vbo\_GPU\_data} & \cmd{float*}, \cmd{new[]} & the same floats again, copied vertex by vertex by \cmd{createVBOGPUdata()} & 36 bytes a vertex\\
+\cmd{ibo\_frag\_data} & \cmd{uint*}, \cmd{new[]} & the indices & 4 bytes an index\\
+\cmd{vao}, \cmd{vbo}, \cmd{ibo} & \cmd{GLuint} & on the GPU: the vertex array, the vertex buffer — uploaded from \cmd{vbo\_GPU\_data} — and the index buffer & —\\
+\bottomrule
+\end{tabularx}
+
+\textbf{How a fragment is made.} A fragment maker (a sphere, a cube, a point \ldots; 19 of them) allocates
+\bcmd{new VecVertexData3D[n]} and \cmd{new uint[m]}, fills them, and calls \bcmd{createFragmentByArrayTF(vertices,
+indices, n, m, draw)}. The fragment \emph{adopts} both arrays — they are its own from then on and freed in
+\cmd{clear()} — allocates \cmd{vbo\_GPU\_data}, copies every float into it, makes the vertex array with the layout
+of hcVecVertexData.h (3D: position at byte 0, texture coordinates at 12, normal at 20, colour at 32, stride 36) and
+uploads \cmd{vbo\_GPU\_data} and the indices with \cmd{glBufferData}.
+
+\textbf{What was fixed today, and what was kept.} The adopted arrays used to be freed through the base type
+\cmd{VecVertexData<3,~9>*} — undefined behaviour (FN2). The fragment now holds them as its dimension's own type and
+frees them as it; its creators take that type, and the 19 callers compile unchanged. As decided, the raw arrays and
+the GPU copy were kept: this write-up explains what replacing them would bring.
+
+\section{Why the GPU copy is not needed}
+
+\textbf{Where it came from.} Until hcVecVertexData's refactoring (\cmd{5f752ef}, this session) every vertex was a
+polymorphic object: the base class declared virtual setters, so each vertex began with an 8-byte vtable pointer
+before its floats. An array of such vertices was \emph{not} an array of floats, and the floats had to be gathered
+into one before \cmd{glBufferData} could read them. The copy was necessary then.
+
+\textbf{Why it is redundant now.} The vertices have no virtual functions any more. A \cmd{VecVertexData3D} is
+exactly its nine floats: 36 bytes, no padding, no pointer, trivially copyable. \cmd{tests/test\_hcVecVertexData.cpp}
+asserts this at compile time for all three dimensions. An array of \emph{n} vertices is therefore \emph{9n} floats
+in exactly the order \cmd{createVBOGPUdata()} writes them, and \cmd{glBufferData} only reads bytes from a pointer.
+The test \cmd{TheVerticesAreAlreadyTheUploadedFloats} (\cmd{tests/test\_hcDFragmentND.cpp}) compares both arrays
+byte for byte: they are identical.
+
+\begin{note}
+\textbf{The upload without the copy} sends the same bytes, and the attribute layout reads them as today:
+\begin{Verbatim}
+glBufferData(GL_ARRAY_BUFFER, numVertices * sizeof(Vertex), vbo_frag_data, GL_STATIC_DRAW);
+\end{Verbatim}
+\end{note}
+
+\textbf{What the copy costs today.}
+\begin{itemize}
+\item \textbf{Memory:} a second CPU copy of every vertex for the fragment's whole life — 36 bytes per 3D vertex, 20 per
+2D vertex. The GPU buffer is a third copy, and that one is needed.
+\item \textbf{Time:} a loop over every float at every creation, copy and \cmd{setColor()} (not per frame).
+\item \textbf{A consistency hazard:} two CPU copies can disagree. \cmd{hcDObject3D::exportObj} writes transformed
+positions and normals into \cmd{vbo\_frag\_data} (\cmd{hcDObject3D.cpp:478-491}) and never refreshes
+\cmd{vbo\_GPU\_data}. Any later upload would send the old floats. Every writer has to remember \cmd{createVBOGPUdata()},
+and one already doesn't.
+\end{itemize}
+
+\newpage
+\section{The proposal}
+
+\textbf{Storage.} The vertices and indices in vectors, the GPU copy gone:
+\begin{Verbatim}
+std::vector<Vertex> vbo_frag_data;       // Vertex = the dimension's own vertex type
+std::vector<uint>   ibo_frag_data;
+static_assert(sizeof(Vertex) == vboDim * sizeof(float) && std::is_trivially_copyable_v<Vertex>);
+\end{Verbatim}
+The GL objects stay as they are now (rule of five: a copy on the GPU makes its own, a move takes them). The vectors
+free themselves, copy themselves and move themselves, so the hand-written array handling in the copy constructor,
+\cmd{init()} and \cmd{clear()} goes.
+
+\textbf{Making a fragment.} One creator that takes the data by value, so that callers hand theirs over with
+\cmd{std::move} and no ownership contract is left to remember:
+\begin{Verbatim}
+bool create(std::vector<Vertex> vertices, std::vector<uint> indices, const hcDrawOptions &draw);
+\end{Verbatim}
+\cmd{createFragmentByArrayTF} can stay for a while as a thin adapter (adopt, move into the vectors, free) while the
+makers move over, then go.
+
+\textbf{What changes for the callers.} The 19 fragment makers — in hcDFragment2D, hcDFragment3D, hcDFragment4D,
+hcDObject3D and \cmd{src/sourceSurfShape.cpp} — change two lines each, and their \cmd{delete[]}s on error paths go:
+\begin{Verbatim}
+auto *v = new VecVertexData3D[n];            ->   std::vector<VecVertexData3D> v(n);
+createFragmentByArrayTF(v, i, n, m, draw);   ->   create(std::move(v), std::move(i), draw);
+\end{Verbatim}
+{\raggedright
+Filling the vertices (\cmd{v[k].setPos(\ldots)}) is unchanged. The readers outside index as today
+(\cmd{hcDObject3D.cpp:443-491}, \cmd{hcDFragment3D.cpp:1018}); one line, \cmd{hcDFragment3D.cpp:1332}, takes
+\cmd{.data()} instead of a cast. Nothing changes on the GPU: the same bytes, the same layout, the same draw calls.\par}
+
+\textbf{What it brings.}
+
+\begin{tabularx}{\linewidth}{@{}P{4.2cm}L@{}}
+\toprule
+\textbf{Aspect} & \textbf{Effect}\\
+\midrule
+memory & one CPU copy of the mesh instead of two: $-36$ bytes per 3D vertex, $-20$ per 2D vertex\\
+work per creation & one loop over every float less (also per copy and per \cmd{setColor()})\\
+consistency & one CPU copy only: the stale-copy hazard of \cmd{exportObj} and every future writer disappears\\
+ownership & no adopted raw arrays, no \cmd{new[]}/\cmd{delete[]} in the makers; no leak on an early return\\
+code & \cmd{createVBOGPUdata()}, the member \cmd{vbo\_GPU\_data} and the hand-written array copies go\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Verification, as for every unit.} The fragment's tests already read the vertex and index buffers back from
+the GPU and compare them with the vertices. They would pass unchanged and show that the GPU sees the same bytes.
+\cmd{make check-asan} checks the new ownership, and scene 2's frame time is measured before and after (fragments
+are made at start-up, so no change is expected).
+
+\textbf{When.} Best together with the fragment units of level 6 (hcDFragment2D, 3D and 4D, and hcDObject3D), which
+are next and whose makers are refactored anyway: then each maker's allocation is rewritten once, not twice. Until
+then the issue is recorded as open in \cmd{refactor/BUGS.md}, decided on 2026-09-29 for a later pass.
+
+\end{document}

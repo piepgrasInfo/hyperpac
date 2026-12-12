@@ -1,0 +1,145 @@
+{
+  "unit": "engine/hcDFragment3D",
+  "files": [
+    "engine/hcDFragment3D.h",
+    "engine/hcDFragment3D.cpp"
+  ],
+  "classes": [
+    "hcDFragment3D",
+    "hcDCubeSimple3D",
+    "hcDSphere3D",
+    "hcDCube3D",
+    "hcDCylinder3D",
+    "hcDVector3D",
+    "hcDLineSeg3D",
+    "hcDLineStrip3D",
+    "hcDPointCloud3D",
+    "hcDOrthotope3D",
+    "hcDPlane3D",
+    "hcDProjected4DObject",
+    "CubeVertex"
+  ],
+  "status": "done",
+  "created": "2026-09-29T15:52:57",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-29T15:51:59",
+      "label": "",
+      "head": "129fcee",
+      "dirty_files": 0,
+      "audit": {
+        "score": 160,
+        "high": 0,
+        "medium": 57,
+        "low": 46,
+        "info": 1,
+        "documented": 28,
+        "public_total": 96,
+        "tests": [
+          "tests/test_hcDFragment5D.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 120,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 68,
+          "-Wshadow": 35,
+          "-Wreorder": 9,
+          "-Wconversion": 4,
+          "-Wold-style-cast": 2,
+          "-Wuseless-cast": 1,
+          "-Wunused-parameter": 1
+        }
+      },
+      "tidy": {
+        "total": 741,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 545,
+          "cppcoreguidelines-narrowing-conversions": 29,
+          "misc-const-correctness": 26,
+          "modernize-use-equals-default": 20,
+          "cppcoreguidelines-owning-memory": 20,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 13,
+          "cppcoreguidelines-special-member-functions": 12,
+          "cppcoreguidelines-init-variables": 12,
+          "google-explicit-constructor": 10,
+          "modernize-use-auto": 9,
+          "bugprone-implicit-widening-of-multiplication-result": 8,
+          "cppcoreguidelines-prefer-member-initializer": 8,
+          "bugprone-derived-method-shadowing-base-method": 7,
+          "cppcoreguidelines-pro-type-member-init": 7,
+          "readability-inconsistent-declaration-parameter-name": 3,
+          "readability-convert-member-functions-to-static": 3,
+          "cppcoreguidelines-slicing": 2,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-pro-type-cstyle-cast": 1,
+          "readability-make-member-function-const": 1,
+          "clang-analyzer-security.ArrayBound": 1,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 1,
+          "cert-err33-c": 1,
+          "misc-unused-parameters": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 90,
+        "by_category": {
+          "config": 2,
+          "other": 3,
+          "undocumented": 63,
+          "incomplete": 22
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-29T17:57:12",
+      "label": "",
+      "head": "4329957",
+      "dirty_files": 4,
+      "audit": {
+        "score": 15,
+        "high": 0,
+        "medium": 3,
+        "low": 9,
+        "info": 0,
+        "documented": 45,
+        "public_total": 45,
+        "tests": [
+          "tests/test_hcDFragment3D.cpp:14",
+          "tests/test_hcDFragment5D.cpp:13"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 88,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 61,
+          "cppcoreguidelines-owning-memory": 18,
+          "misc-const-correctness": 7,
+          "bugprone-derived-method-shadowing-base-method": 1,
+          "modernize-pass-by-value": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "4329957"
+  ],
+  "notes": "",
+  "updated": "2026-09-29T18:29:02"
+}

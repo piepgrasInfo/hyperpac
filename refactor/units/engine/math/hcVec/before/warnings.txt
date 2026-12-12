@@ -1,0 +1,243 @@
+# engine/math/hcVec
+# from: Makefile dry run; nvcc command translated to g++ for the host compile
+$ g++ -g -O0 -x c++ -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include -c engine/math/hcVec.cpp -o <tmp>/hcVec.o -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from engine/math/hcVec.cpp:1:
+./engine/math/hcVec.h:434:44: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  434 |                 result += (double)content[i] * (double)other.content[i];
+      |                                            ^
+./engine/math/hcVec.h:434:71: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  434 |                 result += (double)content[i] * (double)other.content[i];
+      |                                                                       ^
+./engine/math/hcVec.h:495:47: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  495 |                 if(std::isnan((float)content[i]) || INFINITY == content[i] || -INFINITY == content[i])
+      |                                               ^
+In file included from engine/math/hcVec.cpp:2:
+engine/math/hcVec.cpp:30:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   30 |         hcFloat st              = sinl(t);
+      |                                   ~~~~^~~
+engine/math/hcVec.cpp:31:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   31 |         hcFloat sp              = sinl(p);
+      |                                   ~~~~^~~
+engine/math/hcVec.cpp:32:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   32 |         hcFloat ct              = cosl(t);
+      |                                   ~~~~^~~
+engine/math/hcVec.cpp:33:39: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   33 |         hcFloat cp              = cosl(p);
+      |                                   ~~~~^~~
+engine/math/hcVec.cpp:42:130: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   42 |         ep              = r<num_eps || st<num_eps       ? Vec3D(0.0, 1.0, 0.0) : Vec3D(-1/(r*st)*sp,    1/(r*st)*cp,    (hcFloat)0.0);
+      |                                                                                                                                  ^~~
+      |                                                                                                                         ------------
+      |                                                                                                                         static_cast<hcFloat> (0.0)
+engine/math/hcVec.cpp:42:121: warning: useless cast to type ‘double’ [-Wuseless-cast]
+   42 |         ep              = r<num_eps || st<num_eps       ? Vec3D(0.0, 1.0, 0.0) : Vec3D(-1/(r*st)*sp,    1/(r*st)*cp,    (hcFloat)0.0);
+      |                                                                                                                         ^~~~~~~~~~~~
+engine/math/hcVec.cpp:288:21: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  288 |         retval(0) = x;
+      |                     ^
+engine/math/hcVec.cpp:289:21: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  289 |         retval(1) = y;
+      |                     ^
+engine/math/hcVec.cpp:290:21: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  290 |         retval(2) = z;
+      |                     ^
+engine/math/hcVec.cpp:309:21: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  309 |         retval(0) = r;
+      |                     ^
+engine/math/hcVec.cpp:310:21: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  310 |         retval(1) = t;
+      |                     ^
+engine/math/hcVec.cpp:311:21: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  311 |         retval(2) = p;
+      |                     ^
+engine/math/hcVec.cpp:329:14: warning: unused variable ‘sol’ [-Wunused-variable]
+  329 |         uint sol = M.solveSLE(retval);
+      |              ^~~
+  929 | template class Vec<2, float>;
+      |                ^~~~~~~~~~~~~
+./engine/math/hcVec.h:447:20: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  447 |         return sqrt(result);
+      |                ~~~~^~~~~~~~
+  929 | template class Vec<2, float>;
+      |                ^~~~~~~~~~~~~
+./engine/math/hcVec.h:456:20: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  456 |         return sqrt(temp);
+      |                ~~~~^~~~~~
+  933 | template Vec<2, float> operator*<2, float>(Vec<2, float> lhs, double scale);
+      |                                                                           ^
+./engine/math/hcVec.h:330:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  330 |         lhs *= scale;
+      |                ^~~~~
+  934 | template Vec<2, float> operator*<2,float>(double scale, Vec<2, float> lhs);
+      |                                                                          ^
+./engine/math/hcVec.h:337:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  337 |         lhs *= scale;
+      |                ^~~~~
+  935 | template Vec<2, float> operator/<2, float>(Vec<2, float> lhs, double scale);
+      |                                                                           ^
+./engine/math/hcVec.h:344:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  344 |         lhs /= scale;
+      |                ^~~~~
+  948 | template Vec<3, float> operator*<3, float>(Vec<3, float> lhs, double scale);
+      |                                                                           ^
+./engine/math/hcVec.h:330:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  330 |         lhs *= scale;
+      |                ^~~~~
+  949 | template Vec<3, float> operator*<3,float>(double scale, Vec<3, float> lhs);
+      |                                                                          ^
+./engine/math/hcVec.h:337:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  337 |         lhs *= scale;
+      |                ^~~~~
+  950 | template Vec<3, float> operator/<3, float>(Vec<3, float> lhs, double scale);
+      |                                                                           ^
+./engine/math/hcVec.h:344:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  344 |         lhs /= scale;
+      |                ^~~~~
+  963 | template Vec<4, float> operator*<4, float>(Vec<4, float> lhs, double scale);
+      |                                                                           ^
+./engine/math/hcVec.h:330:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  330 |         lhs *= scale;
+      |                ^~~~~
+  964 | template Vec<4, float> operator*<4,float>(double scale, Vec<4, float> lhs);
+      |                                                                          ^
+./engine/math/hcVec.h:337:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  337 |         lhs *= scale;
+      |                ^~~~~
+  965 | template Vec<4, float> operator/<4, float>(Vec<4, float> lhs, double scale);
+      |                                                                           ^
+./engine/math/hcVec.h:344:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  344 |         lhs /= scale;
+      |                ^~~~~
+  978 | template Vec<5, float> operator*<5, float>(Vec<5, float> lhs, double scale);
+      |                                                                           ^
+./engine/math/hcVec.h:330:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  330 |         lhs *= scale;
+      |                ^~~~~
+  979 | template Vec<5, float> operator*<5,float>(double scale, Vec<5, float> lhs);
+      |                                                                          ^
+./engine/math/hcVec.h:337:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  337 |         lhs *= scale;
+      |                ^~~~~
+  980 | template Vec<5, float> operator/<5, float>(Vec<5, float> lhs, double scale);
+      |                                                                           ^
+./engine/math/hcVec.h:344:16: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  344 |         lhs /= scale;
+      |                ^~~~~
+  659 | template Vec2D::Vec2D(long double x, long double y);
+      |                                                   ^
+engine/math/hcVec.cpp:61:28: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   61 |         this->content[0] = x;
+      |                            ^
+engine/math/hcVec.cpp:62:28: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+   62 |         this->content[1] = y;
+      |                            ^
+  662 | template void Vec2D::rotate<long double>(long double phi);
+      |                                                         ^
+engine/math/hcVec.cpp:112:30: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  112 |     hcFloat sine        = sin(phi);
+      |                           ~~~^~~~~
+engine/math/hcVec.cpp:113:30: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  113 |     hcFloat cosine      = cos(phi);
+      |                           ~~~^~~~~
+  663 | template void Vec2D::set<long double>(long double x, long double y);
+      |                                                                   ^
+engine/math/hcVec.cpp:122:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  122 |         content[0] = x;
+      |                      ^
+engine/math/hcVec.cpp:123:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  123 |         content[1] = y;
+      |                      ^
+  684 | template Vec3D::Vec3D(long double x, long double y, long double z);
+      |                                                                  ^
+engine/math/hcVec.cpp:147:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  147 |         content[0] = x;
+      |                      ^
+engine/math/hcVec.cpp:148:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  148 |         content[1] = y;
+      |                      ^
+engine/math/hcVec.cpp:149:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  149 |         content[2] = z;
+      |                      ^
+  689 | template void Vec3D::transformSphericalCoordSystem<long double>(long double theta, long double phi);
+      |                                                                                                   ^
+engine/math/hcVec.cpp:423:48: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  423 |     content[2]          = cyclicPhi(content[2] - phi);
+      |                                     ~~~~~~~~~~~^~~~~
+  690 | template void Vec3D::transformSphericalCoordSystemBack<long double>(long double theta, long double phi);
+      |                                                                                                       ^
+engine/math/hcVec.cpp:464:16: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  464 |     content[2] -= phi;
+      |     ~~~~~~~~~~~^~~~~~
+  702 | template Vec4D::Vec4D(long double x, long double y, long double z, long double w);
+      |                                                                                 ^
+engine/math/hcVec.cpp:526:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  526 |         content[0] = x;
+      |                      ^
+engine/math/hcVec.cpp:527:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  527 |         content[1] = y;
+      |                      ^
+engine/math/hcVec.cpp:528:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  528 |         content[2] = z;
+      |                      ^
+engine/math/hcVec.cpp:529:22: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  529 |         content[3] = w;
+      |                      ^
+  705 | template void Vec4D::set<long double>(long double x, long double y, long double z, long double w);
+      |                                                                                                 ^
+engine/math/hcVec.cpp:597:18: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  597 |     content[0] = x;
+      |                  ^
+engine/math/hcVec.cpp:598:18: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  598 |     content[1] = y;
+      |                  ^
+engine/math/hcVec.cpp:599:18: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  599 |     content[2] = z;
+      |                  ^
+engine/math/hcVec.cpp:600:18: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  600 |     content[3] = w;
+      |                  ^
+   68 | Vec2D::Vec2D(const Vec<2, S> &other) : Vec<2, hcFloat>(other){}
+      |                                                             ^
+  660 | template Vec2D::Vec2D(const Vec<2, long double> &other);
+      |                                                       ^
+./engine/math/hcVec.h:226:37: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  226 |           content[i] = other.content[i];
+      |                        ~~~~~~~~~~~~~^
+   85 |     Vec<2, hcFloat>::operator=(other);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+  661 | template Vec2D &Vec2D::operator=<long double>(const Vec<2, long double> &other);
+      |                                                                               ^
+./engine/math/hcVec.h:261:43: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  261 |                 content[i] = other.content[i];
+      |                              ~~~~~~~~~~~~~^
+  142 | Vec3D::Vec3D(const Vec<3, S> &other) : Vec<3, hcFloat>(other){}
+      |                                                             ^
+  683 | template Vec3D::Vec3D(const Vec<3, long double> &other);
+      |                                                       ^
+./engine/math/hcVec.h:226:37: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  226 |           content[i] = other.content[i];
+      |                        ~~~~~~~~~~~~~^
+  167 |     Vec<3, hcFloat>::operator=(other);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+  685 | template Vec3D &Vec3D::operator=<long double>(const Vec<3, long double> &other);
+      |                                                                               ^
+./engine/math/hcVec.h:261:43: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  261 |                 content[i] = other.content[i];
+      |                              ~~~~~~~~~~~~~^
+  550 | Vec4D::Vec4D(const Vec<4, S> &other) : Vec<4, hcFloat>(other){}
+      |                                                             ^
+  703 | template Vec4D::Vec4D(const Vec<4, long double> &other);
+      |                                                       ^
+./engine/math/hcVec.h:226:37: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  226 |           content[i] = other.content[i];
+      |                        ~~~~~~~~~~~~~^
+  567 |     Vec<4, hcFloat>::operator=(other);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+  704 | template Vec4D& Vec4D::operator=<long double>(const Vec<4, long double> &other);
+      |                                                                               ^
+./engine/math/hcVec.h:261:43: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  261 |                 content[i] = other.content[i];
+      |                              ~~~~~~~~~~~~~^
+
+check: 55 warning(s), 0 error(s) in the target files; 77 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

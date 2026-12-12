@@ -1,0 +1,191 @@
+{
+  "files": [
+    "engine/math/hcMatrix.h",
+    "engine/math/hcMatrix.cpp"
+  ],
+  "classes": [
+    "Matrix",
+    "MatrixNxN",
+    "Matrix2x2",
+    "Matrix3x3",
+    "Matrix4x4",
+    "Matrix5x5"
+  ],
+  "score": 21,
+  "counts": {
+    "low": 13,
+    "medium": 4
+  },
+  "documented": [
+    80,
+    80
+  ],
+  "tests": [
+    "tests/test_hcMatrix.cpp:22"
+  ],
+  "by_id": {
+    "S02": 6,
+    "S09": 1,
+    "C05": 1,
+    "M06": 1,
+    "C02": 1,
+    "C03": 1,
+    "L04": 1,
+    "L06": 5
+  },
+  "findings": [
+    {
+      "id": "S02",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 67,
+      "subject": "Matrix",
+      "message": "converting constructor from another `Matrix<...>` specialisation is implicit: intended (element-type promotion) or should it be `explicit`?",
+      "verify": true
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 58,
+      "subject": "Matrix",
+      "message": "1 public data member(s) (content) next to 13 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 195,
+      "subject": "Matrix",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (solveSLE) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M06",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 58,
+      "subject": "Matrix",
+      "message": "raw fixed-size array member(s) (content[rows * cols]): std::array<T, N> gives value semantics, bounds-checked at(), and iterators.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 704,
+      "subject": "MatrixNxN",
+      "message": "converting constructor from another `MatrixNxN<...>` specialisation is implicit: intended (element-type promotion) or should it be `explicit`?",
+      "verify": true
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 925,
+      "subject": "Matrix2x2",
+      "message": "constructor `Matrix2x2(const MatrixNxN<2, S> &other)` is callable with one argument and not `explicit`: `Matrix2x2 x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 978,
+      "subject": "Matrix3x3",
+      "message": "constructor `Matrix3x3(const MatrixNxN<3, S> &other)` is callable with one argument and not `explicit`: `Matrix3x3 x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 1069,
+      "subject": "Matrix3x3",
+      "message": "1 class-type parameter(s) passed by value (rotateAroundAxis(Vec3D axis)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 1097,
+      "subject": "Matrix4x4",
+      "message": "constructor `Matrix4x4(const MatrixNxN<4, S> &other)` is callable with one argument and not `explicit`: `Matrix4x4 x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 1199,
+      "subject": "Matrix4x4",
+      "message": "1 member function(s) use no instance state (translate (L1199)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcMatrix.h",
+      "line": 1230,
+      "subject": "Matrix5x5",
+      "message": "constructor `Matrix5x5(const MatrixNxN<5, S> &other)` is callable with one argument and not `explicit`: `Matrix5x5 x = other;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 416,
+      "subject": "hcMatrix.h",
+      "message": "8 write(s) to std streams outside dump/print functions (L416, L546, L601, L606, L607, L610 \u2026 (+2)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 590,
+      "subject": "hcMatrix.h",
+      "message": "marker: TODO M2, left open by decision: the last block is not bounded by cols, so a width that does not divi",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 636,
+      "subject": "hcMatrix.h",
+      "message": "marker: TODO M6, kept by decision: this is lhs / rhs as rhs / lhs, the matrix divided by the scalar",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 939,
+      "subject": "hcMatrix.h",
+      "message": "marker: TODO M7, kept by decision: declared, defined nowhere \u2014 a call does not link",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.h",
+      "line": 1291,
+      "subject": "hcMatrix.h",
+      "message": "marker: TODO M7, kept by decision: declared, defined nowhere \u2014 a call does not link",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "engine/math/hcMatrix.cpp",
+      "line": 342,
+      "subject": "hcMatrix.cpp",
+      "message": "marker: TODO M5, left open by decision: the last row is written to indices 12 to 16 \u2014 the 4x4 layout \u2014 i.e.",
+      "verify": false
+    }
+  ]
+}

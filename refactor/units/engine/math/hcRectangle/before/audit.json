@@ -1,0 +1,133 @@
+{
+  "files": [
+    "engine/math/hcRectangle.h",
+    "engine/math/hcRectangle.cpp"
+  ],
+  "classes": [
+    "hcRectangleFlat"
+  ],
+  "score": 20,
+  "counts": {
+    "medium": 5,
+    "low": 5,
+    "high": 1
+  },
+  "documented": [
+    2,
+    7
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 1,
+    "S02": 1,
+    "S07": 1,
+    "S08": 1,
+    "S09": 1,
+    "D01": 2,
+    "L02": 1,
+    "D04": 1,
+    "L03": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "engine/math/hcRectangle.h",
+      "line": 4,
+      "subject": "hcRectangleFlat",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "engine/math/hcRectangle.h",
+      "line": 10,
+      "subject": "hcRectangleFlat",
+      "message": "constructor `hcRectangleFlat(float width = 1.0, float height = 1.0)` is callable with one argument and not `explicit`: `hcRectangleFlat x = width;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/math/hcRectangle.h",
+      "line": 16,
+      "subject": "hcRectangleFlat",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/math/hcRectangle.h",
+      "line": 7,
+      "subject": "hcRectangleFlat",
+      "message": "2 fundamental/pointer member(s) without default member initializer (width, height): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/math/hcRectangle.h",
+      "line": 7,
+      "subject": "hcRectangleFlat",
+      "message": "2 public data member(s) (width, height) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcRectangle.h",
+      "line": 4,
+      "subject": "hcRectangleFlat",
+      "message": "class hcRectangleFlat has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "engine/math/hcRectangle.h",
+      "line": 7,
+      "subject": "hcRectangleFlat",
+      "message": "5/7 public members undocumented: width (L7), height (L8), operator= (L14), init (L16), dump (L18).",
+      "verify": false
+    },
+    {
+      "id": "L02",
+      "severity": "low",
+      "file": "engine/math/hcRectangle.h",
+      "line": 1,
+      "subject": "hcRectangle.h",
+      "message": "include guard `RECTANGLES_H` does not contain the file name `hcRectangle`: collisions are silent.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "engine/math/hcRectangle.h",
+      "line": 1,
+      "subject": "hcRectangle.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/math/hcRectangle.cpp",
+      "line": 2,
+      "subject": "hcRectangle.cpp",
+      "message": "1 C / quoted standard header include(s) (L2): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/math/hcRectangle.h",
+      "line": 1,
+      "subject": "hcRectangleFlat",
+      "message": "no test file references hcRectangleFlat (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

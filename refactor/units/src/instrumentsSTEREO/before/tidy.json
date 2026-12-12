@@ -1,0 +1,1638 @@
+{
+  "command": "/usr/bin/clang-tidy src/instrumentsSTEREO.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrumentsSTEREO\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 9,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObsSTEREO_PLASTIC_1min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 16,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 18,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 24,
+      "col": 34,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 27,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'clone' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 29,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getSpeed' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 33,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 68,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'ObsSTEREO_MAG_1min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 74,
+      "col": 2,
+      "kind": "warning",
+      "message": "single-argument constructors must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 76,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 82,
+      "col": 30,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 85,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'clone' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 89,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 118,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstSTEREO_PLASTIC_1min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 121,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 121,
+      "col": 84,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 123,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 127,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 135,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstSTEREO_MAG_1min' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 138,
+      "col": 2,
+      "kind": "warning",
+      "message": "constructors that are callable with a single argument must be marked explicit to avoid unintentional implicit conversions",
+      "check": "google-explicit-constructor"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 138,
+      "col": 80,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 140,
+      "col": 10,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.h",
+      "line": 144,
+      "col": 15,
+      "kind": "warning",
+      "message": "prefer using 'override' or (rarely) 'final' instead of 'virtual'",
+      "check": "cppcoreguidelines-explicit-virtual-functions,modernize-use-override"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 11,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 12,
+      "col": 1,
+      "kind": "warning",
+      "message": "use 'using' instead of 'typedef'",
+      "check": "modernize-use-using"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 30,
+      "col": 55,
+      "kind": "warning",
+      "message": "the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 32,
+      "col": 5,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 32,
+      "col": 27,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 32,
+      "col": 50,
+      "kind": "warning",
+      "message": "17 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 37,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'inv' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 37,
+      "col": 18,
+      "kind": "warning",
+      "message": "1E31 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 38,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zero' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 39,
+      "col": 8,
+      "kind": "warning",
+      "message": "variable 'endC' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 40,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'time' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 40,
+      "col": 40,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 41,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'time_oy' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 42,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'time_od' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 43,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 43,
+      "col": 65,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 44,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 44,
+      "col": 67,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 45,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 45,
+      "col": 66,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 46,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 46,
+      "col": 66,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 47,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 47,
+      "col": 67,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 48,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 48,
+      "col": 67,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 50,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'vr' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 50,
+      "col": 16,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 50,
+      "col": 43,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 51,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'vt' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 51,
+      "col": 16,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 51,
+      "col": 43,
+      "kind": "warning",
+      "message": "15 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 52,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'vn' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 52,
+      "col": 16,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 52,
+      "col": 43,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 53,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dens' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 53,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 53,
+      "col": 44,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 54,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'temp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 54,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 54,
+      "col": 44,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 55,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'r' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 55,
+      "col": 15,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 55,
+      "col": 42,
+      "kind": "warning",
+      "message": "35 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 56,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'longHEEQ' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 56,
+      "col": 20,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 56,
+      "col": 47,
+      "kind": "warning",
+      "message": "38 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 57,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'latHEEQ' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 57,
+      "col": 20,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 57,
+      "col": 47,
+      "kind": "warning",
+      "message": "39 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 62,
+      "col": 50,
+      "kind": "warning",
+      "message": "1E6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 64,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_HEEQ_s' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 64,
+      "col": 91,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 65,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_HEEQ_c' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 65,
+      "col": 55,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 67,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'velRTN' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 67,
+      "col": 82,
+      "kind": "warning",
+      "message": "1E3 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 74,
+      "col": 25,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 91,
+      "col": 8,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 115,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObsSTEREO_PLASTIC_1min *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 115,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 150,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 153,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 330,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: b_abs",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 336,
+      "col": 47,
+      "kind": "warning",
+      "message": "the parameter 'line' of type 'string' (aka 'basic_string<char>') is copied for each invocation but only used as a const reference; consider making it a const reference",
+      "check": "performance-unnecessary-value-param"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 338,
+      "col": 5,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 338,
+      "col": 27,
+      "kind": "warning",
+      "message": "the 'empty' method should be used to check for emptiness instead of 'length'",
+      "check": "readability-container-size-empty"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 338,
+      "col": 48,
+      "kind": "warning",
+      "message": "14 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 343,
+      "col": 8,
+      "kind": "warning",
+      "message": "variable 'endC' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 344,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'inv' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 344,
+      "col": 18,
+      "kind": "warning",
+      "message": "1E30 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 345,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'zero' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 347,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'time_oy' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 348,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'time_od' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 350,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 350,
+      "col": 65,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 351,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 351,
+      "col": 67,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 352,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 352,
+      "col": 66,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 359,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'regexTime' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 359,
+      "col": 22,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 360,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 365,
+      "col": 47,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 366,
+      "col": 49,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 367,
+      "col": 49,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 368,
+      "col": 3,
+      "kind": "warning",
+      "message": "Value stored to 'ms' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 368,
+      "col": 46,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 378,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'babs' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 378,
+      "col": 17,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 379,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'br' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 379,
+      "col": 15,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 379,
+      "col": 41,
+      "kind": "warning",
+      "message": "19 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 380,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'bt' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 380,
+      "col": 15,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 380,
+      "col": 41,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 381,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'bn' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 381,
+      "col": 15,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 381,
+      "col": 41,
+      "kind": "warning",
+      "message": "21 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 382,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'x' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 382,
+      "col": 14,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 382,
+      "col": 40,
+      "kind": "warning",
+      "message": "22 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 383,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'y' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 383,
+      "col": 14,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 383,
+      "col": 40,
+      "kind": "warning",
+      "message": "23 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 384,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'z' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 384,
+      "col": 14,
+      "kind": "warning",
+      "message": "'atof' used to convert a string to a floating-point value, but function will not report conversion errors; consider using 'strtod' instead",
+      "check": "bugprone-unchecked-string-to-number-conversion"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 384,
+      "col": 40,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 387,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'B_HGRTN' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 387,
+      "col": 82,
+      "kind": "warning",
+      "message": "1E-9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 388,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'B_HAE' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 390,
+      "col": 37,
+      "kind": "warning",
+      "message": "1E-9 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 398,
+      "col": 21,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 415,
+      "col": 8,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 435,
+      "col": 2,
+      "kind": "warning",
+      "message": "initializing non-owner 'ObsSTEREO_MAG_1min *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 435,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 465,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 467,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 468,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 708,
+      "col": 38,
+      "kind": "warning",
+      "message": "60.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 709,
+      "col": 41,
+      "kind": "warning",
+      "message": "60.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 710,
+      "col": 45,
+      "kind": "warning",
+      "message": "60.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 711,
+      "col": 44,
+      "kind": "warning",
+      "message": "60.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 723,
+      "col": 26,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 743,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_start' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 744,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_end' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 749,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'regexFN' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 750,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 755,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'endC' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 756,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 756,
+      "col": 53,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 766,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'time' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 766,
+      "col": 44,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 767,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'time_oy' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 768,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'time_od' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 769,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 769,
+      "col": 69,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 770,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 770,
+      "col": 71,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 771,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 771,
+      "col": 70,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 772,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'hour' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 772,
+      "col": 70,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 773,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'minute' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 773,
+      "col": 71,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 774,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'second' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 774,
+      "col": 71,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 775,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 784,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 799,
+      "col": 2,
+      "kind": "warning",
+      "message": "qualified name 'Instrument::dump' refers to a member overridden in subclasses; did you mean 'InstrumentXuBorovsky' or 'InstrumentVelocity'?",
+      "check": "bugprone-parent-virtual-call"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 812,
+      "col": 38,
+      "kind": "warning",
+      "message": "60.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 813,
+      "col": 47,
+      "kind": "warning",
+      "message": "60.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 823,
+      "col": 22,
+      "kind": "warning",
+      "message": "use '= default' to define a trivial destructor",
+      "check": "modernize-use-equals-default"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 843,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_start' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 844,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'year_end' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 849,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'pattern' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 854,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'endC' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 855,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 855,
+      "col": 53,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 866,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'time_oy' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 867,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'time_od' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 869,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'day' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 869,
+      "col": 69,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 870,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'month' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 870,
+      "col": 71,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 871,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'year' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 871,
+      "col": 70,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 878,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'regexTime' of type 'string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 878,
+      "col": 26,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 879,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'pattern2' of type 'regex' (aka 'basic_regex<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 883,
+      "col": 51,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 884,
+      "col": 53,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 885,
+      "col": 53,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 886,
+      "col": 7,
+      "kind": "warning",
+      "message": "Value stored to 'ms' is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 886,
+      "col": 50,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 894,
+      "col": 6,
+      "kind": "warning",
+      "message": "variable 'date' of type 'hcDate' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 903,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrumentsSTEREO.cpp",
+      "line": 918,
+      "col": 2,
+      "kind": "warning",
+      "message": "qualified name 'Instrument::dump' refers to a member overridden in subclass; did you mean 'InstrumentMagnetometer'?",
+      "check": "bugprone-parent-virtual-call"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 67,
+    "cppcoreguidelines-avoid-magic-numbers": 65,
+    "bugprone-unchecked-string-to-number-conversion": 15,
+    "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 10,
+    "modernize-use-auto": 6,
+    "cppcoreguidelines-special-member-functions": 4,
+    "google-explicit-constructor": 4,
+    "readability-container-size-empty": 4,
+    "cppcoreguidelines-init-variables": 4,
+    "modernize-use-equals-default": 4,
+    "modernize-use-nodiscard": 3,
+    "modernize-use-nullptr": 2,
+    "performance-unnecessary-value-param": 2,
+    "cppcoreguidelines-owning-memory": 2,
+    "modernize-raw-string-literal": 2,
+    "clang-analyzer-deadcode.DeadStores": 2,
+    "bugprone-parent-virtual-call": 2,
+    "google-build-using-namespace": 1,
+    "modernize-use-using": 1,
+    "cppcoreguidelines-pro-type-member-init": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

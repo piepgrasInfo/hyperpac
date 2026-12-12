@@ -1,0 +1,82 @@
+{
+  "files": [
+    "engine/hcDrawOptions.h",
+    "engine/hcDrawOptions.cpp"
+  ],
+  "classes": [
+    "hcDrawOptions"
+  ],
+  "score": 6,
+  "counts": {
+    "low": 6
+  },
+  "documented": [
+    12,
+    12
+  ],
+  "tests": [
+    "tests/test_hcDrawOptions.cpp:8"
+  ],
+  "by_id": {
+    "S09": 1,
+    "C02": 1,
+    "L10": 2,
+    "L11": 2
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 34,
+      "subject": "hcDrawOptions",
+      "message": "10 public data member(s) (depthTest, backfaceCulling, useTexColor, monoColorTexture, computeLighting, useBlending \u2026) next to 1 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 64,
+      "subject": "hcDrawOptions",
+      "message": "1 class-type parameter(s) passed by value (hcDrawOptions(GLuint mode)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 64,
+      "subject": "hcDrawOptions::hcDrawOptions",
+      "message": "10 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.h",
+      "line": 64,
+      "subject": "hcDrawOptions::hcDrawOptions",
+      "message": "8 bool parameters (depth, culling, texColor, monoColor, lighting, blending, seamless, shown).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.cpp",
+      "line": 17,
+      "subject": "hcDrawOptions::hcDrawOptions",
+      "message": "10 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "engine/hcDrawOptions.cpp",
+      "line": 17,
+      "subject": "hcDrawOptions::hcDrawOptions",
+      "message": "8 bool parameters (depth, culling, texColor, monoColor, lighting, blending, seamless, shown): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    }
+  ]
+}

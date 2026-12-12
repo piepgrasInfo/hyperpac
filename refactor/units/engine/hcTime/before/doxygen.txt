@@ -1,0 +1,81 @@
+# doxygen warnings for engine/hcTime.h, engine/hcTime.cpp: 69 (config 2, incomplete 39, stale-doc 4, undocumented 24)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (24)
+- `engine/hcTime.h:28` Compound hcDate is not documented.
+- `engine/hcTime.h:66` Member hcDate(long int year, uint month, uint day, uint hour, uint minute, uint second, hcTimeStandard timeID=HC_TT, hcCalendarID calendarID=HC_GREGORIAN) (function) of class hcDate is not documented.
+- `engine/hcTime.h:68` Member hcDate(long int year, uint doy, uint hour, uint minute, uint second, hcTimeStandard timeID=HC_TT, hcCalendarID calendarID=HC_GREGORIAN) (function) of class hcDate is not documented.
+- `engine/hcTime.h:70` Member hcDate(double year, hcTimeStandard timeID=HC_TT, hcCalendarID calendarID=HC_GREGORIAN) (function) of class hcDate is not documented.
+- `engine/hcTime.h:72` Member hcDate(string timestamp) (function) of class hcDate is not documented.
+- `engine/hcTime.h:74` Member initNULL() (function) of class hcDate is not documented.
+- `engine/hcTime.h:76` Member operator=(const hcDate &other) (function) of class hcDate is not documented.
+- `engine/hcTime.h:78` Member operator+=(int128 timeDiff) (function) of class hcDate is not documented.
+- `engine/hcTime.h:80` Member operator-=(int128 timeDiff) (function) of class hcDate is not documented.
+- `engine/hcTime.h:82` Member operator-(const hcDate &other) const (function) of class hcDate is not documented.
+- `engine/hcTime.h:128` Member computeInternalTT() (function) of class hcDate is not documented.
+- `engine/hcTime.h:130` Member getJulianDate(long &julianDayNum, long double &frac) const (function) of class hcDate is not documented.
+- `engine/hcTime.h:132` Member getModifiedJulianDate(long &mjd, double &mjd_frac) const (function) of class hcDate is not documented.
+- `engine/hcTime.h:161` Member setFromInternalTT() (function) of class hcDate is not documented.
+- `engine/hcTime.h:163` Member convert2(hcTimeStandard std) (function) of class hcDate is not documented.
+- `engine/hcTime.h:165` Member numLSsinceBeginning() const (function) of class hcDate is not documented.
+- `engine/hcTime.h:167` Member isLeapSec() const (function) of class hcDate is not documented.
+- `engine/hcTime.h:169` Member getWeekDay() const (function) of class hcDate is not documented.
+- `engine/hcTime.h:171` Member toString() const (function) of class hcDate is not documented.
+- `engine/hcTime.h:173` Member toSpiceString() const (function) of class hcDate is not documented.
+- `engine/hcTime.h:175` Member exportBinary(std::ofstream &stream) (function) of class hcDate is not documented.
+- `engine/hcTime.h:177` Member importBinary(std::ifstream &Sstream) (function) of class hcDate is not documented.
+- `engine/hcTime.h:179` Member str(char *out) (function) of class hcDate is not documented.
+- `engine/hcTime.h:181` Member dump() const (function) of class hcDate is not documented.
+
+## incomplete (39)
+- `engine/hcTime.h:34` parameters of member hcDate::monthLength are not documented
+- `engine/hcTime.h:34` return type of member hcDate::monthLength is not documented
+- `engine/hcTime.h:37` parameters of member hcDate::computeDOMfromDOY are not documented
+- `engine/hcTime.h:37` return type of member hcDate::computeDOMfromDOY is not documented
+- `engine/hcTime.h:40` parameters of member hcDate::computeMonthFromDOY are not documented
+- `engine/hcTime.h:40` return type of member hcDate::computeMonthFromDOY is not documented
+- `engine/hcTime.h:43` parameters of member hcDate::isLeapYear are not documented
+- `engine/hcTime.h:43` return type of member hcDate::isLeapYear is not documented
+- `engine/hcTime.h:65` parameters of member hcDate::hcDate are not documented
+- `engine/hcTime.h:85` parameters of member hcDate::operator> are not documented
+- `engine/hcTime.h:85` return type of member hcDate::operator> is not documented
+- `engine/hcTime.h:88` parameters of member hcDate::operator>= are not documented
+- `engine/hcTime.h:88` return type of member hcDate::operator>= is not documented
+- `engine/hcTime.h:91` parameters of member hcDate::operator< are not documented
+- `engine/hcTime.h:91` return type of member hcDate::operator< is not documented
+- `engine/hcTime.h:94` parameters of member hcDate::operator<= are not documented
+- `engine/hcTime.h:94` return type of member hcDate::operator<= is not documented
+- `engine/hcTime.h:97` parameters of member hcDate::operator== are not documented
+- `engine/hcTime.h:97` return type of member hcDate::operator== is not documented
+- `engine/hcTime.h:103` parameters of member hcDate::setFromTimeStamp are not documented
+- `engine/hcTime.h:103` return type of member hcDate::setFromTimeStamp is not documented
+- `engine/hcTime.h:107` parameters of member hcDate::set are not documented
+- `engine/hcTime.h:111` parameters of member hcDate::set are not documented
+- `engine/hcTime.h:111` return type of member hcDate::set is not documented
+- `engine/hcTime.h:114` parameters of member hcDate::setFromTT are not documented
+- `engine/hcTime.h:117` parameters of member hcDate::setFromJD are not documented
+- `engine/hcTime.h:120` parameters of member hcDate::setFromUnix are not documented
+- `engine/hcTime.h:123` parameters of member hcDate::setFromCarringtonTime are not documented
+- `engine/hcTime.h:126` parameters of member hcDate::financeGetDayCountSince are not documented
+- `engine/hcTime.h:126` return type of member hcDate::financeGetDayCountSince is not documented
+- `engine/hcTime.h:135` return type of member hcDate::getUnixTime is not documented
+- `engine/hcTime.h:138` return type of member hcDate::getCarringtonLongitude is not documented
+- `engine/hcTime.h:141` return type of member hcDate::getCarringtonTime is not documented
+- `engine/hcTime.h:144` return type of member hcDate::getTOD is not documented
+- `engine/hcTime.h:147` return type of member hcDate::getCarringtonRotationNum is not documented
+- `engine/hcTime.h:150` return type of member hcDate::getCarringtonRotStartDate is not documented
+- `engine/hcTime.h:153` return type of member hcDate::getCarringtonRotEndDate is not documented
+- `engine/hcTime.h:156` return type of member hcDate::computeDOY is not documented
+- `engine/hcTime.h:159` parameters of member hcDate::computeDayAndMonthFromDOY are not documented
+
+## stale-doc (4)
+- `engine/hcTime.cpp:197` no matching class member found for
+- `engine/hcTime.cpp:204` no matching class member found for
+- `engine/hcTime.cpp:337` no matching class member found for
+- `engine/hcTime.cpp:398` no matching class member found for
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

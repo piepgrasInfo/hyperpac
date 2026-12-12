@@ -1,0 +1,145 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[scaled=0.86]{DejaVuSansMono}
+\usepackage[a4paper,top=1.6cm,bottom=1.7cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{accent}{HTML}{1F5F8B}
+\definecolor{soft}{HTML}{EEF3F7}
+\definecolor{muted}{HTML}{5A6570}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\newcommand{\cmd}[1]{\mbox{\texttt{#1}}}
+\newcommand{\bcmd}[1]{\texttt{\hyphenchar\font=-1 #1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}hyperpac · refactor/units/engine/physicsWrapper · 2026-10-01}
+\fancyfoot[R]{\small\color{muted}\thepage\ / 2}
+\newtcolorbox{note}{colback=soft,colframe=soft,boxrule=0pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\fvset{fontsize=\small,xleftmargin=0.6em}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} What is a rigid body?}\\[2pt]
+{\large The physics wrapper simulates one thing and the scene draws another: the problem and a proposal}
+
+\section{How the scene draws an object}
+
+An \cmd{hcDObject3D} is a set of fragments, meshes each with a transformation of its own (\cmd{TFfrag}). The object
+has a model transformation (\cmd{TFmodel}), and the scene places it any number of times: each \emph{instance} has a
+world transformation. A fragment is drawn at
+\begin{Verbatim}
+instance * TFmodel * TFfrag                                   // hcScene3D::draw, level 6's decided order
+\end{Verbatim}
+There is one transformation per instance, shared by all the object's fragments. Moving an instance moves the whole
+object; the fragments keep their places relative to each other.
+
+\section{How the physics simulates it}
+
+\cmd{PhysicalWorld} (\cmd{engine/physicsWrapper}) makes rigid bodies for an object appended to a scene with
+physics:
+\begin{itemize}
+\item for each instance \cmd{j}, \textbf{one body per fragment slot} \cmd{k} below the object's \cmd{numMaxSlots}
+  (\cmd{appendRigidBodyInstance}, \cmd{physicsWrapper.cpp:228-286});
+\item body \cmd{k} gets the shape \cmd{physObj.collisionShapes[k]} and the object's one mass, restitution, friction
+  and damping. \cmd{PhysicalObject::init(n)} makes \cmd{n} empty shapes, and \cmd{setSphereShape} and
+  \cmd{setBoxShape} set the \emph{first} only;
+\item each frame, the instance's transformation is set from \textbf{body 0's} motion state
+  (\cmd{getWorldTransformation} reads \cmd{motionStates[i][j][0]}).
+\end{itemize}
+So what is simulated is a set of bodies per instance, and what is drawn follows the first of them.
+
+\section{Why that is a problem}
+
+\begin{itemize}
+\item \textbf{Bodies that are never seen.} Bodies 1, 2, \ldots{} have empty shapes (\cmd{btEmptyShape}), which
+  collide with nothing. With a mass they fall under gravity for ever, through the floor, simulated every step and
+  never drawn.
+\item \textbf{The mass counts once per fragment.} Each body carries the object's full mass, so a three-fragment
+  object brings three masses into the world. Their inertia comes from shapes that do not match what is drawn.
+\item \textbf{The shape is one fragment's.} Only body 0 collides, with the shape given to the first fragment. An
+  object whose fragments spread out, a satellite with its panels for example, collides as one sphere or box
+  around wherever body 0 is.
+\item \textbf{The counts disagree.} The shapes number what \cmd{init(n)} was given; the bodies number the
+  object's fragment slots. Where they differ, the world reads past the shapes. That is a memory error (PW4, PW8),
+  fixed in the refactoring whatever is decided here.
+\item \textbf{Picking names a fragment.} A body's user pointer is (object slot, instance, fragment)
+  (\cmd{ThreeUints}). The commented-out bulletWorld app pushes the body it hits, which moves the drawn object
+  only if the ray hits body 0.
+\end{itemize}
+
+\begin{note}
+\textbf{In short:} the scene has one transformation per instance; the physics has one body per fragment of each
+instance, and only the first is connected to the screen. The two models need to agree on what a body is.
+\end{note}
+
+\newpage
+\section{The options}
+
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}LP{4.2cm}@{}}
+\toprule
+\textbf{Option} & \textbf{What it takes} & \textbf{What it gives}\\
+\midrule
+\textbf{A. One body per instance} (proposed) & The object's shape: one Bullet shape, or a \cmd{btCompoundShape} of
+its fragments' shapes, each placed by its \cmd{TFfrag}. One mass, one inertia. The body moves the instance. Picking
+names (slot, instance). & What is drawn is what is simulated. Multi-part objects collide as their parts, and move
+as one, as the scene draws them.\\
+\textbf{B. One body per fragment, drawn per fragment} & Every fragment of every instance needs its own drawn
+transformation. The scene has one per instance, and \cmd{TFfrag} is shared by all instances, so the scene would
+need per-fragment placements per instance: a change to hcSceneND and both draw loops. & Objects can come apart
+(debris, ragdolls of rigid parts). Each part has its own mass.\\
+\textbf{C. As it is} & Nothing beyond the memory fixes. & The first fragment's body moves the object; the other
+bodies fall unseen.\\
+\bottomrule
+\end{tabularx}
+
+\section{The proposal: A}
+
+\begin{itemize}
+\item \cmd{PhysicalObject} describes the object as one body: its mass and material, plus its shape. That is a
+  sphere or a box, or a list of (shape, placement) for a compound, with the placements usually the fragments'
+  \cmd{TFfrag}.
+\item \cmd{PhysicalWorld} makes one \cmd{btRigidBody} per placed instance, removes it with the instance or the
+  object, and writes its motion into the instance's transformation each frame.
+\item An object without a shape is not simulated. Picking returns (slot, instance), and the app's push applies to
+  the whole object.
+\item Cost: a contained change of the physics' own API, with no change to the scene's storage or drawing. The
+  commented-out app's three uses of the fragment index would go.
+\end{itemize}
+B is worth it only if objects should break apart. It is the larger change, because the scene would have to draw
+fragments of one instance at different places.
+
+\section{Status}
+
+\textbf{Deferred by decision on 2026-10-01}, at physicsWrapper's gate, where its refactoring and fixing were
+decided. Until then the refactoring \textbf{keeps today's model}: one body per shape the object has, one shape per
+fragment as \cmd{PhysicalObject::init(n)} makes them, with the instance placed by the first body. It fixes the
+memory errors around the model:
+\begin{itemize}
+\item bodies are made for the shapes there are, so an object without shapes is not simulated instead of crashing
+  the scene;
+\item \cmd{setSphereShape} and \cmd{setBoxShape} replace the first shape and keep the others, instead of leaking
+  them and leaving garbage in their place.
+\end{itemize}
+The finding stays open in \cmd{refactor/BUGS.md} and points to this page.
+
+\end{document}

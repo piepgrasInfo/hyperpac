@@ -1,0 +1,42 @@
+# doxygen warnings for src/sourceSurfShape.h, src/sourceSurfShape.cpp: 32 (config 2, incomplete 2, undocumented 28)
+(2 obsolete-tag notices from the project Doxyfile hidden — `doxygen -u` fixes them)
+
+## undocumented (28)
+- `src/sourceSurfShape.h:9` Compound PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:12` Member shapeID (variable) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:16` Member isInside(uint index) (function) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:20` Member PFSS_surfaceShape(SphericalGrid *grid) (function) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:23` Member operator=(const PFSS_surfaceShape &other) (function) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:25` Member initNULL() (function) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:26` Member clear() (function) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:27` Member init(SphericalGrid *grid) (function) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:29` Member interpolateVertexPositionOnEdge(uint ind1, uint ind2) (function) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:37` Member dump() const (function) of class PFSS_surfaceShape is not documented.
+- `src/sourceSurfShape.h:44` Compound PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:47` Member a2 (variable) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:47` Member b2 (variable) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:47` Member c2 (variable) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:50` Member PFSS_ellipsoidShape(const PFSS_ellipsoidShape &other) (function) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:51` Member PFSS_ellipsoidShape(SphericalGrid *grid, double a, double b, double c) (function) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:54` Member operator=(const PFSS_ellipsoidShape &other) (function) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:56` Member init(SphericalGrid *grid, double a, double b, double c) (function) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:57` Member isInside(uint index) (function) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:59` Member dump() const (function) of class PFSS_ellipsoidShape is not documented.
+- `src/sourceSurfShape.h:66` Compound PFSS_sphericalShape is not documented.
+- `src/sourceSurfShape.h:69` Member radius (variable) of class PFSS_sphericalShape is not documented.
+- `src/sourceSurfShape.h:72` Member PFSS_sphericalShape(const PFSS_sphericalShape &other) (function) of class PFSS_sphericalShape is not documented.
+- `src/sourceSurfShape.h:73` Member PFSS_sphericalShape(SphericalGrid *grid, double radius) (function) of class PFSS_sphericalShape is not documented.
+- `src/sourceSurfShape.h:76` Member operator=(const PFSS_sphericalShape &other) (function) of class PFSS_sphericalShape is not documented.
+- `src/sourceSurfShape.h:78` Member init(SphericalGrid *grid, double radius) (function) of class PFSS_sphericalShape is not documented.
+- `src/sourceSurfShape.h:79` Member isInside(uint index) (function) of class PFSS_sphericalShape is not documented.
+- `src/sourceSurfShape.h:81` Member dump() const (function) of class PFSS_sphericalShape is not documented.
+
+## incomplete (2)
+- `src/sourceSurfShape.cpp:116` parameters of member PFSS_surfaceShape::create3Dmodel are not documented
+- `src/sourceSurfShape.h:19` parameters of member PFSS_surfaceShape::PFSS_surfaceShape are not documented
+
+## config (2)
+- `:0` warning: Changing CLASS_GRAPH option to TEXT because obsolete option CLASS_DIAGRAM was found and set to NO.
+- `:0` warning: No output formats selected! Set at least one of the main GENERATE_* options to YES.
+
+note: the project Doxyfile has EXTRACT_ALL = YES, which hides all 'not documented' warnings in the real docs build; this check forces it off.

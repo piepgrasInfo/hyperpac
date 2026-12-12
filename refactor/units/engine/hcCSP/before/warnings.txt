@@ -1,0 +1,118 @@
+# engine/hcCSP
+# from: Makefile dry run
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcCSP.cpp -o <tmp>/hcCSP.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcCSP.cpp:69:1: warning: base class ‘class hcCSP_node’ should be explicitly initialized in the copy constructor [-Wextra]
+   69 | hcCSP_variableNode::hcCSP_variableNode(const hcCSP_variableNode &other){
+      | ^~~~~~~~~~~~~~~~~~
+engine/hcCSP.cpp:69:66: warning: unused parameter ‘other’ [-Wunused-parameter]
+   69 | hcCSP_variableNode::hcCSP_variableNode(const hcCSP_variableNode &other){
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcCSP.cpp:74:45: warning: declaration of ‘initialDomain’ shadows a member of ‘hcCSP_variableNode’ [-Wshadow]
+   74 | hcCSP_variableNode::hcCSP_variableNode(uint initialDomain){
+      |                                        ~~~~~^~~~~~~~~~~~~
+In file included from engine/hcCSP.cpp:1:
+   29 |     uint initialDomain;     /*!< \brief largest number in domain */
+      |          ^~~~~~~~~~~~~
+engine/hcCSP.cpp:114:36: warning: declaration of ‘initialDomain’ shadows a member of ‘hcCSP_variableNode’ [-Wshadow]
+  114 | void hcCSP_variableNode::init(uint initialDomain){
+      |                               ~~~~~^~~~~~~~~~~~~
+   29 |     uint initialDomain;     /*!< \brief largest number in domain */
+      |          ^~~~~~~~~~~~~
+engine/hcCSP.cpp:215:54: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  215 |     this->values = (uint*)malloc(sizeof(uint) * arity);
+      |                                                      ^
+      |                    -------
+      |                    static_cast<uint*> (               )
+engine/hcCSP.cpp:220:57: warning: declaration of ‘arity’ shadows a member of ‘hcCSP_allowedCombination’ [-Wshadow]
+  220 | hcCSP_allowedCombination::hcCSP_allowedCombination(uint arity, uint *combination){
+      |                                                    ~~~~~^~~~~
+   59 |     uint arity;
+      |          ^~~~~
+engine/hcCSP.cpp:256:42: warning: declaration of ‘arity’ shadows a member of ‘hcCSP_allowedCombination’ [-Wshadow]
+  256 | void hcCSP_allowedCombination::init(uint arity, uint *combination){
+      |                                     ~~~~~^~~~~
+   59 |     uint arity;
+      |          ^~~~~
+engine/hcCSP.cpp:260:56: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  260 |     this->values   = (uint*)malloc(sizeof(uint) * arity);
+      |                                                        ^
+      |                      -------
+      |                      static_cast<uint*> (               )
+engine/hcCSP.cpp:284:49: warning: declaration of ‘arity’ shadows a member of ‘hcCSP_constraintNode’ [-Wshadow]
+  284 | hcCSP_constraintNode::hcCSP_constraintNode(uint arity){
+      |                                            ~~~~~^~~~~
+   83 |     uint arity;                                 /*!< \brief arity of this constraint                        */
+      |          ^~~~~
+engine/hcCSP.cpp:297:83: warning: use of old-style cast to ‘class hcCSP_variableNode**’ [-Wold-style-cast]
+  297 |     variables   = (hcCSP_variableNode**)malloc(sizeof(hcCSP_variableNode*) * arity);
+      |                                                                                   ^
+      |                   -
+      |                   static_cast<         -
+      |                                        > (                                         )
+engine/hcCSP.cpp:325:38: warning: declaration of ‘arity’ shadows a member of ‘hcCSP_constraintNode’ [-Wshadow]
+  325 | void hcCSP_constraintNode::init(uint arity){
+      |                                 ~~~~~^~~~~
+   83 |     uint arity;                                 /*!< \brief arity of this constraint                        */
+      |          ^~~~~
+engine/hcCSP.cpp:329:87: warning: use of old-style cast to ‘class hcCSP_variableNode**’ [-Wold-style-cast]
+  329 |     variables       = (hcCSP_variableNode**)malloc(sizeof(hcCSP_variableNode*) * arity);
+      |                                                                                       ^
+      |                       -
+      |                       static_cast<         -
+      |                                            > (                                         )
+engine/hcCSP.cpp:352:65: warning: unused parameter ‘other’ [-Wunused-parameter]
+  352 | void hcCSP_constraintNode::setNeighbor(hcGraphNode_NdirNweight &other, bool setOtherNeighbor){
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcCSP.cpp:352:77: warning: unused parameter ‘setOtherNeighbor’ [-Wunused-parameter]
+  352 | void hcCSP_constraintNode::setNeighbor(hcGraphNode_NdirNweight &other, bool setOtherNeighbor){
+      |                                                                        ~~~~~^~~~~~~~~~~~~~~~
+engine/hcCSP.cpp:773:66: warning: use of old-style cast to ‘bool*’ [-Wold-style-cast]
+  773 |     domains         = (bool*)malloc(sizeof(bool) * numDomainBools);
+      |                                                                  ^
+      |                       -------
+      |                       static_cast<bool*> (                        )
+engine/hcCSP.cpp:785:63: warning: declaration of ‘variables’ shadows a member of ‘hcCSP_assignment’ [-Wshadow]
+  785 | hcCSP_assignment::hcCSP_assignment(hcSet<hcCSP_variableNode> &variables){
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+  172 |     hcCSP_variableNode **variables;
+      |                          ^~~~~~~~~
+engine/hcCSP.cpp:810:60: warning: use of old-style cast to ‘bool*’ [-Wold-style-cast]
+  810 |     domains   = (bool*)malloc(sizeof(bool) * numDomainBools);
+      |                                                            ^
+      |                 -------
+      |                 static_cast<bool*> (                        )
+engine/hcCSP.cpp:843:34: warning: declaration of ‘numVariables’ shadows a member of ‘hcCSP_assignment’ [-Wshadow]
+  843 | void hcCSP_assignment::init(uint numVariables){
+      |                             ~~~~~^~~~~~~~~~~~
+  171 |     uint numVariables;
+      |          ^~~~~~~~~~~~
+engine/hcCSP.cpp:846:95: warning: use of old-style cast to ‘class hcCSP_variableNode**’ [-Wold-style-cast]
+  846 |     this->variables         = (hcCSP_variableNode **)malloc(sizeof(hcCSP_node*) * numVariables);
+      |                                                                                               ^
+      |                               -
+      |                               static_cast<          -
+      |                                                     > (                                        )
+engine/hcCSP.cpp:847:73: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  847 |     this->offsets           = (uint *)malloc(sizeof(uint) * numVariables);
+      |                                                                         ^
+      |                               --------
+      |                               static_cast<uint *> (                      )
+engine/hcCSP.cpp:848:72: warning: use of old-style cast to ‘bool*’ [-Wold-style-cast]
+  848 |     this->assigned          = (bool *)calloc(numVariables, sizeof(bool));
+      |                                                                        ^
+      |                               --------
+      |                               static_cast<bool *> (                     )
+engine/hcCSP.cpp:849:72: warning: use of old-style cast to ‘using uint = unsigned int*’ {aka ‘unsigned int*’} [-Wold-style-cast]
+  849 |     this->assignedValues    = (uint *)calloc(numVariables, sizeof(uint));
+      |                                                                        ^
+      |                               --------
+      |                               static_cast<uint *> (                     )
+engine/hcCSP.cpp:514:1: warning: control reaches end of non-void function [-Wreturn-type]
+  514 | }
+      | ^
+engine/hcCSP.cpp:679:1: warning: control reaches end of non-void function [-Wreturn-type]
+  679 | }
+      | ^
+
+check: 24 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

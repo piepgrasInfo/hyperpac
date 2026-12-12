@@ -1,0 +1,157 @@
+{
+  "unit": "engine/hcImage",
+  "files": [
+    "engine/hcImage.h",
+    "engine/hcImage.cpp"
+  ],
+  "classes": [
+    "hcImage",
+    "hcImageRGBA",
+    "hcImageFloat",
+    "hcImageVec3D",
+    "hcImageInt",
+    "hcImageBool",
+    "hcScribble",
+    "hcScribbleVertLine",
+    "hcScribbleDot"
+  ],
+  "status": "done",
+  "created": "2026-09-27T19:12:19",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-27T19:12:10",
+      "label": "",
+      "head": "a2b4526",
+      "dirty_files": 0,
+      "audit": {
+        "score": 138,
+        "high": 1,
+        "medium": 43,
+        "low": 47,
+        "info": 1,
+        "documented": 63,
+        "public_total": 123,
+        "tests": [
+          "tests/support/globals.cpp:18"
+        ]
+      },
+      "warnings": {
+        "target": 333,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 71,
+          "-Wsign-conversion": 70,
+          "-Wshadow": 67,
+          "-Wold-style-cast": 39,
+          "-Wsign-compare": 30,
+          "-Wconversion": 20,
+          "-Wunused-parameter": 11,
+          "-Wvla": 9,
+          "-Wextra": 8,
+          "-Wunused-variable": 4,
+          "-Wuseless-cast": 2,
+          "-Wmisleading-indentation": 1,
+          "-Wunused-but-set-variable=": 1
+        }
+      },
+      "tidy": {
+        "total": 491,
+        "by_check": {
+          "cppcoreguidelines-narrowing-conversions": 127,
+          "misc-const-correctness": 91,
+          "cppcoreguidelines-avoid-magic-numbers": 77,
+          "cppcoreguidelines-init-variables": 64,
+          "bugprone-derived-method-shadowing-base-method": 17,
+          "cppcoreguidelines-owning-memory": 15,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 14,
+          "modernize-use-nullptr": 11,
+          "cppcoreguidelines-special-member-functions": 9,
+          "modernize-avoid-c-arrays": 9,
+          "bugprone-copy-constructor-init": 8,
+          "bugprone-implicit-widening-of-multiplication-result": 7,
+          "cppcoreguidelines-pro-type-member-init": 5,
+          "readability-non-const-parameter": 5,
+          "readability-simplify-boolean-expr": 4,
+          "misc-unused-parameters": 3,
+          "clang-analyzer-core.uninitialized.Assign": 3,
+          "clang-analyzer-optin.cplusplus.VirtualCall": 3,
+          "modernize-use-nodiscard": 2,
+          "clang-analyzer-core.CallAndMessage": 2,
+          "bugprone-macro-parentheses": 2,
+          "clang-analyzer-deadcode.DeadStores": 2,
+          "cppcoreguidelines-no-malloc": 2,
+          "clang-analyzer-core.UndefinedBinaryOperatorResult": 2,
+          "modernize-use-using": 1,
+          "clang-analyzer-core.NonNullParamChecker": 1,
+          "google-build-using-namespace": 1,
+          "cppcoreguidelines-macro-usage": 1,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 1,
+          "clang-analyzer-security.ArrayBound": 1,
+          "cppcoreguidelines-slicing": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 222,
+        "by_category": {
+          "config": 2,
+          "undocumented": 93,
+          "incomplete": 127
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-27T20:54:00",
+      "label": "",
+      "head": "37fb130",
+      "dirty_files": 3,
+      "audit": {
+        "score": 27,
+        "high": 0,
+        "medium": 7,
+        "low": 13,
+        "info": 1,
+        "documented": 78,
+        "public_total": 78,
+        "tests": [
+          "tests/test_hcImage.cpp:13",
+          "tests/support/globals.cpp:18"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 107,
+        "by_check": {
+          "cppcoreguidelines-init-variables": 42,
+          "cppcoreguidelines-avoid-magic-numbers": 33,
+          "misc-const-correctness": 11,
+          "bugprone-derived-method-shadowing-base-method": 8,
+          "modernize-avoid-c-arrays": 4,
+          "cppcoreguidelines-slicing": 4,
+          "bugprone-implicit-widening-of-multiplication-result": 3,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-build-using-namespace": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "37fb130"
+  ],
+  "notes": "",
+  "updated": "2026-09-27T21:00:08"
+}

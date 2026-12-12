@@ -1,0 +1,126 @@
+{
+  "unit": "engine/hcScene3D",
+  "files": [
+    "engine/hcScene3D.h",
+    "engine/hcScene3D.cpp"
+  ],
+  "classes": [
+    "hcScene3D"
+  ],
+  "status": "done",
+  "created": "2026-10-01T10:25:08",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-01T10:25:03",
+      "label": "",
+      "head": "a2b7c5e",
+      "dirty_files": 3,
+      "audit": {
+        "score": 59,
+        "high": 2,
+        "medium": 13,
+        "low": 23,
+        "info": 0,
+        "documented": 9,
+        "public_total": 18,
+        "tests": []
+      },
+      "warnings": {
+        "target": 27,
+        "other": 17,
+        "errors": 0,
+        "by_flag": {
+          "-Wfloat-conversion": 8,
+          "-Wold-style-cast": 7,
+          "-Wshadow": 6,
+          "-Wsign-conversion": 4,
+          "-Wsign-compare": 1,
+          "-Wunused-but-set-variable=": 1
+        }
+      },
+      "tidy": {
+        "total": 131,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 36,
+          "misc-const-correctness": 23,
+          "cppcoreguidelines-owning-memory": 10,
+          "cppcoreguidelines-no-malloc": 10,
+          "cppcoreguidelines-narrowing-conversions": 9,
+          "modernize-use-nullptr": 7,
+          "cppcoreguidelines-pro-type-cstyle-cast": 7,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 7,
+          "cppcoreguidelines-explicit-virtual-functions,modernize-use-override": 4,
+          "modernize-use-nodiscard": 3,
+          "cppcoreguidelines-macro-usage": 3,
+          "bugprone-inc-dec-in-conditions": 2,
+          "performance-no-int-to-ptr": 2,
+          "modernize-avoid-c-arrays": 2,
+          "cppcoreguidelines-special-member-functions": 1,
+          "google-explicit-constructor": 1,
+          "clang-analyzer-core.uninitialized.Assign": 1,
+          "cppcoreguidelines-pro-type-member-init": 1,
+          "readability-make-member-function-const": 1,
+          "cert-err33-c": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 24,
+        "by_category": {
+          "config": 2,
+          "undocumented": 7,
+          "incomplete": 15
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-01T14:38:23",
+      "label": "",
+      "head": "b1fc8d4",
+      "dirty_files": 4,
+      "audit": {
+        "score": 11,
+        "high": 0,
+        "medium": 3,
+        "low": 5,
+        "info": 0,
+        "documented": 17,
+        "public_total": 17,
+        "tests": [
+          "tests/test_hcScene3D.cpp:14"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 3,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 49,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 33,
+          "misc-const-correctness": 5,
+          "modernize-use-nodiscard": 4,
+          "cppcoreguidelines-pro-bounds-array-to-pointer-decay": 4,
+          "cppcoreguidelines-special-member-functions": 1,
+          "modernize-use-nullptr": 1,
+          "readability-make-member-function-const": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "b1fc8d4"
+  ],
+  "notes": "",
+  "updated": "2026-10-01T14:38:56"
+}

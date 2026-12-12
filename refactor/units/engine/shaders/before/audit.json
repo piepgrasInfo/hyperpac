@@ -1,0 +1,83 @@
+{
+  "files": [
+    "engine/shaders.h",
+    "engine/shaders.cpp"
+  ],
+  "classes": [],
+  "score": 10,
+  "counts": {
+    "medium": 1,
+    "info": 1,
+    "low": 3,
+    "high": 1
+  },
+  "documented": [
+    0,
+    0
+  ],
+  "tests": [],
+  "by_id": {
+    "D04": 1,
+    "L01": 1,
+    "L03": 1,
+    "M04": 1,
+    "L04": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "engine/shaders.h",
+      "line": 1,
+      "subject": "shaders.h",
+      "message": "no `\\file` block although the header declares 1 free function(s) (LoadShaders): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "engine/shaders.cpp",
+      "line": 7,
+      "subject": "shaders.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "engine/shaders.cpp",
+      "line": 1,
+      "subject": "shaders.cpp",
+      "message": "2 C / quoted standard header include(s) (L1, L9): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "engine/shaders.cpp",
+      "line": 51,
+      "subject": "shaders.cpp",
+      "message": "5 use(s) of NULL: `nullptr` (L51, L60, L67, L76 \u2026 (+1)).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "engine/shaders.cpp",
+      "line": 31,
+      "subject": "shaders.cpp",
+      "message": "8 write(s) to std streams outside dump/print functions (L31, L49, L61, L65, L77, L81 \u2026 (+2)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "engine/shaders.h",
+      "line": 1,
+      "subject": "engine/shaders.h",
+      "message": "no test file references this file (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

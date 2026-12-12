@@ -1,0 +1,177 @@
+{
+  "files": [
+    "src/spice.h",
+    "src/spice.cpp"
+  ],
+  "classes": [
+    "Spicer"
+  ],
+  "score": 22,
+  "counts": {
+    "medium": 8,
+    "low": 6,
+    "info": 1
+  },
+  "documented": [
+    7,
+    14
+  ],
+  "tests": [
+    "tests/test_hcCoordTransform.cpp:22",
+    "tests/test_hcOrbit.cpp:15",
+    "tests/test_hcStarSystem.cpp:15",
+    "tests/test_hcTrajectory.cpp:19",
+    "tests/support/globals.cpp:23"
+  ],
+  "by_id": {
+    "S01": 1,
+    "C01": 1,
+    "C02": 1,
+    "C05": 1,
+    "D01": 2,
+    "D04": 1,
+    "L01": 1,
+    "C04": 3,
+    "M03": 1,
+    "M05": 1,
+    "L04": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/spice.h",
+      "line": 12,
+      "subject": "Spicer",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/spice.h",
+      "line": 26,
+      "subject": "Spicer",
+      "message": "2 member function(s) look const-correct but are not declared const (verify each): getPos (L26, body reads only), getHGCpos (L29, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/spice.h",
+      "line": 35,
+      "subject": "Spicer",
+      "message": "3 class-type parameter(s) passed by value (transformFrame(const Vec3D posIn), transformFrame(const Vec<6, hcFloat> state), loadKernel(std::string filename)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/spice.h",
+      "line": 41,
+      "subject": "Spicer",
+      "message": "3 function(s) whose result is the point of calling them lack `[[nodiscard]]` (testfunc, checkError, loadKernel) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/spice.h",
+      "line": 12,
+      "subject": "Spicer",
+      "message": "class Spicer has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/spice.h",
+      "line": 15,
+      "subject": "Spicer",
+      "message": "7/14 public members undocumented: Spicer (L15), Spicer (L16), operator= (L18), testfunc (L41), checkError (L43), initialize (L45), loadKernel (L47).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/spice.h",
+      "line": 1,
+      "subject": "spice.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/spice.cpp",
+      "line": 13,
+      "subject": "spice.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/spice.cpp",
+      "line": 8,
+      "subject": "spice.cpp",
+      "message": "`#define FILE_SIZE 128`: an untyped macro \u2014 `inline constexpr <type> FILE_SIZE = 128;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/spice.cpp",
+      "line": 9,
+      "subject": "spice.cpp",
+      "message": "`#define WORD_SIZE 48`: an untyped macro \u2014 `inline constexpr <type> WORD_SIZE = 48;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "C04",
+      "severity": "medium",
+      "file": "src/spice.cpp",
+      "line": 10,
+      "subject": "spice.cpp",
+      "message": "`#define MAXPTS 10`: an untyped macro \u2014 `inline constexpr <type> MAXPTS = 10;` (in a namespace, typed, scoped, debuggable).",
+      "verify": false
+    },
+    {
+      "id": "M03",
+      "severity": "medium",
+      "file": "src/spice.cpp",
+      "line": 292,
+      "subject": "spice.cpp",
+      "message": "5 call(s) to sprintf (L292, L293, L295, L296 \u2026 (+1)): std::format / std::ostringstream / snprintf.",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/spice.cpp",
+      "line": 311,
+      "subject": "spice.cpp",
+      "message": "1 C-style cast(s) (L311): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/spice.cpp",
+      "line": 26,
+      "subject": "spice.cpp",
+      "message": "18 write(s) to std streams outside dump/print functions (L26, L37, L100, L229, L319, L352 \u2026 (+12)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/spice.cpp",
+      "line": 247,
+      "subject": "Spicer::testfunc",
+      "message": "143-line function.",
+      "verify": false
+    }
+  ]
+}

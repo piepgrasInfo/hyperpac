@@ -1,0 +1,116 @@
+{
+  "unit": "engine/physicsWrapper",
+  "files": [
+    "engine/physicsWrapper.h",
+    "engine/physicsWrapper.cpp"
+  ],
+  "classes": [
+    "ThreeUints",
+    "PhysicalObject",
+    "PhysicalWorld",
+    "Body"
+  ],
+  "status": "done",
+  "created": "2026-10-01T17:51:10",
+  "snapshots": {
+    "before": {
+      "time": "2026-10-01T17:51:05",
+      "label": "",
+      "head": "45742c3",
+      "dirty_files": 0,
+      "audit": {
+        "score": 69,
+        "high": 5,
+        "medium": 13,
+        "low": 18,
+        "info": 0,
+        "documented": 0,
+        "public_total": 41,
+        "tests": []
+      },
+      "warnings": {
+        "target": 44,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wold-style-cast": 18,
+          "-Wfloat-conversion": 14,
+          "-Wshadow": 11,
+          "-Wunused-variable": 1
+        }
+      },
+      "tidy": {
+        "total": 229,
+        "by_check": {
+          "cppcoreguidelines-owning-memory": 47,
+          "cppcoreguidelines-no-malloc": 32,
+          "modernize-use-nullptr": 28,
+          "misc-const-correctness": 28,
+          "cppcoreguidelines-pro-type-cstyle-cast": 17,
+          "cppcoreguidelines-prefer-member-initializer": 16,
+          "bugprone-multi-level-implicit-pointer-conversion": 15,
+          "cppcoreguidelines-narrowing-conversions": 13,
+          "cppcoreguidelines-avoid-magic-numbers": 11,
+          "cppcoreguidelines-init-variables": 8,
+          "cppcoreguidelines-pro-type-member-init": 3,
+          "readability-make-member-function-const": 3,
+          "modernize-use-auto": 3,
+          "cppcoreguidelines-special-member-functions": 2,
+          "modernize-use-using": 1,
+          "google-explicit-constructor": 1,
+          "clang-analyzer-core.CallAndMessage": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 42,
+        "by_category": {
+          "config": 2,
+          "undocumented": 38,
+          "incomplete": 2
+        }
+      }
+    },
+    "after": {
+      "time": "2026-10-01T18:49:04",
+      "label": "",
+      "head": "fc7e3fb",
+      "dirty_files": 1,
+      "audit": {
+        "score": 10,
+        "high": 0,
+        "medium": 4,
+        "low": 2,
+        "info": 0,
+        "documented": 24,
+        "public_total": 27,
+        "tests": [
+          "tests/test_physicsWrapper.cpp:15"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 0,
+        "by_check": {},
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "fc7e3fb"
+  ],
+  "notes": "",
+  "updated": "2026-10-01T18:55:48"
+}

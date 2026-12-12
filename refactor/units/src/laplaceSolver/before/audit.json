@@ -1,0 +1,329 @@
+{
+  "files": [
+    "src/laplaceSolver.h",
+    "src/laplaceSolver.cpp"
+  ],
+  "classes": [
+    "threadParameterLaplace",
+    "LaplaceSolver"
+  ],
+  "score": 52,
+  "counts": {
+    "high": 3,
+    "medium": 10,
+    "low": 17,
+    "info": 1
+  },
+  "documented": [
+    19,
+    36
+  ],
+  "tests": [
+    "tests/test_grids.cpp:20"
+  ],
+  "by_id": {
+    "S01": 2,
+    "S07": 2,
+    "S08": 2,
+    "M01": 2,
+    "M08": 2,
+    "D01": 4,
+    "S04": 1,
+    "S09": 1,
+    "C01": 1,
+    "C05": 1,
+    "D02": 1,
+    "D05": 1,
+    "D04": 1,
+    "M04": 2,
+    "L01": 1,
+    "L03": 1,
+    "M02": 1,
+    "M05": 1,
+    "L04": 1,
+    "L06": 1,
+    "L13": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "src/laplaceSolver.h",
+      "line": 13,
+      "subject": "threadParameterLaplace",
+      "message": "owning raw pointer members (grid) with compiler-generated copy: copying double-frees. Use std::vector/std::unique_ptr, or declare copy/move/dtor.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "subject": "threadParameterLaplace",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 15,
+      "subject": "threadParameterLaplace",
+      "message": "7 fundamental/pointer member(s) without default member initializer (threadID, runningMutex, grid, numRunningThreads, threadRunning, idx, gppt): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/laplaceSolver.h",
+      "line": 17,
+      "subject": "threadParameterLaplace",
+      "message": "owning raw pointer member(s): grid (SphericalGrid *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "subject": "threadParameterLaplace",
+      "message": "4 raw pointer parameter(s) in the public API (init(volatile _Atomic_word *numRunningThreads=NULL), init(pthread_mutex_t *runningMutex=NULL), init(volatile _Atomic_word *threadRunning=NULL), init(SphericalGrid *grid=NULL)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 13,
+      "subject": "threadParameterLaplace",
+      "message": "class threadParameterLaplace has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 15,
+      "subject": "threadParameterLaplace",
+      "message": "8/10 public members undocumented: threadID (L15), runningMutex (L16), grid (L17), numRunningThreads (L18), threadRunning (L19), threadParameterLaplace (L24), init (L26), set (L38).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 46,
+      "subject": "LaplaceSolver",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 55,
+      "subject": "LaplaceSolver",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 57,
+      "subject": "LaplaceSolver",
+      "message": "two-phase initialisation (init(), initNULL(), clear()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 48,
+      "subject": "LaplaceSolver",
+      "message": "7 fundamental/pointer member(s) without default member initializer (grid, solutionComputed, d_solver, d_grid, d_image, d_surfaceShapeLookup, onDevice): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 48,
+      "subject": "LaplaceSolver",
+      "message": "7 public data member(s) (grid, solutionComputed, d_solver, d_grid, d_image, d_surfaceShapeLookup \u2026) next to 15 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 65,
+      "subject": "LaplaceSolver",
+      "message": "3 member function(s) look const-correct but are not declared const (verify each): iterateElliptic_MT (L65, body reads only), iterateElliptic_ST (L68, body reads only), computeLowerBoundary_CPU (L116, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 57,
+      "subject": "LaplaceSolver",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (init, pushToDevice) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/laplaceSolver.h",
+      "line": 48,
+      "subject": "LaplaceSolver",
+      "message": "owning raw pointer member(s): grid (SphericalGrid *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 62,
+      "subject": "LaplaceSolver",
+      "message": "1 raw pointer parameter(s) in the public API (iterateElliptic_threadEntry(void *parameter)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 46,
+      "subject": "LaplaceSolver",
+      "message": "class LaplaceSolver has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/laplaceSolver.h",
+      "line": 48,
+      "subject": "LaplaceSolver",
+      "message": "9/26 public members undocumented: grid (L48), ~LaplaceSolver (L53), operator= (L55), init (L57), d_solver (L81), d_grid (L82), initNULL_GPU (L87), clear_GPU (L88), dump (L103).",
+      "verify": false
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 107,
+      "subject": "LaplaceSolver",
+      "message": "5 non-public member(s) undocumented.",
+      "verify": false
+    },
+    {
+      "id": "D05",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 59,
+      "subject": "LaplaceSolver",
+      "message": "5 doc comment(s) without \\brief while AUTOBRIEF is off in the Doxyfile: they render with an empty summary line (iterateSpheric, iterateElliptic_MT, iterateElliptic_ST, iterateElliptic, iterate_CPU).",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 1,
+      "subject": "laplaceSolver.h",
+      "message": "no `\\file` block: without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/laplaceSolver.h",
+      "line": 26,
+      "subject": "laplaceSolver.h",
+      "message": "2 use(s) of NULL: `nullptr` (L26, L27).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/laplaceSolver.cpp",
+      "line": 19,
+      "subject": "laplaceSolver.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L03",
+      "severity": "low",
+      "file": "src/laplaceSolver.cpp",
+      "line": 12,
+      "subject": "laplaceSolver.cpp",
+      "message": "2 C / quoted standard header include(s) (L12, L13): `<cstdio>`, `<cmath>` \u2026 in angle brackets.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/laplaceSolver.cpp",
+      "line": 98,
+      "subject": "laplaceSolver.cpp",
+      "message": "2 `new` and 2 `delete` expression(s) (L98, L287, L84, L369): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/laplaceSolver.cpp",
+      "line": 79,
+      "subject": "laplaceSolver.cpp",
+      "message": "3 use(s) of NULL: `nullptr` (L79, L273, L331).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "low",
+      "file": "src/laplaceSolver.cpp",
+      "line": 500,
+      "subject": "laplaceSolver.cpp",
+      "message": "1 C-style cast(s) (L500): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/laplaceSolver.cpp",
+      "line": 39,
+      "subject": "laplaceSolver.cpp",
+      "message": "11 write(s) to std streams outside dump/print functions (L39, L54, L245, L246, L247, L346 \u2026 (+5)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/laplaceSolver.cpp",
+      "line": 54,
+      "subject": "laplaceSolver.cpp",
+      "message": "marker: TODO!\");",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/laplaceSolver.cpp",
+      "line": 40,
+      "subject": "laplaceSolver.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (5, L40, L55, L229, L336 \u2026 (+1)).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/laplaceSolver.cpp",
+      "line": 102,
+      "subject": "SphericalGrid::iterateElliptic_gridPoint",
+      "message": "131-line function.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "files": [
+    "engine/drawfunc.h",
+    "engine/drawfunc.cpp"
+  ],
+  "classes": [
+    "KeyLatch",
+    "MenuKeys"
+  ],
+  "score": 3,
+  "counts": {
+    "low": 1,
+    "medium": 1
+  },
+  "documented": [
+    10,
+    10
+  ],
+  "tests": [
+    "tests/test_drawfunc.cpp:11"
+  ],
+  "by_id": {
+    "M08": 1,
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "engine/drawfunc.cpp",
+      "line": 26,
+      "subject": "KeyLatch",
+      "message": "2 raw pointer parameter(s) in the public API (pressed(GLFWwindow *window), released(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/drawfunc.cpp",
+      "line": 119,
+      "subject": "drawfunc.cpp",
+      "message": "1 `new` and 0 `delete` expression(s) (L119): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    }
+  ]
+}

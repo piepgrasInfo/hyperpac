@@ -1,0 +1,95 @@
+{
+  "files": [
+    "src/helioMagfield.h",
+    "src/helioMagfield.cpp"
+  ],
+  "classes": [
+    "HelioMagfield"
+  ],
+  "score": 6,
+  "counts": {
+    "low": 6,
+    "info": 1
+  },
+  "documented": [
+    14,
+    14
+  ],
+  "tests": [
+    "tests/test_helioMagfield.cpp:10"
+  ],
+  "by_id": {
+    "S09": 1,
+    "C05": 1,
+    "M08": 1,
+    "L01": 1,
+    "L04": 1,
+    "L05": 1,
+    "L09": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/helioMagfield.h",
+      "line": 37,
+      "subject": "HelioMagfield",
+      "message": "5 public data member(s) (workDir, crInfo, preferredObservatory, activeSolutionPtr, solutions) next to 8 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/helioMagfield.h",
+      "line": 64,
+      "subject": "HelioMagfield",
+      "message": "2 function(s) whose result is the point of calling them lack `[[nodiscard]]` (loadSolutionFromConfigFile, loadSolutionsFromSuperconfig) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/helioMagfield.h",
+      "line": 98,
+      "subject": "HelioMagfield",
+      "message": "2 raw pointer parameter(s) in the public API (update(hcCamera3D *cam=nullptr), control(GLFWwindow *window)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/helioMagfield.cpp",
+      "line": 9,
+      "subject": "helioMagfield.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/helioMagfield.cpp",
+      "line": 285,
+      "subject": "helioMagfield.cpp",
+      "message": "3 write(s) to std streams outside dump/print functions (L285, L304, L392): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/helioMagfield.cpp",
+      "line": 308,
+      "subject": "helioMagfield.cpp",
+      "message": "commented-out code L308\u2013L317: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "low",
+      "file": "src/helioMagfield.cpp",
+      "line": 225,
+      "subject": "HelioMagfield::batchRotationComputing",
+      "message": "169-line function.",
+      "verify": false
+    }
+  ]
+}

@@ -1,0 +1,946 @@
+{
+  "command": "/usr/bin/clang-tidy src/instrument.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/instrument\\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/instrument.h",
+      "line": 51,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Observation' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 61,
+      "col": 49,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 61,
+      "col": 58,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 120,
+      "col": 61,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 120,
+      "col": 70,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 155,
+      "col": 15,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 155,
+      "col": 19,
+      "kind": "warning",
+      "message": "class 'ObservationSpeed' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 164,
+      "col": 54,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 164,
+      "col": 63,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 209,
+      "col": 59,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 209,
+      "col": 68,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 252,
+      "col": 57,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 252,
+      "col": 66,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 298,
+      "col": 54,
+      "kind": "warning",
+      "message": "1977 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 298,
+      "col": 63,
+      "kind": "warning",
+      "message": "12 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 337,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'Instrument' defines a default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 411,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'exportBinary' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 458,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'InstrumentSpeed' defines a copy constructor and a copy assignment operator but does not define a destructor, a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 559,
+      "col": 38,
+      "kind": "warning",
+      "message": "0.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 559,
+      "col": 47,
+      "kind": "warning",
+      "message": "360.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 595,
+      "col": 88,
+      "kind": "warning",
+      "message": "86400 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 676,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 685,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 732,
+      "col": 46,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.h",
+      "line": 768,
+      "col": 37,
+      "kind": "warning",
+      "message": "255 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 21,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 25,
+      "col": 37,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 33,
+      "col": 89,
+      "kind": "warning",
+      "message": "1.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 52,
+      "col": 9,
+      "kind": "warning",
+      "message": "avoid repeating the return type from the declaration; use a braced initializer list instead",
+      "check": "modernize-return-braced-init-list"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 134,
+      "col": 2,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'Observation *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 164,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 165,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 166,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 185,
+      "col": 8,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 201,
+      "col": 2,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'ObservationMagnetometer *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 228,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 230,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 249,
+      "col": 8,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 265,
+      "col": 2,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'ObservationSpeed *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 286,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 298,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 300,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 320,
+      "col": 8,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 340,
+      "col": 2,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'ObservationXuBorovsky *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 367,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 380,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 382,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 383,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 403,
+      "col": 8,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 422,
+      "col": 2,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'ObservationVelocity *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 449,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 461,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 463,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 488,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 502,
+      "col": 2,
+      "kind": "warning",
+      "message": "returning a newly created resource of type 'ObservationImage *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 531,
+      "col": 60,
+      "kind": "warning",
+      "message": "pass by value and use std::move",
+      "check": "modernize-pass-by-value"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 581,
+      "col": 24,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 588,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 612,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 613,
+      "col": 10,
+      "kind": "warning",
+      "message": "avoid repeating the return type from the declaration; use a braced initializer list instead",
+      "check": "modernize-return-braced-init-list"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 626,
+      "col": 20,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 626,
+      "col": 25,
+      "kind": "warning",
+      "message": "1024 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 634,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 639,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 670,
+      "col": 30,
+      "kind": "warning",
+      "message": "result of integer division used in a floating point context; possible loss of precision",
+      "check": "bugprone-integer-division"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 703,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 709,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 740,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 756,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 768,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 778,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 793,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 799,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 814,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 819,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 859,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 860,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 861,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 862,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 888,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 915,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 949,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 984,
+      "col": 15,
+      "kind": "warning",
+      "message": "24 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1015,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1042,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1042,
+      "col": 48,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1082,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1098,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1121,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1137,
+      "col": 2,
+      "kind": "warning",
+      "message": "use auto when initializing with a cast to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1141,
+      "col": 48,
+      "kind": "warning",
+      "message": "result of integer division used in a floating point context; possible loss of precision",
+      "check": "bugprone-integer-division"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1167,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1259,
+      "col": 16,
+      "kind": "warning",
+      "message": "0.1 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1283,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1298,
+      "col": 3,
+      "kind": "warning",
+      "message": "'emplace_back' is called inside a loop; consider pre-allocating the container capacity before the loop",
+      "check": "performance-inefficient-vector-operation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1360,
+      "col": 17,
+      "kind": "warning",
+      "message": "Value stored to 'ellipticity' during its initialization is never read",
+      "check": "clang-analyzer-deadcode.DeadStores"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1361,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1394,
+      "col": 38,
+      "kind": "warning",
+      "message": "0.2 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1443,
+      "col": 3,
+      "kind": "warning",
+      "message": "'push_back' is called inside a loop; consider pre-allocating the container capacity before the loop",
+      "check": "performance-inefficient-vector-operation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1449,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1462,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1473,
+      "col": 27,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1483,
+      "col": 44,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1483,
+      "col": 60,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1483,
+      "col": 80,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1483,
+      "col": 94,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1483,
+      "col": 99,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1483,
+      "col": 107,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1483,
+      "col": 119,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1491,
+      "col": 25,
+      "kind": "warning",
+      "message": "escaped string literal can be written as a raw string literal",
+      "check": "modernize-raw-string-literal"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1497,
+      "col": 83,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1497,
+      "col": 105,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1530,
+      "col": 88,
+      "kind": "warning",
+      "message": "do not use 'endl' with streams; use '\\n' instead",
+      "check": "performance-avoid-endl"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1543,
+      "col": 40,
+      "kind": "warning",
+      "message": "string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead",
+      "check": "performance-inefficient-string-concatenation"
+    },
+    {
+      "file": "src/instrument.cpp",
+      "line": 1549,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    }
+  ],
+  "by_check": {
+    "cppcoreguidelines-avoid-magic-numbers": 46,
+    "misc-const-correctness": 31,
+    "performance-inefficient-string-concatenation": 9,
+    "cppcoreguidelines-owning-memory": 6,
+    "modernize-use-auto": 5,
+    "cppcoreguidelines-special-member-functions": 4,
+    "modernize-return-braced-init-list": 2,
+    "bugprone-integer-division": 2,
+    "performance-inefficient-vector-operation": 2,
+    "modernize-raw-string-literal": 2,
+    "modernize-use-nodiscard": 1,
+    "google-build-using-namespace": 1,
+    "bugprone-signed-bitwise": 1,
+    "modernize-pass-by-value": 1,
+    "clang-analyzer-deadcode.DeadStores": 1,
+    "performance-avoid-endl": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

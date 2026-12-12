@@ -1,0 +1,165 @@
+{
+  "files": [
+    "src/DMagMapping.h",
+    "src/DMagMapping.cpp"
+  ],
+  "classes": [
+    "DMagMapping"
+  ],
+  "score": 16,
+  "counts": {
+    "medium": 1,
+    "low": 14
+  },
+  "documented": [
+    6,
+    6
+  ],
+  "tests": [
+    "tests/test_DMagMapping.cpp:9"
+  ],
+  "by_id": {
+    "S07": 1,
+    "C05": 1,
+    "L10": 6,
+    "L11": 6,
+    "L05": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/DMagMapping.h",
+      "line": 62,
+      "subject": "DMagMapping",
+      "message": "two-phase initialisation (init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/DMagMapping.h",
+      "line": 81,
+      "subject": "DMagMapping",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (createAtHeight) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/DMagMapping.h",
+      "line": 45,
+      "subject": "DMagMapping::DMagMapping",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/DMagMapping.h",
+      "line": 45,
+      "subject": "DMagMapping::DMagMapping",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/DMagMapping.h",
+      "line": 62,
+      "subject": "DMagMapping::init",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/DMagMapping.h",
+      "line": 62,
+      "subject": "DMagMapping::init",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/DMagMapping.h",
+      "line": 81,
+      "subject": "DMagMapping::createAtHeight",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/DMagMapping.h",
+      "line": 81,
+      "subject": "DMagMapping::createAtHeight",
+      "message": "2 bool parameters (sinLatGridIn, compCoordsIn).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/DMagMapping.cpp",
+      "line": 32,
+      "subject": "DMagMapping.cpp",
+      "message": "commented-out code L32\u2013L33: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/DMagMapping.cpp",
+      "line": 11,
+      "subject": "DMagMapping::DMagMapping",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/DMagMapping.cpp",
+      "line": 11,
+      "subject": "DMagMapping::DMagMapping",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/DMagMapping.cpp",
+      "line": 17,
+      "subject": "DMagMapping::init",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/DMagMapping.cpp",
+      "line": 17,
+      "subject": "DMagMapping::init",
+      "message": "2 bool parameters (sinLatFormatIn, compCoordsIn): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/DMagMapping.cpp",
+      "line": 24,
+      "subject": "DMagMapping::createAtHeight",
+      "message": "8 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L11",
+      "severity": "low",
+      "file": "src/DMagMapping.cpp",
+      "line": 24,
+      "subject": "DMagMapping::createAtHeight",
+      "message": "2 bool parameters (sinLatGridIn, compCoordsIn): call sites read `f(true, false)`; an enum class per flag.",
+      "verify": false
+    }
+  ]
+}

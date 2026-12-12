@@ -1,0 +1,856 @@
+{
+  "files": [
+    "src/XuBorovskyCompare.h",
+    "src/XuBorovskyCompare.cpp"
+  ],
+  "classes": [
+    "MagfieldInsituCompareSample",
+    "XuBorovskySample",
+    "MagfieldInsituCompare",
+    "XuBorovskyCompare",
+    "threadParameterXB"
+  ],
+  "score": 140,
+  "counts": {
+    "medium": 32,
+    "low": 51,
+    "high": 5,
+    "info": 1
+  },
+  "documented": [
+    51,
+    113
+  ],
+  "tests": [],
+  "by_id": {
+    "S01": 7,
+    "S02": 4,
+    "S03": 6,
+    "S04": 6,
+    "S08": 5,
+    "S09": 4,
+    "C01": 2,
+    "C02": 4,
+    "C05": 1,
+    "D01": 10,
+    "S06": 1,
+    "S07": 2,
+    "M01": 3,
+    "M08": 3,
+    "D04": 1,
+    "M04": 2,
+    "L10": 10,
+    "L01": 1,
+    "M02": 1,
+    "M05": 1,
+    "L04": 1,
+    "L05": 6,
+    "L06": 4,
+    "L13": 2,
+    "L09": 1,
+    "T01": 1
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 12,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 20,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "constructor `MagfieldInsituCompareSample(hcDate date=hcDate(0,0,0,0,0,0), Vec3D magfoot=Vec3D(0.0, 0.0, 0.0), Vec3D magInsitu=Vec3D(0.0, 0.0, 0.0), hcFloat speed=0.0)` is callable with one argument and not `explicit`: `MagfieldInsituCompareSample x = date;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 25,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "operator== is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const MagfieldInsituCompareSample&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 26,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "operator> is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const MagfieldInsituCompareSample&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 27,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "operator>= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const MagfieldInsituCompareSample&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 28,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "operator< is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const MagfieldInsituCompareSample&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 29,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "operator<= is a non-const member: cannot compare const objects; with C++20 consider `bool operator==(const MagfieldInsituCompareSample&) const = default;` / `auto operator<=>(...) const = default;`.",
+      "verify": false
+    },
+    {
+      "id": "S03",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 25,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "5 hand-written comparison operators: C++20 `operator<=>` (defaulted, or one three-way function) replaces them.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 21,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 23,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 18,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "1 fundamental/pointer member(s) without default member initializer (speed): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 15,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "4 public data member(s) (date, magFoot, magInsitu, speed) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 25,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "5 member function(s) look const-correct but are not declared const (verify each): operator== (L25, body reads only), operator> (L26, body reads only), operator>= (L27, body reads only), operator< (L28, body reads only), operator<= (L29, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 20,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "2 class-type parameter(s) passed by value (MagfieldInsituCompareSample(Vec3D magfoot), MagfieldInsituCompareSample(Vec3D magInsitu)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 31,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (correctPolarity) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 12,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "class MagfieldInsituCompareSample has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 15,
+      "subject": "MagfieldInsituCompareSample",
+      "message": "15/15 public members undocumented: date (L15), magFoot (L16), magInsitu (L17), speed (L18), MagfieldInsituCompareSample (L20), MagfieldInsituCompareSample (L21), operator= (L22), ~MagfieldInsituCompareSample (L23), operator== (L25), operator> (L26), operator>= (L27), operator< (L28) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 36,
+      "subject": "XuBorovskySample",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor \u2014 the class owns no resource: remove or `= default` the user-provided ones so copy and move are generated (rule of zero).",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 43,
+      "subject": "XuBorovskySample",
+      "message": "constructor `XuBorovskySample(hcDate date=hcDate(0,0,0,0,0,0), Vec3D magfoot=Vec3D(0.0, 0.0, 0.0), Vec3D magInsitu=Vec3D(0.0, 0.0, 0.0), hcFloat speed=0.0, hcFloat density=0.0, hcFloat temp=0.0, uint CRnum=0)` is callable with one argument and not `explicit`: `XuBorovskySample x = date;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 45,
+      "subject": "XuBorovskySample",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 47,
+      "subject": "XuBorovskySample",
+      "message": "empty user-provided destructor: it suppresses implicit move operations \u2014 `= default` or remove it.",
+      "verify": false
+    },
+    {
+      "id": "S06",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 51,
+      "subject": "XuBorovskySample",
+      "message": "1 virtual function(s) in a derived class without `override` (toString): verify which ones override a base member and mark them.",
+      "verify": true
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 39,
+      "subject": "XuBorovskySample",
+      "message": "3 fundamental/pointer member(s) without default member initializer (density, temperature, CRnum): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 39,
+      "subject": "XuBorovskySample",
+      "message": "3 public data member(s) (density, temperature, CRnum) next to 2 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 49,
+      "subject": "XuBorovskySample",
+      "message": "1 member function(s) look const-correct but are not declared const (verify each): getType (L49, body reads only).",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 43,
+      "subject": "XuBorovskySample",
+      "message": "2 class-type parameter(s) passed by value (XuBorovskySample(Vec3D magfoot), XuBorovskySample(Vec3D magInsitu)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 36,
+      "subject": "XuBorovskySample",
+      "message": "class XuBorovskySample has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 43,
+      "subject": "XuBorovskySample",
+      "message": "5/9 public members undocumented: XuBorovskySample (L43), XuBorovskySample (L45), operator= (L46), ~XuBorovskySample (L47), toString (L51).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 54,
+      "subject": "MagfieldInsituCompare",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor; missing dtor/move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 82,
+      "subject": "MagfieldInsituCompare",
+      "message": "constructor `MagfieldInsituCompare(InstrumentMagnetometer *instMag=NULL, InstrumentSpeed *instSpeed=NULL, uint numBins=0, hcFloat *binUpperBounds=NULL, const hcDate &start=hcDate(), const hcDate &end=hcDate(), hcFloat samplePeriod=0, methodID method=METH_SHC, hcFloat ellipticity=1.0, hcFloat sourceSurfaceRadius=1.0, uint shcOrder=0, uint compResR=0, uint compResTheta=0, uint compResPhi=0)` is callable with one argument and not `explicit`: `MagfieldInsituCompare x = instMag;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 86,
+      "subject": "MagfieldInsituCompare",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 85,
+      "subject": "MagfieldInsituCompare",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 88,
+      "subject": "MagfieldInsituCompare",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 57,
+      "subject": "MagfieldInsituCompare",
+      "message": "18 fundamental/pointer member(s) without default member initializer (instMag, instSpeed, samplePeriod, ellipticity, sourceSurfaceRadius, shcOrder, compResR, compResTheta \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 57,
+      "subject": "MagfieldInsituCompare",
+      "message": "21 public data member(s) (instMag, instSpeed, start, end, samplePeriod, method \u2026) next to 5 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 75,
+      "subject": "MagfieldInsituCompare",
+      "message": "owning raw pointer member(s): binUpperBounds (hcFloat *), numAvailableSamples (uint *), numCorrPolarity (uint *), numFalsePolarity (uint *), bins (hcSortedListStorage<MagfieldInsituCompareSample> *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 90,
+      "subject": "MagfieldInsituCompare",
+      "message": "3 raw pointer parameter(s) in the public API (init(InstrumentMagnetometer *instMag=NULL), init(InstrumentSpeed *instSpeed=NULL), init(hcFloat *binUpperBounds=NULL)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 54,
+      "subject": "MagfieldInsituCompare",
+      "message": "class MagfieldInsituCompare has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 82,
+      "subject": "MagfieldInsituCompare",
+      "message": "8/29 public members undocumented: MagfieldInsituCompare (L82), MagfieldInsituCompare (L85), operator= (L86), initNULL (L88), clear (L89), init (L90), addSample (L94), dump (L95).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 99,
+      "subject": "XuBorovskyCompare",
+      "message": "rule of five incomplete: user-defined copy_assign/copy_ctor/dtor; missing move_assign/move_ctor (no move operations: every return/insert copies the owned buffers) \u2014 prefer the rule of zero (std::vector/unique_ptr members, then `= default` or nothing); otherwise declare all five.",
+      "verify": false
+    },
+    {
+      "id": "S02",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 141,
+      "subject": "XuBorovskyCompare",
+      "message": "constructor `XuBorovskyCompare(InstrumentMagnetometer *instMag=NULL, InstrumentXuBorovsky *instXB=NULL, const hcDate &start=hcDate(), const hcDate &end=hcDate(), uint numExcluded=0, uint *excludedRot=NULL, methodID method=METH_SHC, hcFloat ellipticity=1.0, hcFloat sourceSurfaceRadius=1.0, uint shcOrder=0, uint compResR=0, uint compResTheta=0, uint compResPhi=0, std::string icmeFN=\"\", uint numCR=0, uint *CRnumbers=NULL, uint numThreads=1)` is callable with one argument and not `explicit`: `XuBorovskyCompare x = instMag;` compiles silently.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 148,
+      "subject": "XuBorovskyCompare",
+      "message": "copy assignment is hand-written over owning pointers: copy-and-swap (or value members) gives the strong exception guarantee for free.",
+      "verify": false
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 145,
+      "subject": "XuBorovskyCompare",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 150,
+      "subject": "XuBorovskyCompare",
+      "message": "two-phase initialisation (initNULL(), clear(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 102,
+      "subject": "XuBorovskyCompare",
+      "message": "22 fundamental/pointer member(s) without default member initializer (valid, instMag, instXB, samplePeriod, ellipticity, sourceSurfaceRadius, shcOrder, compResR \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 102,
+      "subject": "XuBorovskyCompare",
+      "message": "26 public data member(s) (valid, instMag, instXB, start, end, samplePeriod \u2026) next to 6 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 141,
+      "subject": "XuBorovskyCompare",
+      "message": "2 class-type parameter(s) passed by value (XuBorovskyCompare(std::string icmeFN), init(std::string icmeFN)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 119,
+      "subject": "XuBorovskyCompare",
+      "message": "owning raw pointer member(s): numRequestedSamples (uint *), numValidSamples (uint *), CRnumbers (uint *), excludedRot (uint *), bins (hcSortedListStorage<XuBorovskySample> **), numCorrPolarity (uint **), numFalsePolarity (uint **). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 152,
+      "subject": "XuBorovskyCompare",
+      "message": "4 raw pointer parameter(s) in the public API (init(InstrumentMagnetometer *instMag=NULL), init(InstrumentXuBorovsky *instXB=NULL), init(uint *excludedRot=NULL), init(uint *CRnumbers=NULL)): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 99,
+      "subject": "XuBorovskyCompare",
+      "message": "class XuBorovskyCompare has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 141,
+      "subject": "XuBorovskyCompare",
+      "message": "10/36 public members undocumented: XuBorovskyCompare (L141), XuBorovskyCompare (L145), ~XuBorovskyCompare (L146), operator= (L148), initNULL (L150), clear (L151), init (L152), addSample (L156), excludeSample (L157), dump (L158).",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "high",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1118,
+      "subject": "threadParameterXB",
+      "message": "owning raw pointer members (excludedRot) with compiler-generated copy: copying double-frees. Use std::vector/std::unique_ptr, or declare copy/move/dtor.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1120,
+      "subject": "threadParameterXB",
+      "message": "18 fundamental/pointer member(s) without default member initializer (threadID, mutexRun, mutexStruct, numRunningThreads, threadRunning, compXB, instrMag, instrXB \u2026): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1147,
+      "subject": "threadParameterXB",
+      "message": "1 class-type parameter(s) passed by value (init(string inDir)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "M01",
+      "severity": "high",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1134,
+      "subject": "threadParameterXB",
+      "message": "owning raw pointer member(s): excludedRot (uint *). Replace with std::vector / std::array / std::unique_ptr so copy, move and destruction are generated correctly.",
+      "verify": false
+    },
+    {
+      "id": "M08",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1147,
+      "subject": "threadParameterXB",
+      "message": "9 raw pointer parameter(s) in the public API (init(volatile _Atomic_word *numRunningThreads), init(pthread_mutex_t *mutexRun), init(pthread_mutex_t *mutexStruct), init(volatile _Atomic_word *threadRunning), init(XuBorovskyCompare *compXB) \u2026): document ownership and nullability, or use references / std::span / std::vector&.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1118,
+      "subject": "threadParameterXB",
+      "message": "class threadParameterXB has no Doxygen block: say what it models, its invariants, ownership and thread-safety.",
+      "verify": false
+    },
+    {
+      "id": "D01",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1120,
+      "subject": "threadParameterXB",
+      "message": "24/24 public members undocumented: threadID (L1120), start (L1121), end (L1122), mutexRun (L1123), mutexStruct (L1124), numRunningThreads (L1125), threadRunning (L1126), compXB (L1128), instrMag (L1129), instrXB (L1130), regime (L1131), excludeRegime (L1132) \u2026.",
+      "verify": false
+    },
+    {
+      "id": "D04",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 1,
+      "subject": "XuBorovskyCompare.h",
+      "message": "no `\\file` block although the header declares 2 free function(s) (analyzeXuBorovsky, batchXuBorovsky): without it Doxygen documents none of the file's free functions.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 82,
+      "subject": "XuBorovskyCompare.h",
+      "message": "9 use(s) of NULL: `nullptr` (L82, L90, L141, L142 \u2026 (+5)).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 43,
+      "subject": "XuBorovskySample::XuBorovskySample",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 82,
+      "subject": "MagfieldInsituCompare::MagfieldInsituCompare",
+      "message": "14 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 90,
+      "subject": "MagfieldInsituCompare::init",
+      "message": "14 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 141,
+      "subject": "XuBorovskyCompare::XuBorovskyCompare",
+      "message": "17 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 152,
+      "subject": "XuBorovskyCompare::init",
+      "message": "17 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L01",
+      "severity": "info",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 19,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "`using namespace std` at file scope in a source file (acceptable; keep it out of headers).",
+      "verify": false
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 288,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "45 `new` and 42 `delete` expression(s) (L288, L289, L290, L291, L292, L523 \u2026 (+81)): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    },
+    {
+      "id": "M04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 253,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "31 use(s) of NULL: `nullptr` (L253, L254, L255, L256 \u2026 (+27)).",
+      "verify": false
+    },
+    {
+      "id": "M05",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 376,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "27 C-style cast(s) (L376, L409, L410, L728 \u2026 (+23)): static_cast / narrowing made visible; a cast in numeric code often hides a type choice.",
+      "verify": true
+    },
+    {
+      "id": "L04",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 455,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "65 write(s) to std streams outside dump/print functions (L455, L567, L1017, L1026, L1066, L1190 \u2026 (+59)): route errors through one logging function or return/throw them; library code should not decide where messages go.",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1094,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "commented-out code L1094\u2013L1097: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1357,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "commented-out code L1357\u2013L1362: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1418,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "commented-out code L1418\u2013L1419: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1603,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "commented-out code L1603\u2013L1604: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1656,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "commented-out code L1656\u2013L1657: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L05",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1873,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "commented-out code L1873\u2013L1874: delete it (git remembers).",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1209,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "marker: TODO: Threaded: optimize here, loading the same rotation for different threads is expensive)",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1342,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "marker: TODO: Threaded: optimize here, loading the same rotation for different threads is expensive)",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1712,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "marker: TODO: creating moving average...\\n\";",
+      "verify": false
+    },
+    {
+      "id": "L06",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1769,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "marker: TODO function parameter",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1067,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "exit() inside library code: return an error / throw so callers (and tests) can react (3, L1067, L1566, L1580).",
+      "verify": false
+    },
+    {
+      "id": "L13",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 1598,
+      "subject": "XuBorovskyCompare.cpp",
+      "message": "sleep() (1, L1598).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 116,
+      "subject": "XuBorovskySample::XuBorovskySample",
+      "message": "7 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 199,
+      "subject": "MagfieldInsituCompare::MagfieldInsituCompare",
+      "message": "14 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 270,
+      "subject": "MagfieldInsituCompare::init",
+      "message": "14 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 429,
+      "subject": "XuBorovskyCompare::XuBorovskyCompare",
+      "message": "17 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L10",
+      "severity": "low",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 503,
+      "subject": "XuBorovskyCompare::init",
+      "message": "17 parameters: group them in a struct (options object).",
+      "verify": false
+    },
+    {
+      "id": "L09",
+      "severity": "medium",
+      "file": "src/XuBorovskyCompare.cpp",
+      "line": 638,
+      "subject": "XuBorovskyCompare::dump",
+      "message": "354-line function: extract the phases into named helpers (only with the characterization tests green).",
+      "verify": false
+    },
+    {
+      "id": "T01",
+      "severity": "high",
+      "file": "src/XuBorovskyCompare.h",
+      "line": 1,
+      "subject": "MagfieldInsituCompareSample, XuBorovskySample, MagfieldInsituCompare, XuBorovskyCompare, threadParameterXB",
+      "message": "no test file references MagfieldInsituCompareSample, XuBorovskySample, MagfieldInsituCompare, XuBorovskyCompare, threadParameterXB (project test framework: gtest; installed: gtest, gtest_main, boost).",
+      "verify": false
+    }
+  ]
+}

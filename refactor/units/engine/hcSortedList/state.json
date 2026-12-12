@@ -1,0 +1,108 @@
+{
+  "unit": "engine/hcSortedList",
+  "files": [
+    "engine/hcSortedList.h"
+  ],
+  "classes": [
+    "hcSortedList",
+    "hcSortedListStorage"
+  ],
+  "status": "done",
+  "created": "2026-09-24T17:33:20",
+  "snapshots": {
+    "before": {
+      "time": "2026-09-25T15:10:46",
+      "label": "pre-refactor @02d927e",
+      "head": "02d927e",
+      "dirty_files": 0,
+      "audit": {
+        "score": 45,
+        "high": 1,
+        "medium": 11,
+        "low": 18,
+        "info": 0,
+        "documented": 6,
+        "public_total": 25,
+        "tests": [
+          "tests/test_hcSortedList.cpp:15"
+        ]
+      },
+      "warnings": {
+        "target": 2,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {
+          "-Wshadow": 2
+        }
+      },
+      "tidy": {
+        "total": 24,
+        "by_check": {
+          "cppcoreguidelines-owning-memory": 6,
+          "cppcoreguidelines-avoid-magic-numbers": 4,
+          "cppcoreguidelines-narrowing-conversions": 4,
+          "cppcoreguidelines-special-member-functions": 2,
+          "google-explicit-constructor": 2,
+          "cppcoreguidelines-pro-type-member-init": 2,
+          "modernize-use-using": 1,
+          "readability-inconsistent-declaration-parameter-name": 1,
+          "cert-err33-c": 1,
+          "readability-simplify-boolean-expr": 1
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 30,
+        "by_category": {
+          "config": 2,
+          "undocumented": 20,
+          "incomplete": 8
+        }
+      }
+    },
+    "after": {
+      "time": "2026-09-25T15:20:39",
+      "label": "after hcSortedList rewrite",
+      "head": "ef268df",
+      "dirty_files": 15,
+      "audit": {
+        "score": 14,
+        "high": 0,
+        "medium": 3,
+        "low": 8,
+        "info": 0,
+        "documented": 22,
+        "public_total": 22,
+        "tests": [
+          "tests/test_hcSortedList.cpp:19"
+        ]
+      },
+      "warnings": {
+        "target": 0,
+        "other": 0,
+        "errors": 0,
+        "by_flag": {}
+      },
+      "tidy": {
+        "total": 6,
+        "by_check": {
+          "cppcoreguidelines-avoid-magic-numbers": 4,
+          "cppcoreguidelines-owning-memory": 2
+        },
+        "skipped": ""
+      },
+      "doxygen": {
+        "total": 2,
+        "by_category": {
+          "config": 2
+        }
+      }
+    }
+  },
+  "passes": {},
+  "commits": [
+    "ef268df"
+  ],
+  "notes": "",
+  "updated": "2026-09-25T15:21:28"
+}

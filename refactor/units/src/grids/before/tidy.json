@@ -1,0 +1,3883 @@
+{
+  "command": "/usr/bin/clang-tidy src/grids.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)src/grids\\.h$' --quiet -- -x cuda -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "src/grids.h",
+      "line": 26,
+      "col": 7,
+      "kind": "warning",
+      "message": "class 'SphericalGrid' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator",
+      "check": "cppcoreguidelines-special-member-functions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 46,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'SphericalGrid::SphericalGrid' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 49,
+      "col": 5,
+      "kind": "warning",
+      "message": "operator=() should not be marked 'virtual'",
+      "check": "misc-unconventional-assign-operator"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 104,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'isElliptical' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 106,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getPos' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 106,
+      "col": 19,
+      "kind": "warning",
+      "message": "function 'SphericalGrid::getPos' has a definition with different parameter names",
+      "check": "readability-inconsistent-declaration-parameter-name"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 108,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getB' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 117,
+      "col": 17,
+      "kind": "warning",
+      "message": "function 'getPsi' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 123,
+      "col": 17,
+      "kind": "warning",
+      "message": "function 'getTemp' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 127,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getRelError' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 129,
+      "col": 17,
+      "kind": "warning",
+      "message": "function 'getPsiArray' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 132,
+      "col": 2,
+      "kind": "warning",
+      "message": "function 'getRelErrorArray' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 135,
+      "col": 17,
+      "kind": "warning",
+      "message": "function 'getPosArray' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 138,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getBArray' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 141,
+      "col": 5,
+      "kind": "warning",
+      "message": "function 'getTempArray' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 147,
+      "col": 35,
+      "kind": "warning",
+      "message": "function 'getStepSize' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 150,
+      "col": 20,
+      "kind": "warning",
+      "message": "function 'getIndex' should be marked [[nodiscard]]",
+      "check": "modernize-use-nodiscard"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 159,
+      "col": 63,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 244,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind0' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 245,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind1' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 246,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'float'",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 246,
+      "col": 42,
+      "kind": "warning",
+      "message": "10 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 260,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind1' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 295,
+      "col": 78,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 304,
+      "col": 44,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 304,
+      "col": 49,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 314,
+      "col": 43,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 314,
+      "col": 48,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 327,
+      "col": 21,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 328,
+      "col": 21,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 329,
+      "col": 21,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 335,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'elliptical' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 337,
+      "col": 68,
+      "kind": "warning",
+      "message": "incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings",
+      "check": "bugprone-inc-dec-in-conditions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 338,
+      "col": 68,
+      "kind": "warning",
+      "message": "incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings",
+      "check": "bugprone-inc-dec-in-conditions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 339,
+      "col": 68,
+      "kind": "warning",
+      "message": "incrementing and referencing a variable in a complex condition can cause unintended side-effects due to C++'s order of evaluation, consider moving the modification outside of the condition to avoid misunderstandings",
+      "check": "bugprone-inc-dec-in-conditions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 339,
+      "col": 81,
+      "kind": "warning",
+      "message": "potentially unintended semicolon",
+      "check": "bugprone-suspicious-semicolon"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 353,
+      "col": 15,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 354,
+      "col": 15,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 355,
+      "col": 15,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 356,
+      "col": 15,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 360,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'kk' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 361,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'phi_mm' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 362,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'phi_mp' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 363,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'phi_pm' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 364,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'phi_pp' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 365,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'theta_m' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 366,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'theta_p' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 373,
+      "col": 19,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 374,
+      "col": 19,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 375,
+      "col": 19,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 378,
+      "col": 6,
+      "kind": "warning",
+      "message": "redundant boolean literal in if statement condition",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 380,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'n0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 380,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 381,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'n1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 381,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 382,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'n2' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 382,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 383,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'n3' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 383,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 384,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'n4' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 384,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 385,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'n5' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 385,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 385,
+      "col": 30,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 386,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'n6' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 386,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 386,
+      "col": 30,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 387,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'n7' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 387,
+      "col": 22,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 387,
+      "col": 30,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 389,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'm0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 389,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 390,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'm1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 390,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 391,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'm2' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 391,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 392,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'm3' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 392,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 393,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'm4' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 393,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 394,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'm5' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 394,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 394,
+      "col": 28,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 395,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'm6' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 395,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 395,
+      "col": 28,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 396,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'm7' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 396,
+      "col": 20,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 396,
+      "col": 28,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'i0' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 12,
+      "kind": "warning",
+      "message": "variable 'j0' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 15,
+      "kind": "warning",
+      "message": "variable 'k0' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 18,
+      "kind": "warning",
+      "message": "variable 'i1' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 21,
+      "kind": "warning",
+      "message": "variable 'j1' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 24,
+      "kind": "warning",
+      "message": "variable 'k1' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 27,
+      "kind": "warning",
+      "message": "variable 'i2' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 30,
+      "kind": "warning",
+      "message": "variable 'j2' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 33,
+      "kind": "warning",
+      "message": "variable 'k2' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 36,
+      "kind": "warning",
+      "message": "variable 'i3' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 39,
+      "kind": "warning",
+      "message": "variable 'j3' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 42,
+      "kind": "warning",
+      "message": "variable 'k3' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 45,
+      "kind": "warning",
+      "message": "variable 'i4' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 48,
+      "kind": "warning",
+      "message": "variable 'j4' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 51,
+      "kind": "warning",
+      "message": "variable 'k4' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 54,
+      "kind": "warning",
+      "message": "variable 'i5' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 57,
+      "kind": "warning",
+      "message": "variable 'j5' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 60,
+      "kind": "warning",
+      "message": "variable 'k5' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 63,
+      "kind": "warning",
+      "message": "variable 'i6' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 66,
+      "kind": "warning",
+      "message": "variable 'j6' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 69,
+      "kind": "warning",
+      "message": "variable 'k6' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 72,
+      "kind": "warning",
+      "message": "variable 'i7' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 75,
+      "kind": "warning",
+      "message": "variable 'j7' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 398,
+      "col": 78,
+      "kind": "warning",
+      "message": "variable 'k7' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 399,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 400,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 401,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 402,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 403,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 404,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 404,
+      "col": 32,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 405,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 405,
+      "col": 32,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 406,
+      "col": 24,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 406,
+      "col": 32,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 418,
+      "col": 4,
+      "kind": "warning",
+      "message": "the value returned by this function should not be disregarded; neglecting it may lead to errors",
+      "check": "cert-err33-c"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 451,
+      "col": 9,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 452,
+      "col": 19,
+      "kind": "warning",
+      "message": "variable 'retval' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 454,
+      "col": 51,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 454,
+      "col": 77,
+      "kind": "warning",
+      "message": "20 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 456,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 463,
+      "col": 16,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 463,
+      "col": 17,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 463,
+      "col": 20,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 469,
+      "col": 16,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 469,
+      "col": 18,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 469,
+      "col": 27,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 475,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'elliptical' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 476,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'egr' of type 'EllipticalGrid &' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 476,
+      "col": 28,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 478,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_000' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 478,
+      "col": 21,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 479,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ind_100' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 479,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 480,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ind_010' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 480,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 481,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ind_110' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 481,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 482,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ind_001' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 482,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 483,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ind_101' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 483,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 483,
+      "col": 22,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 484,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ind_011' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 484,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 484,
+      "col": 22,
+      "kind": "warning",
+      "message": "6 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 485,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ind_111' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 485,
+      "col": 18,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 485,
+      "col": 22,
+      "kind": "warning",
+      "message": "7 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 489,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_010' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 490,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_110' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 493,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_011' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 494,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'pos_111' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 513,
+      "col": 20,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 513,
+      "col": 22,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 513,
+      "col": 31,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 516,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'dr' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 517,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'drm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 519,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'dt' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 519,
+      "col": 36,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 519,
+      "col": 37,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 520,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'dtm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 520,
+      "col": 36,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 520,
+      "col": 37,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 522,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'dp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 523,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'dpm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 525,
+      "col": 58,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 525,
+      "col": 59,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 526,
+      "col": 58,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 526,
+      "col": 59,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 543,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'theta_ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 543,
+      "col": 29,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 543,
+      "col": 30,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 545,
+      "col": 9,
+      "kind": "warning",
+      "message": "variable 'x' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 545,
+      "col": 12,
+      "kind": "warning",
+      "message": "variable 'y' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 545,
+      "col": 15,
+      "kind": "warning",
+      "message": "variable 'z' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 550,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'index_low' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 551,
+      "col": 17,
+      "kind": "warning",
+      "message": "variable 'index_high' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 570,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'B_mid_r0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 571,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'B_mid_r2' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 572,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'B_mid_pole' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 574,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'B_mid_t0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 575,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'B_mid_t1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 581,
+      "col": 32,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 582,
+      "col": 24,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 582,
+      "col": 25,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 582,
+      "col": 44,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 583,
+      "col": 24,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 583,
+      "col": 25,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 583,
+      "col": 44,
+      "kind": "warning",
+      "message": "use of a signed integer operand with a binary bitwise operator",
+      "check": "bugprone-signed-bitwise"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 601,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'drm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 602,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dtm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 603,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dpm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 606,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'B_mid_r0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 607,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'B_mid_r1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 608,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'B_mid_r2' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 609,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'B_mid_r3' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 611,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'B_mid_t0' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 612,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'B_mid_t1' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 615,
+      "col": 5,
+      "kind": "warning",
+      "message": "redundant boolean literal in if statement condition",
+      "check": "readability-simplify-boolean-expr"
+    },
+    {
+      "file": "src/grids.h",
+      "line": 649,
+      "col": 24,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 6,
+      "col": 10,
+      "kind": "warning",
+      "message": "inclusion of deprecated C++ header 'stdio.h'; consider using 'cstdio' instead",
+      "check": "modernize-deprecated-headers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 8,
+      "col": 1,
+      "kind": "warning",
+      "message": "do not use namespace using-directives; use using-declarations instead",
+      "check": "google-build-using-namespace"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 10,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: sizeofFloat, numR, numTheta, numPhi, numGridPoints, sinLatGrid, maxSinLat, minSinLat, lowerR, upperR, geometricFactor, d_memStruct, onDevice, harmSolution, pos, B, psi, relError, temp, g, h, p, p_r, p_t, p_p, s_ijk, s_imjk, s_ipjk, s_ijmk, s_ijpk, s_ijkm, s_ijkp, s_imjmk, s_imjpk, s_ipjmk, s_ipjpk, s_imjkm, s_imjkp, s_ipjkm, s_ipjkp, s_ijmkm, s_ijmkp, s_ijpkm, s_ijpkp, s_ijmmk, s_imjmmk, s_ipjmmk, s_ijmmkm, s_ijmmkp, s_ijppk, s_imjppk, s_ipjppk, s_ijppkm, s_ijppkp",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 12,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::initNULL' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 15,
+      "col": 1,
+      "kind": "warning",
+      "message": "constructor does not initialize these fields: sizeofFloat, numR, numTheta, numPhi, numGridPoints, sinLatGrid, maxSinLat, minSinLat, lowerR, upperR, geometricFactor, d_memStruct, onDevice, harmSolution, pos, B, psi, relError, temp, g, h, p, p_r, p_t, p_p, s_ijk, s_imjk, s_ipjk, s_ijmk, s_ijpk, s_ijkm, s_ijkp, s_imjmk, s_imjpk, s_ipjmk, s_ipjpk, s_imjkm, s_imjkp, s_ipjkm, s_ipjkp, s_ijmkm, s_ijmkp, s_ijpkm, s_ijpkp, s_ijmmk, s_imjmmk, s_ipjmmk, s_ijmmkm, s_ijmmkp, s_ijppk, s_imjppk, s_ipjppk, s_ijppkm, s_ijppkp",
+      "check": "cppcoreguidelines-pro-type-member-init"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 17,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::initNULL' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 23,
+      "col": 2,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::clear' during destruction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 26,
+      "col": 1,
+      "kind": "warning",
+      "message": "operator=() should not be marked 'virtual'",
+      "check": "misc-unconventional-assign-operator"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 31,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::clear' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 49,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 50,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 51,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 52,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 53,
+      "col": 5,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 55,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 55,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 56,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 56,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 57,
+      "col": 12,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 57,
+      "col": 25,
+      "kind": "warning",
+      "message": "do not use C-style cast to convert between unrelated types",
+      "check": "cppcoreguidelines-pro-type-cstyle-cast"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 66,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::initNULL_CPU' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 75,
+      "col": 11,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 76,
+      "col": 9,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 77,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 78,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 79,
+      "col": 23,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 80,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 81,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 82,
+      "col": 12,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 83,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 84,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 85,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 86,
+      "col": 16,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 87,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 88,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 89,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 90,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 91,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 92,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 93,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 94,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 95,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 96,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 97,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 98,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 99,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 100,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 101,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 102,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 103,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 104,
+      "col": 14,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 122,
+      "col": 20,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 128,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::clear_CPU' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 128,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::clear_CPU' during destruction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 167,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::initNULL_CPU' during construction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 167,
+      "col": 5,
+      "kind": "warning",
+      "message": "Call to virtual method 'SphericalGrid::initNULL_CPU' during destruction bypasses virtual dispatch",
+      "check": "clang-analyzer-optin.cplusplus.VirtualCall"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 176,
+      "col": 42,
+      "kind": "warning",
+      "message": "parameter 'a' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 182,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'numT' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 182,
+      "col": 13,
+      "kind": "warning",
+      "message": "variable 'numP' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 183,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'geometricFactor' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 188,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dr' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 189,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'dSinTheta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 195,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'r' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 202,
+      "col": 4,
+      "kind": "warning",
+      "message": "variable 'theta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 202,
+      "col": 23,
+      "kind": "warning",
+      "message": "2.0 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 206,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'phi' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 210,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 256,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 257,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Vec3D *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 258,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 259,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 260,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 261,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 262,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 263,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 264,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 265,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 266,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'Matrix3x3 *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 267,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 268,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 269,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 270,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 271,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 272,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 273,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 274,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 275,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 276,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 277,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 278,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 279,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 280,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 281,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 282,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 283,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 284,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 285,
+      "col": 2,
+      "kind": "warning",
+      "message": "assigning newly created 'gsl::owner<>' to non-owner 'double *'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 298,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'getScalingFactors' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 300,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numR' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 301,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numT' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 302,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'numP' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 308,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'km' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 309,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'kp' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 311,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 313,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_imjk' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 314,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_ipjk' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 316,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_ijmk' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 317,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_ijpk' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 319,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_ijkm' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 320,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_ijkp' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 338,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_ijk' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 340,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_imjk' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 341,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_ipjk' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 343,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_ijmk' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 344,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_ijpk' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 346,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_ijkm' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 347,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_ijkp' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 357,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dt_p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 358,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dt_m' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 360,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dp_p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 361,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dp_m' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 363,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dr_p2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 364,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dr_m2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 365,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dt_p2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 366,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dt_m2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 367,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dp_p2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 368,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dp_m2' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 370,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Cr' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 371,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Ct' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 372,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Cp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 374,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 't_r' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 375,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 't_t' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 376,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 't_p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 377,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 't_rt' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 378,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 't_rp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 379,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 't_tp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 381,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_imjk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 382,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ipjk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 384,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijmk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 385,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijpk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 387,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijkm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 388,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijkp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 390,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_imjmk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 391,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_imjpk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 392,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ipjmk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 393,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ipjpk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 395,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_imjkm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 396,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_imjkp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 397,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ipjkm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 398,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ipjkp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 400,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijmkm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 401,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijmkp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 402,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijpkm' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 403,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijpkp' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 405,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 's_ijk' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 439,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'clearValues' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 441,
+      "col": 15,
+      "kind": "warning",
+      "message": "use nullptr",
+      "check": "modernize-use-nullptr"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 457,
+      "col": 46,
+      "kind": "warning",
+      "message": "parameter 'computationalCoords' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 463,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 464,
+      "col": 10,
+      "kind": "warning",
+      "message": "avoid repeating the return type from the declaration; use a braced initializer list instead",
+      "check": "modernize-return-braced-init-list"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 478,
+      "col": 44,
+      "kind": "warning",
+      "message": "parameter 'ellipticCoords' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 483,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 484,
+      "col": 10,
+      "kind": "warning",
+      "message": "avoid repeating the return type from the declaration; use a braced initializer list instead",
+      "check": "modernize-return-braced-init-list"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 488,
+      "col": 56,
+      "kind": "warning",
+      "message": "parameter 'ellipticCoords' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 493,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 512,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'setPsi' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 531,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'mess' of type 'std::string' (aka 'basic_string<char>') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 536,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'setRelError' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 560,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'setTemp' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 568,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'getIndexPhiPlus' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 570,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'i' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 570,
+      "col": 12,
+      "kind": "warning",
+      "message": "variable 'j' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 570,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'k' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 576,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'printGridIndicesFromIndex' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 578,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'i' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 578,
+      "col": 12,
+      "kind": "warning",
+      "message": "variable 'j' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 578,
+      "col": 14,
+      "kind": "warning",
+      "message": "variable 'k' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 579,
+      "col": 10,
+      "kind": "warning",
+      "message": "variable 'ind1' is not initialized",
+      "check": "cppcoreguidelines-init-variables"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 605,
+      "col": 60,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 606,
+      "col": 58,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 623,
+      "col": 43,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 631,
+      "col": 58,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 632,
+      "col": 56,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 638,
+      "col": 7,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec<3, float> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 638,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 639,
+      "col": 7,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec<3, float> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 639,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 641,
+      "col": 63,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 642,
+      "col": 58,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 648,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'index' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 653,
+      "col": 4,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 654,
+      "col": 4,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 656,
+      "col": 27,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 658,
+      "col": 7,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec<3, double> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 658,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 659,
+      "col": 4,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec<3, double> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 659,
+      "col": 4,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 661,
+      "col": 60,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 662,
+      "col": 58,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 668,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'index' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 673,
+      "col": 4,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 674,
+      "col": 4,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 676,
+      "col": 27,
+      "kind": "warning",
+      "message": "16 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 678,
+      "col": 7,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec<3, long double> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 678,
+      "col": 7,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 679,
+      "col": 4,
+      "kind": "warning",
+      "message": "initializing non-owner 'Vec<3, long double> *' with a newly created 'gsl::owner<>'",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 679,
+      "col": 4,
+      "kind": "warning",
+      "message": "use auto when initializing with new to avoid duplicating the type name",
+      "check": "modernize-use-auto"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 681,
+      "col": 60,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 682,
+      "col": 58,
+      "kind": "warning",
+      "message": "narrowing conversion from '__size_t' (aka 'unsigned long') to signed type 'streamsize' (aka 'long') is implementation-defined",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 688,
+      "col": 7,
+      "kind": "warning",
+      "message": "variable 'index' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 693,
+      "col": 4,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 694,
+      "col": 4,
+      "kind": "warning",
+      "message": "deleting a pointer through a type that is not marked 'gsl::owner<>'; consider using a smart pointer instead",
+      "check": "cppcoreguidelines-owning-memory"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 708,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'diff' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 720,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 725,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'maxSpacingR' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 728,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ell' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 734,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 735,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_p' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 736,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_m' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 738,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_h' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 739,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_p' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 740,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_m' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 742,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dist_p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 743,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dist_m' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 747,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 753,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 761,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'maxSpacingTheta' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 764,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ell' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 770,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 771,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_p' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 772,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_m' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 774,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_h' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 775,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_p' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 776,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_m' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 778,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dist_p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 779,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dist_m' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 783,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 789,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 797,
+      "col": 24,
+      "kind": "warning",
+      "message": "method 'maxSpacingPhi' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 800,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'ell' of type 'bool' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 806,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 807,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_p' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 808,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind_m' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 810,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_h' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 811,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_p' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 812,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'pos_m' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 814,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dist_p' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 815,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'dist_m' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 819,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 825,
+      "col": 16,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 833,
+      "col": 21,
+      "kind": "warning",
+      "message": "method 'evaluateCSSS' can be made const",
+      "check": "readability-make-member-function-const"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 841,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 851,
+      "col": 79,
+      "kind": "warning",
+      "message": "8 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 867,
+      "col": 49,
+      "kind": "warning",
+      "message": "parameter 'ellipticCoords' is unused",
+      "check": "misc-unused-parameters"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 877,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'ind' of type 'uint' (aka 'unsigned int') can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 878,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'Pos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 879,
+      "col": 5,
+      "kind": "warning",
+      "message": "variable 'cPos' of type 'Vec3D' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 887,
+      "col": 13,
+      "kind": "warning",
+      "message": "function 'getOptimalGridParameters_hi' declared 'static', move to anonymous namespace instead",
+      "check": "misc-use-anonymous-namespace"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 890,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'delta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 890,
+      "col": 18,
+      "kind": "warning",
+      "message": "0.000001 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 896,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'lhs' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 897,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'rhs' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 903,
+      "col": 11,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 907,
+      "col": 13,
+      "kind": "warning",
+      "message": "function 'getOptimalGridParameters_lo' declared 'static', move to anonymous namespace instead",
+      "check": "misc-use-anonymous-namespace"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 910,
+      "col": 2,
+      "kind": "warning",
+      "message": "variable 'delta' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 910,
+      "col": 18,
+      "kind": "warning",
+      "message": "0.000001 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 916,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'lhs' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 917,
+      "col": 3,
+      "kind": "warning",
+      "message": "variable 'rhs' of type 'double' can be declared 'const'",
+      "check": "misc-const-correctness"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 923,
+      "col": 12,
+      "kind": "warning",
+      "message": "2.5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 923,
+      "col": 12,
+      "kind": "warning",
+      "message": "narrowing conversion from 'double' to 'uint' (aka 'unsigned int')",
+      "check": "cppcoreguidelines-narrowing-conversions"
+    },
+    {
+      "file": "src/grids.cpp",
+      "line": 924,
+      "col": 11,
+      "kind": "warning",
+      "message": "5 is a magic number; consider replacing it with a named constant",
+      "check": "cppcoreguidelines-avoid-magic-numbers"
+    }
+  ],
+  "by_check": {
+    "misc-const-correctness": 173,
+    "cppcoreguidelines-narrowing-conversions": 51,
+    "cppcoreguidelines-owning-memory": 47,
+    "cppcoreguidelines-init-variables": 38,
+    "cppcoreguidelines-avoid-magic-numbers": 36,
+    "modernize-use-nullptr": 34,
+    "bugprone-signed-bitwise": 30,
+    "modernize-use-nodiscard": 13,
+    "readability-make-member-function-const": 12,
+    "clang-analyzer-optin.cplusplus.VirtualCall": 9,
+    "cppcoreguidelines-pro-type-cstyle-cast": 7,
+    "modernize-use-auto": 6,
+    "misc-unused-parameters": 5,
+    "bugprone-inc-dec-in-conditions": 3,
+    "readability-inconsistent-declaration-parameter-name": 2,
+    "misc-unconventional-assign-operator": 2,
+    "readability-simplify-boolean-expr": 2,
+    "cppcoreguidelines-pro-type-member-init": 2,
+    "modernize-return-braced-init-list": 2,
+    "misc-use-anonymous-namespace": 2,
+    "cppcoreguidelines-special-member-functions": 1,
+    "bugprone-suspicious-semicolon": 1,
+    "cert-err33-c": 1,
+    "modernize-deprecated-headers": 1,
+    "google-build-using-namespace": 1
+  },
+  "skipped": "",
+  "stderr": ""
+}

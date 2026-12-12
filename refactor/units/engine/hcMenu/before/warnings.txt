@@ -1,0 +1,307 @@
+# engine/hcMenu
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcMenu.cpp -o <tmp>/hcMenu.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+engine/hcMenu.cpp:34:77: warning: declaration of ‘aspectRatio’ shadows a member of ‘hcMenuSizeStruct’ [-Wshadow]
+   34 | hcMenuSizeStruct::hcMenuSizeStruct(double minWidth, double maxWidth, double aspectRatio){
+      |                                                                      ~~~~~~~^~~~~~~~~~~
+In file included from engine/hcMenu.cpp:1:
+   19 |     double aspectRatio;                     /*!< \brief width / height                                                             */
+      |            ^~~~~~~~~~~
+engine/hcMenu.cpp:69:70: warning: declaration of ‘aspectRatio’ shadows a member of ‘hcMenuSizeStruct’ [-Wshadow]
+   69 | void hcMenuSizeStruct::init(double minWidth, double maxWidth, double aspectRatio){
+      |                                                               ~~~~~~~^~~~~~~~~~~
+   19 |     double aspectRatio;                     /*!< \brief width / height                                                             */
+      |            ^~~~~~~~~~~
+engine/hcMenu.cpp:79:26: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   79 |     return getPixelWidth(minRelWidth);
+      |                          ^~~~~~~~~~~
+engine/hcMenu.cpp:97:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+   97 |     return heightOf(getPixelWidth(minRelWidth), aspectRatio);
+      |                                   ^~~~~~~~~~~
+engine/hcMenu.cpp:105:26: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  105 |     return getPixelWidth(maxRelWidth);
+      |                          ^~~~~~~~~~~
+engine/hcMenu.cpp:113:35: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  113 |     return heightOf(getPixelWidth(maxRelWidth), aspectRatio);
+      |                                   ^~~~~~~~~~~
+engine/hcMenu.cpp:197:25: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  197 |     return(pixels * 2.0 / imgDraw.width);
+      |           ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:208:25: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  208 |     return(pixels * 2.0 / imgDraw.height);
+      |           ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:218:41: warning: unused parameter ‘width’ [-Wunused-parameter]
+  218 | bool hcMenuPayload::hasToBeRedrawn(uint width, uint height)
+      |                                    ~~~~~^~~~~
+engine/hcMenu.cpp:218:53: warning: unused parameter ‘height’ [-Wunused-parameter]
+  218 | bool hcMenuPayload::hasToBeRedrawn(uint width, uint height)
+      |                                                ~~~~~^~~~~~
+engine/hcMenu.cpp:242:50: warning: unused parameter ‘pixDelta’ [-Wunused-parameter]
+  242 | void hcMenuPayload::incrementVerticallScroll(int pixDelta)
+      |                                              ~~~~^~~~~~~~
+engine/hcMenu.cpp:247:51: warning: unused parameter ‘pixDelta’ [-Wunused-parameter]
+  247 | void hcMenuPayload::incrementHorizontalScroll(int pixDelta)
+      |                                               ~~~~^~~~~~~~
+engine/hcMenu.cpp:253:32: warning: unused parameter ‘width’ [-Wunused-parameter]
+  253 | uint *hcMenuPayload::draw(uint width, uint height)
+      |                           ~~~~~^~~~~
+engine/hcMenu.cpp:253:44: warning: unused parameter ‘height’ [-Wunused-parameter]
+  253 | uint *hcMenuPayload::draw(uint width, uint height)
+      |                                       ~~~~~^~~~~~
+engine/hcMenu.cpp:279:45: warning: declaration of ‘textColor’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  279 | hcMenuLabel::hcMenuLabel(uint bgColor, uint textColor){
+      |                                        ~~~~~^~~~~~~~~
+  133 |     uint textColor;
+      |          ^~~~~~~~~
+engine/hcMenu.cpp:279:31: warning: declaration of ‘bgColor’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  279 | hcMenuLabel::hcMenuLabel(uint bgColor, uint textColor){
+      |                          ~~~~~^~~~~~~
+  132 |     uint bgColor;
+      |          ^~~~~~~
+engine/hcMenu.cpp:285:1: warning: base class ‘class hcMenuPayload’ should be explicitly initialized in the copy constructor [-Wextra]
+  285 | hcMenuLabel::hcMenuLabel(const hcMenuLabel &other){
+      | ^~~~~~~~~~~
+engine/hcMenu.cpp:291:63: warning: declaration of ‘textColor’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  291 | hcMenuLabel::hcMenuLabel(const char *text, uint bgColor, uint textColor){
+      |                                                          ~~~~~^~~~~~~~~
+  133 |     uint textColor;
+      |          ^~~~~~~~~
+engine/hcMenu.cpp:291:49: warning: declaration of ‘bgColor’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  291 | hcMenuLabel::hcMenuLabel(const char *text, uint bgColor, uint textColor){
+      |                                            ~~~~~^~~~~~~
+  132 |     uint bgColor;
+      |          ^~~~~~~
+engine/hcMenu.cpp:291:38: warning: declaration of ‘text’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  291 | hcMenuLabel::hcMenuLabel(const char *text, uint bgColor, uint textColor){
+      |                          ~~~~~~~~~~~~^~~~
+  135 |     char *text;
+      |           ^~~~
+engine/hcMenu.cpp:315:61: warning: declaration of ‘textColor’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  315 | void hcMenuLabel::init(const char *text, uint bgColor, uint textColor){
+      |                                                        ~~~~~^~~~~~~~~
+  133 |     uint textColor;
+      |          ^~~~~~~~~
+engine/hcMenu.cpp:315:47: warning: declaration of ‘bgColor’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  315 | void hcMenuLabel::init(const char *text, uint bgColor, uint textColor){
+      |                                          ~~~~~^~~~~~~
+  132 |     uint bgColor;
+      |          ^~~~~~~
+engine/hcMenu.cpp:315:36: warning: declaration of ‘text’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  315 | void hcMenuLabel::init(const char *text, uint bgColor, uint textColor){
+      |                        ~~~~~~~~~~~~^~~~
+  135 |     char *text;
+      |           ^~~~
+engine/hcMenu.cpp:341:12: warning: declaration of ‘aspectRatio’ shadows a global declaration [-Wshadow]
+  341 |     double aspectRatio  = (double)pixWidth / pixHeight;
+      |            ^~~~~~~~~~~
+In file included from ./engine/hcMenu.h:4:
+   35 | extern float &aspectRatio;
+      |               ^~~~~~~~~~~
+engine/hcMenu.cpp:341:35: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  341 |     double aspectRatio  = (double)pixWidth / pixHeight;
+      |                                   ^~~~~~~~
+      |                           ----------------
+      |                           static_cast<double> (pixWidth)
+engine/hcMenu.cpp:372:14: warning: variable ‘residualPixels’ set but not used [-Wunused-but-set-variable=]
+  372 |         uint residualPixels     = height % reqPixelHeight();
+      |              ^~~~~~~~~~~~~~
+engine/hcMenu.cpp:399:39: warning: declaration of ‘text’ shadows a member of ‘hcMenuLabel’ [-Wshadow]
+  399 | bool hcMenuLabel::setText(const char *text){
+      |                           ~~~~~~~~~~~~^~~~
+  135 |     char *text;
+      |           ^~~~
+engine/hcMenu.cpp:425:1: warning: base class ‘class hcMenuPayload’ should be explicitly initialized in the copy constructor [-Wextra]
+  425 | hcSlider::hcSlider(const hcSlider &other){
+      | ^~~~~~~~
+engine/hcMenu.cpp:425:36: warning: unused parameter ‘other’ [-Wunused-parameter]
+  425 | hcSlider::hcSlider(const hcSlider &other){
+      |                    ~~~~~~~~~~~~~~~~^~~~~
+engine/hcMenu.cpp:432:26: warning: declaration of ‘pos’ shadows a member of ‘hcSlider’ [-Wshadow]
+  432 | hcSlider::hcSlider(float pos){
+      |                    ~~~~~~^~~
+  110 |     float pos;
+      |           ^~~
+engine/hcMenu.cpp:454:27: warning: declaration of ‘pos’ shadows a member of ‘hcSlider’ [-Wshadow]
+  454 | void hcSlider::init(float pos){
+      |                     ~~~~~~^~~
+  110 |     float pos;
+      |           ^~~
+engine/hcMenu.cpp:476:27: warning: unused parameter ‘width’ [-Wunused-parameter]
+  476 | uint *hcSlider::draw(uint width, uint height)
+      |                      ~~~~~^~~~~
+engine/hcMenu.cpp:476:39: warning: unused parameter ‘height’ [-Wunused-parameter]
+  476 | uint *hcSlider::draw(uint width, uint height)
+      |                                  ~~~~~^~~~~~
+engine/hcMenu.cpp:503:1: warning: base class ‘class hcMenuPayload’ should be explicitly initialized in the copy constructor [-Wextra]
+  503 | hcMenuImage::hcMenuImage(const hcMenuImage &other){
+      | ^~~~~~~~~~~
+engine/hcMenu.cpp:503:45: warning: unused parameter ‘other’ [-Wunused-parameter]
+  503 | hcMenuImage::hcMenuImage(const hcMenuImage &other){
+      |                          ~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcMenu.cpp:549:12: warning: declaration of ‘aspectRatio’ shadows a global declaration [-Wshadow]
+  549 |     double aspectRatio = (double)original.width / original.height;
+      |            ^~~~~~~~~~~
+   35 | extern float &aspectRatio;
+      |               ^~~~~~~~~~~
+engine/hcMenu.cpp:549:43: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  549 |     double aspectRatio = (double)original.width / original.height;
+      |                                           ^~~~~
+      |                          --------
+      |                          static_cast<double> ( )
+engine/hcMenu.cpp:559:12: warning: declaration of ‘aspectRatio’ shadows a global declaration [-Wshadow]
+  559 |     double aspectRatio = (double)original.width / original.height;
+      |            ^~~~~~~~~~~
+   35 | extern float &aspectRatio;
+      |               ^~~~~~~~~~~
+engine/hcMenu.cpp:559:43: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  559 |     double aspectRatio = (double)original.width / original.height;
+      |                                           ^~~~~
+      |                          --------
+      |                          static_cast<double> ( )
+engine/hcMenu.cpp:607:1: warning: base class ‘class hcMenuImage’ should be explicitly initialized in the copy constructor [-Wextra]
+  607 | hcMenuScribbleImage::hcMenuScribbleImage(const hcMenuScribbleImage &other){
+      | ^~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:607:69: warning: unused parameter ‘other’ [-Wunused-parameter]
+  607 | hcMenuScribbleImage::hcMenuScribbleImage(const hcMenuScribbleImage &other){
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcMenu.cpp:747:1: warning: base class ‘class hcMenuPayload’ should be explicitly initialized in the copy constructor [-Wextra]
+  747 | hcCheckbox::hcCheckbox(const hcCheckbox &other){
+      | ^~~~~~~~~~
+engine/hcMenu.cpp:747:42: warning: unused parameter ‘other’ [-Wunused-parameter]
+  747 | hcCheckbox::hcCheckbox(const hcCheckbox &other){
+      |                        ~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcMenu.cpp:754:117: warning: declaration of ‘active’ shadows a member of ‘hcCheckbox’ [-Wshadow]
+  754 | hcCheckbox::hcCheckbox(bool *checked, function<void(void)> &externPrepare, function<void(void)> &externUpdate, bool active){
+      |                                                                                                                ~~~~~^~~~~~
+  242 |     bool active;
+      |          ^~~~~~
+engine/hcMenu.cpp:754:98: warning: declaration of ‘externUpdate’ shadows a member of ‘hcCheckbox’ [-Wshadow]
+  754 | hcCheckbox::hcCheckbox(bool *checked, function<void(void)> &externPrepare, function<void(void)> &externUpdate, bool active){
+      |                                                                            ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+   53 |     std::function<void(void)> externUpdate;      /*!< \brief external function to be called after internal action has been performed     */
+      |                               ^~~~~~~~~~~~
+engine/hcMenu.cpp:754:61: warning: declaration of ‘externPrepare’ shadows a member of ‘hcCheckbox’ [-Wshadow]
+  754 | hcCheckbox::hcCheckbox(bool *checked, function<void(void)> &externPrepare, function<void(void)> &externUpdate, bool active){
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+   52 |     std::function<void(void)> externPrepare;     /*!< \brief external function to be called before internal action is performed          */
+      |                               ^~~~~~~~~~~~~
+engine/hcMenu.cpp:754:30: warning: declaration of ‘checked’ shadows a member of ‘hcCheckbox’ [-Wshadow]
+  754 | hcCheckbox::hcCheckbox(bool *checked, function<void(void)> &externPrepare, function<void(void)> &externUpdate, bool active){
+      |                        ~~~~~~^~~~~~~
+  243 |     bool *checked;      /*!< \brief pointer to the actual value to be represented by this checkbox                                  */
+      |           ^~~~~~~
+engine/hcMenu.cpp:765:53: warning: unused parameter ‘other’ [-Wunused-parameter]
+  765 | hcCheckbox &hcCheckbox::operator=(const hcCheckbox &other){
+      |                                   ~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcMenu.cpp:771:29: warning: declaration of ‘checked’ shadows a member of ‘hcCheckbox’ [-Wshadow]
+  771 | void hcCheckbox::init(bool *checked){
+      |                       ~~~~~~^~~~~~~
+  243 |     bool *checked;      /*!< \brief pointer to the actual value to be represented by this checkbox                                  */
+      |           ^~~~~~~
+engine/hcMenu.cpp:863:33: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  863 |             insertPosX = (floor)((width  - imageOutputWidthChecked ) / 2.0);
+      |                          ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:864:33: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  864 |             insertPosY = (floor)((height - imageOutputHeightChecked) / 2.0);
+      |                          ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:869:33: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  869 |             insertPosX = (floor)((width  - imageOutputWidthUnchecked ) / 2.0);
+      |                          ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:870:33: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  870 |             insertPosY = (floor)((height - imageOutputHeightUnchecked) / 2.0);
+      |                          ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:874:43: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  874 |         imgDraw.insertSubimage(*subImage, insertPosX, insertPosY);
+      |                                           ^~~~~~~~~~
+engine/hcMenu.cpp:874:55: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+  874 |         imgDraw.insertSubimage(*subImage, insertPosX, insertPosY);
+      |                                                       ^~~~~~~~~~
+engine/hcMenu.cpp:948:27: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  948 |     return(pixWidth * 2.0 / imgReal.width);
+      |           ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:958:28: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  958 |     return(pixHeight * 2.0 / imgReal.height);
+      |           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:977:46: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  977 |     uint scrollerVertHeight = (float)imgDraw.height / (float)reqPixelWidth() * imgDraw.height;
+      |                                              ^~~~~~
+      |                               -------
+      |                               static_cast<float> ( )
+engine/hcMenu.cpp:977:76: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+  977 |     uint scrollerVertHeight = (float)imgDraw.height / (float)reqPixelWidth() * imgDraw.height;
+      |                                                                            ^
+      |                                                       -------
+      |                                                       static_cast<float> (  )
+engine/hcMenu.cpp:977:88: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+  977 |     uint scrollerVertHeight = (float)imgDraw.height / (float)reqPixelWidth() * imgDraw.height;
+      |                                                                                ~~~~~~~~^~~~~~
+engine/hcMenu.cpp:977:78: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+  977 |     uint scrollerVertHeight = (float)imgDraw.height / (float)reqPixelWidth() * imgDraw.height;
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:979:41: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  979 |         relDelta = -getRelHeight_scroll(-pixDelta) / getRelHeight_scroll(imgDraw.height - scrollerVertHeight)  ;
+      |                                         ^~~~~~~~~
+engine/hcMenu.cpp:981:40: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  981 |         relDelta = getRelHeight_scroll(pixDelta) / getRelHeight_scroll(imgDraw.height - scrollerVertHeight);
+      |                                        ^~~~~~~~
+engine/hcMenu.cpp:1004:25: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+      |           ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1010:44: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                            ^~~~~
+      |                             -------
+      |                             static_cast<float> ()
+engine/hcMenu.cpp:1010:73: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                                                         ^
+      |                                                    -------
+      |                                                    static_cast<float> (  )
+engine/hcMenu.cpp:1010:92: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+      |                                                                             ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1010:75: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1012:40: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                        ^~~~~~~~~
+engine/hcMenu.cpp:1014:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                       ^~~~~~~~
+engine/hcMenu.cpp:1029:46: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                              ^~~~~~
+      |                               -------
+      |                               static_cast<float> ( )
+engine/hcMenu.cpp:1029:76: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                                                            ^
+      |                                                       -------
+      |                                                       static_cast<float> (  )
+engine/hcMenu.cpp:1029:88: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+      |                                                                                ~~~~~~~~^~~~~~
+engine/hcMenu.cpp:1029:78: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1030:47: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+      |                               ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1030:69: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1032:49: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+      |                                                 ^~~~~~~~~~
+engine/hcMenu.cpp:1039:46: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                              ^~~~~
+      |                               -------
+      |                               static_cast<float> ()
+engine/hcMenu.cpp:1039:75: warning: use of old-style cast to ‘float’ [-Wold-style-cast]
+      |                                                                           ^
+      |                                                      -------
+      |                                                      static_cast<float> (  )
+engine/hcMenu.cpp:1039:94: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+      |                                                                               ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1039:77: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1040:63: warning: conversion from ‘uint’ {aka ‘unsigned int’} to ‘float’ may change value [-Wconversion]
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+engine/hcMenu.cpp:1040:83: warning: conversion from ‘float’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+engine/hcMenu.cpp:1043:45: warning: conversion to ‘int’ from ‘uint’ {aka ‘unsigned int’} may change the sign of the result [-Wsign-conversion]
+      |                                             ^~~~~~~~~~
+engine/hcMenu.cpp:1067:75: warning: unused parameter ‘other’ [-Wunused-parameter]
+      |                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+engine/hcMenu.cpp:1149:70: warning: conversion from ‘double’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wfloat-conversion]
+… 261 more lines
+
+check: 189 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

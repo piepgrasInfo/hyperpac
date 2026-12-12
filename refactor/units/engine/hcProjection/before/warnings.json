@@ -1,0 +1,785 @@
+{
+  "command": "g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcProjection.cpp -o <tmp>/hcProjection.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2",
+  "returncode": 0,
+  "diagnostics": [
+    {
+      "file": "engine/hcCamera.h",
+      "line": 93,
+      "col": 53,
+      "kind": "warning",
+      "message": "declaration of \u2018pos\u2019 shadows a member of \u2018hcCameraND<dim>\u2019",
+      "flag": "-Wshadow",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcCamera.h",
+      "line": 28,
+      "col": 21,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": false
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 49,
+      "col": 96,
+      "kind": "warning",
+      "message": "declaration of \u2018sphereRadius\u2019 shadows a member of \u2018hcProjectionStereo\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 82,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 49,
+      "col": 75,
+      "kind": "warning",
+      "message": "declaration of \u2018sphereCenter\u2019 shadows a member of \u2018hcProjectionStereo\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 81,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 69,
+      "col": 87,
+      "kind": "warning",
+      "message": "declaration of \u2018sphereRadius\u2019 shadows a member of \u2018hcProjectionStereo\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 82,
+      "col": 12,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 69,
+      "col": 66,
+      "kind": "warning",
+      "message": "declaration of \u2018sphereCenter\u2019 shadows a member of \u2018hcProjectionStereo\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 81,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 135,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 136,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 137,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 138,
+      "col": 37,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 140,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 141,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 142,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 143,
+      "col": 37,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 150,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 151,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 152,
+      "col": 30,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 153,
+      "col": 41,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 197,
+      "col": 115,
+      "kind": "warning",
+      "message": "declaration of \u2018far\u2019 shadows a member of \u2018hcOrthographicProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 110,
+      "col": 43,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 197,
+      "col": 103,
+      "kind": "warning",
+      "message": "declaration of \u2018near\u2019 shadows a member of \u2018hcOrthographicProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 110,
+      "col": 37,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 196,
+      "col": 117,
+      "kind": "warning",
+      "message": "declaration of \u2018top\u2019 shadows a member of \u2018hcOrthographicProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 110,
+      "col": 32,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 196,
+      "col": 103,
+      "kind": "warning",
+      "message": "declaration of \u2018bottom\u2019 shadows a member of \u2018hcOrthographicProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 110,
+      "col": 24,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 195,
+      "col": 75,
+      "kind": "warning",
+      "message": "declaration of \u2018right\u2019 shadows a member of \u2018hcOrthographicProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 110,
+      "col": 17,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 195,
+      "col": 63,
+      "kind": "warning",
+      "message": "declaration of \u2018left\u2019 shadows a member of \u2018hcOrthographicProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 110,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 266,
+      "col": 43,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018float\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 266,
+      "col": 44,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u2018-1.3333333333333333e-1\u2019 to \u2018-1.3333334e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 267,
+      "col": 43,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018float\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 267,
+      "col": 44,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.3333333333333333e-1\u2019 to \u20181.3333334e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 271,
+      "col": 34,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 272,
+      "col": 34,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 274,
+      "col": 21,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u2018-1.0000000000000001e-1\u2019 to \u2018-1.00000001e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 275,
+      "col": 22,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.0000000000000001e-1\u2019 to \u20181.00000001e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 276,
+      "col": 21,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.0000000000000001e-1\u2019 to \u20181.00000001e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 283,
+      "col": 58,
+      "kind": "warning",
+      "message": "declaration of \u2018top\u2019 shadows a member of \u2018hcPerspectiveProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 139,
+      "col": 35,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 283,
+      "col": 44,
+      "kind": "warning",
+      "message": "declaration of \u2018bottom\u2019 shadows a member of \u2018hcPerspectiveProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 139,
+      "col": 40,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 283,
+      "col": 31,
+      "kind": "warning",
+      "message": "declaration of \u2018right\u2019 shadows a member of \u2018hcPerspectiveProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 139,
+      "col": 28,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 283,
+      "col": 19,
+      "kind": "warning",
+      "message": "declaration of \u2018left\u2019 shadows a member of \u2018hcPerspectiveProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 139,
+      "col": 22,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 282,
+      "col": 72,
+      "kind": "warning",
+      "message": "declaration of \u2018far\u2019 shadows a member of \u2018hcPerspectiveProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 139,
+      "col": 17,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 282,
+      "col": 60,
+      "kind": "warning",
+      "message": "declaration of \u2018near\u2019 shadows a member of \u2018hcPerspectiveProjection3D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 139,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 340,
+      "col": 39,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20188.7266462599716474e-2\u2019 to \u20188.72664601e-2f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 341,
+      "col": 39,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20182.7925268031909272e+0\u2019 to \u20182.79252672e+0f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 388,
+      "col": 35,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018float\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 388,
+      "col": 36,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u2018-1.3333333333333333e-1\u2019 to \u2018-1.3333334e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 389,
+      "col": 35,
+      "kind": "warning",
+      "message": "use of old-style cast to \u2018float\u2019",
+      "flag": "-Wold-style-cast",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 389,
+      "col": 36,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.3333333333333333e-1\u2019 to \u20181.3333334e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 393,
+      "col": 26,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 394,
+      "col": 26,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 may change value",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 397,
+      "col": 17,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u2018-1.0000000000000001e-1\u2019 to \u2018-1.00000001e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 398,
+      "col": 18,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.0000000000000001e-1\u2019 to \u20181.00000001e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 399,
+      "col": 17,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.0000000000000001e-1\u2019 to \u20181.00000001e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 401,
+      "col": 17,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u2018-1.0000000000000001e-1\u2019 to \u2018-1.00000001e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 402,
+      "col": 17,
+      "kind": "warning",
+      "message": "conversion from \u2018double\u2019 to \u2018float\u2019 changes value from \u20181.0000000000000001e-1\u2019 to \u20181.00000001e-1f\u2019",
+      "flag": "-Wfloat-conversion",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 409,
+      "col": 114,
+      "kind": "warning",
+      "message": "declaration of \u2018kata\u2019 shadows a member of \u2018hcPerspectiveProjection4D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 170,
+      "col": 53,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 409,
+      "col": 103,
+      "kind": "warning",
+      "message": "declaration of \u2018ana\u2019 shadows a member of \u2018hcPerspectiveProjection4D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 170,
+      "col": 48,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 408,
+      "col": 117,
+      "kind": "warning",
+      "message": "declaration of \u2018top\u2019 shadows a member of \u2018hcPerspectiveProjection4D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 170,
+      "col": 35,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 408,
+      "col": 103,
+      "kind": "warning",
+      "message": "declaration of \u2018bottom\u2019 shadows a member of \u2018hcPerspectiveProjection4D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 170,
+      "col": 40,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 407,
+      "col": 115,
+      "kind": "warning",
+      "message": "declaration of \u2018right\u2019 shadows a member of \u2018hcPerspectiveProjection4D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 170,
+      "col": 28,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 407,
+      "col": 103,
+      "kind": "warning",
+      "message": "declaration of \u2018left\u2019 shadows a member of \u2018hcPerspectiveProjection4D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 170,
+      "col": 22,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 406,
+      "col": 75,
+      "kind": "warning",
+      "message": "declaration of \u2018far\u2019 shadows a member of \u2018hcPerspectiveProjection4D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 170,
+      "col": 17,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 406,
+      "col": 63,
+      "kind": "warning",
+      "message": "declaration of \u2018near\u2019 shadows a member of \u2018hcPerspectiveProjection4D\u2019",
+      "flag": "-Wshadow",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.h",
+      "line": 170,
+      "col": 11,
+      "kind": "note",
+      "message": "shadowed declaration is here",
+      "flag": "",
+      "in_focus": true
+    },
+    {
+      "file": "engine/hcProjection.cpp",
+      "line": 409,
+      "col": 132,
+      "kind": "warning",
+      "message": "unused parameter \u2018msg\u2019",
+      "flag": "-Wunused-parameter",
+      "in_focus": true
+    }
+  ],
+  "counts": {
+    "warnings_target": 59,
+    "errors_target": 0,
+    "warnings_other": 1,
+    "errors_other": 0,
+    "by_flag_target": {
+      "-Wfloat-conversion": 30,
+      "-Wshadow": 24,
+      "-Wold-style-cast": 4,
+      "-Wunused-parameter": 1
+    }
+  },
+  "how": "compile_commands.json",
+  "generated_tu": false
+}

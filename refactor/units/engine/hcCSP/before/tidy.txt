@@ -1,0 +1,195 @@
+# engine/hcCSP
+$ /usr/bin/clang-tidy engine/hcCSP.cpp '-checks=-*,cppcoreguidelines-special-member-functions,cppcoreguidelines-explicit-virtual-functions,cppcoreguidelines-virtual-class-destructor,cppcoreguidelines-pro-type-member-init,cppcoreguidelines-prefer-member-initializer,google-explicit-constructor,modernize-use-override,modernize-use-equals-default,modernize-use-equals-delete,modernize-use-default-member-init,modernize-use-nodiscard,modernize-use-noexcept,misc-unconventional-assign-operator,performance-noexcept-move-constructor,performance-move-constructor-init,bugprone-copy-constructor-init,bugprone-unhandled-self-assignment,bugprone-virtual-near-miss,cppcoreguidelines-owning-memory,cppcoreguidelines-no-malloc,cppcoreguidelines-pro-type-cstyle-cast,cppcoreguidelines-pro-bounds-array-to-pointer-decay,modernize-avoid-c-arrays,modernize-make-unique,modernize-make-shared,modernize-use-nullptr,bugprone-sizeof-expression,bugprone-suspicious-memset-usage,bugprone-undelegated-constructor,bugprone-use-after-move,cert-err33-c,readability-delete-null-pointer,cppcoreguidelines-init-variables,misc-const-correctness,readability-make-member-function-const,readability-non-const-parameter,readability-convert-member-functions-to-static,readability-const-return-type,readability-avoid-const-params-in-decls,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines-macro-usage,modernize-use-using,modernize-loop-convert,modernize-deprecated-headers,modernize-redundant-void-arg,modernize-use-bool-literals,modernize-use-emplace,modernize-pass-by-value,modernize-use-std-numbers,modernize-type-traits,modernize-use-auto,modernize-raw-string-literal,modernize-return-braced-init-list,readability-container-size-empty,readability-simplify-boolean-expr,readability-redundant-string-init,readability-static-accessed-through-instance,readability-inconsistent-declaration-parameter-name,readability-redundant-declaration,google-build-using-namespace,misc-unused-using-decls,misc-use-anonymous-namespace,cppcoreguidelines-avoid-magic-numbers,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,performance-*,cppcoreguidelines-narrowing-conversions,cppcoreguidelines-slicing,misc-unused-parameters,clang-analyzer-*' '-header-filter=(^|/)engine/hcCSP\.h$' --quiet -- -std=c++20 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include
+
+clang-tidy: 141 diagnostic(s) in 25 check(s)
+
+## cppcoreguidelines-owning-memory (19)
+- `engine/hcCSP.cpp:215` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcCSP.cpp:246` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcCSP.cpp:260` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcCSP.cpp:297` assigning newly created 'gsl::owner<>' to non-owner 'hcCSP_variableNode **'
+- `engine/hcCSP.cpp:310` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcCSP.cpp:329` assigning newly created 'gsl::owner<>' to non-owner 'hcCSP_variableNode **'
+- `engine/hcCSP.cpp:687` initializing non-owner 'hcCSP_assignment *' with a newly created 'gsl::owner<>'
+- `engine/hcCSP.cpp:706` assigning newly created 'gsl::owner<>' to non-owner 'hcCSP_assignment *'
+- `engine/hcCSP.cpp:725` initializing non-owner 'hcCSP_assignment *' with a newly created 'gsl::owner<>'
+- `engine/hcCSP.cpp:773` assigning newly created 'gsl::owner<>' to non-owner 'bool *'
+- `engine/hcCSP.cpp:810` assigning newly created 'gsl::owner<>' to non-owner 'bool *'
+- `engine/hcCSP.cpp:824` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcCSP.cpp:825` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcCSP.cpp:826` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcCSP.cpp:827` calling legacy resource function without passing a 'gsl::owner<>'
+- `engine/hcCSP.cpp:846` assigning newly created 'gsl::owner<>' to non-owner 'hcCSP_variableNode **'
+- `engine/hcCSP.cpp:847` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+- `engine/hcCSP.cpp:848` assigning newly created 'gsl::owner<>' to non-owner 'bool *'
+- `engine/hcCSP.cpp:849` assigning newly created 'gsl::owner<>' to non-owner 'uint *' (aka 'unsigned int *')
+
+## cppcoreguidelines-no-malloc (16)
+- `engine/hcCSP.cpp:215` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:246` do not manage memory manually; use RAII
+- `engine/hcCSP.cpp:260` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:297` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:310` do not manage memory manually; use RAII
+- `engine/hcCSP.cpp:329` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:773` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:810` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:824` do not manage memory manually; use RAII
+- `engine/hcCSP.cpp:825` do not manage memory manually; use RAII
+- `engine/hcCSP.cpp:826` do not manage memory manually; use RAII
+- `engine/hcCSP.cpp:827` do not manage memory manually; use RAII
+- `engine/hcCSP.cpp:846` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:847` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:848` do not manage memory manually; consider a container or a smart pointer
+- `engine/hcCSP.cpp:849` do not manage memory manually; consider a container or a smart pointer
+
+## bugprone-derived-method-shadowing-base-method (11)
+- `engine/hcCSP.h:14` 'hcCSP_node::clear' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'
+- `engine/hcCSP.h:15` 'hcCSP_node::initNULL' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'
+- `engine/hcCSP.h:43` 'hcCSP_variableNode::clear' shadows method with the same name in class 'hcCSP_node'
+- `engine/hcCSP.h:44` 'hcCSP_variableNode::initNULL' shadows method with the same name in class 'hcCSP_node'
+- `engine/hcCSP.h:45` 'hcCSP_variableNode::init' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'
+- `engine/hcCSP.h:92` 'hcCSP_constraintNode::clear' shadows method with the same name in class 'hcCSP_node'
+- `engine/hcCSP.h:93` 'hcCSP_constraintNode::initNULL' shadows method with the same name in class 'hcCSP_node'
+- `engine/hcCSP.h:94` 'hcCSP_constraintNode::init' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'
+- `engine/hcCSP.h:98` 'hcCSP_constraintNode::setNeighbor' shadows method with the same name in class 'hcGraphNode_NdirNweight'
+- `engine/hcCSP.h:141` 'hcCSP_graph::clear' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'
+- `engine/hcCSP.h:142` 'hcCSP_graph::initNULL' shadows method with the same name in class 'hcSet<hcGraphNode_NdirNweight>'
+
+## modernize-use-nullptr (11)
+- `engine/hcCSP.cpp:106` use nullptr
+- `engine/hcCSP.cpp:110` use nullptr
+- `engine/hcCSP.cpp:111` use nullptr
+- `engine/hcCSP.cpp:245` use nullptr
+- `engine/hcCSP.cpp:253` use nullptr
+- `engine/hcCSP.cpp:309` use nullptr
+- `engine/hcCSP.cpp:321` use nullptr
+- `engine/hcCSP.cpp:600` use nullptr
+- `engine/hcCSP.cpp:610` use nullptr
+- `engine/hcCSP.cpp:683` use nullptr
+- `engine/hcCSP.cpp:685` use nullptr
+
+## cppcoreguidelines-pro-type-member-init (10)
+- `engine/hcCSP.cpp:64` constructor does not initialize these fields: initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue
+- `engine/hcCSP.cpp:69` constructor does not initialize these fields: initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue
+- `engine/hcCSP.cpp:74` constructor does not initialize these fields: initialDomain, numValuesInDomain, valuesAvailable, domainChanged, assigned, assignedValue
+- `engine/hcCSP.cpp:207` constructor does not initialize these fields: arity, values
+- `engine/hcCSP.cpp:220` constructor does not initialize these fields: arity, values
+- `engine/hcCSP.cpp:284` constructor does not initialize these fields: arity, variables, initialized
+- `engine/hcCSP.cpp:587` constructor does not initialize these fields: initialized, solution
+- `engine/hcCSP.cpp:763` constructor does not initialize these fields: numVariables, variables, offsets, assigned, assignedValues, numDomainBools, domains
+- `engine/hcCSP.cpp:768` constructor does not initialize these fields: numVariables, variables, offsets, assigned, assignedValues
+- `engine/hcCSP.cpp:785` constructor does not initialize these fields: numVariables, variables, offsets, assigned, assignedValues
+
+## cppcoreguidelines-pro-type-cstyle-cast (10)
+- `engine/hcCSP.cpp:215` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:260` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:297` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:329` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:773` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:810` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:846` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:847` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:848` do not use C-style cast to convert between unrelated types
+- `engine/hcCSP.cpp:849` do not use C-style cast to convert between unrelated types
+
+## cppcoreguidelines-prefer-member-initializer (8)
+- `engine/hcCSP.cpp:214` 'arity' should be initialized in a member initializer of the constructor
+- `engine/hcCSP.cpp:215` 'values' should be initialized in a member initializer of the constructor
+- `engine/hcCSP.cpp:296` 'arity' should be initialized in a member initializer of the constructor
+- `engine/hcCSP.cpp:297` 'variables' should be initialized in a member initializer of the constructor
+- `engine/hcCSP.cpp:298` 'initialized' should be initialized in a member initializer of the constructor
+- `engine/hcCSP.cpp:772` 'numDomainBools' should be initialized in a member initializer of the constructor
+- `engine/hcCSP.cpp:773` 'domains' should be initialized in a member initializer of the constructor
+- `engine/hcCSP.cpp:793` 'numDomainBools' should be initialized in a member initializer of the constructor
+
+## misc-const-correctness (7)
+- `engine/hcCSP.cpp:145` variable 'tempValue' of type 'uint' (aka 'unsigned int') can be declared 'const'
+- `engine/hcCSP.cpp:146` variable 'tempAssigned' of type 'bool' can be declared 'const'
+- `engine/hcCSP.cpp:375` variable 'comb' of type 'hcCSP_allowedCombination &' can be declared 'const'
+- `engine/hcCSP.cpp:391` variable 'combo' of type 'hcCSP_allowedCombination &' can be declared 'const'
+- `engine/hcCSP.cpp:417` variable 'combo' of type 'hcCSP_allowedCombination &' can be declared 'const'
+- `engine/hcCSP.cpp:424` variable 'var' of type 'hcCSP_variableNode &' can be declared 'const'
+- `engine/hcCSP.cpp:730` variable 'result' of type 'bool' can be declared 'const'
+
+## readability-make-member-function-const (7)
+- `engine/hcCSP.cpp:171` method 'assign' can be made const
+- `engine/hcCSP.cpp:185` method 'unassign' can be made const
+- `engine/hcCSP.cpp:267` method 'dump' can be made const
+- `engine/hcCSP.cpp:822` method 'clear' can be made const
+- `engine/hcCSP.cpp:852` method 'isComplete' can be made const
+- `engine/hcCSP.cpp:860` method 'linkNodes' can be made const
+- `engine/hcCSP.cpp:873` method 'dump' can be made const
+
+## cppcoreguidelines-special-member-functions (6)
+- `engine/hcCSP.h:7` class 'hcCSP_node' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcCSP.h:26` class 'hcCSP_variableNode' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcCSP.h:56` class 'hcCSP_allowedCombination' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+- `engine/hcCSP.h:80` class 'hcCSP_constraintNode' defines a non-default destructor and a copy constructor but does not define a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcCSP.h:129` class 'hcCSP_graph' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator
+- `engine/hcCSP.h:168` class 'hcCSP_assignment' defines a non-default destructor, a copy constructor and a copy assignment operator but does not define a move constructor or a move assignment operator
+
+## cppcoreguidelines-explicit-virtual-functions,modernize-use-override (6)
+- `engine/hcCSP.h:12` annotate this function with 'override' or (rarely) 'final'
+- `engine/hcCSP.h:39` annotate this function with 'override' or (rarely) 'final'
+- `engine/hcCSP.h:53` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcCSP.h:90` annotate this function with 'override' or (rarely) 'final'
+- `engine/hcCSP.h:124` prefer using 'override' or (rarely) 'final' instead of 'virtual'
+- `engine/hcCSP.h:139` annotate this function with 'override' or (rarely) 'final'
+
+## bugprone-multi-level-implicit-pointer-conversion (4)
+- `engine/hcCSP.cpp:310` multilevel pointer conversion from 'hcCSP_variableNode **' to 'void *', please use explicit cast
+- `engine/hcCSP.cpp:775` multilevel pointer conversion from 'hcCSP_variableNode **' to 'void *', please use explicit cast
+- `engine/hcCSP.cpp:775` multilevel pointer conversion from 'hcCSP_variableNode **' to 'const void *', please use explicit cast
+- `engine/hcCSP.cpp:824` multilevel pointer conversion from 'hcCSP_variableNode **' to 'void *', please use explicit cast
+
+## cppcoreguidelines-avoid-magic-numbers (4)
+- `engine/hcCSP.cpp:330` 8 is a magic number; consider replacing it with a named constant
+- `engine/hcCSP.cpp:617` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcCSP.cpp:618` 16 is a magic number; consider replacing it with a named constant
+- `engine/hcCSP.cpp:686` 1024 is a magic number; consider replacing it with a named constant
+
+## google-explicit-constructor (3)
+- `engine/hcCSP.h:38` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcCSP.h:88` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+- `engine/hcCSP.h:181` single-argument constructors must be marked explicit to avoid unintentional implicit conversions
+
+## readability-inconsistent-declaration-parameter-name (3)
+- `engine/hcCSP.h:64` function 'hcCSP_allowedCombination::hcCSP_allowedCombination' has a definition with different parameter names
+- `engine/hcCSP.h:71` function 'hcCSP_allowedCombination::init' has a definition with different parameter names
+- `engine/hcCSP.h:147` function 'hcCSP_graph::removeConstraint' has a definition with different parameter names
+
+## misc-unused-parameters (3)
+- `engine/hcCSP.cpp:69` parameter 'other' is unused
+- `engine/hcCSP.cpp:352` parameter 'other' is unused
+- `engine/hcCSP.cpp:352` parameter 'setOtherNeighbor' is unused
+
+## cppcoreguidelines-init-variables (3)
+- `engine/hcCSP.cpp:455` variable 'toNode' is not initialized
+- `engine/hcCSP.cpp:456` variable 'revDirection' is not initialized
+- `engine/hcCSP.cpp:483` variable 'consistent' is not initialized
+
+## readability-avoid-const-params-in-decls (2)
+- `engine/hcCSP.h:104` parameter 'a' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+- `engine/hcCSP.h:104` parameter 'b' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions
+
+## modernize-use-auto (2)
+- `engine/hcCSP.cpp:687` use auto when initializing with new to avoid duplicating the type name
+- `engine/hcCSP.cpp:725` use auto when initializing with new to avoid duplicating the type name
+
+## bugprone-copy-constructor-init (1)
+- `engine/hcCSP.cpp:69` calling a base constructor other than the copy constructor
+
+## readability-non-const-parameter (1)
+- `engine/hcCSP.cpp:256` pointer parameter 'combination' can be pointer to const
+
+## readability-convert-member-functions-to-static (1)
+- `engine/hcCSP.cpp:352` method 'setNeighbor' can be made static
+
+## bugprone-bitwise-pointer-cast (1)
+- `engine/hcCSP.cpp:775` do not use 'memcpy' to cast between pointers
+
+## clang-analyzer-optin.portability.UnixAPI (1)
+- `engine/hcCSP.cpp:810` Call to 'malloc' has an allocation size of 0 bytes
+
+## clang-analyzer-unix.MallocSizeof (1)
+- `engine/hcCSP.cpp:846` Result of 'malloc' is converted to a pointer of type 'hcCSP_variableNode *', which is incompatible with sizeof operand type 'hcCSP_node *'

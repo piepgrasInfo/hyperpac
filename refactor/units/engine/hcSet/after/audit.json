@@ -1,0 +1,152 @@
+{
+  "files": [
+    "engine/hcSet.h"
+  ],
+  "classes": [
+    "hcSet",
+    "hcSetStorage",
+    "hcDualSet"
+  ],
+  "score": 16,
+  "counts": {
+    "medium": 3,
+    "low": 10
+  },
+  "documented": [
+    36,
+    36
+  ],
+  "tests": [
+    "tests/test_hcSet.cpp:18"
+  ],
+  "by_id": {
+    "S07": 2,
+    "S08": 2,
+    "S09": 2,
+    "C05": 2,
+    "S01": 1,
+    "S04": 1,
+    "S05": 1,
+    "C03": 1,
+    "M02": 1
+  },
+  "findings": [
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 105,
+      "subject": "hcSet",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 65,
+      "subject": "hcSet",
+      "message": "1 fundamental/pointer member(s) without default member initializer (elements): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 60,
+      "subject": "hcSet",
+      "message": "7 public data member(s) (numMaxSlots, numOccupiedSlots, numFreeSlots, firstFreeSlot, lastOccSlot, elements \u2026) next to 12 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 150,
+      "subject": "hcSet",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (appendElementAtPos) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S01",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 397,
+      "subject": "hcSetStorage",
+      "message": "rule of zero possible: no owning resources, yet copy_assign/copy_ctor/dtor are user-defined \u2014 `= default` them or remove them (verify they do nothing beyond memberwise copy).",
+      "verify": true
+    },
+    {
+      "id": "S04",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 409,
+      "subject": "hcSetStorage",
+      "message": "copy constructor delegates to operator=: the assignment must then cope with an unconstructed object. Initialise members in the initializer list instead.",
+      "verify": false
+    },
+    {
+      "id": "S05",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 416,
+      "subject": "hcSetStorage",
+      "message": "6 class(es) derive from hcSetStorage but nothing is virtual: fine for value-type inheritance as long as nothing is deleted through a base pointer \u2014 say so in the class doc, or make the destructor protected.",
+      "verify": true
+    },
+    {
+      "id": "C03",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 435,
+      "subject": "hcSetStorage",
+      "message": "1 member function(s) use no instance state (removeElement (L435)): make them static or free functions (verify).",
+      "verify": true
+    },
+    {
+      "id": "C05",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 441,
+      "subject": "hcSetStorage",
+      "message": "1 function(s) whose result is the point of calling them lack `[[nodiscard]]` (extractElement) \u2014 e.g. a dropped `bool` from an I/O function is a silent failure.",
+      "verify": false
+    },
+    {
+      "id": "S07",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 545,
+      "subject": "hcDualSet",
+      "message": "two-phase initialisation (clear(), initNULL(), init()): objects exist in a not-yet-initialised state and every path must remember to call clear(). Initialise in the constructor's initializer list / default member initializers, free in the destructor (RAII), and drop the public init/clear pair or make it private.",
+      "verify": false
+    },
+    {
+      "id": "S08",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 513,
+      "subject": "hcDualSet",
+      "message": "1 fundamental/pointer member(s) without default member initializer (otherElements): `T x{};` / `T* p = nullptr;` makes every constructor safe by construction.",
+      "verify": false
+    },
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/hcSet.h",
+      "line": 513,
+      "subject": "hcDualSet",
+      "message": "1 public data member(s) (otherElements) next to 7 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "M02",
+      "severity": "medium",
+      "file": "engine/hcSet.h",
+      "line": 470,
+      "subject": "hcSet.h",
+      "message": "1 `new` and 1 `delete` expression(s) (L470, L487): each is an ownership decision made by hand \u2014 std::vector / std::make_unique / std::array.",
+      "verify": false
+    }
+  ]
+}

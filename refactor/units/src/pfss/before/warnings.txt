@@ -1,0 +1,307 @@
+# src/pfss
+# from: compile_commands.json
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include src/pfss.cpp -o <tmp>/pfss.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+src/pfss.cpp:32:31: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   32 |         Vec3D retval((hcFloat)Br, (hcFloat)Bt, (hcFloat)0.0f);
+      |                               ^~
+      |                      -----------
+      |                      static_cast<hcFloat> (Br)
+src/pfss.cpp:32:44: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   32 |         Vec3D retval((hcFloat)Br, (hcFloat)Bt, (hcFloat)0.0f);
+      |                                            ^~
+      |                                   -----------
+      |                                   static_cast<hcFloat> (Bt)
+src/pfss.cpp:32:57: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   32 |         Vec3D retval((hcFloat)Br, (hcFloat)Bt, (hcFloat)0.0f);
+      |                                                         ^~~~
+      |                                                -------------
+      |                                                static_cast<hcFloat> (0.0f)
+src/pfss.cpp:68:31: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   68 |         Vec3D retval((hcFloat)Br, (hcFloat)Bt, (hcFloat)0.0f);
+      |                               ^~
+      |                      -----------
+      |                      static_cast<hcFloat> (Br)
+src/pfss.cpp:68:44: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   68 |         Vec3D retval((hcFloat)Br, (hcFloat)Bt, (hcFloat)0.0f);
+      |                                            ^~
+      |                                   -----------
+      |                                   static_cast<hcFloat> (Bt)
+src/pfss.cpp:68:57: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+   68 |         Vec3D retval((hcFloat)Br, (hcFloat)Bt, (hcFloat)0.0f);
+      |                                                         ^~~~
+      |                                                -------------
+      |                                                static_cast<hcFloat> (0.0f)
+src/pfss.cpp:49:17: warning: unused variable ‘fac’ [-Wunused-variable]
+   49 |         hcFloat fac             = dipole / (r * r * r);
+      |                 ^~~
+src/pfss.cpp:89:60: warning: unused parameter ‘other’ [-Wunused-parameter]
+   89 | PFSSsolution_SHC::PFSSsolution_SHC(const PFSSsolution_SHC &other)
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/pfss.cpp:209:16: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+  209 |     init((uint)highestOrder, r_ss);
+      |                ^~~~~~~~~~~~
+      |          ------------------
+      |          static_cast<uint> (highestOrder)
+src/pfss.cpp:228:41: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+  228 |                 order=(uint)atoi(tempstr);
+      |                                         ^
+      |                       ------
+      |                       static_cast<uint> ()
+src/pfss.cpp:259:41: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+  259 |                 order=(uint)atoi(tempstr);
+      |                                         ^
+      |                       ------
+      |                       static_cast<uint> ()
+src/pfss.cpp:344:1: warning: base class ‘class PFSSsolution_SHC’ should be explicitly initialized in the copy constructor [-Wextra]
+  344 | PFSSsolution_SHC_sun::PFSSsolution_SHC_sun(const PFSSsolution_SHC_sun &other)
+      | ^~~~~~~~~~~~~~~~~~~~
+src/pfss.cpp:440:73: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  440 |                                           * pow(r_sol / r, (hcFloat)(l+2))
+      |                                                                         ^
+      |                                                            --------------
+      |                                                            static_cast<hcFloat> ((l+2))
+src/pfss.cpp:441:81: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  441 |                                           * (l+1+l*pow(r / r_ss, (hcFloat)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (hcFloat)(2*l+1)));
+      |                                                                                 ^
+      |                                                                  ----------------
+      |                                                                  static_cast<hcFloat> ((2*l+1))
+src/pfss.cpp:441:127: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  441 |                                           * (l+1+l*pow(r / r_ss, (hcFloat)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (hcFloat)(2*l+1)));
+      |                                                                                                                               ^
+      |                                                                                                                ----------------
+      |                                                                                                                static_cast<hcFloat> ((2*l+1))
+src/pfss.cpp:446:73: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  446 |                                           * pow(r_sol / r, (hcFloat)(l+2))
+      |                                                                         ^
+      |                                                            --------------
+      |                                                            static_cast<hcFloat> ((l+2))
+src/pfss.cpp:447:79: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  447 |                                           * (1 - pow(r / r_ss, (hcFloat)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (hcFloat)(2*l+1)));
+      |                                                                               ^
+      |                                                                ----------------
+      |                                                                static_cast<hcFloat> ((2*l+1))
+src/pfss.cpp:447:125: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  447 |                                           * (1 - pow(r / r_ss, (hcFloat)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (hcFloat)(2*l+1)));
+      |                                                                                                                             ^
+      |                                                                                                              ----------------
+      |                                                                                                              static_cast<hcFloat> ((2*l+1))
+src/pfss.cpp:452:73: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  452 |                                           * pow(r_sol / r, (hcFloat)(l+2))
+      |                                                                         ^
+      |                                                            --------------
+      |                                                            static_cast<hcFloat> ((l+2))
+src/pfss.cpp:453:79: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  453 |                                           * (1 - pow(r / r_ss, (hcFloat)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (hcFloat)(2*l+1)));
+      |                                                                               ^
+      |                                                                ----------------
+      |                                                                static_cast<hcFloat> ((2*l+1))
+src/pfss.cpp:453:125: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  453 |                                           * (1 - pow(r / r_ss, (hcFloat)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (hcFloat)(2*l+1)));
+      |                                                                                                                             ^
+      |                                                                                                              ----------------
+      |                                                                                                              static_cast<hcFloat> ((2*l+1))
+src/pfss.cpp:471:1: warning: base class ‘class PFSSsolution_SHC’ should be explicitly initialized in the copy constructor [-Wextra]
+  471 | PFSSsolution_SHC_hoek::PFSSsolution_SHC_hoek(const PFSSsolution_SHC_hoek &other)
+      | ^~~~~~~~~~~~~~~~~~~~~
+src/pfss.cpp:553:75: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  553 |                         hcFloat c       = -pow(r_sol / r_ss, (hcFloat)(l+2));
+      |                                                                           ^
+      |                                                              --------------
+      |                                                              static_cast<hcFloat> ((l+2))
+src/pfss.cpp:557:82: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  557 |                                           * ((l+1) * pow(r_sol / r, (hcFloat)(l+2)) - c * l * pow(r / r_ss, (hcFloat)((int)l-1)));
+      |                                                                                  ^
+      |                                                                     --------------
+      |                                                                     static_cast<hcFloat> ((l+2))
+src/pfss.cpp:557:124: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  557 |                                           * ((l+1) * pow(r_sol / r, (hcFloat)(l+2)) - c * l * pow(r / r_ss, (hcFloat)((int)l-1)));
+      |                                                                                                                            ^
+      |                                                                                                                       ------
+      |                                                                                                                       static_cast<int> (l)
+src/pfss.cpp:557:127: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  557 |                                           * ((l+1) * pow(r_sol / r, (hcFloat)(l+2)) - c * l * pow(r / r_ss, (hcFloat)((int)l-1)));
+      |                                                                                                                               ^
+      |                                                                                                             -------------------
+      |                                                                                                             static_cast<hcFloat> (((int)l-1))
+src/pfss.cpp:561:74: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  561 |                                           * (pow(r_sol / r, (hcFloat)(l+2)) + c * pow(r / r_ss, (hcFloat)((int)l-1)));
+      |                                                                          ^
+      |                                                             --------------
+      |                                                             static_cast<hcFloat> ((l+2))
+src/pfss.cpp:561:112: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  561 |                                           * (pow(r_sol / r, (hcFloat)(l+2)) + c * pow(r / r_ss, (hcFloat)((int)l-1)));
+      |                                                                                                                ^
+      |                                                                                                           ------
+      |                                                                                                           static_cast<int> (l)
+src/pfss.cpp:561:115: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  561 |                                           * (pow(r_sol / r, (hcFloat)(l+2)) + c * pow(r / r_ss, (hcFloat)((int)l-1)));
+      |                                                                                                                   ^
+      |                                                                                                 -------------------
+      |                                                                                                 static_cast<hcFloat> (((int)l-1))
+src/pfss.cpp:565:74: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  565 |                                           * (pow(r_sol / r, (hcFloat)(l+2)) + c * pow(r / r_ss, (hcFloat)((int)l-1))) * m / sin(theta);
+      |                                                                          ^
+      |                                                             --------------
+      |                                                             static_cast<hcFloat> ((l+2))
+src/pfss.cpp:565:112: warning: use of old-style cast to ‘int’ [-Wold-style-cast]
+  565 |                                           * (pow(r_sol / r, (hcFloat)(l+2)) + c * pow(r / r_ss, (hcFloat)((int)l-1))) * m / sin(theta);
+      |                                                                                                                ^
+      |                                                                                                           ------
+      |                                                                                                           static_cast<int> (l)
+src/pfss.cpp:565:115: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  565 |                                           * (pow(r_sol / r, (hcFloat)(l+2)) + c * pow(r / r_ss, (hcFloat)((int)l-1))) * m / sin(theta);
+      |                                                                                                                   ^
+      |                                                                                                 -------------------
+      |                                                                                                 static_cast<hcFloat> (((int)l-1))
+src/pfss.cpp:592:51: warning: unused parameter ‘other’ [-Wunused-parameter]
+  592 | CSSS_magfield::CSSS_magfield(const CSSS_magfield &other)
+      |                              ~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/pfss.cpp:631:31: warning: declaration of ‘order’ shadows a member of ‘CSSS_magfield’ [-Wshadow]
+  631 | void CSSS_magfield::init(uint order)
+      |                          ~~~~~^~~~~
+In file included from src/pfss.cpp:4:
+   93 |     uint order;                                                 /*!< \brief highest order of assoc. Legendre Polynomial utilized                                                */
+      |          ^~~~~
+src/pfss.cpp:791:14: warning: declaration of ‘order’ shadows a member of ‘CSSS_magfield’ [-Wshadow]
+  791 |         uint order = 0;
+      |              ^~~~~
+   93 |     uint order;                                                 /*!< \brief highest order of assoc. Legendre Polynomial utilized                                                */
+      |          ^~~~~
+src/pfss.cpp:806:57: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  806 |                         order = boost::lexical_cast<int>(what[1]);
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+src/pfss.cpp:815:57: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  815 |                         order = boost::lexical_cast<int>(what[1]);
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+src/pfss.cpp:824:57: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  824 |                         order = boost::lexical_cast<int>(what[1]);
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+src/pfss.cpp:838:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  838 |                 uint l          = atoi(lstr);
+      |                                   ~~~~^~~~~~
+src/pfss.cpp:839:39: warning: conversion to ‘uint’ {aka ‘unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+  839 |                 uint m          = atoi(mstr);
+      |                                   ~~~~^~~~~~
+src/pfss.cpp:871:54: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  871 |                         * pow(r_sol / r, (double)(l+2))
+      |                                                      ^
+      |                                          -------------
+      |                                          static_cast<double> ((l+2))
+src/pfss.cpp:872:62: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  872 |                         * (l+1+l*pow(r / r_ss, (double)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (double)(2*l+1)));
+      |                                                              ^
+      |                                                ---------------
+      |                                                static_cast<double> ((2*l+1))
+src/pfss.cpp:872:107: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  872 |                         * (l+1+l*pow(r / r_ss, (double)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (double)(2*l+1)));
+      |                                                                                                           ^
+      |                                                                                             ---------------
+      |                                                                                             static_cast<double> ((2*l+1))
+src/pfss.cpp:877:54: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  877 |                         * pow(r_sol / r, (double)(l+2))
+      |                                                      ^
+      |                                          -------------
+      |                                          static_cast<double> ((l+2))
+src/pfss.cpp:878:60: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  878 |                         * (1 - pow(r / r_ss, (double)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (double)(2*l+1)));
+      |                                                            ^
+      |                                              ---------------
+      |                                              static_cast<double> ((2*l+1))
+src/pfss.cpp:878:105: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  878 |                         * (1 - pow(r / r_ss, (double)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (double)(2*l+1)));
+      |                                                                                                         ^
+      |                                                                                           ---------------
+      |                                                                                           static_cast<double> ((2*l+1))
+src/pfss.cpp:883:56: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  883 |                           * pow(r_sol / r, (double)(l+2))
+      |                                                        ^
+      |                                            -------------
+      |                                            static_cast<double> ((l+2))
+src/pfss.cpp:884:62: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  884 |                           * (1 - pow(r / r_ss, (double)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (double)(2*l+1)));//*/
+      |                                                              ^
+      |                                                ---------------
+      |                                                static_cast<double> ((2*l+1))
+src/pfss.cpp:884:107: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+  884 |                           * (1 - pow(r / r_ss, (double)(2*l+1))) / (l+1+l*pow(r_sol / r_ss, (double)(2*l+1)));//*/
+      |                                                                                                           ^
+      |                                                                                             ---------------
+      |                                                                                             static_cast<double> ((2*l+1))
+src/pfss.cpp:956:30: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  956 |     sources.TFmodel.scaleHom(ssSize);
+      |                              ^~~~~~
+src/pfss.cpp:958:26: warning: conversion from ‘double’ to ‘float’ may change value [-Wfloat-conversion]
+  958 |     sun.TFmodel.scaleHom(sunSize);
+      |                          ^~~~~~~
+src/pfss.cpp:962:95: warning: unused parameter ‘maxSinLat’ [-Wunused-parameter]
+  962 | void PFSS_visualization::initFromSynopticFITSsineLat(uint order, const char *filename, double maxSinLat, double minSinLat)
+      |                                                                                        ~~~~~~~^~~~~~~~~
+src/pfss.cpp:962:113: warning: unused parameter ‘minSinLat’ [-Wunused-parameter]
+  962 | void PFSS_visualization::initFromSynopticFITSsineLat(uint order, const char *filename, double maxSinLat, double minSinLat)
+      |                                                                                                          ~~~~~~~^~~~~~~~~
+src/pfss.cpp:1092:67: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                     ~~~~~~~~~~~~~~^~~
+src/pfss.cpp:1092:70: warning: use of old-style cast to ‘double**’ [-Wold-style-cast]
+      |                                                                      ^
+      |                   ----------
+      |                   static_cast<double**> (                             )
+src/pfss.cpp:1093:67: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                     ~~~~~~~~~~~~~~^~~
+src/pfss.cpp:1093:70: warning: use of old-style cast to ‘double**’ [-Wold-style-cast]
+      |                                                                      ^
+      |                   ----------
+      |                   static_cast<double**> (                             )
+src/pfss.cpp:1094:67: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                     ~~~~~~~~~~~~~~^~~
+src/pfss.cpp:1094:70: warning: use of old-style cast to ‘double**’ [-Wold-style-cast]
+      |                                                                      ^
+      |                   ----------
+      |                   static_cast<double**> (                             )
+src/pfss.cpp:1095:67: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+      |                                                     ~~~~~~~~~~~~~~^~~
+src/pfss.cpp:1095:70: warning: use of old-style cast to ‘double**’ [-Wold-style-cast]
+      |                                                                      ^
+      |                   ----------
+      |                   static_cast<double**> (                             )
+src/pfss.cpp:1096:14: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+      |             ~^~~~~~~~~~~~~~~
+src/pfss.cpp:1098:56: warning: use of old-style cast to ‘double*’ [-Wold-style-cast]
+      |                                                        ^
+      |                 ---------
+      |                 static_cast<double*> (                  )
+src/pfss.cpp:1099:56: warning: use of old-style cast to ‘double*’ [-Wold-style-cast]
+      |                                                        ^
+      |                 ---------
+      |                 static_cast<double*> (                  )
+src/pfss.cpp:1100:56: warning: use of old-style cast to ‘double*’ [-Wold-style-cast]
+      |                                                        ^
+      |                 ---------
+      |                 static_cast<double*> (                  )
+src/pfss.cpp:1101:56: warning: use of old-style cast to ‘double*’ [-Wold-style-cast]
+      |                                                        ^
+      |                 ---------
+      |                 static_cast<double*> (                  )
+src/pfss.cpp:1119:41: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+      |                                         ^
+      |                       ------
+      |                       static_cast<uint> ()
+src/pfss.cpp:1150:41: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+      |                                         ^
+      |                       ------
+      |                       static_cast<uint> ()
+src/pfss.cpp:1186:41: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+      |                                         ^
+      |                       ------
+      |                       static_cast<uint> ()
+src/pfss.cpp:1217:41: warning: use of old-style cast to ‘uint’ {aka ‘unsigned int’} [-Wold-style-cast]
+      |                                         ^
+      |                       ------
+      |                       static_cast<uint> ()
+src/pfss.cpp:1244:14: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+      |             ~^~~~~~~~~~~~~~~
+src/pfss.cpp:1251:36: warning: use of old-style cast to ‘long double’ [-Wold-style-cast]
+      |                                    ^~~~~
+… 60 more lines
+
+check: 96 warning(s), 0 error(s) in the target files; 0 warning(s), 0 error(s) in other headers; exit 0

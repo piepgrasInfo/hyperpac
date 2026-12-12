@@ -1,0 +1,77 @@
+# engine/hcTime
+# from: Makefile dry run
+$ g++ -c -pipe -g -std=c++20 -fPIE -O0 -D_DEBUG -DPFSS_VER_MAJ=0 -DPFSS_VER_MIN=3 -DVERSION_MAJOR=0 -DVERSION_MINOR=3 -DhcFloat=double -DGUI -DVERBOSITY_LEVEL=2 -DNUMTHREADS=12 -DRSCALE -DREMOVEMONOPOLE -DANSI_DECLARATORS -DCUDA -Wall -Wextra -Wpedantic -I. -I/usr/include/bullet -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -I/opt/cuda/include engine/hcTime.cpp -o <tmp>/hcTime.o -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wnull-dereference -Wuseless-cast -Wcast-align -Wformat=2
+
+In file included from ./engine/hcConstants.h:6,
+                 from engine/hcTime.cpp:2:
+engine/hcTime.cpp:682:16: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  682 |         return ret;
+      |                ^~~
+engine/hcTime.cpp:690:97: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  690 |         return carringtonEpochLongitude - (360.0 * x / carringtonSynodicPeriodDays) + getCarFit(x);
+      |                                                                                                 ^
+engine/hcTime.cpp:696:56: warning: conversion from ‘long double’ to ‘int’ may change value [-Wfloat-conversion]
+  696 |         const int n                             = floor(lon/360.0);                                                             // full rotations since the epoch
+      |                                                   ~~~~~^~~~~~~~~~~
+engine/hcTime.cpp:698:20: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+  698 |         return lon - n*360;
+      |                ~~~~^~~~~~~
+engine/hcTime.cpp:719:28: warning: conversion from ‘long double’ to ‘int’ may change value [-Wfloat-conversion]
+  719 |         const int n = floor(carringtonLongitudeRaw()/360.0);
+      |                       ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engine/hcTime.cpp:756:41: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  756 |         month   = m + 3 - 12 * (m / 10) - 1;
+      |                   ~~~~~~~~~~~~~~~~~~~~~~^~~
+engine/hcTime.cpp:757:29: warning: conversion from ‘long int’ to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  757 |         dom             = e - (153 * m + 2) / 5;
+      |                           ~~^~~~~~~~~~~~~~~~~~~
+engine/hcTime.cpp:787:31: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  787 |         hour = tempVal / 3600 / facSec;
+      |                ~~~~~~~~~~~~~~~^~~~~~~~
+engine/hcTime.cpp:790:32: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  790 |         minute  = tempVal / 60 / facSec;
+      |                   ~~~~~~~~~~~~~^~~~~~~~
+engine/hcTime.cpp:793:27: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  793 |         second  = tempVal / facSec;
+      |                   ~~~~~~~~^~~~~~~~
+engine/hcTime.cpp:796:38: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  796 |         millisec = (tempVal * 1000 ) / facSec;
+      |                    ~~~~~~~~~~~~~~~~~~^~~~~~~~
+engine/hcTime.cpp:799:41: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  799 |         microsec = (tempVal * 1000000 ) / facSec;
+      |                    ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+engine/hcTime.cpp:802:42: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘uint’ {aka ‘unsigned int’} may change value [-Wconversion]
+  802 |         nanosec = (tempVal * 1000000000) / facSec;
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+engine/hcTime.cpp:990:45: warning: conversion from ‘int128’ {aka ‘__int128’} to ‘double’ may change value [-Wconversion]
+  990 |         const long double jd    = jdJ2000 + tttime / 86400.0 / hcDate::facSec;
+      |                                             ^~~~~~
+engine/hcTime.cpp:991:48: warning: conversion from ‘long double’ to ‘long int’ may change value [-Wfloat-conversion]
+  991 |         const long retval               = floor(jd);
+      |                                           ~~~~~^~~~
+engine/hcTime.cpp:1012:87: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+      |                                                                                       ^
+engine/hcTime.cpp:1012:123: warning: conversion from ‘long int’ to ‘double’ may change value [-Wconversion]
+      |                                                                                                                           ^
+engine/hcTime.cpp:1023:48: warning: conversion from ‘double’ to ‘int’ may change value [-Wfloat-conversion]
+      |                                           ~~~~~^~~~~~~~~~~~~~
+engine/hcTime.cpp:1041:143: warning: conversion from ‘long double’ to ‘double’ may change value [-Wfloat-conversion]
+      |                                                                                                                                               ^
+engine/hcTime.cpp:1043:82: warning: conversion from ‘long double’ to ‘int128’ {aka ‘__int128’} may change value [-Wfloat-conversion]
+      |                                                               ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+engine/hcTime.cpp:1053:64: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+      |                                                                ^~~~
+      |                                                        ------------
+      |                                                        static_cast<double> (0.01)
+engine/hcTime.cpp:1053:56: warning: useless cast to type ‘double’ [-Wuseless-cast]
+      |                                                        ^~~~~~~~~~~~
+engine/hcTime.cpp:1058:68: warning: use of old-style cast to ‘double’ [-Wold-style-cast]
+      |                                                                    ^~~~
+      |                                                            ------------
+      |                                                            static_cast<double> (0.01)
+engine/hcTime.cpp:1058:60: warning: useless cast to type ‘double’ [-Wuseless-cast]
+      |                                                            ^~~~~~~~~~~~
+  933 | template Vec<2, float> operator*<2, float>(Vec<2, float> lhs, double scale);
+      |                                                                           ^
+
+check: 24 warning(s), 0 error(s) in the target files; 34 warning(s), 0 error(s) in other headers (hidden — --all-warnings shows them); exit 0

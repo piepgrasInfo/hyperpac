@@ -1,0 +1,65 @@
+{
+  "files": [
+    "engine/overlay.h",
+    "engine/overlay.cpp"
+  ],
+  "classes": [
+    "Overlay"
+  ],
+  "score": 4,
+  "counts": {
+    "low": 4
+  },
+  "documented": [
+    12,
+    12
+  ],
+  "tests": [
+    "tests/test_overlay.cpp:15",
+    "tests/support/globals.cpp:16"
+  ],
+  "by_id": {
+    "S09": 1,
+    "S10": 1,
+    "C02": 1,
+    "D02": 1
+  },
+  "findings": [
+    {
+      "id": "S09",
+      "severity": "low",
+      "file": "engine/overlay.h",
+      "line": 42,
+      "subject": "Overlay",
+      "message": "2 public data member(s) (visible, font) next to 9 member functions that maintain them: invariants cannot hold. Make them private with accessors \u2014 or, if this is a plain value type, say so in the class doc and keep it a struct.",
+      "verify": true
+    },
+    {
+      "id": "S10",
+      "severity": "low",
+      "file": "engine/overlay.h",
+      "line": 41,
+      "subject": "Overlay",
+      "message": "mutable static data (gl_programID): global state that tests cannot isolate and that needs explicit init/clear calls. Prefer an instance passed in, a function-local static, or `static constexpr` for constants.",
+      "verify": false
+    },
+    {
+      "id": "C02",
+      "severity": "low",
+      "file": "engine/overlay.h",
+      "line": 118,
+      "subject": "Overlay",
+      "message": "2 class-type parameter(s) passed by value (draw(GLuint programID), appendInFront(std::unique_ptr<hcDObject2D> object)): `const T&` unless the function stores/moves it (verify: enums are fine by value).",
+      "verify": true
+    },
+    {
+      "id": "D02",
+      "severity": "low",
+      "file": "engine/overlay.h",
+      "line": 122,
+      "subject": "Overlay",
+      "message": "3 non-public member(s) undocumented.",
+      "verify": false
+    }
+  ]
+}
