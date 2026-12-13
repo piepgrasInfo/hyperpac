@@ -2,8 +2,8 @@
 
 An OpenGL engine and the solar physics built on it: a **potential-field source-surface (PFSS) model of the Sun's
 coronal magnetic field** with CPU and CUDA solvers, field-line tracing and magnetic mappings, spacecraft trajectories
-and instruments, and a solar-system scene to show them in - plus the engine's own demos (2D/3D/4D/5D objects, a
-spherical Delaunay triangulation, menus). Written by Dr. Martin A. Kruse during and after his doctorate at Kiel
+and instruments, and a solar-system scene to show them in - plus the engine's own demos (a maze chase in the hyperbolic plane, 2D/3D/4D/5D
+objects, a spherical Delaunay triangulation, menus). Written by Dr. Martin A. Kruse during and after his doctorate at Kiel
 University (IEAP); C++20, about 75 000 lines.
 
 It is a **collection of projects**: some run as scenes of the program, others - analyses of a former study, a physics
@@ -102,6 +102,10 @@ The program opens with a welcome that lists the basic keys: any key or click clo
 | **F11** / **Shift + F11** | maximize / full screen; the window can be resized by its edges |
 | **H** | the welcome with the basic keys |
 | **Esc** | end |
+| scene 0: **Enter** | start a game of the maze chase in the hyperbolic plane |
+| scene 0: **arrows** or **W A S D** | steer by the screen; the way is kept until the maze lets it be taken |
+| scene 0: **P**, **V**, **G**, **T** | pause; follow the player or show the whole maze; the tiling under the floor; the first test figures |
+| scene 0: **+** / **-**, the wheel, **Home** | zoom out to see the distant regions, back in; the closest view, the one at the start |
 | scene 2: **X** | compute the PFSS solutions of the maps in `data/PFSS/input/`, in the background; they are loaded when done |
 | scene 2: **I** | load the solutions computed so far (the start does that too) |
 | scene 2: **F10** / **F11** | the field lines traced from the source surface / from the photosphere |
@@ -115,7 +119,7 @@ GONG, KPVT, SOHO/MDI, SDO/HMI).
 ## Tests
 
 ```sh
-make check            # 94 GoogleTest binaries, about 1780 tests; GL tests in a headless EGL context
+make check            # 97 GoogleTest binaries, about 1810 tests; GL tests in a headless EGL context
 make check-asan       # the same under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer
 ```
 
@@ -134,7 +138,7 @@ without a display: screenshots read back from the framebuffer, and frame-time A/
 | `extern/` | `hcCore`, the base hyperpac shares with other projects (a release of its own repository: constants, tools, a logging sink, time, containers, graph, CSP); bundled third-party code (SOIL, Triangle); CSPICE is fetched into it |
 | `tools/` | dependency map and Makefile dependency generators, data fetcher, perf tools |
 | `refactor/` | the refactoring record |
-| `documentation/` | the Doxyfile, `data.md`, images |
+| `documentation/` | the Doxyfile (`make doc` writes the pages into `documentation/html`), `data.md`, images |
 
 ## Third-party code and data
 

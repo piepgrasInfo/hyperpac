@@ -125,7 +125,7 @@ void startCuda()
 // what the build is: the version, and where the PFSS solver runs - on the GPU in a build with CUDA
 string buildLine()
 {
-	const string version = "hyperpac " + to_string(VERSION_MAJOR) + "." + to_string(VERSION_MINOR);
+	const string version = string("hyperpac ") + HYPERPAC_VERSION;
 #ifdef CUDA
 	return version + ", built with CUDA: PFSS solutions are computed on the GPU";
 #else

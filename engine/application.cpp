@@ -9,6 +9,7 @@
 
 #include "src/helioMagfield.h"
 
+#include <cmath>
 #include <fstream>
 #include <utility>
 #include <vector>
@@ -52,12 +53,38 @@ void test2Dapp::init(){
     initialized = true;
 }
 
-void test2Dapp::drawFunc(float timediff){
+void test2Dapp::bindKeys()
+{
+    // the arrows and WASD steer by the screen: 0 right, 1 up, 2 left, 3 down
+    const std::array<std::array<int, 3>, 4> steering{{{GLFW_KEY_RIGHT, GLFW_KEY_D, 0}, {GLFW_KEY_UP, GLFW_KEY_W, 1},
+                                                      {GLFW_KEY_LEFT, GLFW_KEY_A, 2}, {GLFW_KEY_DOWN, GLFW_KEY_S, 3}}};
+    const std::array<const char *, 4> names{"right", "up", "left", "down"};
+    for(const auto &[arrow, letter, way] : steering)
+    {
+        const std::string what = std::string("steer ") + names[static_cast<std::size_t>(way)];
+        keys.onPress(arrow,  what, [this, way = way]{ chase.steer(way); });
+        keys.onPress(letter, what, [this, way = way]{ chase.steer(way); });
+    }
+    keys.onPress(GLFW_KEY_ENTER,    "start a game",                         [this]{ chase.start(); });
+    keys.onPress(GLFW_KEY_KP_ENTER, "start a game",                         [this]{ chase.start(); });
+    keys.onPress(GLFW_KEY_P,        "pause the game, or go on",             [this]{ chase.togglePause(); });
+    keys.onPress(GLFW_KEY_V,        "follow the player, or show the maze about its house",
+                 [this]{ chase.following = !chase.following; });
+    keys.onPress(GLFW_KEY_G,        "show or hide the tiling under the floor",  [this]{ chase.showGrid = !chase.showGrid; });
+    keys.onPress(GLFW_KEY_T,        "show or hide the first test figures",  [this]{ showFigures = !showFigures; });
 
-    if(!initialized)
-        init();
+    // the zoom: + and - where a US keyboard has them and where a German one does, and the keypad's; the wheel in
+    // control()
+    for(const int key : {GLFW_KEY_EQUAL, GLFW_KEY_RIGHT_BRACKET, GLFW_KEY_KP_ADD})
+        keys.onPress(key, "zoom in, up to the closest view",                [this]{ chase.zoomIn(); });
+    for(const int key : {GLFW_KEY_MINUS, GLFW_KEY_SLASH, GLFW_KEY_KP_SUBTRACT})
+        keys.onPress(key, "zoom out, until the whole maze is in sight",     [this]{ chase.zoomOut(); });
+    keys.onPress(GLFW_KEY_HOME,     "the closest view",                     [this]{ chase.zoom = 1.0; });
+}
+
+void test2Dapp::drawFigures(float timediff){
+
     const float d_phi = 1E0;
-    test.init();
     v2.rotate(d_phi * timediff);
     //static_cast<hcLine<2>*>(static_cast<hcDLineSeg2D*>(static_cast<hcDFragment2D*>(&l_seg2[0])))->set(origin, v2);
 
@@ -81,12 +108,85 @@ void test2Dapp::drawFunc(float timediff){
     test.appendObject(degline);
     //test.appendObject(rectangle);
     test.appendObject(frame);
-
-    test.draw(programID);
 }
 
-void test2Dapp::control(float /*timediff*/, int128 /*dt*/, double /*scrollX*/, double /*scrollY*/, bool /*updateCamera*/){
+void test2Dapp::drawFunc(float timediff){
 
+    if(!initialized)
+        init();
+    test.init();
+
+    // the disc as large as the window's shorter side allows, round in normalized device coordinates
+    const hcWindowState &state  = windowState();
+    const double aspect         = state.viewAspectRatio > 0.0f ? state.viewAspectRatio : 1.0;
+    constexpr double size       = 0.96;
+    const double scaleX         = aspect >= 1.0 ? size / aspect : size;
+    const double scaleY         = aspect >= 1.0 ? size : size * aspect;
+
+    std::size_t used = 0;
+    for(const hcMazeLayer &layer : chase.draw(scaleX, scaleY))
+    {
+        if(layer.indices.empty())
+            continue;
+        if(used == chaseLayers.size())
+            chaseLayers.push_back(std::make_unique<hcDObject2D>());
+        hcDObject2D &object = *chaseLayers[used++];
+        object.init(fragmentForAnObject<hcDMesh2D>(layer.xy, layer.indices,
+                                                   layer.triangles ? GL_TRIANGLES : GL_LINES,
+                                                   char2RGBA8(layer.colour[0], layer.colour[1], layer.colour[2], layer.colour[3])));
+        test.appendObject(object);
+    }
+
+    if(showFigures)
+        drawFigures(timediff);
+
+    test.draw(programID);
+
+    updateHud();
+    hud.draw();
+}
+
+void test2Dapp::updateHud()
+{
+    const hcWindowState &state  = windowState();
+    const std::string status    = chase.statusText();
+    const std::string message   = chase.messageText();
+    if(status == hudStatus && message == hudMessage
+       && state.framebufferWidth == hudWidth && state.framebufferHeight == hudHeight)
+        return;
+    hudStatus   = status;
+    hudMessage  = message;
+    hudWidth    = state.framebufferWidth;
+    hudHeight   = state.framebufferHeight;
+
+    // as the overlay prints them: 14 points, in its font; a box two pixels larger, for the rounding
+    const Fonthandler font("../data/Roboto-Regular.ttf", 14);
+    hud.init();
+    const auto place = [&](const std::string &text, bool top)
+    {
+        if(text.empty())
+            return;
+        uint width = 0, height = 0;
+        font.getImgDim(text, 0, 0, width, height);
+        const float w = state.relWidth(width + 2);
+        const float h = state.relHeight(height + 2);
+        const float margin = state.relHeight(10);
+        const Vec2D centre = top ? Vec2D(-1.0f + state.relWidth(10) + w / 2.0f, 1.0f - margin - h / 2.0f)
+                                 : Vec2D(0.0f, -1.0f + margin + h / 2.0f + state.relHeight(20));
+        const int screen = hud.createTextScreen(centre, w, h);
+        if(screen >= 0)
+            (void)hud.addTextTexture(text, h, w, static_cast<uint>(screen));
+    };
+    place(status, true);
+    place(message, false);
+}
+
+void test2Dapp::control(float timediff, int128 /*dt*/, double /*scrollX*/, double scrollY, bool /*updateCamera*/){
+
+    // the wheel zooms, a step a notch: away from the user in, towards the user out
+    for(int notch = 0; notch < static_cast<int>(std::lround(std::fabs(scrollY))); ++notch)
+        scrollY > 0.0 ? chase.zoomIn() : chase.zoomOut();
+    chase.update(timediff);
 }//*/
 
 namespace {

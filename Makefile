@@ -7,8 +7,11 @@ ifndef CUDA
 CUDA			:= $(shell command -v nvcc >/dev/null 2>&1 && echo 1 || echo 0)
 endif
 TARGET        	= hyperpac				# name of the binary
-VERSION_MAJOR	= 0						# Major Version Number
-VERSION_MINOR	= 7						# Minor Version Number
+# the version, MAJOR.MINOR.PATCH as in hcCore; a release is tagged vMAJOR.MINOR.PATCH
+VERSION_MAJOR	= 0
+VERSION_MINOR	= 8
+VERSION_PATCH	= 0
+VERSION			:= $(VERSION_MAJOR).$(VERSION_MINOR).$(VERSION_PATCH)
 
 ####### Compiler, tools and options
 DEFINES       	=  -D_DEBUG
@@ -16,6 +19,8 @@ DEFINES			+=-DPFSS_VER_MAJ=${VERSION_MAJOR}
 DEFINES			+=-DPFSS_VER_MIN=${VERSION_MINOR}
 DEFINES			+=-DVERSION_MAJOR=${VERSION_MAJOR}
 DEFINES			+=-DVERSION_MINOR=${VERSION_MINOR}
+DEFINES			+=-DVERSION_PATCH=${VERSION_PATCH}
+DEFINES			+=-DHYPERPAC_VERSION=\"$(VERSION)\"
 DEFINES			+= -DhcFloat=double		# floating point precision to be used
 DEFINES			+= -DGUI				# GUI available?
 DEFINES			+= -DVERBOSITY_LEVEL=2	# set verbosity level for debug output
@@ -131,6 +136,12 @@ H_hcScene3D                 = ./engine/hcScene3D.h $(H_hcSceneND) $(H_hcDObject3
 		$(H_physicsWrapper) $(H_hcCamera) $(H_hcLightSource) $(H_hcMatrix)
 H_hcTime                    = ./extern/hcCore/engine/hcTime.h
 H_input                     = ./engine/input.h
+H_hcHyperbolic              = ./engine/math/hcHyperbolic.h
+H_hcHypMaze                 = ./engine/hcHypMaze.h $(H_hcHyperbolic)
+H_hcMazeChase               = ./engine/hcMazeChase.h $(H_hcHypMaze) $(H_hcHyperbolic)
+H_fonthandler               = ./engine/fonthandler.h $(H_hcImage)
+H_overlay                   = ./engine/overlay.h $(H_hcVec) $(H_hcScene2D) $(H_hcDObject2D) \
+		$(H_fonthandler) $(H_hcImage) $(H_hcSet)
 H_hcWindowState             = ./engine/hcWindowState.h
 H_hcOrbit                   = ./engine/hcOrbit.h $(H_hcVec) $(H_hcMatrix) $(H_hcTime) \
 		$(H_hcDFragment3D) $(H_hcTools)
@@ -138,9 +149,6 @@ H_hcSSObjects               = ./engine/hcSSObjects.h $(H_hcVec) $(H_hcTime) $(H_
 		$(H_hcCamera) $(H_hcOrbit) $(H_hcConstants) $(H_textureContainer)
 H_hcStarSystem              = ./engine/hcStarSystem.h $(H_hcScene3D) $(H_hcSSObjects) $(H_hcCamera) \
 		$(H_hcDObjectND) $(H_hcLightSource) $(H_hcSet) $(H_hcTime) $(H_input) $(H_hcConstants)
-H_fonthandler               = ./engine/fonthandler.h $(H_hcImage)
-H_overlay                   = ./engine/overlay.h $(H_hcVec) $(H_hcScene2D) $(H_hcDObject2D) \
-		$(H_fonthandler) $(H_hcImage) $(H_hcSet)
 H_hcMenu                    = ./engine/hcMenu.h $(H_overlay) $(H_hcImage) $(H_fonthandler) \
 		$(H_hcSet) $(H_hcVec) $(H_hcTools)
 H_flares                    = ./src/flares.h $(H_hcTime) $(H_hcVec) $(H_hcDObject3D) \
@@ -197,10 +205,10 @@ H_delaunayTriangulationSpherical= ./src/delaunayTriangulationSpherical.h \
 H_hcDFragment5D             = ./engine/hcDFragment5D.h $(H_hcDFragmentND) $(H_hcDFragment4D) \
 		$(H_hcProjection)
 H_application               = ./engine/application.h $(H_hcMatrix) $(H_hcScene2D) $(H_hcScene3D) \
-		$(H_hcDObject2D) $(H_hcSet) $(H_hcTime) $(H_input) $(H_hcWindowState) $(H_hcConstants) \
-		$(H_interpMagField) $(H_delaunayTriangulationSpherical) $(H_delaunayTriangulationUtils) \
-		$(H_hcCamera) $(H_hcDFragment2D) $(H_hcDFragment3D) $(H_hcDFragment5D) $(H_hcLightSource) \
-		$(H_hcProjection) $(H_hcLine) $(H_hcVec) $(H_hcVecConstants)
+		$(H_hcDObject2D) $(H_hcSet) $(H_hcTime) $(H_input) $(H_hcMazeChase) $(H_overlay) \
+		$(H_hcWindowState) $(H_hcConstants) $(H_interpMagField) $(H_delaunayTriangulationSpherical) \
+		$(H_delaunayTriangulationUtils) $(H_hcCamera) $(H_hcDFragment2D) $(H_hcDFragment3D) \
+		$(H_hcDFragment5D) $(H_hcLightSource) $(H_hcProjection) $(H_hcLine) $(H_hcVec) $(H_hcVecConstants)
 H_applicationManager        = ./engine/applicationManager.h $(H_input)
 H_commandLine               = ./engine/commandLine.h
 H_drawfunc                  = ./engine/drawfunc.h $(H_hcScene2D) $(H_application) \
@@ -254,6 +262,9 @@ OBJECTS       = main.o \
 		glDebug.o \
 		shaders.o \
 		hcHline.o \
+		hcHyperbolic.o \
+		hcHypMaze.o \
+		hcMazeChase.o \
 		hcCircle.o \
 		hcSphere.o \
 		hcCoordTransform.o \
@@ -477,6 +488,11 @@ check: test
 check-asan:
 	$(MAKE) check SANITIZE=1
 
+# the Doxygen pages, in documentation/html; their version number is the Makefile's (PROJECT_NUMBER reads it)
+.PHONY: doc
+doc:
+	cd documentation && HYPERPAC_VERSION=$(VERSION) doxygen Doxyfile
+
 $(DST_DIR)cuda_interface_cuda.o: ./src/cuda_interface.cu $(H_cuda_interface)
 	$(NVCC) $(NVCCFLAGS) $(INCPATH) -c -o $(DST_DIR)cuda_interface_cuda.o ./src/cuda_interface.cu
 
@@ -567,6 +583,15 @@ endif
 
 $(OBJ_DIR)hcHline.o: ./engine/math/hcHline.cpp $(H_hcHline) $(H_hcConstants) $(H_hcTools)
 	$(CXX) $(CXXFLAGS) $(SAN_FLAGS) $(INCPATH) -c -o $(OBJ_DIR)hcHline.o ./engine/math/hcHline.cpp
+
+$(OBJ_DIR)hcHyperbolic.o: ./engine/math/hcHyperbolic.cpp $(H_hcHyperbolic)
+	$(CXX) $(CXXFLAGS) $(SAN_FLAGS) $(INCPATH) -c -o $(OBJ_DIR)hcHyperbolic.o ./engine/math/hcHyperbolic.cpp
+
+$(OBJ_DIR)hcHypMaze.o: ./engine/hcHypMaze.cpp $(H_hcHypMaze) $(H_hcConstants) $(H_hcTools)
+	$(CXX) $(CXXFLAGS) $(SAN_FLAGS) $(INCPATH) -c -o $(OBJ_DIR)hcHypMaze.o ./engine/hcHypMaze.cpp
+
+$(OBJ_DIR)hcMazeChase.o: ./engine/hcMazeChase.cpp $(H_hcMazeChase) $(H_hcConstants)
+	$(CXX) $(CXXFLAGS) $(SAN_FLAGS) $(INCPATH) -c -o $(OBJ_DIR)hcMazeChase.o ./engine/hcMazeChase.cpp
 
 $(OBJ_DIR)hcCircle.o: ./engine/math/hcCircle.cpp $(H_hcCircle)
 	$(CXX) $(CXXFLAGS) $(SAN_FLAGS) $(INCPATH) -c -o $(OBJ_DIR)hcCircle.o ./engine/math/hcCircle.cpp

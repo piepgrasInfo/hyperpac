@@ -49,7 +49,7 @@ ask()   # ask <question> <default y|n>: true for yes; without a terminal to ask 
 	[[ $answer =~ ^[YyJj] ]]
 }
 
-echo "${bold}hyperpac setup${off} - $(awk '/^VERSION_MAJOR/{a=$3} /^VERSION_MINOR/{b=$3} END{print "version " a "." b}' Makefile)"
+echo "${bold}hyperpac setup${off} - $(awk '/^VERSION_MAJOR/{a=$3} /^VERSION_MINOR/{b=$3} /^VERSION_PATCH/{c=$3} END{print "version " a "." b "." c}' Makefile)"
 [ "$(uname -s)" = Linux ] || fail "hyperpac builds on Linux only (this is $(uname -s))"
 
 #-----------------------------------------------------------------------------------------------------------------------

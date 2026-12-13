@@ -30,9 +30,60 @@ TEST_F(Application_, DelaunayBindsPageUpAndDown)
 	EXPECT_EQ(delaunay.keyBindings().list().size(), 2u);
 }
 
+TEST_F(Application_, The2DSceneBindsTheGamesKeys)
+{
+	const KeyBindings &keys = test2Dapp::exemplar(0, HeadlessGL::window()).keyBindings();
+	for(const int key : {GLFW_KEY_RIGHT, GLFW_KEY_UP, GLFW_KEY_LEFT, GLFW_KEY_DOWN, GLFW_KEY_D, GLFW_KEY_W, GLFW_KEY_A,
+						 GLFW_KEY_S, GLFW_KEY_ENTER, GLFW_KEY_KP_ENTER, GLFW_KEY_P, GLFW_KEY_V, GLFW_KEY_G, GLFW_KEY_T,
+						 GLFW_KEY_EQUAL, GLFW_KEY_RIGHT_BRACKET, GLFW_KEY_KP_ADD, GLFW_KEY_MINUS, GLFW_KEY_SLASH,
+						 GLFW_KEY_KP_SUBTRACT, GLFW_KEY_HOME})
+		EXPECT_TRUE(keys.binds(key))								<< "key " << key;
+	EXPECT_EQ(keys.list().size(), 21u)								<< "four ways twice, Enter twice, P, V, G, T, + and - thrice, Home";
+}
+
+TEST_F(Application_, PlusMinusAndTheWheelZoomTheMazeAndHomeComesClose)
+{
+	test2Dapp &app = test2Dapp::exemplar(0, HeadlessGL::window());
+	const auto press = [](int key)
+	{
+		return InputEvent{.kind = InputEvent::Kind::key, .code = key, .action = GLFW_PRESS, .window = HeadlessGL::window()};
+	};
+	app.chase.zoom = 1.0;
+	EXPECT_TRUE(app.handle(press(GLFW_KEY_SLASH)));
+	EXPECT_DOUBLE_EQ(app.chase.zoom, 0.8)							<< "-, where a German keyboard has it";
+	EXPECT_TRUE(app.handle(press(GLFW_KEY_KP_ADD)));
+	EXPECT_DOUBLE_EQ(app.chase.zoom, 1.0);
+	app.control(0.0f, 0, 0.0, -2.0, false);
+	EXPECT_DOUBLE_EQ(app.chase.zoom, 0.64)							<< "two notches towards the user: two steps out";
+	app.control(0.0f, 0, 0.0, 1.0, false);
+	EXPECT_DOUBLE_EQ(app.chase.zoom, 0.8);
+	EXPECT_TRUE(app.handle(press(GLFW_KEY_HOME)));
+	EXPECT_DOUBLE_EQ(app.chase.zoom, 1.0);
+}
+
+TEST_F(Application_, TheArrowsSteerByTheScreenAndEnterStartsAGame)
+{
+	test2Dapp &app = test2Dapp::exemplar(0, HeadlessGL::window());
+	const auto press = [](int key)
+	{
+		return InputEvent{.kind = InputEvent::Kind::key, .code = key, .action = GLFW_PRESS, .window = HeadlessGL::window()};
+	};
+	EXPECT_TRUE(app.handle(press(GLFW_KEY_UP)));
+	EXPECT_EQ(app.chase.wanted, 1)									<< "1: up";
+	EXPECT_TRUE(app.handle(press(GLFW_KEY_A)));
+	EXPECT_EQ(app.chase.wanted, 2)									<< "2: left";
+	if(app.chase.state == hcMazeChase::State::attract)
+	{
+		EXPECT_TRUE(app.handle(press(GLFW_KEY_ENTER)));
+		EXPECT_EQ(app.chase.state, hcMazeChase::State::ready);
+	}
+	const double before = app.chase.stateTime;
+	app.control(0.05f, 0, 0.0, 0.0, false);
+	EXPECT_NEAR(app.chase.stateTime - before, 0.05, 1e-6)			<< "control() lets the game's time go on";
+}
+
 TEST_F(Application_, TheTestScenesBindNoMoreThanTheStartView)
 {
-	EXPECT_TRUE(test2Dapp::exemplar(0, HeadlessGL::window()).keyBindings().list().empty());
 	const KeyBindings &keys = test3Dapp::exemplar(0, HeadlessGL::window()).keyBindings();
 	EXPECT_TRUE(keys.binds(GLFW_KEY_HOME))							<< "Home: the start view";
 	EXPECT_EQ(keys.list().size(), 1u)								<< "its camera's keys are held, and polled";
@@ -123,14 +174,29 @@ TEST_F(Application_, TheTestSceneOf2DIsMadeAnewEachFrame)
 {
 	test2Dapp &app = test2Dapp::exemplar(0, HeadlessGL::window());
 	app.programID = someProgram();
-	const Vec2D before = app.v2;
+	Overlay::gl_programID = app.programID;													// main() gives the overlays theirs
+	app.showFigures = false;
+	app.chase.paused = true;																// nothing moves between the frames
+	std::size_t layers = 0;																	// the game's, as it draws them
+	for(const hcMazeLayer &layer : app.chase.draw(1.0, 1.0))
+		layers += !layer.indices.empty();
+	ASSERT_GT(layers, 5u)																	<< "the disc, walls, pellets, players";
+
 	app.drawFunc(0.5f);
 	const uint objects = app.test.lastOccSlot();
 	app.drawFunc(0.5f);
 	EXPECT_EQ(app.test.lastOccSlot(), objects)												<< "the same objects, not more";
-	EXPECT_EQ(objects, 9u)																	<< "10 objects";
+	EXPECT_EQ(objects + 1u, layers)															<< "an object for each layer";
+
+	// with T the test figures as well, ten objects, the point turning one radian a second
+	app.showFigures = true;
+	const Vec2D before = app.v2;
+	app.drawFunc(0.5f);
+	app.showFigures = false;
+	app.chase.paused = false;
+	EXPECT_EQ(app.test.lastOccSlot(), objects + 10u)										<< "10 objects more";
 	EXPECT_NEAR(app.v2.length(), before.length(), 1e-6)									<< "turned, one radian a second";
-	EXPECT_NEAR(std::atan2(app.v2[1], app.v2[0]) - std::atan2(before[1], before[0]), 1.0, 1e-6);
+	EXPECT_NEAR(std::atan2(app.v2[1], app.v2[0]) - std::atan2(before[1], before[0]), 0.5, 1e-6);
 }
 
 TEST_F(Application_, DelaunayStartsFromSixSeedPoints)

@@ -571,7 +571,7 @@ bool hcTrajectory::save(const string &filename) const
 		return false;
 	}
 
-	outfile << "# Trajectory file created by HyperpaC version " << VERSION_MAJOR << "." << VERSION_MINOR << "\n";
+	outfile << "# Trajectory file created by HyperpaC version " << HYPERPAC_VERSION << "\n";
 	outfile << "# contains " << points.size() << " data points\n";
 	outfile << "# sizeof(uint)=" << sizeof(uint) << ", sizeof(hcFloat):" << sizeof(hcFloat) << ", sizeof(hcDate): " << sizeof(hcDate) <<"\n";
 	outfile << "# first data point: " << points.front().date.toString() << "\n";

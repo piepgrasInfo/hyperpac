@@ -279,6 +279,31 @@ void hcDRectangle2D::dump() const{
 //------------------------------------------------------------------------------------------------------------
 //------------------------------------------------------------------------------------------------------------
 
+hcDMesh2D::hcDMesh2D(const std::vector<float> &xy, const std::vector<uint> &indices, GLuint mode, uint color)
+{
+    const auto numVert  = static_cast<uint>(xy.size() / 2);
+    const auto numInd   = static_cast<uint>(indices.size());
+    auto *vertices      = new VecVertexData2D[numVert];
+    auto *index         = new uint[numInd];
+    for(uint i = 0; i < numVert; ++i)
+    {
+        vertices[i].setPos(xy[2 * i], xy[2 * i + 1]);
+        vertices[i].setTex(0.5f, 0.5f);                 // the one texel of the object's colour texture
+    }
+    std::copy(indices.begin(), indices.end(), index);
+
+    hcDrawOptions draw      = flatOptions(mode);
+    draw.depthTest          = false;
+    draw.backfaceCulling    = false;
+    draw.color              = color;
+    createFragmentByArrayTF(vertices, index, numVert, numInd, draw);
+}
+
+void hcDMesh2D::dump() const{
+
+    printf("Dumping hcDMesh2D: %u vertices, %u indices\n", numVertices, numIndices);
+}
+
 hcDFrame2D::hcDFrame2D(float w, float h, float border) :
     hcRectangleFlat(w, h),
     borderWidth(border)

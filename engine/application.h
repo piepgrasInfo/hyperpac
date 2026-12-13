@@ -18,6 +18,8 @@
 #include "engine/hcSet.h"
 #include "engine/hcTime.h"
 #include "engine/input.h"
+#include "engine/hcMazeChase.h"
+#include "engine/overlay.h"
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 #include "engine/hcWindowState.h"
@@ -124,11 +126,14 @@ protected:
 };
 
 //*
-/*!	\brief scene 0, the 2D test: the hyperbolic plane as the Poincaré disc, a point turning on it, with segments and
- * 		   circles, in a frame
+/*!	\brief scene 0, the 2D test: a maze chase in the hyperbolic plane, drawn in the Poincaré disc (hcMazeChase);
+ * 		   the first test figures - a point turning on the disc, with segments and circles, in a frame - behind T
  *
- * 	The scene is made anew each frame: its objects appended again, the moving point's and the hyperbolic segments'
- * 	fragments made again, as their objects take them over.
+ * 	The scene is made anew each frame: the game's layers as fragments of their objects (hcDMesh2D), and with T the
+ * 	figures, the moving point's and the hyperbolic segments' fragments made again, as their objects take them over.
+ * 	The game is updated in control() and keeps its keys here: the arrows and WASD steer, Enter starts, P pauses,
+ * 	V changes the view, G shows the tiling, + and - and the wheel zoom, Home returns to the closest view. Its score line and messages are a 2D overlay of its own, which F2 shows
+ * 	or hides with the frame rate.
  */
 class test2Dapp : public Application{
 public:
@@ -155,6 +160,11 @@ public:
     //hcScene2D *scene;
     hcDObject2D rectangle;                  /*!< \brief a rectangle, not drawn: its append is commented out         */
     hcDObject2D frame;                      /*!< \brief a frame about the disc                                      */
+    bool showFigures = false;               /*!< \brief whether the test figures are drawn, over the game (T)       */
+    hcMazeChase chase;                      /*!< \brief the game                                                    */
+    std::vector<std::unique_ptr<hcDObject2D>> chaseLayers;  /*!< \brief an object for each of its layers, made anew
+                                                             *          each frame; more as more are needed		*/
+    Overlay hud;                            /*!< \brief its score line and message, made anew when they change      */
 
     /*!	\brief the one 2D test, made on the first call
      * 	\param	program		the shader program it draws with: the first call's
@@ -173,16 +183,30 @@ public:
      */
     void drawFunc(float timediff) override;
 
-    /*!	\brief nothing: the 2D test has no camera
-     * 	\param	timediff		unused
+    /*!	\brief the game's time goes on, and the wheel zooms: not while the menu is open, when the loop does not call this
+     * 	\param	timediff		the frame's time, seconds
      * 	\param	dt				unused
      * 	\param	scrollX			unused
-     * 	\param	scrollY			unused
+     * 	\param	scrollY			the wheel's notches: away from the user zooms in, a step a notch
      * 	\param	updateCamera	unused
      */
     void control(float timediff, int128 dt, double scrollX, double scrollY, bool updateCamera) override;
 
+    /*!	\brief shows or hides the game's overlay, as F2 does the frame rate
+     * 	\param	shown	whether it is shown
+     */
+    void showOverlay(bool shown) override { hud.visible = shown; }
+
 private:
+    std::string hudStatus;                  // what the overlay shows now, with the framebuffer's size it was made for
+    std::string hudMessage;
+    int hudWidth    = 0;
+    int hudHeight   = 0;
+
+    void bindKeys();                        // the game's keys
+    void drawFigures(float timediff);       // the test figures, appended to the scene
+    void updateHud();                       // the overlay made anew if what it shows has changed
+
     test2Dapp(GLuint program, GLFWwindow *appWindow):
         Application("2D Test", program, appWindow),
         origin(0.0, 0.0),
@@ -204,7 +228,9 @@ private:
         test(),
         rectangle(fragmentForAnObject<hcDRectangle2D>(1.5, 0.5)),
         frame(fragmentForAnObject<hcDFrame2D>())
-    {}
+    {
+        bindKeys();
+    }
     test2Dapp(const test2Dapp&) = delete;
 };//*/
 

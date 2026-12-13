@@ -297,7 +297,7 @@ OverlayBox topRight(uint pixelWidth, uint pixelHeight, float pixelScaleX, float 
 
 std::vector<WelcomeRow> welcomeRows()
 {
-    const std::string version = std::to_string(VERSION_MAJOR) + "." + std::to_string(VERSION_MINOR);
+    const std::string version = HYPERPAC_VERSION;
     return {
         {"hyperpac " + version,     "welcome - any key or click closes this"},
         {"F1",                      "the scenes: pick one with its digit, D shows or hides it"},

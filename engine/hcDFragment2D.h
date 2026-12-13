@@ -9,6 +9,8 @@
 #include "engine/math/hcLine.h"
 #include "engine/math/hcVec.h"
 
+#include <vector>
+
 /*!	\file
  * 	\brief the 2D fragments: a point, a line segment, a circle, a rectangle, a frame and a segment of a hyperbolic
  * 		   line, as meshes on the GPU
@@ -122,6 +124,26 @@ public:
 private:
 
     void makeMesh();                    /*!< \brief the unit square, uploaded, and \c TFfrag						*/
+};
+
+/*!	\brief a mesh given as it is: 2D vertices and indices, lines or triangles, in one colour
+ *
+ * 	For what is computed elsewhere and drawn as it comes - the maze chase's layers (hcMazeChase::draw()), already in
+ * 	normalized device coordinates. Neither depth-tested nor culled: drawn in order, over what was drawn before, both
+ * 	faces. The colour is the draw options' - the object that takes the fragment over makes its texture of it.
+ */
+class hcDMesh2D : public hcDFragment2D{
+public:
+
+    /*!	\brief the mesh, uploaded
+     * 	\param	xy			the vertices, x and y after each other
+     * 	\param	indices		pairs for GL_LINES, triples for GL_TRIANGLES; each less than the vertices' number
+     * 	\param	mode		GL_LINES or GL_TRIANGLES
+     * 	\param	color		RGBA8 (char2RGBA8)
+     */
+    hcDMesh2D(const std::vector<float> &xy, const std::vector<uint> &indices, GLuint mode, uint color);
+
+    void dump() const override;         /*!< \brief prints its name and the numbers of vertices and indices			*/
 };
 
 /*!	\brief a rectangle's outline as a band about its edges

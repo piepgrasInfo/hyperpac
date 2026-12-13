@@ -1,7 +1,45 @@
 # Changelog
 
-hyperpac's version is `VERSION_MAJOR.VERSION_MINOR` in the Makefile; the program writes it into the headers of the
-files it produces (`src/filenames.cpp`, `src/magMapping.cpp`, `engine/hcTrajectory.cpp`). Nothing reads it back.
+hyperpac's version is `VERSION_MAJOR.VERSION_MINOR.VERSION_PATCH` in the Makefile, and the release tag `vX.Y.Z` that
+carries it, as in hcCore; up to 0.7 it had two numbers, and the tags `v0.4` to `v0.7` keep them. The program shows it
+on the welcome screen and writes it into the headers of the files it produces (`src/filenames.cpp`,
+`src/magMapping.cpp`, `engine/hcTrajectory.cpp`); the Doxygen pages take it from the Makefile too (`make doc`).
+Nothing reads it back.
+
+## 0.8.0 - the maze chase (2026-12-12)
+
+Scene 0, the 2D test, becomes a game in the hyperbolic plane.
+
+- **Scene 0 is a maze chase in the hyperbolic plane**: eat the pellets, flee four hunters, turn them with a power
+  pellet and eat them; three lives, levels that get faster. The maze is cut from the {4,5} tiling - squares with
+  corners of 72 degrees, five about each corner - and drawn in the Poincaré disc: the walls' lines are the plane's
+  equidistant curves and circle arcs at a distance from the floor, placed by the camera's isometry; the pellets, the
+  player and the hunters are drawn round at the plane's scale where they are. The camera follows the player with the
+  frame it carries along without a turn, and the arrows (or W A S D) steer by the screen; walked round a corner of the
+  tiling, the maze comes back turned by a quarter - the plane's curvature, kept. Enter starts, P pauses, V shows the
+  whole maze, G the tiling, T the first test figures again (parked behind the key, not deleted); the score line and
+  messages are a 2D overlay that F2 shows or hides with the frame rate. The maze and the characters are the project's
+  own: the maze is carved by the program - one-tile corridors from a ring about the hunters' house, symmetric under the
+  quarter turn, at every corner the walls one run, no dead ends - and the same every start.
+- **A zoom** (+ and -, the keypad's too, the wheel; Home back): the closest view is the Poincaré disc of the start;
+  zoomed out, the view is the hyperboloid seen from farther down its axis (`hypProject()`, from (0, 0, -s),
+  s = 2 / zoom - 1), down to a zoom of 0.15, where the whole maze about the house is in sight. What is near the player
+  shrinks, the distant regions get room outwards - only outwards: across, no view of the plane in a disc can give them
+  more than the Poincaré disc does, so they are stretched outwards, the walls as they are; the markers stay round, the
+  player and the hunters a little larger the farther the zoom.
+- New units: `engine/math/hcHyperbolic` (the hyperboloid model: points, distances, the Poincaré disc and the views from
+  farther down, isometries, geodesic segments), `engine/hcHypMaze` (the tiling, the maze, its walls as curves and
+  areas), `engine/hcMazeChase` (the game, without GL: it gives layers of vertices to draw), and `hcDMesh2D` in
+  `engine/hcDFragment2D` (a mesh given as it is, drawn in order). Their tests: `test_hcHyperbolic`, `test_hcHypMaze`,
+  `test_hcMazeChase`, and the mesh's in `test_hcDFragment2D`; `test_application` pins the scene's keys, its zoom and its
+  objects.
+- **The version has three numbers**, `MAJOR.MINOR.PATCH`, like hcCore's: the Makefile adds `VERSION_PATCH` and
+  `VERSION` (`0.8.0`), which the sources get as the string `HYPERPAC_VERSION`. The welcome screen, the build line and
+  the headers of the trajectory and magnetic-mapping files show all three; the main header of the PFSS files gains a
+  line, `# Patch Version number`. `setup.sh` and the publication script read the three numbers.
+- **`make doc`** writes the Doxygen pages into `documentation/html`. The Doxyfile's `PROJECT_NUMBER` was `0.113`,
+  a number of its own; it is the Makefile's `VERSION` now, handed over by `make doc` (Doxygen run by hand leaves it
+  empty).
 
 ## 0.7 - the setup (2026-12-12)
 

@@ -47,8 +47,9 @@ PROJECT_NAME           = HyperpaC
 # The PROJECT_NUMBER tag can be used to enter a project or revision number. This
 # could be handy for archiving the generated documentation or if some version
 # control system is used.
+# hyperpac: the version is the Makefile's VERSION (MAJOR.MINOR.PATCH); make doc hands it over in the environment.
 
-PROJECT_NUMBER         = 0.113
+PROJECT_NUMBER         = $(HYPERPAC_VERSION)
 
 # Using the PROJECT_BRIEF tag one can provide an optional one line description
 # for a project that appears at the top of each page and should give viewers a

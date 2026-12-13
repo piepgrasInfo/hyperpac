@@ -54,7 +54,7 @@ nothing the tests need.
 
 ## What exists
 
-One binary per `tests/test_<unit>.cpp`, 94 of them; a selection. The suites of hcCore's units (`hcConstants`,
+One binary per `tests/test_<unit>.cpp`, 97 of them; a selection. The suites of hcCore's units (`hcConstants`,
 `hcTime`, `hcTools`, `hcSink`, `hcSet`, `hcSortedList`, `hcGraph`, `hcCSP` and its search, and `hcFloat`'s default) are
 in `extern/hcCore/tests` and run in hcCore.
 

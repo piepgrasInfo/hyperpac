@@ -425,7 +425,10 @@ TEST(drawfunc, TheWelcomeNamesTheVersionAndTheBasicKeys)
 {
 	const std::vector<WelcomeRow> rows = welcomeRows();
 	ASSERT_FALSE(rows.empty());
-	EXPECT_EQ(rows.front().key, "hyperpac " + std::to_string(VERSION_MAJOR) + "." + std::to_string(VERSION_MINOR));
+	EXPECT_EQ(rows.front().key, std::string("hyperpac ") + HYPERPAC_VERSION);
+	// the version is MAJOR.MINOR.PATCH, the three numbers the Makefile defines
+	EXPECT_EQ(std::string(HYPERPAC_VERSION), std::to_string(VERSION_MAJOR) + "." + std::to_string(VERSION_MINOR) + "."
+											 + std::to_string(VERSION_PATCH));
 	for (const char *key : {"F1", "F2", "Tab", "Home", "H", "Esc"})
 		EXPECT_TRUE(std::ranges::any_of(rows, [key](const WelcomeRow &row){ return row.key == key; }))	<< key;
 }

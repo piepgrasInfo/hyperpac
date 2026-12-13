@@ -581,6 +581,36 @@ TEST_F(hcDFragment2D_, AMoveTakesTheMeshAndTheGLObjects)
 	expectUploaded(assigned);
 }
 
+TEST_F(hcDFragment2D_, AMeshIsItsVerticesAndIndicesAsGivenInOneColourDrawnInOrder)
+{
+	const std::vector<float> xy{-0.5f, -0.25f, 0.5f, -0.25f, 0.0f, 0.75f};
+	const std::vector<uint> indices{0, 1, 2};
+	const uint colour = char2RGBA8(10, 20, 30, 255);
+	const hcDMesh2D mesh(xy, indices, GL_TRIANGLES, colour);
+
+	ASSERT_EQ(mesh.numVertices, 3u);
+	for (uint i = 0; i < 3; ++i)
+	{
+		const Vertex v = vertexOf(mesh, i);
+		EXPECT_EQ(v.x, xy[2 * i])																<< "vertex " << i;
+		EXPECT_EQ(v.y, xy[2 * i + 1])															<< "vertex " << i;
+		EXPECT_EQ(v.u, 0.5f)																	<< "the colour texture's one texel";
+		EXPECT_EQ(v.v, 0.5f);
+	}
+	EXPECT_EQ(indicesOf(mesh), indices);
+	EXPECT_EQ(mesh.drawOptions.renderingMode, static_cast<GLuint>(GL_TRIANGLES));
+	EXPECT_EQ(mesh.drawOptions.color, colour);
+	EXPECT_FALSE(mesh.drawOptions.depthTest)													<< "drawn over what was drawn before";
+	EXPECT_FALSE(mesh.drawOptions.backfaceCulling)												<< "both faces";
+	EXPECT_FALSE(mesh.drawOptions.computeLighting);
+	expectTransformation(mesh, identity);
+	expectUploaded(mesh);
+
+	const hcDMesh2D lines({0.0f, 0.0f, 1.0f, 1.0f}, {0, 1}, GL_LINES, colour);
+	EXPECT_EQ(lines.drawOptions.renderingMode, static_cast<GLuint>(GL_LINES));
+	EXPECT_EQ(firstLineOf(printedBy([&] { lines.dump(); })), "Dumping hcDMesh2D: 2 vertices, 2 indices");
+}
+
 TEST_F(hcDFragment2D_, TheDefaultsAreMadeToo)
 {
 	const hcDFragment2D empty;

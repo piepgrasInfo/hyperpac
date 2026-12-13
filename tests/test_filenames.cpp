@@ -361,6 +361,8 @@ TEST(filenames, TheMainHeaderNamesTheProgramAndItsVersion)
 {
 	const std::string header = getHeader_main();
 	EXPECT_NE(header.find("# Major Version number        " + std::to_string(PFSS_VER_MAJ)), std::string::npos)	<< header;
+	EXPECT_NE(header.find("# Minor Version number        " + std::to_string(PFSS_VER_MIN)), std::string::npos)	<< header;
+	EXPECT_NE(header.find("# Patch Version number        " + std::to_string(VERSION_PATCH)), std::string::npos)	<< header;
 	EXPECT_NE(header.find("# File generated"), std::string::npos);
 	EXPECT_EQ(header.back(), '\n');
 }
@@ -435,5 +437,5 @@ TEST(filenames, EveryLineOfTheMainHeaderIsAComment)
 		EXPECT_EQ(line.front(), '#')																			<< line;
 		++n;
 	}
-	EXPECT_EQ(n, 5u);
+	EXPECT_EQ(n, 6u);	// the program, the author, major, minor and patch version, the time
 }

@@ -565,6 +565,7 @@ string getHeader_main()
 	retval << "# Author                      Martin A. Kruse (martin@piepgras.info)\n";
 	retval << "# Major Version number        " << PFSS_VER_MAJ 										<< "\n";
 	retval << "# Minor Version number        " << PFSS_VER_MIN 										<< "\n";
+	retval << "# Patch Version number        " << VERSION_PATCH 										<< "\n";
 	retval << "# File generated              " << now.toString() 									<< "\n";
 	return retval.str();
 }
