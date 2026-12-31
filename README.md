@@ -4,7 +4,7 @@ An OpenGL engine and the solar physics built on it: a **potential-field source-s
 coronal magnetic field** with CPU and CUDA solvers, field-line tracing and magnetic mappings, spacecraft trajectories
 and instruments, and a solar-system scene to show them in - plus the engine's own demos (a maze chase in the hyperbolic plane, 2D/3D/4D/5D
 objects, a spherical Delaunay triangulation, menus). Written by Dr. Martin A. Kruse during and after his doctorate at Kiel
-University (IEAP); C++20, about 75 000 lines.
+University (IEAP); C++23, about 75 000 lines.
 
 It is a **collection of projects**: some run as scenes of the program, others - analyses of a former study, a physics
 sandbox - are *parked*, reachable by uncommenting a line in `main.cpp`. Parked code is kept and
@@ -38,7 +38,7 @@ higher ones projected into 3D.*
 
 ## Setup
 
-Linux, GCC 13 or newer (C++20), GNU make. From a fresh clone:
+Linux, GCC 13 or newer (C++23), GNU make. From a fresh clone:
 
 ```sh
 ./setup.sh                          # packages, downloads, build - and the demo's PFSS solution, if you want it now

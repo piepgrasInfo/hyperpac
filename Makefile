@@ -10,7 +10,7 @@ TARGET        	= hyperpac				# name of the binary
 # the version, MAJOR.MINOR.PATCH as in hcCore; a release is tagged vMAJOR.MINOR.PATCH
 VERSION_MAJOR	= 0
 VERSION_MINOR	= 8
-VERSION_PATCH	= 0
+VERSION_PATCH	= 1
 VERSION			:= $(VERSION_MAJOR).$(VERSION_MINOR).$(VERSION_PATCH)
 
 ####### Compiler, tools and options
@@ -33,7 +33,7 @@ DEFINES			+= -DREMOVEMONOPOLE		# removes artificial magnetic monopole from magne
 DEFINES			+= -DANSI_DECLARATORS	# to use modern function definitions in package triangle
 
 CXX           	= g++
-CXXFLAGS      	= -pipe -g -std=c++20 -fPIE -O0 $(DEFINES) -Wall -Wextra -Wpedantic #-fsanitize=address
+CXXFLAGS      	= -pipe -g -std=c++23 -fPIE -O0 $(DEFINES) -Wall -Wextra -Wpedantic #-fsanitize=address
 INCPATH       	= -I. 
 INCPATH         += -I/usr/include/bullet
 INCPATH         += -I/usr/include/freetype2 -I/usr/include/freetype2/freetype 

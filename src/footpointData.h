@@ -104,32 +104,32 @@ public:
 	 * 	\param	other	the other record
 	 * 	\return	whether the keys are the same
 	 */
-	bool operator==(const FootpointData &other);
+	bool operator==(const FootpointData &other) const;
 
 	/*!	\brief whether this record sorts after another: by solution, the mapping's points in theta and phi, its
 	 * 		   maximum sine latitude, the threshold, the wavelength - each compared exactly
 	 * 	\param	other	the other record
 	 * 	\return	whether it sorts after
 	 */
-	bool operator>(const FootpointData &other);
+	bool operator>(const FootpointData &other) const;
 
 	/*!	\brief whether this record sorts before another: neither after it nor the same
 	 * 	\param	other	the other record
 	 * 	\return	whether it sorts before
 	 */
-	bool operator<(const FootpointData & other);
+	bool operator<(const FootpointData & other) const;
 
 	/*!	\brief after another, or the same
 	 * 	\param	other	the other record
 	 * 	\return	operator>() or operator==()
 	 */
-	bool operator>=(const FootpointData &other);
+	bool operator>=(const FootpointData &other) const;
 
 	/*!	\brief before another, or the same
 	 * 	\param	other	the other record
 	 * 	\return	operator<() or operator==()
 	 */
-	bool operator<=(const FootpointData & other);
+	bool operator<=(const FootpointData & other) const;
 
 	/*!	\brief reads the record from its line (the class's description), model PFSS and group Kiel
 	 * 	\param	line	the line; fields after the 130th are ignored

@@ -102,7 +102,7 @@ probe()     # probe <cmd:...|lib:...>: true when it is there
 	       local rest=${what#lib:} header=${what#lib:}; header=${header%%:*}; local flags=${rest#*:}
 	       { printf '#include <%s>\n' ${header//+/ }; echo 'int main(){return 0;}'; } > "$probe_dir/p.cpp"
 	       # shellcheck disable=SC2086 # the link flags are words
-	       g++ -std=c++20 -I/usr/include/bullet -I/usr/include/freetype2 "$probe_dir/p.cpp" -o "$probe_dir/p" $flags \
+	       g++ -std=c++23 -I/usr/include/bullet -I/usr/include/freetype2 "$probe_dir/p.cpp" -o "$probe_dir/p" $flags \
 	           >/dev/null 2>&1 ;;
 	esac
 }
@@ -117,12 +117,12 @@ check_packages()    # fills missing_names and missing_pkgs
 		missing_names+=("$name")
 		case $pm in apt) missing_pkgs+=("$apt") ;; pacman) missing_pkgs+=("$arch") ;; dnf) missing_pkgs+=("$fedora") ;; esac
 	done
-	# the compiler has to know C++20 (GCC 13 or newer is what the project is built with)
+	# the compiler has to know C++23 (GCC 13 or newer is what the project is built with), and what hcCore uses of it
 	if command -v g++ >/dev/null; then
-		printf '#include <ranges>\n#include <concepts>\nint main(){ return std::ranges::size(std::views::iota(0,1)) == 1 ? 0 : 1; }\n' \
+		printf '#include <bit>\n#include <ranges>\n#include <string>\nint main(){ return std::ranges::size(std::views::iota(0,1)) == 1 && std::byteswap(1u) == 0x01000000u && std::string("ab").contains("b") ? 0 : 1; }\n' \
 			> "$probe_dir/c.cpp"
-		if ! g++ -std=c++20 "$probe_dir/c.cpp" -o "$probe_dir/c" >/dev/null 2>&1; then
-			fail "$(g++ -dumpfullversion) does not compile C++20 - hyperpac needs GCC 13 or newer"
+		if ! g++ -std=c++23 "$probe_dir/c.cpp" -o "$probe_dir/c" >/dev/null 2>&1; then
+			fail "$(g++ -dumpfullversion) does not compile C++23 - hyperpac needs GCC 13 or newer"
 		fi
 	fi
 }

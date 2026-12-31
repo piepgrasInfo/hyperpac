@@ -6,6 +6,26 @@ on the welcome screen and writes it into the headers of the files it produces (`
 `src/magMapping.cpp`, `engine/hcTrajectory.cpp`); the Doxygen pages take it from the Makefile too (`make doc`).
 Nothing reads it back.
 
+## 0.8.1 - C++23 (2026-12-20)
+
+hyperpac and hcCore are compiled as C++23. The program does what 0.8.0 did.
+
+- **C++23**: the Makefile compiles with `-std=c++23` (it was `-std=c++20`). `setup.sh` checks that the compiler
+  knows C++23 and what hcCore uses of it, `std::byteswap()` and `std::string::contains()` - GCC 13 or newer, as
+  before -, and `tools/compile_commands.py` hands clangd C++23 for the CUDA sources as well. What nvcc compiles with
+  `CUDA=1` keeps nvcc's own standard, as before; the hcCore headers it includes are unchanged. The CUDA build was not
+  tried: the machine of this change has no nvcc.
+- **hcCore `v1.3.0`** in `extern/hcCore` (it was `v1.2.1`): compiled as C++23 as well; `changeEndian()` is
+  `std::byteswap()`, and `strParser()` asks `std::string::contains()` whether a character divides. No signature
+  changes.
+- Fixed: **`FootpointData`'s comparison operators are `const`**. With a non-const `operator==`, `a == b` was
+  ambiguous with its own reversed form, which the standard makes ill-formed since C++20; GCC accepted it with a
+  warning, six times in `tests/test_footpointData.cpp`.
+- `tests/test_hcImageFITS.cpp`: four loops over pairs of sizes bind them by reference; as C++23, GCC 15 warned that
+  each pair was copied.
+- The build's warnings: 17 in the program, as in 0.8.0, and 8 in the tests (14 before). `make check` with `CUDA=0`:
+  92 binaries, 1688 tests; every test gives the result it gives as C++20, with GCC 15.2 and with GCC 13.4.
+
 ## 0.8.0 - the maze chase (2026-12-12)
 
 Scene 0, the 2D test, becomes a game in the hyperbolic plane.

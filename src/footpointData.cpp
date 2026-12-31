@@ -161,7 +161,7 @@ FootpointData::FootpointData(	const PFSSsolutionInfo &info, const ImageStatistic
 	ratioOC(openClosedRatio)
 {}
 
-bool FootpointData::operator==(const FootpointData &other)
+bool FootpointData::operator==(const FootpointData &other) const
 {
 	bool retval = true;
 	retval &= solutionInfo			== other.solutionInfo;
@@ -174,7 +174,7 @@ bool FootpointData::operator==(const FootpointData &other)
 	return retval;
 }
 
-bool FootpointData::operator>(const FootpointData &other)
+bool FootpointData::operator>(const FootpointData &other) const
 {
 	if(		solutionInfo > other.solutionInfo)	return true;
 	else if(solutionInfo < other.solutionInfo)	return false;
@@ -197,17 +197,17 @@ bool FootpointData::operator>(const FootpointData &other)
 	return false;
 }
 
-bool FootpointData::operator<(const FootpointData &other)
+bool FootpointData::operator<(const FootpointData &other) const
 {
 	return !(operator >(other) || operator ==(other));
 }
 
-bool FootpointData::operator<=(const FootpointData &other)
+bool FootpointData::operator<=(const FootpointData &other) const
 {
 	return (operator <(other) || operator ==(other));
 }
 
-bool FootpointData::operator>=(const FootpointData &other)
+bool FootpointData::operator>=(const FootpointData &other) const
 {
 	return (operator >(other) || operator ==(other));
 }

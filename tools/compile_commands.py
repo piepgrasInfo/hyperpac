@@ -14,7 +14,7 @@ naming a source file becomes an entry. No build, no `bear`, and the tests are in
 Commands are kept as the build runs them, with two exceptions clang cannot take as they are:
 
 * nvcc (the CUDA sources, and the .cpp files the Makefile compiles as CUDA): its options are not clang's.
-  The entry becomes clang's own CUDA mode with the same -D, -I and -isystem, C++20 like the rest, and
+  The entry becomes clang's own CUDA mode with the same -D, -I and -isystem, C++23 like the rest, and
   sm_75 (CUDA 13's default architecture) -- enough to parse, which is all an editor needs.
 * a C file compiled with a C++ -std= (the Makefile passes CXXFLAGS to cc for triangle.c): the -std= goes.
 
@@ -70,7 +70,7 @@ def as_clang_cuda(args, source):
             kept.append(a)
         i += 1
     return (["clang++", "-x", "cuda", "--cuda-path=" + cuda_path(args[0]), "--cuda-gpu-arch=" + CUDA_ARCH,
-             "--no-cuda-version-check", "-std=c++20"] + kept + ["-c", source])
+             "--no-cuda-version-check", "-std=c++23"] + kept + ["-c", source])
 
 
 def entry(args):

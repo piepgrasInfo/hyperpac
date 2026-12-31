@@ -600,7 +600,7 @@ TEST(hcImageFITS, RegriddingInSineLatitudeKeepsAUniformImage)
 			in(x, y) = 1.0;
 
 	// the same grid, and coarser in both directions; each grid's outermost pixels end at the poles
-	for (const auto [w, h] : {std::pair{20u, 10u}, std::pair{10u, 5u}})
+	for (const auto &[w, h] : {std::pair{20u, 10u}, std::pair{10u, 5u}})
 	{
 		hcImageFITS out;
 		ASSERT_TRUE(rescaleSinLatGrid(in, getMaxSinLat(10, 1.0), out, w, h, getMaxSinLat(h, 1.0)));
@@ -663,7 +663,7 @@ TEST(hcImageFITS, TheTransformOfACosineAlongXHasTwoPeaks)
 TEST(hcImageFITS, TheInverseTransformGivesTheImageBack)
 {
 	// FT13: FFTW's half spectrum was read with the stride of a full one
-	for (const auto [w, h] : {std::pair{4u, 4u}, std::pair{4u, 3u}, std::pair{5u, 2u}})
+	for (const auto &[w, h] : {std::pair{4u, 4u}, std::pair{4u, 3u}, std::pair{5u, 2u}})
 	{
 		const hcImageFITS img = ramp(w, h);
 		hcImageFITS copy(img), real, imag, back;
@@ -678,7 +678,7 @@ TEST(hcImageFITS, TheInverseTransformGivesTheImageBack)
 TEST(hcImageFITS, TheTransformIsTheDiscreteFourierTransform)
 {
 	// FT13: odd sizes, so that the half FFTW does not store (height 3: row 2) is checked against the sum
-	for (const auto [w, h] : {std::pair{3u, 3u}, std::pair{2u, 5u}})
+	for (const auto &[w, h] : {std::pair{3u, 3u}, std::pair{2u, 5u}})
 	{
 		hcImageFITS img = ramp(w, h), real, imag;
 		img(0, h - 1) = -4.0;								// not symmetric
@@ -703,7 +703,7 @@ TEST(hcImageFITS, TheTransformIsTheDiscreteFourierTransform)
 TEST(hcImageFITS, TheInverseTransformInvertsTheDiscreteFourierTransform)
 {
 	// FT13: a spectrum summed here, not one from fft(): the round trip above cancels a shared layout error
-	for (const auto [w, h] : {std::pair{3u, 3u}, std::pair{2u, 5u}})
+	for (const auto &[w, h] : {std::pair{3u, 3u}, std::pair{2u, 5u}})
 	{
 		hcImageFITS img = ramp(w, h), real(w, h), imag(w, h), back;
 		img(0, h - 1) = -4.0;

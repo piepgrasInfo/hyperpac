@@ -13,7 +13,7 @@ When you publish results made with the data, acknowledge the providers as the "C
 
 | item | provider | terms | status |
 | --- | --- | --- | --- |
-| `extern/hcCore/` (hcCore) | hyperpac's author - the base hyperpac shares with the author's other projects, a release of its own repository (<https://github.com/piepgrasInfo/hcCore>) | MIT (`extern/hcCore/LICENSE`; the copy here is v1.2.1) - compatible with the GPL | bundled |
+| `extern/hcCore/` (hcCore) | hyperpac's author - the base hyperpac shares with the author's other projects, a release of its own repository (<https://github.com/piepgrasInfo/hcCore>) | MIT (`extern/hcCore/LICENSE`; the copy here is v1.3.0) - compatible with the GPL | bundled |
 | `extern/soil/` (SOIL and stb_image) | Jonathan Dummer; Sean Barrett | public domain (each file says so) | bundled |
 | `extern/triangle/` (Triangle 1.6) | Jonathan Richard Shewchuk | free redistribution with its full header and no compensation; private, research and institutional use free; modified versions must stay freely available under his copyright; **distribution as part of a commercial system only by arrangement with the author** (`extern/triangle/triangle.c`, lines 17-35; <https://www.cs.cmu.edu/~quake/triangle.html>) | bundled, under its own terms - not under hyperpac's GPL, and not compatible with it (see the GPL note below) |
 
